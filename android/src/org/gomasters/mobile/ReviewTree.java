@@ -9,6 +9,8 @@ import java.util.*;
  * The engine-validated original line is immutable; alternate moves are checked locally.
  * Mutate only on the UI thread. Node.record() returns an immutable engine snapshot. */
 final class ReviewTree {
+    enum KoRule { SIMPLE, POSITIONAL }
+
     static final class Node {
         final Node parent;
         final int id, point, ply;
@@ -47,14 +49,18 @@ final class ReviewTree {
 
     private final GameRecord original;
     private final String gameKey;
+    private final KoRule koRule;
     private final List<Node> main = new ArrayList<>();
     // Parent nodes are always inserted before their children, including after reload.
     private final Map<Integer, Node> nodes = new LinkedHashMap<>();
     private int nextId;
 
-    ReviewTree(GameRecord original) {
+    ReviewTree(GameRecord original) { this(original, KoRule.SIMPLE); }
+
+    ReviewTree(GameRecord original, KoRule koRule) {
         this.original = Objects.requireNonNull(original);
-        this.gameKey = keyOf(original);
+        this.koRule = Objects.requireNonNull(koRule);
+        this.gameKey = keyOf(original, koRule);
         Node parent = null;
         for (int ply = 0; ply <= original.size(); ply++) {
             Node n = new Node(this, parent, ply, original.last(ply), true, original.position(ply));
@@ -73,8 +79,10 @@ final class ReviewTree {
     String gameKey() { return gameKey; }
 
     /** A matching child is navigated to without adding a duplicate. Otherwise apply
-     * captures and suicide checks and then enforce Chinese positional superko along the
-     * selected ancestry. Passes are exempt, and review may continue after two passes. */
+     * captures and suicide checks and then enforce the selected ko rule.
+     * The app's KataGo "chinese" preset uses simple ko. Future records from a
+     * positional-superko preset instead check the full selected ancestry.
+     * Passes are exempt, and review may continue after two passes. */
     Node play(Node parent, int point) {
         requireAttached(parent);
         Node child = childFor(parent, point);
@@ -96,9 +104,15 @@ final class ReviewTree {
             GameRecord trial = parent.record().variation(parent.ply, Collections.singletonList(point));
             board = trial.position(parent.ply + 1);
             int hash = Arrays.hashCode(board);
-            for (Node prev = parent; prev != null; prev = prev.parent) {
-                if (prev.boardHash == hash && Arrays.equals(prev.board, board))
-                    throw new IllegalArgumentException("Ko or superko: move repeats a position");
+            if (koRule == KoRule.SIMPLE) {
+                Node beforePreviousMove = parent.parent;
+                if (repeats(beforePreviousMove, board, hash))
+                    throw new IllegalArgumentException("Ko: move repeats the previous board");
+            } else {
+                for (Node prev = parent; prev != null; prev = prev.parent) {
+                    if (repeats(prev, board, hash))
+                        throw new IllegalArgumentException("Superko: move repeats a position");
+                }
             }
         }
         Node child = new Node(this, parent, id, point, false, board);
@@ -106,6 +120,10 @@ final class ReviewTree {
         nodes.put(id, child);
         nextId = Math.max(nextId, id + 1);
         return child;
+    }
+
+    private static boolean repeats(Node n, char[] board, int hash) {
+        return n != null && n.boardHash == hash && Arrays.equals(n.board, board);
     }
 
     boolean delete(Node branch) {
@@ -139,7 +157,11 @@ final class ReviewTree {
 
     /** Rebuilds the exact original, rejecting data for another game or malformed branches. */
     static ReviewTree restore(GameRecord original, String saved) {
-        ReviewTree tree = new ReviewTree(original);
+        return restore(original, saved, KoRule.SIMPLE);
+    }
+
+    static ReviewTree restore(GameRecord original, String saved, KoRule koRule) {
+        ReviewTree tree = new ReviewTree(original, koRule);
         if (saved == null || saved.isEmpty()) return tree;
         String[] lines = saved.split("\n");
         if (lines.length == 0) throw new IllegalArgumentException("Missing review tree header");
@@ -167,6 +189,7 @@ final class ReviewTree {
     String sgf(String result) {
         // Reuse canonical SGF game metadata, including original resignation result.
         String source = original.sgf(result);
+        if (koRule == KoRule.POSITIONAL) source = source.replace("RU[Chinese]", "RU[Chinese-OGS]");
         int cut = source.indexOf(';', 2);
         if (cut < 0) cut = source.lastIndexOf(')');
         StringBuilder out = new StringBuilder(source.substring(0, cut));
@@ -201,10 +224,10 @@ final class ReviewTree {
         }
     }
 
-    private static String keyOf(GameRecord original) {
+    private static String keyOf(GameRecord original, KoRule koRule) {
         try {
             byte[] bytes = MessageDigest.getInstance("SHA-256")
-                .digest(original.sgf().getBytes(StandardCharsets.UTF_8));
+                .digest((koRule.name() + ":" + original.sgf()).getBytes(StandardCharsets.UTF_8));
             char[] digits = "0123456789abcdef".toCharArray();
             StringBuilder out = new StringBuilder(bytes.length * 2);
             for (byte b : bytes) out.append(digits[(b & 255) >>> 4]).append(digits[b & 15]);
