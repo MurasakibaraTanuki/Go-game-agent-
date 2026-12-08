@@ -12,6 +12,7 @@ final class Goban extends View {
     final IntConsumer submit;
     char[] stones = new char[361];
     boolean active, precision = true, autoOut = true;
+    private boolean naturalStoneOffsets = true;
     int last = -1, selected = -1, moveCount;
     int recommendation=-1, playedSuggestion=-1;
     double[] ownership;
@@ -22,6 +23,8 @@ final class Goban extends View {
         if(selected>=0) desc+=" Выбран пункт: "+GoEngine.vertex(selected)+".";
         setContentDescription(desc);
     }
+    int[] candidatePoints=new int[0];
+    IntConsumer hintTap=i->{};
     float zoom = 1, panX, panY, downX, downY, prevX, prevY;
     boolean dragging;
     ValueAnimator animation;
@@ -39,6 +42,22 @@ final class Goban extends View {
     float top() { return (getHeight()-side())/2; }
     float step() { return side()/19.2f; }
     float clamp(float value, float scale) { return Math.max(side()*(1-scale), Math.min(0, value)); }
+
+    void setNaturalStoneOffsets(boolean enabled) {
+        if (naturalStoneOffsets == enabled) return;
+        naturalStoneOffsets = enabled;
+        invalidate();
+    }
+
+    private float stoneOffset(int point, int shift) {
+        if (!naturalStoneOffsets || (stones[point] != 'X' && stones[point] != 'O')) return 0;
+        // Mix the fixed intersection index, not frame/zoom state. Bound radial offset to 4% of a cell.
+        int hash = (point + 1) * 0x9e3779b9;
+        hash ^= hash >>> 16;
+        hash *= 0x85ebca6b;
+        hash ^= hash >>> 13;
+        return (((hash >>> shift) & 255) / 127.5f - 1f) * .028f;
+    }
 
     @Override protected void onSizeChanged(int w,int h,int oldW,int oldH) { resetCamera(); }
 
@@ -63,6 +82,7 @@ final class Goban extends View {
         for (int p=0;p<361;p++) {
             float x=edge+p%19*d, y=edge+p/19*d;
             if (stones[p]=='X' || stones[p]=='O') {
+                x+=stoneOffset(p,0)*d; y+=stoneOffset(p,8)*d;
                 boolean black=stones[p]=='X';
                 pen.setColor(0x59402b1a);
                 c.drawCircle(x+.04f*d,y+.055f*d,.46f*d,pen);
@@ -83,13 +103,22 @@ final class Goban extends View {
         }
         if(atari!=null)for(int p=0;p<361;p++) {
             float x=edge+p%19*d,y=edge+p/19*d;
-            if(atari.stones[p])ring(c,x,y,.43f*d,0xfff07818);
+            if(atari.stones[p])ring(c,x+stoneOffset(p,0)*d,y+stoneOffset(p,8)*d,.43f*d,0xfff07818);
             if(atari.liberties[p])ring(c,x,y,.22f*d,0xffffd228);
         }
         if(playedSuggestion>=0 && playedSuggestion<361 && stones[playedSuggestion]=='.')
             ring(c,edge+playedSuggestion%19*d,edge+playedSuggestion/19*d,.30f*d,0xff1857c7);
         if(recommendation>=0 && recommendation<361 && stones[recommendation]=='.')
             ring(c,edge+recommendation%19*d,edge+recommendation/19*d,.43f*d,0xff18743e);
+        for(int i=0;i<candidatePoints.length;i++){
+            int p=candidatePoints[i];
+            if(p<0||p>=361||stones[p]!='.')continue;
+            float x=edge+p%19*d,y=edge+p/19*d;
+            pen.setColor(0xff245444);c.drawCircle(x,y,.40f*d,pen);
+            pen.setColor(0xfffaf0d9);pen.setTextSize(.62f*d);
+            String letter=String.valueOf((char)('A'+i));
+            c.drawText(letter,x-pen.measureText(letter)/2,y-(pen.ascent()+pen.descent())/2,pen);
+        }
         c.restore();
     }
 
@@ -149,10 +178,11 @@ final class Goban extends View {
                 }
                 prevX=x; prevY=y; return true;
             case MotionEvent.ACTION_UP:
-                if(dragging || !active || (animation!=null && animation.isRunning())) return true;
+                if(dragging || (animation!=null && animation.isRunning())) return true;
                 performClick();
                 int p=point(x,y);
                 if(p<0 || stones[p]!='.') return true;
+                if(!active){for(int i=0;i<candidatePoints.length;i++)if(candidatePoints[i]==p){hintTap.accept(i);break;}return true;}
                 if(!precision || p==selected) { submit.accept(p); return true; }
                 selected=p; describe();
                 if(zoom==1) {

@@ -33,7 +33,7 @@ public final class MainActivity extends Activity {
     private static final int EXPORT_SGF = 41;
     private String pendingSgf;
     private boolean gameOver, resigned;
-    private PositionAnalysis analysis;
+    private ReviewScreen reviewScreen;
     private final Runnable ticker = new Runnable() {
         public void run() { renderTime(); ui.postDelayed(this, 250); }
     };
@@ -41,6 +41,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         prefs=getSharedPreferences("game",MODE_PRIVATE);
+        if(!prefs.contains("gameId"))prefs.edit().putString("gameId",UUID.randomUUID().toString()).apply();
         pendingSgf=state==null?null:state.getString("pendingSgf");
         LinearLayout layout=new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -56,6 +57,7 @@ public final class MainActivity extends Activity {
         setContentView(layout);
         board.precision=prefs.getBoolean("precision",true);
         board.autoOut=prefs.getBoolean("autoOut",true);
+        board.setNaturalStoneOffsets(prefs.getBoolean("naturalStones",true));
         focus=prefs.getBoolean("focus",false);
         setFocus();
         rank=prefs.getString("rank","5k"); botWhite=prefs.getBoolean("botWhite",true);
@@ -276,180 +278,411 @@ public final class MainActivity extends Activity {
         }).show();
     }
     private void review() {
-        final GameRecord record;
-        try { record=new GameRecord(moves); }
+        try { reviewScreen=new ReviewScreen(new GameRecord(moves)); reviewScreen.open(); }
         catch(IllegalArgumentException ex) {
-            Toast.makeText(this,"Ошибка записи: "+ex.getMessage(),Toast.LENGTH_LONG).show(); return;
+            Toast.makeText(this,"Ошибка записи: "+ex.getMessage(),Toast.LENGTH_LONG).show();
         }
-        final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
-        LinearLayout root=new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xff21221e);
-        TextView heading=new TextView(this);
-        heading.setGravity(Gravity.CENTER); heading.setTextSize(18); heading.setMinHeight(dp(48));
-        root.addView(heading);
-        Goban replay=new Goban(this,p->{});
-        root.addView(replay,new LinearLayout.LayoutParams(-1,0,1));
-        SeekBar slider=new SeekBar(this);
-        slider.setMax(record.size()); slider.setEnabled(record.size()>0);
-        root.addView(slider,new LinearLayout.LayoutParams(-1,-2));
-        LinearLayout nav=new LinearLayout(this);
-        Button first=reviewButton(nav,"|◀"), prev=reviewButton(nav,"◀"), next=reviewButton(nav,"▶"), last=reviewButton(nav,"▶|");
-        first.setContentDescription("Начало партии"); prev.setContentDescription("Предыдущий ход");
-        next.setContentDescription("Следующий ход"); last.setContentDescription("Последний ход");
-        root.addView(nav);
-        LinearLayout actions=new LinearLayout(this);
-        Button coach=reviewButton(actions,"Разбор"), export=reviewButton(actions,"SGF"), close=reviewButton(actions,"Закрыть");
-        final boolean canAnalyze=gameOver;
-        coach.setEnabled(canAnalyze);
-        if(!canAnalyze) coach.setContentDescription("Разбор доступен после завершения партии");
-        root.addView(actions);
-        java.util.function.IntConsumer show=ply->{
-            replay.stones=record.position(ply); replay.last=record.last(ply);
-            replay.moveCount=ply; replay.describe(); replay.invalidate();
-            String move=ply==0?"Начальная позиция":
-                (((ply&1)==1?"Чёрные: ":"Белые: ")+(replay.last==GameRecord.PASS?"пас":GoEngine.vertex(replay.last)));
-            heading.setText(ply+" / "+record.size()+"  ·  "+move);
-            first.setEnabled(ply>0); prev.setEnabled(ply>0);
-            next.setEnabled(ply<record.size()); last.setEnabled(ply<record.size());
-        };
-        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar b,int p,boolean user) { show.accept(p); }
-            public void onStartTrackingTouch(SeekBar b) {}
-            public void onStopTrackingTouch(SeekBar b) {}
-        });
-        first.setOnClickListener(v->slider.setProgress(0));
-        prev.setOnClickListener(v->slider.setProgress(Math.max(0,slider.getProgress()-1)));
-        next.setOnClickListener(v->slider.setProgress(Math.min(record.size(),slider.getProgress()+1)));
-        last.setOnClickListener(v->slider.setProgress(record.size()));
-        coach.setOnClickListener(v->coach(record,slider.getProgress()));
-        final String resignationResult=resigned?(botWhite?"W+R":"B+R"):null;
-        export.setOnClickListener(v->exportSgf(record.sgf(resignationResult)));
-        close.setOnClickListener(v->dialog.dismiss());
-        slider.setProgress(record.size()); show.accept(record.size());
-        dialog.setContentView(root); dialog.show();
-        if(dialog.getWindow()!=null) dialog.getWindow().setLayout(-1,-1);
     }
 
-    private void coach(GameRecord record,int selected) {
-        if(!gameOver || analysis!=null)return;
-        // Review shows the board AFTER a move; analysis uses its preceding position.
-        final int turn=Math.max(0,selected-1);
-        final int played=selected==0?-1:record.last(selected);
-        final char[] position=record.position(turn);
-        final PositionAnalysis task=new PositionAnalysis();
-        analysis=task;
-        Dialog panel=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
-        LinearLayout root=new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(0xff21221e);
-        TextView header=new TextView(this);header.setGravity(Gravity.CENTER);header.setTextSize(17);
-        header.setPadding(dp(12),dp(8),dp(12),dp(8));
-        header.setText(selected==0?"Начальная позиция":"Перед ходом "+selected+" · "+CoachText.vertex(played));
-        root.addView(header);
-        Goban preview=new Goban(this,p->{});
-        preview.stones=position; preview.moveCount=turn; preview.last=record.last(turn);
-        preview.playedSuggestion=played; preview.describe();
-        root.addView(preview,new LinearLayout.LayoutParams(-1,0,1));
-        TextView explanation=new TextView(this);explanation.setTextSize(16);
-        explanation.setPadding(dp(16),dp(10),dp(16),dp(10));
-        explanation.setText("KataGo анализирует позицию…");
-        ScrollView scroll=new ScrollView(this);scroll.addView(explanation);
-        root.addView(scroll,new LinearLayout.LayoutParams(-1,dp(136)));
-        TextView legend=new TextView(this);legend.setTextSize(13);legend.setGravity(Gravity.CENTER);
-        legend.setPadding(dp(8),dp(4),dp(8),dp(4));legend.setVisibility(View.GONE);root.addView(legend);
-        LinearLayout layers=new LinearLayout(this);
-        Button map=reviewButton(layers,"Карта"), weak=reviewButton(layers,"Атари"),
-            lines=reviewButton(layers,"Варианты");
-        root.addView(layers);
-        map.setEnabled(false);lines.setEnabled(false);
-        BoardInsights.Atari facts=BoardInsights.atari(position);
-        weak.setOnClickListener(v->{
-            boolean enable=preview.atari==null;
-            preview.ownership=null;preview.atari=enable?facts:null;
-            legend.setText(facts.summary());legend.setVisibility(enable?View.VISIBLE:View.GONE);
-            preview.invalidate();
-        });
-        Button close=new Button(this);close.setText("Закрыть");root.addView(close);
-        close.setOnClickListener(v->panel.dismiss());
-        panel.setOnDismissListener(d->{task.close();if(analysis==task)analysis=null;});
-        panel.setContentView(root);panel.show();
-        if(panel.getWindow()!=null)panel.getWindow().setLayout(-1,-1);
-        worker.execute(()->{
+    private final class ReviewScreen {
+        final GameRecord record;
+        ReviewTree tree;
+        final Dialog dialog;
+        final Goban replay;
+        final TextView heading, explanation, graphStatus;
+        final Button prev, next, branch, toGame, branches, coach, pass, map, atari, pin;
+        final LinearLayout candidates, chartRow;
+        final ReviewChart chart;
+        final SharedPreferences reviewPrefs = getSharedPreferences("reviews", MODE_PRIVATE);
+        final String key;
+        final boolean finished=gameOver;
+        final String resultCode=resigned?(botWhite?"W+R":"B+R"):null;
+        final ExecutorService reviewWorker=Executors.newSingleThreadExecutor();
+        PositionAnalysis coachTask, graphTask;
+        PositionAnalysis.Result output;
+        ReviewTree.Node node;
+        GameRecord preview;
+        PositionAnalysis.Variation previewLine;
+        int previewIndex;
+        boolean edit, graphReady, graphOpen, ended;
+        final ArrayList<PositionAnalysis.Variation> visibleLines=new ArrayList<>();
+
+        ReviewScreen(GameRecord record) {
+            this.record=record;
+            key="tree:"+prefs.getString("gameId","");
+            try {tree=ReviewTree.restore(record,reviewPrefs.getString(key,""));}
+            catch(IllegalArgumentException badSave){tree=new ReviewTree(record);}
+            node=tree.main(record.size());
+            dialog=new Dialog(MainActivity.this,android.R.style.Theme_Material_NoActionBar);
+            LinearLayout root=new LinearLayout(MainActivity.this);
+            root.setOrientation(LinearLayout.VERTICAL);
+            root.setBackgroundColor(0xff21221e);
+            root.setPadding(dp(3),0,dp(3),0);
+            heading=caption(16);
+            root.addView(heading,new LinearLayout.LayoutParams(-1,dp(32)));
+            replay=new Goban(MainActivity.this,this::playReview);
+            replay.precision=prefs.getBoolean("precision",true);
+            replay.autoOut=prefs.getBoolean("autoOut",true);
+            replay.setNaturalStoneOffsets(prefs.getBoolean("naturalStones",true));
+            replay.hintTap=this::showCandidate;
+            root.addView(replay,new LinearLayout.LayoutParams(-1,0,1));
+
+            chart=new ReviewChart(record.size(),i->go(tree.main(i)));
+            chart.setVisibility(View.GONE);
+            root.addView(chart,new LinearLayout.LayoutParams(-1,dp(50)));
+            chartRow=new LinearLayout(MainActivity.this);
+            Button toggle=compact(chartRow,"График");
+            Button metric=compact(chartRow,"Очки");
+            metric.setVisibility(View.GONE);
+            root.addView(chartRow);
+            graphStatus=caption(12);
+            graphStatus.setVisibility(View.GONE);
+            root.addView(graphStatus);
+            toggle.setOnClickListener(v->{
+                graphOpen=!graphOpen;
+                chart.setVisibility(graphOpen?View.VISIBLE:View.GONE);
+                metric.setVisibility(graphOpen?View.VISIBLE:View.GONE);
+                graphStatus.setVisibility(graphOpen?View.VISIBLE:View.GONE);
+                if(graphOpen) startChart();
+                else stopChart();
+            });
+            toggle.setEnabled(finished&&record.size()>0);
+            metric.setOnClickListener(v->{
+                chart.winrate=!chart.winrate; chart.invalidate();
+                metric.setText(chart.winrate?"Шансы":"Очки");
+                if(graphReady) graphStatus.setText(chart.winrate?"Шанс победы чёрных · быстрый расчёт":"Перевес чёрных в очках · быстрый расчёт");
+            });
+
+            LinearLayout nav=new LinearLayout(MainActivity.this);
+            Button first=compact(nav,"|◀");
+            prev=compact(nav,"◀");next=compact(nav,"▶");
+            Button last=compact(nav,"▶|");
+            toGame=compact(nav,"К партии");
+            first.setContentDescription("Начало партии");
+            last.setContentDescription("Последний ход");
+            prev.setContentDescription("Предыдущий ход");
+            next.setContentDescription("Следующий ход");
+            root.addView(nav);
+            first.setOnClickListener(v->go(tree.root()));
+            last.setOnClickListener(v->go(tree.main(record.size())));
+            prev.setOnClickListener(v->step(-1));
+            next.setOnClickListener(v->step(1));
+            toGame.setOnClickListener(v->{
+                if(preview!=null) go(node);
+                else { ReviewTree.Node n=node; while(!n.mainLine)n=n.parent; go(n); }
+            });
+
+            LinearLayout actions=new LinearLayout(MainActivity.this);
+            branch=compact(actions,"Попробовать ход"); coach=compact(actions,"Спросить тренера");
+            Button more=compact(actions,"Ещё");
+            root.addView(actions);
+            branch.setOnClickListener(v->{
+                if(preview!=null) go(node);
+                edit=!edit; replay.cancelSelection(); clearCoach(); redraw();
+            });
+            coach.setOnClickListener(v->analyze(false));
+            more.setOnClickListener(v->{
+                PopupMenu popup=new PopupMenu(MainActivity.this,more);
+                popup.getMenu().add("Оценить сыгранный ход").setEnabled(finished&&preview==null&&node.ply>0);
+                popup.getMenu().add("Сохранить SGF");
+                popup.getMenu().add("Закрыть разбор");
+                popup.setOnMenuItemClickListener(item->{
+                    String name=item.getTitle().toString();
+                    if(name.equals("Оценить сыгранный ход")) analyze(true);
+                    else if(name.equals("Сохранить SGF")) exportSgf(tree.sgf(resultCode));
+                    else dialog.dismiss();
+                    return true;
+                });popup.show();
+            });
+
+            LinearLayout extra=new LinearLayout(MainActivity.this);
+            branches=compact(extra,"Ветки"); pass=compact(extra,"Пас");
+            root.addView(extra);
+            branches.setOnClickListener(v->chooseBranches());
+            pass.setOnClickListener(v->playReview(GameRecord.PASS));
+
+            explanation=caption(14);
+            explanation.setMaxLines(3);
+            explanation.setVisibility(View.GONE);
+            root.addView(explanation);
+            candidates=new LinearLayout(MainActivity.this);
+            candidates.setVisibility(View.GONE);
+            root.addView(candidates);
+            LinearLayout overlays=new LinearLayout(MainActivity.this);
+            map=compact(overlays,"Карта"); atari=compact(overlays,"Атари"); pin=compact(overlays,"Сохранить вариант");
+            map.setVisibility(View.GONE); atari.setVisibility(View.GONE); pin.setVisibility(View.GONE);
+            overlays.setVisibility(View.GONE); root.addView(overlays);
+            map.setOnClickListener(v->{
+                if(output==null||preview!=null)return;
+                replay.ownership=replay.ownership==null?output.ownership:null;
+                replay.atari=null; replay.invalidate();
+            });
+            atari.setOnClickListener(v->{
+                if(preview!=null)return;
+                replay.atari=replay.atari==null?BoardInsights.atari(node.position()):null;
+                if(replay.atari!=null)Toast.makeText(MainActivity.this,replay.atari.summary(),Toast.LENGTH_SHORT).show();
+                replay.ownership=null;replay.invalidate();
+            });
+            pin.setOnClickListener(v->pinPreview());
+            dialog.setContentView(root);
+            dialog.setOnDismissListener(d->shutdown());
+            if(finished&&record.size()>0&&getResources().getConfiguration().screenHeightDp>=650)toggle.performClick();
+        }
+
+        void open() {
+            dialog.show();
+            if(dialog.getWindow()!=null)dialog.getWindow().setLayout(-1,-1);
+            redraw();
+        }
+
+        void shutdown() {
+            ended=true;
+            stopChart();
+            if(coachTask!=null) {coachTask.close();coachTask=null;}
+            reviewWorker.shutdownNow();
+            if(reviewScreen==this)reviewScreen=null;
+        }
+
+        void go(ReviewTree.Node target) {
+            if(target==null||(target==node&&preview==null))return;
+            clearCoach();
+            preview=null;previewLine=null;node=target;
+            replay.cancelSelection();
+            redraw();
+            if(graphOpen&&!graphReady)startChart();
+        }
+
+        void step(int direction) {
+            if(preview!=null) {
+                if(direction<0&&previewIndex==0) {go(node);return;}
+                previewIndex=Math.max(0,Math.min(previewLine.moves.size(),previewIndex+direction));
+                redraw();return;
+            }
+            if(direction<0)go(node.parent);
+            else if(!node.children().isEmpty())go(node.children().get(0));
+        }
+
+        void playReview(int point) {
+            if(!edit||preview!=null)return;
             try {
-                PositionAnalysis.Result result=task.run(
-                    new File(getApplicationInfo().nativeLibraryDir,"libkatago.so"),getFilesDir(),
-                    asset("analysis.cfg"),asset(MAIN),record,turn,played);
-                String advice=CoachText.describe(position,(turn&1)==0,result.best,result.played,played);
-                ui.post(()->{
-                    if(analysis!=task||!panel.isShowing())return;
-                    preview.recommendation=result.best.point;preview.invalidate();
-                    map.setEnabled(true);
-                    map.setOnClickListener(v->{
-                        boolean enable=preview.ownership==null;
-                        preview.atari=null;preview.ownership=enable?result.ownership:null;
-                        legend.setText("Прогноз владения в конце игры: тёмное — чёрные, светлое — белые. Бледное — неопределённость.");
-                        legend.setVisibility(enable?View.VISIBLE:View.GONE);preview.invalidate();
+                ReviewTree.Node child=tree.play(node,point);
+                persist();
+                clearCoach();node=child;replay.committed();redraw();
+            } catch(IllegalArgumentException ex) {
+                replay.cancelSelection();
+                Toast.makeText(MainActivity.this,"Недопустимый ход",Toast.LENGTH_SHORT).show();
+            }
+        }
+
+        void persist() {reviewPrefs.edit().putString(key,tree.serialize()).apply();}
+
+        void chooseBranches() {
+            if(preview!=null) {go(node);return;}
+            ReviewTree.Node fork=node;
+            while(fork.children().size()<2&&fork.parent!=null&&!fork.mainLine)fork=fork.parent;
+            final ReviewTree.Node selected=fork;
+            List<ReviewTree.Node> children=new ArrayList<>(selected.children());
+            ArrayList<String> labels=new ArrayList<>();
+            for(ReviewTree.Node child:children)labels.add((child.mainLine?"Партия: ":"Вариант: ")+CoachText.vertex(child.point));
+            if(!node.mainLine)labels.add("Удалить текущий вариант");
+            if(labels.isEmpty())return;
+            new AlertDialog.Builder(MainActivity.this).setTitle("Ветки после хода "+selected.ply)
+                .setItems(labels.toArray(new String[0]),(d,i)->{
+                    if(i<children.size()) {go(children.get(i));return;}
+                    ReviewTree.Node delete=node;
+                    new AlertDialog.Builder(MainActivity.this).setMessage("Удалить этот ход и продолжения варианта?")
+                        .setNegativeButton("Отмена",null).setPositiveButton("Удалить",(dd,w)->{
+                            if(tree.delete(delete)){persist();go(delete.parent);}
+                        }).show();
+                }).setNegativeButton("Закрыть",null).show();
+        }
+
+        void clearCoach() {
+            if(coachTask!=null){coachTask.close();coachTask=null;}
+            output=null;visibleLines.clear();candidates.removeAllViews();candidates.setVisibility(View.GONE);
+            explanation.setVisibility(View.GONE);
+            replay.ownership=null;replay.atari=null;replay.playedSuggestion=-1;replay.recommendation=-1;
+            replay.candidatePoints=new int[0];
+        }
+
+        void redraw() {
+            int ply=preview==null?node.ply:node.ply+previewIndex;
+            replay.stones=preview==null?node.position():preview.position(ply);
+            replay.last=preview==null?node.point:preview.last(ply);
+            replay.moveCount=ply; replay.active=edit&&preview==null; replay.describe(); replay.invalidate();
+            String mode=preview!=null?"Линия KataGo "+previewIndex+"/"+previewLine.moves.size():node.mainLine?"Партия":"Ваш вариант";
+            heading.setText(mode+" · "+ply+" · ход "+((ply&1)==0?"чёрных":"белых"));
+            prev.setEnabled(preview!=null||node.parent!=null);
+            next.setEnabled(preview!=null?previewIndex<previewLine.moves.size():!node.children().isEmpty());
+            toGame.setEnabled(preview!=null||!node.mainLine);
+            branches.setEnabled(preview!=null||node.children().size()>1||!node.mainLine||
+                (!node.children().isEmpty()&&!node.children().get(0).mainLine));
+            pass.setVisibility(edit&&preview==null?View.VISIBLE:View.GONE);
+            branch.setText(edit?"Смотреть":"Попробовать ход");
+            coach.setEnabled(finished&&preview==null&&coachTask==null);
+            chart.cursor=node.mainLine&&preview==null?node.ply:-1;chart.invalidate();
+            pin.setVisibility(preview!=null?View.VISIBLE:View.GONE);
+            map.setVisibility(output!=null&&preview==null?View.VISIBLE:View.GONE);
+            atari.setVisibility(output!=null&&preview==null?View.VISIBLE:View.GONE);
+            ((View)map.getParent()).setVisibility(output!=null||preview!=null?View.VISIBLE:View.GONE);
+        }
+
+        void showCandidate(int i) {
+            if(output==null||i<0||i>=visibleLines.size()||preview!=null)return;
+            PositionAnalysis.Variation line=visibleLines.get(i);
+            try {
+                preview=node.record().variation(node.ply,line.moves);
+                previewLine=line;previewIndex=1;
+                replay.candidatePoints=new int[0];candidates.setVisibility(View.GONE);replay.atari=null;replay.ownership=null;replay.playedSuggestion=-1;
+                redraw();
+            } catch(IllegalArgumentException ex) {
+                Toast.makeText(MainActivity.this,"Не удалось открыть линию",Toast.LENGTH_SHORT).show();
+            }
+        }
+
+        void pinPreview() {
+            if(preview==null)return;
+            ReviewTree.Node start=node;
+            try {
+                ReviewTree draft=ReviewTree.restore(record,tree.serialize());
+                ReviewTree.Node[] added=new ReviewTree.Node[previewLine.moves.size()];
+                ReviewTree.Node n=draft.node(start.id);
+                for(int i=0;i<added.length;i++) {n=draft.play(n,previewLine.moves.get(i)); added[i]=n;}
+                tree=draft;persist();
+                go(added[Math.max(0,previewIndex-1)]);
+            } catch(IllegalArgumentException ex) {
+                Toast.makeText(MainActivity.this,"Линия не соответствует правилам партии",Toast.LENGTH_SHORT).show();
+            }
+        }
+
+        void analyze(boolean playedMode) {
+            if(!finished||preview!=null)return;
+            stopChart();clearCoach();edit=false;
+            final ReviewTree.Node target=node;
+            final GameRecord line=target.record();
+            final int turn=playedMode?target.ply-1:target.ply;
+            final int played=playedMode?target.point:-1;
+            if(turn<0) return;
+            PositionAnalysis task=new PositionAnalysis();
+            coachTask=task;
+            explanation.setText(playedMode?"KataGo проверяет сыгранный ход…":"KataGo анализирует позицию…");
+            explanation.setVisibility(View.VISIBLE);redraw();
+            reviewWorker.execute(()->{
+                try {
+                    PositionAnalysis.Result result=task.run(engineFile(),getFilesDir(),asset("analysis.cfg"),asset(MAIN),line,turn,played);
+                    String note=CoachText.describe(line.position(turn),(turn&1)==0,result.best,result.played,played);
+                    ui.post(()->{
+                        if(ended||coachTask!=task||node!=target)return;
+                        coachTask=null;
+                        explanation.setText((playedMode?"До хода "+CoachText.vertex(played)+" · ":"")+
+                            blackLead(result.blackScoreLead)+"\n"+note);
+                        if(!playedMode) {
+                            output=result;
+                            for(PositionAnalysis.Variation candidate:result.variations) {
+                                if(candidate.candidate.visits<4)continue;
+                                int i=visibleLines.size();visibleLines.add(candidate);
+                                Button select=compact(candidates,((char)('A'+i))+" "+CoachText.vertex(candidate.candidate.point));
+                                select.setOnClickListener(v->showCandidate(i));
+                            }
+                            replay.candidatePoints=new int[visibleLines.size()];
+                            for(int i=0;i<visibleLines.size();i++) replay.candidatePoints[i]=visibleLines.get(i).candidate.point;
+                            candidates.setVisibility(visibleLines.isEmpty()?View.GONE:View.VISIBLE);
+                        }
+                        redraw();
+                        if(graphOpen&&!graphReady) startChart();
                     });
-                    lines.setEnabled(!result.variations.isEmpty());
-                    lines.setOnClickListener(v->chooseVariation(record,turn,result.variations));
-                    explanation.setText(advice+"\n\nЗелёное кольцо: рекомендация. Синее: сыгранный ход.");
-                });
-            } catch(Exception ex) {
-                ui.post(()->{
-                    if(analysis==task&&panel.isShowing()) explanation.setText("Разбор недоступен: "+ex.getMessage());
-                });
-            } finally {task.close();}
-        });
+                } catch(Exception ex) {
+                    ui.post(()->{
+                        if(ended||coachTask!=task)return;
+                        coachTask=null;explanation.setText("Разбор недоступен: "+ex.getMessage());redraw();
+                        if(graphOpen&&!graphReady) startChart();
+                    });
+                } finally {task.close();}
+            });
+        }
+
+        void startChart() {
+            if(!finished||graphReady||graphTask!=null||coachTask!=null||ended)return;
+            PositionAnalysis task=new PositionAnalysis();
+            graphTask=task; graphStatus.setText("KataGo считает график…");
+            reviewWorker.execute(()->{
+                try {
+                    task.runGraph(engineFile(),getFilesDir(),asset("analysis.cfg"),asset(MAIN),record,p->
+                        ui.post(()->{
+                            if(!ended&&graphTask==task)chart.accept(p);
+                        }));
+                    ui.post(()->{
+                        if(ended||graphTask!=task)return;
+                        graphTask=null; graphReady=true;
+                        graphStatus.setText(chart.winrate?"Шанс победы чёрных · быстрый расчёт":"Перевес чёрных в очках · быстрый расчёт");
+                    });
+                } catch(Exception ex) {
+                    ui.post(()->{
+                        if(ended||graphTask!=task)return;
+                        graphTask=null;graphStatus.setText("График не рассчитан. Сверните и откройте снова.");
+                    });
+                } finally {task.close();}
+            });
+        }
+
+        void stopChart() {
+            if(graphTask!=null){graphTask.close();graphTask=null;}
+        }
     }
 
-    private void chooseVariation(GameRecord record,int turn,List<PositionAnalysis.Variation> variations) {
-        String[] labels=new String[variations.size()];
-        for(int i=0;i<labels.length;i++) {
-            PositionAnalysis.Variation line=variations.get(i);
-            labels[i]=(i+1)+". "+CoachText.vertex(line.candidate.point)+" · "+line.moves.size()+" ходов"+
-                (line.candidate.visits<12?" · мало расчёта":"");
-        }
-        new AlertDialog.Builder(this).setTitle("Возможные продолжения KataGo")
-            .setItems(labels,(d,i)->variation(record,turn,variations.get(i))).setNegativeButton("Отмена",null).show();
+    private File engineFile(){return new File(getApplicationInfo().nativeLibraryDir,"libkatago.so");}
+    private static String blackLead(double value) {
+        return Double.isFinite(value)?String.format(Locale.ROOT,"Примерно %s +%.1f очка",value>=0?"чёрные":"белые",Math.abs(value)):"Оценка недоступна";
+    }
+    private TextView caption(int size) {
+        TextView view=new TextView(this); view.setGravity(Gravity.CENTER);view.setTextSize(size);return view;
     }
 
-    private void variation(GameRecord record,int turn,PositionAnalysis.Variation line) {
-        final GameRecord hypothetical;
-        try {hypothetical=record.variation(turn,line.moves);}
-        catch(IllegalArgumentException ex){
-            Toast.makeText(this,"Не удалось воспроизвести вариант",Toast.LENGTH_LONG).show();return;
+    private Button compact(LinearLayout row,String label) {
+        Button b=reviewButton(row,label);b.setAllCaps(false);b.setMinHeight(dp(42));b.setMinimumHeight(dp(42));
+        b.setPadding(dp(2),0,dp(2),0);return b;
+    }
+
+    private final class ReviewChart extends View {
+        final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
+        final double[] score,wins;
+        final java.util.function.IntConsumer select;
+        int cursor=-1; boolean winrate;
+        ReviewChart(int max,java.util.function.IntConsumer select) {
+            super(MainActivity.this);this.select=select;
+            score=new double[max+1];wins=new double[max+1];
+            Arrays.fill(score,Double.NaN);Arrays.fill(wins,Double.NaN);
+            setContentDescription("График партии. Для перехода по ходам доступны стрелки.");
         }
-        Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
-        LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xff21221e);
-        TextView title=new TextView(this);title.setGravity(Gravity.CENTER);title.setTextSize(17);
-        title.setMinHeight(dp(48));root.addView(title);
-        Goban replay=new Goban(this,p->{});
-        root.addView(replay,new LinearLayout.LayoutParams(-1,0,1));
-        TextView note=new TextView(this);note.setGravity(Gravity.CENTER);
-        note.setText("Пример продолжения, не вынужденная последовательность.");root.addView(note);
-        SeekBar slider=new SeekBar(this);slider.setMax(line.moves.size());root.addView(slider);
-        LinearLayout controls=new LinearLayout(this);
-        Button prev=reviewButton(controls,"◀"),next=reviewButton(controls,"▶"),close=reviewButton(controls,"Закрыть");
-        root.addView(controls);
-        java.util.function.IntConsumer show=step->{
-            int ply=turn+step;
-            replay.stones=hypothetical.position(ply);replay.last=hypothetical.last(ply);
-            replay.moveCount=ply;replay.describe();replay.invalidate();
-            title.setText(step+" / "+line.moves.size()+" · "+(step==0?"Исходная позиция":
-                (((ply&1)==1?"Чёрные: ":"Белые: ")+CoachText.vertex(replay.last))));
-            prev.setEnabled(step>0);next.setEnabled(step<line.moves.size());
-        };
-        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
-            public void onProgressChanged(SeekBar b,int p,boolean user){show.accept(p);}
-            public void onStartTrackingTouch(SeekBar b){}
-            public void onStopTrackingTouch(SeekBar b){}
-        });
-        prev.setOnClickListener(v->slider.setProgress(Math.max(0,slider.getProgress()-1)));
-        next.setOnClickListener(v->slider.setProgress(Math.min(line.moves.size(),slider.getProgress()+1)));
-        close.setOnClickListener(v->dialog.dismiss());
-        show.accept(0);dialog.setContentView(root);dialog.show();
-        if(dialog.getWindow()!=null)dialog.getWindow().setLayout(-1,-1);
+        void accept(PositionAnalysis.GraphPoint p) {
+            if(p.ply>=0&&p.ply<score.length){score[p.ply]=p.blackScoreLead;wins[p.ply]=p.blackWinrate;invalidate();}
+        }
+        float x(int i){return dp(8)+i*(getWidth()-2f*dp(8))/Math.max(1,score.length-1);}
+        @Override protected void onDraw(Canvas canvas){
+            float center=getHeight()/2f, span=Math.max(1,center-dp(4));
+            paint.setColor(0xff5d645b);paint.setStrokeWidth(dp(1));canvas.drawLine(x(0),center,x(score.length-1),center,paint);
+            if(cursor>=0){paint.setColor(0xffd7ac67);canvas.drawLine(x(cursor),0,x(cursor),getHeight(),paint);}
+            double[] data=winrate?wins:score;double scale=winrate?.5:5;
+            if(!winrate)for(double v:data)if(Double.isFinite(v))scale=Math.max(scale,Math.abs(v));
+            paint.setColor(0xff8ac4a0);paint.setStrokeWidth(dp(2));
+            float prev=0;
+            for(int i=0;i<data.length;i++) {
+                if(!Double.isFinite(data[i]))continue;
+                float y=center-(float)((data[i]-(winrate?.5:0))/scale)*span;
+                if(i>0&&Double.isFinite(data[i-1]))canvas.drawLine(x(i-1),prev,x(i),y,paint);
+                canvas.drawCircle(x(i),y,dp(2),paint);prev=y;
+            }
+        }
+        @Override public boolean onTouchEvent(android.view.MotionEvent e){
+            if(e.getAction()==MotionEvent.ACTION_DOWN)return true;
+            if(e.getAction()==MotionEvent.ACTION_UP||e.getAction()==MotionEvent.ACTION_MOVE){
+                int i=Math.round((e.getX()-x(0))*(score.length-1)/Math.max(1,x(score.length-1)-x(0)));
+                select.accept(Math.min(score.length-1,Math.max(0,i)));
+                if(e.getAction()==MotionEvent.ACTION_UP)performClick();
+            }
+            return true;
+        }
+        @Override public boolean performClick(){super.performClick();return true;}
     }
 
     private Button reviewButton(LinearLayout row,String label) {
@@ -490,13 +723,14 @@ public final class MainActivity extends Activity {
     }
 
     private void settings() {
-        boolean[] values={board.precision,board.autoOut,prefs.getBoolean("pace",true)};
+        boolean[] values={board.precision,board.autoOut,prefs.getBoolean("pace",true),prefs.getBoolean("naturalStones",true)};
         new AlertDialog.Builder(this).setTitle("Ввод и отображение").setMultiChoiceItems(
-            new String[]{"Приближение и подтверждение хода","Отдалять после хода","Пауза перед ответом бота"},values,
+            new String[]{"Приближение и подтверждение хода","Отдалять после хода","Пауза перед ответом бота","Естественное положение камней"},values,
             (d,i,on)->{
                 if(i==0){board.precision=on;board.resetCamera();}
                 if(i==1)board.autoOut=on;
-                prefs.edit().putBoolean(new String[]{"precision","autoOut","pace"}[i],on).apply();
+                if(i==3)board.setNaturalStoneOffsets(on);
+                prefs.edit().putBoolean(new String[]{"precision","autoOut","pace","naturalStones"}[i],on).apply();
             }).setPositiveButton("Готово",null).show();
     }
     private void newGameDialog() {
@@ -508,7 +742,8 @@ public final class MainActivity extends Activity {
         new AlertDialog.Builder(this).setTitle("Новая партия · ранг бота").setView(box)
             .setNegativeButton("Отмена",null).setPositiveButton("Начать",(d,w)->{
                 turnClock(-1); rank=(String)levels.getSelectedItem();botWhite=!white.isChecked();
-                resigned=false;moves.clear();Arrays.fill(elapsed,0);save();start();
+                resigned=false;
+                prefs.edit().putString("gameId",UUID.randomUUID().toString()).apply();moves.clear();Arrays.fill(elapsed,0);save();start();
             }).show();
     }
     @Override public void onBackPressed() {
@@ -517,7 +752,7 @@ public final class MainActivity extends Activity {
         super.onBackPressed();
     }
     @Override protected void onDestroy() {
-        if(analysis!=null){analysis.close();analysis=null;}
+        if(reviewScreen!=null)reviewScreen.dialog.dismiss();
         stopEngine(); worker.shutdownNow(); ui.removeCallbacksAndMessages(null); super.onDestroy();
     }
 }
