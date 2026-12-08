@@ -41,7 +41,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         prefs=getSharedPreferences("game",MODE_PRIVATE);
-        if(!prefs.contains("gameId"))prefs.edit().putString("gameId",UUID.randomUUID().toString()).apply();
+        if(!prefs.contains("gameId"))prefs.edit().putString("gameId",UUID.randomUUID().toString()).commit();
         pendingSgf=state==null?null:state.getString("pendingSgf");
         LinearLayout layout=new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -293,8 +293,7 @@ public final class MainActivity extends Activity {
         final Button prev, next, branch, toGame, branches, coach, pass, map, atari, pin;
         final LinearLayout candidates, chartRow;
         final ReviewChart chart;
-        final SharedPreferences reviewPrefs = getSharedPreferences("reviews", MODE_PRIVATE);
-        final String key;
+        final android.util.AtomicFile reviewFile;
         final boolean finished=gameOver;
         final String resultCode=resigned?(botWhite?"W+R":"B+R"):null;
         final ExecutorService reviewWorker=Executors.newSingleThreadExecutor();
@@ -309,9 +308,8 @@ public final class MainActivity extends Activity {
 
         ReviewScreen(GameRecord record) {
             this.record=record;
-            key="tree:"+prefs.getString("gameId","");
-            try {tree=ReviewTree.restore(record,reviewPrefs.getString(key,""));}
-            catch(IllegalArgumentException badSave){tree=new ReviewTree(record);}
+            reviewFile=new android.util.AtomicFile(new File(getFilesDir(),"review-"+prefs.getString("gameId","")+".txt"));
+            tree=loadTree(record);
             node=tree.main(record.size());
             dialog=new Dialog(MainActivity.this,android.R.style.Theme_Material_NoActionBar);
             LinearLayout root=new LinearLayout(MainActivity.this);
@@ -474,7 +472,37 @@ public final class MainActivity extends Activity {
             }
         }
 
-        void persist() {reviewPrefs.edit().putString(key,tree.serialize()).apply();}
+        ReviewTree loadTree(GameRecord original) {
+            try {
+                String saved=new String(reviewFile.readFully(),java.nio.charset.StandardCharsets.UTF_8);
+                return ReviewTree.restore(original,saved);
+            } catch(FileNotFoundException absent) {
+                // Migrate review data written by the first development build.
+                try {
+                    return ReviewTree.restore(original,getSharedPreferences("reviews",MODE_PRIVATE)
+                        .getString("tree:"+prefs.getString("gameId",""),""));
+                } catch(IllegalArgumentException badSave) {
+                    android.util.Log.w("GoMasters","Legacy review could not be restored",badSave);
+                }
+            } catch(IOException|IllegalArgumentException badSave) {
+                android.util.Log.w("GoMasters","Review could not be restored",badSave);
+                Toast.makeText(MainActivity.this,"Не удалось загрузить сохранённые ветки",Toast.LENGTH_LONG).show();
+            }
+            return new ReviewTree(original);
+        }
+
+        void persist() {
+            FileOutputStream stream=null;
+            try {
+                stream=reviewFile.startWrite();
+                stream.write(tree.serialize().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                reviewFile.finishWrite(stream);
+            } catch(IOException error) {
+                if(stream!=null)reviewFile.failWrite(stream);
+                android.util.Log.e("GoMasters","Could not save review variations",error);
+                Toast.makeText(MainActivity.this,"Не удалось сохранить вариант. Можно экспортировать SGF.",Toast.LENGTH_LONG).show();
+            }
+        }
 
         void chooseBranches() {
             if(preview!=null) {go(node);return;}
@@ -743,7 +771,9 @@ public final class MainActivity extends Activity {
             .setNegativeButton("Отмена",null).setPositiveButton("Начать",(d,w)->{
                 turnClock(-1); rank=(String)levels.getSelectedItem();botWhite=!white.isChecked();
                 resigned=false;
-                prefs.edit().putString("gameId",UUID.randomUUID().toString()).apply();moves.clear();Arrays.fill(elapsed,0);save();start();
+                moves.clear();Arrays.fill(elapsed,0);
+                prefs.edit().putString("gameId",UUID.randomUUID().toString()).putString("history","").commit();
+                save();start();
             }).show();
     }
     @Override public void onBackPressed() {
