@@ -56,11 +56,20 @@ public final class ReviewTreeTest {
         check(capture.position()[p(1,1)] == '.', "captured stone was removed");
         rejects(() -> ko.play(capture,p(1,1)), "immediate recapture blocked");
         ReviewTree.Node passes = ko.play(ko.play(capture,PASS),PASS);
-        rejects(() -> ko.play(passes,p(1,1)), "positional superko persists after passes");
+        check(ko.play(passes,p(1,1)).position()[p(1,2)] == '.', "simple ko no longer applies after passes");
         ReviewTree.Node threat = ko.play(capture,p(17,18));
         ReviewTree.Node recapture = ko.play(ko.play(threat,PASS),p(1,1));
         check(recapture.position()[p(1,2)] == '.', "recapture allowed after board changed");
         check(ReviewTree.restore(beforeKo,ko.serialize()).sgf().equals(ko.sgf()), "ko branches round-trip");
+
+        ReviewTree positional = new ReviewTree(beforeKo, ReviewTree.KoRule.POSITIONAL);
+        ReviewTree.Node pc = positional.play(positional.main(8),p(1,2));
+        ReviewTree.Node pp = positional.play(positional.play(pc,PASS),PASS);
+        rejects(() -> positional.play(pp,p(1,1)), "optional positional superko persists after passes");
+        check(positional.sgf().contains("RU[Chinese-OGS]"), "optional positional preset in SGF");
+        rejects(() -> ReviewTree.restore(beforeKo,positional.serialize()), "wrong ko rule rejected on restore");
+        check(ReviewTree.restore(beforeKo,positional.serialize(),ReviewTree.KoRule.POSITIONAL)
+            .sgf().equals(positional.sgf()), "positional tree restores under matching rule");
         System.out.println("ReviewTreeTest passed");
     }
 }
