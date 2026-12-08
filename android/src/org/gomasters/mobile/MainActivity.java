@@ -22,6 +22,8 @@ public final class MainActivity extends Activity {
     private final long[] elapsed = new long[2];
     private volatile int epoch;
     private GoEngine engine;
+    private StoneSound stoneSound;
+    private final int[] liveNumbers=new int[GameRecord.PASS];
     private Goban board;
     private GameClock clock;
     private TextView status;
@@ -57,7 +59,8 @@ public final class MainActivity extends Activity {
         setContentView(layout);
         board.precision=prefs.getBoolean("precision",true);
         board.autoOut=prefs.getBoolean("autoOut",true);
-        board.setNaturalStoneOffsets(prefs.getBoolean("naturalStones",true));
+        applyAppearance(board);
+        if(prefs.getBoolean("stoneSound",false))stoneSound=new StoneSound(this);
         focus=prefs.getBoolean("focus",false);
         setFocus();
         rank=prefs.getString("rank","5k"); botWhite=prefs.getBoolean("botWhite",true);
@@ -65,6 +68,7 @@ public final class MainActivity extends Activity {
         resigned=prefs.getBoolean("resigned",false);
         String history=prefs.getString("history","");
         if(!history.isEmpty()) for(String p:history.split(",")) moves.add(Integer.parseInt(p));
+        restoreLiveNumbers(moves);
         start();
     }
 
@@ -243,7 +247,10 @@ public final class MainActivity extends Activity {
                 post(id,()->{
                     board.stones=snapshot; board.last=point;
                     if(human) board.committed(); else board.invalidate();
-                    moves.add(point); board.moveCount=moves.size(); board.describe(); nextTurn(result); save();
+                    moves.add(point); board.moveCount=moves.size();
+                    if(point>=0&&point<GameRecord.PASS)liveNumbers[point]=moves.size();
+                    board.setMoveNumbers(liveNumbers);
+                    playStoneSound(point);board.describe();nextTurn(result);save();
                 });
             } catch(Exception ex) {error(id,ex);}
         });
@@ -321,7 +328,7 @@ public final class MainActivity extends Activity {
             replay=new Goban(MainActivity.this,this::playReview);
             replay.precision=prefs.getBoolean("precision",true);
             replay.autoOut=prefs.getBoolean("autoOut",true);
-            replay.setNaturalStoneOffsets(prefs.getBoolean("naturalStones",true));
+            applyAppearance(replay);
             replay.hintTap=this::showCandidate;
             root.addView(replay,new LinearLayout.LayoutParams(-1,0,1));
 
@@ -465,7 +472,7 @@ public final class MainActivity extends Activity {
             try {
                 ReviewTree.Node child=tree.play(node,point);
                 persist();
-                clearCoach();node=child;replay.committed();redraw();
+                clearCoach();node=child;replay.committed();playStoneSound(point);redraw();
             } catch(IllegalArgumentException ex) {
                 replay.cancelSelection();
                 Toast.makeText(MainActivity.this,"Недопустимый ход",Toast.LENGTH_SHORT).show();
@@ -537,7 +544,17 @@ public final class MainActivity extends Activity {
             int ply=preview==null?node.ply:node.ply+previewIndex;
             replay.stones=preview==null?node.position():preview.position(ply);
             replay.last=preview==null?node.point:preview.last(ply);
-            replay.moveCount=ply; replay.active=edit&&preview==null; replay.describe(); replay.invalidate();
+            replay.moveCount=ply; replay.active=edit&&preview==null;
+            if(prefs.getBoolean("boardMoveNumbers",false)) {
+                GameRecord path=preview==null?node.record():preview;
+                int[] numbers=new int[GameRecord.PASS];
+                for(int i=1;i<=ply;i++) {
+                    int point=path.last(i);
+                    if(point>=0&&point<GameRecord.PASS)numbers[point]=i;
+                }
+                replay.setMoveNumbers(numbers);
+            }
+            replay.describe(); replay.invalidate();
             String mode=preview!=null?"Линия KataGo "+previewIndex+"/"+previewLine.moves.size():node.mainLine?"Партия":"Ваш вариант";
             heading.setText(mode+" · "+ply+" · ход "+((ply&1)==0?"чёрных":"белых"));
             prev.setEnabled(preview!=null||node.parent!=null);
@@ -750,17 +767,126 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void settings() {
-        boolean[] values={board.precision,board.autoOut,prefs.getBoolean("pace",true),prefs.getBoolean("naturalStones",true)};
-        new AlertDialog.Builder(this).setTitle("Ввод и отображение").setMultiChoiceItems(
-            new String[]{"Приближение и подтверждение хода","Отдалять после хода","Пауза перед ответом бота","Естественное положение камней"},values,
-            (d,i,on)->{
-                if(i==0){board.precision=on;board.resetCamera();}
-                if(i==1)board.autoOut=on;
-                if(i==3)board.setNaturalStoneOffsets(on);
-                prefs.edit().putBoolean(new String[]{"precision","autoOut","pace","naturalStones"}[i],on).apply();
-            }).setPositiveButton("Готово",null).show();
+    private void applyAppearance(Goban target) {
+        target.setTheme(prefs.getInt("boardTheme",Goban.THEME_LIGHT));
+        target.setShowCoordinates(prefs.getBoolean("boardCoordinates",false));
+        target.setShowMoveNumbers(prefs.getBoolean("boardMoveNumbers",false));
+        target.setNaturalStoneOffsets(prefs.getBoolean("naturalStones",true));
     }
+
+    private void restoreLiveNumbers(List<Integer> history) {
+        Arrays.fill(liveNumbers,0);
+        for(int i=0;i<history.size();i++) {
+            int p=history.get(i);
+            if(p>=0&&p<GameRecord.PASS)liveNumbers[p]=i+1;
+        }
+        board.setMoveNumbers(liveNumbers);
+    }
+
+    private void playStoneSound(int point) {
+        if(point<0||point>=GameRecord.PASS||!prefs.getBoolean("stoneSound",false))return;
+        if(stoneSound==null)stoneSound=new StoneSound(this);
+        stoneSound.play(prefs.getInt("stoneVolume",50)/100f);
+    }
+
+    private void settings() {
+        ScrollView scroll=new ScrollView(this);
+        LinearLayout controls=new LinearLayout(this);
+        controls.setOrientation(LinearLayout.VERTICAL); controls.setPadding(dp(16),dp(6),dp(16),dp(14));
+        scroll.addView(controls);
+
+        Goban sample=new Goban(this,p->{});
+        int[] numbers=new int[GameRecord.PASS];
+        int[] points={160,180,181,200,199,201,141,142,123,124,140,220,221,222};
+        for(int i=0;i<points.length;i++) {
+            sample.stones[points[i]]=(i&1)==0?'X':'O';numbers[points[i]]=i+1;
+        }
+        sample.last=points[points.length-1];
+        sample.setMoveNumbers(numbers);
+        sample.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        controls.addView(sample,new LinearLayout.LayoutParams(-1,dp(188)));
+        applyAppearance(sample);
+        sample.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->v.setContentDescription("Предпросмотр доски"));
+        TextView themeStatus=caption(14);controls.addView(themeStatus);
+        String[] names={"Светлое дерево","Орех","Контраст"};
+        RadioGroup choices=new RadioGroup(this);controls.addView(choices);
+        choices.setOrientation(RadioGroup.HORIZONTAL);
+        for(int i=0;i<names.length;i++) {
+            RadioButton choice=new RadioButton(this);
+            choice.setId(View.generateViewId());choice.setText(names[i]);choice.setTextSize(13);
+            choice.setMinHeight(dp(48));choice.setGravity(Gravity.CENTER_VERTICAL);
+            choices.addView(choice,new RadioGroup.LayoutParams(0,-2,1));
+        }
+        int current=Math.max(0,Math.min(names.length-1,prefs.getInt("boardTheme",Goban.THEME_LIGHT)));
+        choices.check(choices.getChildAt(current).getId());
+        themeStatus.setText("Тема: "+names[current]);
+        choices.setOnCheckedChangeListener((g,id)->{
+            for(int i=0;i<names.length;i++) if(g.getChildAt(i).getId()==id) {
+                prefs.edit().putInt("boardTheme",i).apply();
+                applyAppearance(sample);applyAppearance(board);
+                themeStatus.setText("Тема: "+names[i]);break;
+            }
+        });
+        settingsHeading(controls,"Отображение");
+        appearanceToggle(controls,"Координаты","boardCoordinates",false,()->{
+            applyAppearance(sample);applyAppearance(board);
+        });
+        appearanceToggle(controls,"Номера ходов","boardMoveNumbers",false,()->{
+            applyAppearance(sample);applyAppearance(board);
+        });
+        appearanceToggle(controls,"Лёгкое смещение камней","naturalStones",true,()->{
+            applyAppearance(sample);applyAppearance(board);
+        });
+
+        settingsHeading(controls,"Звук");
+        TextView volumeLabel=new TextView(this);
+        SeekBar volume=new SeekBar(this); volume.setMax(100);
+        volume.setProgress(prefs.getInt("stoneVolume",50));
+        volumeLabel.setText("Громкость: "+volume.getProgress()+"%");
+        volume.setContentDescription("Громкость камней");
+        CheckBox sound=appearanceToggle(controls,"Звук камней","stoneSound",false,()->{
+            boolean enabled=prefs.getBoolean("stoneSound",false);
+            volume.setEnabled(enabled);
+            if(enabled)playStoneSound(0);
+        });
+        volume.setEnabled(sound.isChecked());
+        controls.addView(volumeLabel);controls.addView(volume,new LinearLayout.LayoutParams(-1,dp(45)));
+        volume.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
+            public void onProgressChanged(SeekBar v,int value,boolean user) {
+                volumeLabel.setText("Громкость: "+value+"%");
+                if(user&&!v.isPressed())prefs.edit().putInt("stoneVolume",value).apply();
+            }
+            public void onStartTrackingTouch(SeekBar v) {}
+            public void onStopTrackingTouch(SeekBar v) {
+                prefs.edit().putInt("stoneVolume",v.getProgress()).apply();
+                playStoneSound(0);
+            }
+        });
+
+        settingsHeading(controls,"Управление");
+        appearanceToggle(controls,"Приближать и подтверждать ход","precision",true,()->{
+            board.precision=prefs.getBoolean("precision",true);board.resetCamera();
+        });
+        appearanceToggle(controls,"Отдалять после хода","autoOut",true,()->board.autoOut=prefs.getBoolean("autoOut",true));
+        appearanceToggle(controls,"Пауза перед ответом бота","pace",true,()->{});
+        new AlertDialog.Builder(this).setTitle("Ввод и отображение").setView(scroll)
+            .setPositiveButton("Готово",null).show();
+    }
+
+    private void settingsHeading(LinearLayout root,String title) {
+        TextView heading=new TextView(this); heading.setText(title);heading.setTextSize(16);
+        heading.setPadding(0,dp(8),0,0);root.addView(heading);
+    }
+
+    private CheckBox appearanceToggle(LinearLayout root,String label,String key,boolean defaultValue,Runnable apply) {
+        CheckBox toggle=new CheckBox(this);toggle.setText(label);toggle.setMinHeight(dp(44));
+        toggle.setChecked(prefs.getBoolean(key,defaultValue));
+        toggle.setOnCheckedChangeListener((v,checked)->{
+            prefs.edit().putBoolean(key,checked).apply();apply.run();
+        });
+        root.addView(toggle);return toggle;
+    }
+
     private void newGameDialog() {
         LinearLayout box=new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); box.setPadding(dp(20),0,dp(20),0);
         List<String> ranks=new ArrayList<>();for(int k=20;k>=1;k--)ranks.add(k+"k");for(int d=1;d<=9;d++)ranks.add(d+"d");
@@ -771,7 +897,7 @@ public final class MainActivity extends Activity {
             .setNegativeButton("Отмена",null).setPositiveButton("Начать",(d,w)->{
                 turnClock(-1); rank=(String)levels.getSelectedItem();botWhite=!white.isChecked();
                 resigned=false;
-                moves.clear();Arrays.fill(elapsed,0);
+                moves.clear();restoreLiveNumbers(moves);Arrays.fill(elapsed,0);
                 prefs.edit().putString("gameId",UUID.randomUUID().toString()).putString("history","").commit();
                 save();start();
             }).show();
@@ -783,6 +909,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         if(reviewScreen!=null)reviewScreen.dialog.dismiss();
+        if(stoneSound!=null)stoneSound.close();
         stopEngine(); worker.shutdownNow(); ui.removeCallbacksAndMessages(null); super.onDestroy();
     }
 }
