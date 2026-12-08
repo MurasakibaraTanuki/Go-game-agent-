@@ -12,6 +12,7 @@ final class Goban extends View {
     final IntConsumer submit;
     char[] stones = new char[361];
     boolean active, precision = true, autoOut = true;
+    private boolean naturalStoneOffsets = true;
     int last = -1, selected = -1, moveCount;
     int recommendation=-1, playedSuggestion=-1;
     double[] ownership;
@@ -40,6 +41,22 @@ final class Goban extends View {
     float step() { return side()/19.2f; }
     float clamp(float value, float scale) { return Math.max(side()*(1-scale), Math.min(0, value)); }
 
+    void setNaturalStoneOffsets(boolean enabled) {
+        if (naturalStoneOffsets == enabled) return;
+        naturalStoneOffsets = enabled;
+        invalidate();
+    }
+
+    private float stoneOffset(int point, int shift) {
+        if (!naturalStoneOffsets || (stones[point] != 'X' && stones[point] != 'O')) return 0;
+        // Mix the fixed intersection index, not frame/zoom state. Bound radial offset to 4% of a cell.
+        int hash = (point + 1) * 0x9e3779b9;
+        hash ^= hash >>> 16;
+        hash *= 0x85ebca6b;
+        hash ^= hash >>> 13;
+        return (((hash >>> shift) & 255) / 127.5f - 1f) * .028f;
+    }
+
     @Override protected void onSizeChanged(int w,int h,int oldW,int oldH) { resetCamera(); }
 
     @Override protected void onDraw(Canvas c) {
@@ -63,6 +80,7 @@ final class Goban extends View {
         for (int p=0;p<361;p++) {
             float x=edge+p%19*d, y=edge+p/19*d;
             if (stones[p]=='X' || stones[p]=='O') {
+                x+=stoneOffset(p,0)*d; y+=stoneOffset(p,8)*d;
                 boolean black=stones[p]=='X';
                 pen.setColor(0x59402b1a);
                 c.drawCircle(x+.04f*d,y+.055f*d,.46f*d,pen);
@@ -83,7 +101,7 @@ final class Goban extends View {
         }
         if(atari!=null)for(int p=0;p<361;p++) {
             float x=edge+p%19*d,y=edge+p/19*d;
-            if(atari.stones[p])ring(c,x,y,.43f*d,0xfff07818);
+            if(atari.stones[p])ring(c,x+stoneOffset(p,0)*d,y+stoneOffset(p,8)*d,.43f*d,0xfff07818);
             if(atari.liberties[p])ring(c,x,y,.22f*d,0xffffd228);
         }
         if(playedSuggestion>=0 && playedSuggestion<361 && stones[playedSuggestion]=='.')
