@@ -1,0 +1,8 @@
+(;GE[best move]DI[15k]DP[60]SO[Irregular go]CO[0]AB[as]AB[bs]AB[cs]AB[ds]AB[br]AW[ar]AW[bq]AW[cq]AW[dq]AW[eq]AW[fq]AW[gq]AW[hq]AW[ap]AB[ao]AB[bo]AB[bp]AB[cp]AB[dp]AB[ep]AB[fp]AB[gp]AB[hp]AB[ip]AB[es]AW[fr]AW[fs]AW[hs]AW[iq]AW[jr]AW[ks]AB[jq]AB[jp]AB[kq]AB[kr]AB[lr]AB[ls]AW[er]C[When you check this problem, then you won't call my problems 'Useless' anymore!CHOICE]AP[goproblems]
+(;B[aq]C[CHOICEFORCE];W[js]C[CHOICERIGHT])
+(;B[cr]C[CHOICE])
+(;B[dr]C[CHOICE])
+(;B[js]C[CHOICEFORCE]
+(;W[cr]C[CHOICE];B[aq]C[CHOICEFORCE];W[dr]C[CHOICE])
+(;W[dr]C[CHOICE];B[aq]C[CHOICEFORCE];W[cr]C[CHOICE])
+(;W[aq]C[CHOICE])))

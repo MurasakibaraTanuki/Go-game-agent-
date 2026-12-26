@@ -1,0 +1,38 @@
+(
+;GE[life and death]DI[7k]DP[40]SO[Karen B]CO[9]AB [bc][bd][cb][dc][ea][eb][ec]
+AW [bb][be][cc][cd][ce][dd][ed][fa][fb][fc][fd]
+SZ [9]
+
+     (;B[ab]
+          (;W[ba]
+               (;B[da] ;W[ad] C[Black dies. White can tenuki instead of playing A6 as Blackâ€™s D9 killed Black in damezumari.])
+               (;B[ad]
+                    (;W[ae] C[CHOICE Black dies.])
+                    (;W[ca] C[CHOICE Black dies.])
+                    (;W[da] C[CHOICE Black dies.])
+               )
+               (;B[ca] C[CHOICE]
+                    (;W[da] ;B[aa] ;W[db] ;B[ad] C[RIGHT CHOICE Correct.])
+                    (;W[ad] ;B[aa] ;W[bb] ;B[ba] C[RIGHT CHOICE Correct.])
+               )
+          )
+          (;W[da] C[CHOICE]
+               (;B[ca] ;W[db] ;B[ba] C[RIGHT Correct.])
+               (;B[ba] ;W[db]
+                    (;B[ad] C[RIGHT Correct.])
+                    (;B[ca] C[RIGHT Correct.])
+               )
+          )
+     )
+
+     (;B[ba] ;W[ab] C[Black dies.])
+     (;B[da]
+          (;W[ac] C[CHOICE Black dies.])
+          (;W[ab] C[CHOICE Black dies.])
+          (;W[ba] C[CHOICE Black dies.])
+     )
+     (;B[ca]
+          (;W[ac] C[CHOICE Black dies.])
+          (;W[ab] C[CHOICE Black dies.])
+     )
+)

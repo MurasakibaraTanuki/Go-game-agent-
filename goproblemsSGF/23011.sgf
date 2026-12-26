@@ -1,0 +1,22 @@
+(;GE[elementary]DI[6k]DP[39]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gp][gq][gr][gs][ho][io][ip][jp][jq][jr][js]AW[fp][fq][fr][fs][gn][go][hn][in][ir][is][jn][jo][kp][kq][kr][ks]
+C[Help B make two eyes]
+(;B[iq]
+(;W[hq]
+;B[hp]
+C[Right! RIGHT])
+(;W[hr]
+;B[hq]
+C[RIGHT]))
+(;B[hr]
+;W[iq]LB[hp:A]
+C[Connecting results in seki!])
+(;B[hq]
+;W[iq]LB[hp:A]
+C[Connecting leaves a dead shape!])
+(;B[hs]
+;W[iq]LB[hp:A]
+C[Connecting leaves a dead shape!])
+(;B[hp]
+;W[hr]
+C[Dead shape]))

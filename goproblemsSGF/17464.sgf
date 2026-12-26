@@ -1,0 +1,9 @@
+(;GE[tesuji]DI[2d]DP[14]SO[nicorette]CO[0]AB[rb]AB[sc]AB[rd]AB[qc]AB[pc]AB[od]AB[nd]AB[ld]AW[pd]AW[qd]AW[qe]AW[re]AW[oe]AW[pf]AW[qi]AW[oc]AW[ob]TR[oc]TR[ob]AP[goproblems]
+(;W[mc];B[md];W[lc];B[kc];W[kb];B[jb];W[jc];B[kd];W[ib];B[lb];W[ja];B[mb])
+(;W[md]
+(;B[me];W[mc];B[ne];W[lc];B[kd]
+(;W[jb]C[CHOICERIGHT])
+(;W[jc];B[kc];W[kb];B[jb])
+(;W[kc]C[NOTTHIS]))
+(;B[mc];W[me];B[nc];W[lc];B[kc];W[lb];B[nb];W[ne];B[pb];W[jc]C[CHOICERIGHT]))
+(;W[kc];B[lc];W[lb];B[mb]))

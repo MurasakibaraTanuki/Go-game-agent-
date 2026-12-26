@@ -1,0 +1,3 @@
+(;GE[elementary]DI[25k]DP[77]SO[Irregular go]CO[0]AW[bs]AW[br]AW[ar]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[Does White win on the 2x3 board, YES or NO?FORCE]LB[dm:YES]LB[do:NO]AP[goproblems]
+(;W[dm]TR[ds]TR[dr]TR[cq]TR[dq]TR[bq]TR[aq]LB[as:1]LB[cr:2]LB[cs:3]C[RIGHT])
+(;W[do]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]LB[as:1]LB[cr:2]LB[cs:3]))

@@ -1,0 +1,44 @@
+(;GE[tesuji]DI[6k]DP[38]SO[nr42]CO[0]AW[rb]AW[qb]AW[oc]AW[mc]AW[nc]AW[ne]AW[nf]AW[pf]AW[pe]AW[qg]AW[rg]AW[rh]AB[rc]AB[qd]AB[pd]AB[od]AB[pg]AB[ph]AB[qh]AB[ri]AB[sh]AB[qj]C[There's still some aji in white's corner. Use it!]AP[goproblems]
+(;B[qf]
+(;W[qe]
+(;B[re];W[rf];B[sf]C[Nice!RIGHT])
+(;B[rf];W[re];B[sg];W[se]C[Ok, this is something, but you can get more]))
+(;W[rf];B[qe];W[re];B[rd]))
+(;B[sg];W[rf];B[sf];W[se]
+(;B[si];W[re])
+(;B[re];W[si]
+(;B[qf];W[qe])
+(;B[qe];W[qf]))
+(;B[qe];W[qf]
+(;B[si];W[re])
+(;B[re];W[si])))
+(;B[rf];W[qf];B[sg];W[re]
+(;B[se];W[sd])
+(;B[sf];W[se]
+(;B[qe];W[si])
+(;B[si];W[qe]C[You could have gotten more])))
+(;B[sf];W[re]
+(;B[se];W[rf];B[sg];W[sd]
+(;B[si];W[rd])
+(;B[rd];W[si]))
+(;B[rf];W[qf]
+(;B[se];W[sd])
+(;B[sg];W[se]
+(;B[qe];W[si])
+(;B[si];W[qe]C[You could have gotten more])))
+(;B[qf];W[rf]
+(;B[se];W[qe])
+(;B[qe];W[rd]
+(;B[sd];W[qc];B[sc];W[sb])
+(;B[qc];W[sc]
+(;B[sd];W[se]
+(;B[si];W[sg])
+(;B[sg];W[si]))
+(;B[se];W[sd]))
+(;B[se];W[sc]
+(;B[qc];W[sd])
+(;B[sg];W[qc]))
+(;B[sg];W[sc]
+(;B[sd];W[qc])
+(;B[se];W[qc])
+(;B[qc];W[sd]))))))

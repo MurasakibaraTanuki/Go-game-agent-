@@ -1,0 +1,11 @@
+(;GE[life and death]DI[8k]DP[49]SO[Lootero4eg]CO[0]GM[1]FF[4]CA[UTF-8]AP[CGoban:3]ST[2]RU[Japanese]SZ[19]KM[0.00]AW[qa][kb][lb][rb][rc][kd][ld][od][qd][me][ne][oe][qe]AB[ma][oa][mb][qb][lc][oc][qc][md][nd][pd]LB[pa:A][qa:1][nb:B][mc:C]C[Black to make life]
+(;B[pa];W[nb]
+(;B[ob];W[pc])
+(;B[pc];W[ob])
+(;B[mc]C[Dead as it stands!])
+(;B[ra]C[Dead as it stands!]))
+(;B[mc];W[nb])
+(;B[nb];W[mc]
+(;B[pb]C[Black has 2 eyes!RIGHT]TR[ob][na])
+(;B[nc];W[pb](;B[pc];W[pa])
+(;B[pa];W[pc]))))

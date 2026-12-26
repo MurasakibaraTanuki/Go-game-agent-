@@ -1,0 +1,75 @@
+(;GE[life and death]DI[6k]DP[36]SO[1234boys]CO[0]AB[sq]AB[rr]AB[qs]AB[ps]AB[or]AB[nr]AB[mr]AB[ls]AB[ks]AB[jr]AB[ir]AB[iq]AB[hs]AB[gr]AB[fq]AB[gq]AB[gp]AB[fo]AB[eo]AB[ep]AB[fn]AB[gn]AB[gm]AB[hm]AB[im]AB[in]AB[jn]AB[km]AB[lm]AB[mm]AB[om]AB[pm]AB[qm]AB[rm]AB[rn]AB[so]AB[sp]AW[hr]AW[hq]AW[hp]AW[ho]AW[hn]AW[go]AW[jo]AW[jp]AW[jq]AW[kn]AW[ln]AW[mo]AW[mp]AW[mq]AW[lr]AW[kr]AW[oo]AW[op]AW[oq]AW[pn]AW[qn]AW[ro]AW[rp]AW[rq]AW[qr]AW[pr]AW[fr]AW[eq]AW[dp]AW[dr]AW[do]AW[en]AW[em]AW[kk]AW[lj]AW[mk]AW[nl]AW[nm]AW[ok]AW[pj]AW[qk]AW[rl]AW[ik]AW[jk]LB[on:a]LB[mn:b]LB[io:c]LB[ip:d]LB[ko:e]LB[po:f]LB[jl:g]AW[hk]AW[gk]AW[fk]AW[ek]AW[el]AP[goproblems]
+(;B[on];W[qo]LB[mn:a]LB[nn:b]
+(;B[mn]LB[lo:a]LB[nn:b]
+(;W[lo];B[nn]C[Correct. It may look like black's group only has false eyes. But black's stones are all connected, so there's no way for white to atari black to make him close the apparently 'false' eyes.
+
+In fact, since an eye is really just a liberty inside a group of stones that are all connected around the outside, black actually has plenty of eyes, and lives with at least 9 points in this special case.RIGHT])
+(;W[nn]LB[ip:a]LB[kq:b]LB[ko:c]
+(;B[ip];W[io];B[kq]LB[lq:a]LB[ko:b]
+(;W[lq];B[kp]C[RIGHT])
+(;W[ko];B[lq]C[RIGHT]))
+(;B[kq];W[lq];B[kp];W[ko];B[ip]C[RIGHT])
+(;B[ko];W[lq]LB[lo:A]C[Even if black captures at A next, black only has one eye, so he's dead.])))
+(;B[nn];W[mn]C[Black's dead.]))
+(;B[mn]LB[ko:a]LB[nn:b]
+(;W[ko]LB[on:a]LB[nn:b]
+(;B[on]LB[po:a]LB[nn:b]
+(;W[po];B[nn]C[RIGHT])
+(;W[nn];B[qq];W[pq];B[qp]C[RIGHT]))
+(;B[nn];W[on]C[Black's dead.]))
+(;W[nn];B[ip];W[io];B[kq];W[lq];B[kp]C[RIGHT]))
+(;B[io];W[ip]LB[kq:a]LB[ko:b]LB[lq:c]
+(;B[kq];W[lq]LB[kp:a]LB[qq:b]LB[pq:c]LB[qo:d]LB[ko:e]
+(;B[kp];W[ko]LB[mn:a]LB[qq:b]LB[on:c]
+(;B[mn];W[lp];B[qq];W[pq]LB[qp:a]LB[on:b]
+(;B[qp];W[qo];B[on];W[pp];B[nn]C[RIGHT])
+(;B[on];W[nn];B[qp];W[po];B[qo]C[RIGHT]))
+(;B[qq];W[pq];B[qp];W[qo];B[on];W[pp];B[mn];W[lp];B[nn]C[RIGHT])
+(;B[on]LB[nn:a]LB[po:b]
+(;W[nn];B[qq]LB[pq:a]LB[po:b]
+(;W[pq];B[qp];W[po];B[qo]C[RIGHT])
+(;W[po];B[pq]C[RIGHT]))
+(;W[po];B[mn];W[lp];B[nn]C[RIGHT])))
+(;B[qq];W[pq]LB[qp:a]LB[on:b]
+(;B[qp];W[qo];B[kp];W[ko];B[mn];W[lp];B[on];W[pp];B[nn]C[RIGHT])
+(;B[on]LB[qp:a]LB[nn:b]
+(;W[qp];B[mn]LB[kp:a]LB[nn:b]
+(;W[kp];B[nn]C[RIGHT])
+(;W[nn];B[kp]C[RIGHT]))
+(;W[nn];B[qp]C[RIGHT])))
+(;B[pq];W[qq];B[qo];W[pp];B[on];W[nn]C[Black's dead.])
+(;B[qo];W[pq];B[on];W[nn]C[Black's dead.])
+(;B[ko];W[kp];B[mn];W[nn]C[Black's dead.]))
+(;B[ko];W[kq];B[mn];W[nn];B[lo])
+(;B[lq];W[kq]LB[ko:a]LB[mn:b]
+(;B[ko];W[lp];B[mn];W[nn]C[Black's dead.])
+(;B[mn];W[nn];B[ko];W[lp]C[Black's dead.])))
+(;B[ip];W[io]LB[kq:a]LB[ko:b]LB[lq:c]
+(;B[kq];W[lq]LB[kp:a]LB[qq:b]LB[pq:c]LB[qo:d]LB[ko:e]
+(;B[kp];W[ko]LB[mn:a]LB[qq:b]LB[on:c]
+(;B[mn];W[lp];B[qq];W[pq]LB[qp:a]LB[on:b]
+(;B[qp];W[qo];B[on];W[pp];B[nn]C[RIGHT])
+(;B[on];W[nn];B[qp];W[po];B[qo]C[RIGHT]))
+(;B[qq];W[pq];B[qp];W[qo];B[on];W[pp];B[mn];W[lp];B[nn]C[RIGHT])
+(;B[on]LB[nn:a]LB[po:b]
+(;W[nn];B[qq]LB[pq:a]LB[po:b]
+(;W[pq];B[qp];W[po];B[qo]C[RIGHT])
+(;W[po];B[pq]C[RIGHT]))
+(;W[po];B[mn];W[lp];B[nn]C[RIGHT])))
+(;B[qq];W[pq]LB[qp:a]LB[on:b]
+(;B[qp];W[qo];B[kp];W[ko];B[mn];W[lp];B[on];W[pp];B[nn]C[RIGHT])
+(;B[on]LB[qp:a]LB[nn:b]
+(;W[qp];B[mn]LB[kp:a]LB[nn:b]
+(;W[kp];B[nn]C[RIGHT])
+(;W[nn];B[kp]C[RIGHT]))
+(;W[nn];B[qp]C[RIGHT])))
+(;B[pq];W[qq];B[qo];W[pp];B[on];W[nn]C[Black's dead.])
+(;B[qo];W[pq];B[on];W[nn]C[Black's dead.])
+(;B[ko];W[kp];B[mn];W[nn]C[Black's dead.]))
+(;B[ko];W[kq];B[mn];W[nn];B[lo])
+(;B[lq];W[kq]LB[ko:a]LB[mn:b]
+(;B[ko];W[lp];B[mn];W[nn]C[Black's dead.])
+(;B[mn];W[nn];B[ko];W[lp]C[Black's dead.])))
+(;B[ko];W[kq];B[mn];W[nn]C[Black's dead.])
+(;B[po];W[qq];B[on];W[nn]C[Black's dead.])
+(;B[jl];W[nn]))

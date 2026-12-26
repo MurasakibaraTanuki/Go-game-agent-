@@ -1,0 +1,9 @@
+(;GE[endgame]DI[15k]DP[61]SO[Irregular go]CO[0]SZ[14]AB[ba]AB[bb]AW[aa]AW[ac]AW[bc]AW[bd]AW[be]AW[bf]AW[af]AW[cf]AW[bg]AW[bh]AW[ch]AW[dh]AW[df]AW[ef]AW[eg]AW[eh]AW[nn]AB[nm]AB[mm]AB[lm]AW[kn]AW[km]AW[jm]AW[im]AW[hm]AW[hn]AW[gm]AW[fm]AW[fl]AW[fk]AW[gj]AW[hj]AW[hk]AW[hl]AB[cb]AB[cc]AB[cd]AB[ce]AB[de]AB[ee]AB[fe]AB[ff]AB[fg]AB[fh]AW[fj]AB[fi]AB[ei]AB[di]AB[ci]AB[bi]AB[ai]AB[ah]AB[ag]AB[ej]AB[ek]AB[el]AB[em]AB[en]AB[dm]AB[cn]AB[bm]AB[an]AB[al]AB[cl]AB[bk]AB[aj]AB[cj]AB[dk]AB[ll]AB[kl]AB[jl]AB[il]AB[gi]AB[hi]AB[ii]AB[ij]AB[ik]AB[da]AB[eb]AB[dc]AB[fa]AB[gb]AB[ha]AB[ib]AB[ja]AB[kb]AB[la]AB[mb]AB[na]AB[lc]AB[jc]AB[hc]AB[fc]AB[ed]AB[gd]AB[he]AB[gf]AB[hg]AB[gh]AB[if]AB[je]AB[id]AB[kd]AB[md]AB[nc]AB[le]AB[ne]AB[kf]AB[mf]AB[lg]AB[jg]AB[ih]AB[kh]AB[ng]AB[mh]AB[li]AB[ji]AB[ni]AB[mj]AB[kj]AB[jk]AB[lk]AB[ml]AB[mk]AW[nl]AB[nj]AB[fn]AB[gn]AP[goproblems]
+(;B[ab]
+(;W[ln];B[mn]C[RIGHT])
+(;W[mn];B[ln]C[RIGHT]))
+(;B[ln];W[ab])
+(;B[mn];W[ab])
+(;B[nk];W[ab])
+(;B[ad];W[ab])
+(;B[ae];W[ab]))

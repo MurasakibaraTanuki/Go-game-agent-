@@ -1,0 +1,5 @@
+(;GE[best move]DI[30k]DP[93]SO[Irregular go]CO[0]SZ[9]AB[gc]AB[gg]AB[cc]AB[ge]AB[ce]AB[ec]AB[eg]AB[ee]AB[cg]AW[df]LB[df:1]AB[cf]LB[cf:2]AW[de]LB[de:3]AB[dd]LB[dd:4]AW[ef]LB[ef:5]AB[ff]LB[ff:6]AW[dg]LB[dg:7]AB[eh]LB[eh:8]AW[dh]LB[dh:9]LB[di:10]AW[ch]LB[ch:11]AB[bh]LB[bh:12]AW[ci]LB[ci:13]AB[fi]LB[fi:14]AW[ei]LB[ei:15]AB[bi]LB[bi:16]AW[fh]LB[fh:17]AP[goproblems]
+(;B[di]C[Black captures everything.RIGHT])
+(;B[fg]C[Then White can't make eyes.RIGHT])
+(;B[gh];W[fg])
+(;B[gi];W[fg]))

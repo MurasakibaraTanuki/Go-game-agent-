@@ -1,0 +1,13 @@
+(;GE[tesuji]DI[7k]DP[41]SO[mountain root]CO[0]TR[ki]TR[kh]TR[kg]TR[ih]AW[kg]AW[kh]AW[ki]AW[jj]AW[il]AW[jl]AW[km]AW[ih]AB[kj]AB[li]AB[lh]AB[lg]AB[kf]AB[ig]AB[hh]AB[hi]AP[goproblems]
+(;B[ji];W[ii]
+(;B[ij];W[jh]
+(;B[jg]C[RIGHT])
+(;B[jk]
+(;W[ik]TR[ji]C[Ko.CHOICE])
+(;W[kk]TR[ji]C[Ko.CHOICE])))
+(;B[jg];W[ij])
+(;B[jh];W[jg])
+(;B[jk];W[ij]))
+(;B[jg];W[ji])
+(;B[jh];W[ji])
+(;B[ii];W[ji]))

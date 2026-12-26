@@ -1,0 +1,23 @@
+(;GE[endgame]DI[20k]DP[75]SO[Irregular go]CO[0]AW[as]AW[fq]AW[ar]AW[aq]AB[ep]AB[fp]AB[gp]AW[bq]AW[cq]AW[dq]AW[eq]AW[gq]AW[iq]AW[ir]AW[is]AB[hp]AB[ip]AB[jp]AB[jq]AB[jr]AB[js]AW[hq]AW[er]AW[es]AB[eo]AB[en]AW[do]AW[dp]AW[ao]AW[ap]AB[an]AB[am]AB[bm]AB[cm]AB[dm]AB[dn]AB[bn]AB[cn]C[Black to fill the dame.]AP[goproblems]
+(;B[bo]
+(;W[bp]
+(;B[co];W[cp]C[RIGHT])
+(;B[cp];W[co]))
+(;W[co]
+(;B[bp];W[cp]C[RIGHT])
+(;B[cp];W[bp]))
+(;W[cp]
+(;B[bp];W[co]C[RIGHT])
+(;B[co];W[bp]C[RIGHT])))
+(;B[co]
+(;W[bo]
+(;B[cp];W[bp]C[RIGHT])
+(;B[bp];W[cp]))
+(;W[cp]
+(;B[bo];W[bp]C[RIGHT])
+(;B[bp];W[bo]))
+(;W[bp]
+(;B[bo];W[cp]C[RIGHT])
+(;B[cp];W[bo]C[RIGHT])))
+(;B[bp];W[bo];B[co];W[cp])
+(;B[cp];W[co];B[bo];W[bp]))

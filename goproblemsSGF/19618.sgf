@@ -1,0 +1,18 @@
+(;GE[life and death]DI[6k]DP[36]SO[vougalar]CO[0]AB[bs]AB[aq]AB[ap]AB[ao]AB[bp]AB[bn]AB[cn]AB[dn]AB[en]AB[eo]AB[eq]AB[ep]AB[er]AB[es]AW[ar]AW[br]AW[bq]AW[bo]AW[co]AW[do]AW[dp]AW[dq]AW[dr]AW[ds]AP[goproblems]
+(;B[an]
+(;W[cp];B[cr]LB[cs:A]LB[cq:B]C[RIGHT])
+(;W[cs];B[cq]C[RIGHT]))
+(;B[cp];W[cq]
+(;B[an];W[cs])
+(;B[cs];W[an]))
+(;B[cr]
+(;W[cs]LB[cp:A]LB[an:B]C[CHOICE]
+(;B[an];W[as]
+(;B[cp];W[cq])
+(;B[cq];W[cp]))
+(;B[cp];W[cq]))
+(;W[cp]C[Mistake by White that reverts to solution.];B[an]))
+(;B[cq];W[cp])
+(;B[cs];W[cp]
+(;B[an];W[cr])
+(;B[cr];W[an])))

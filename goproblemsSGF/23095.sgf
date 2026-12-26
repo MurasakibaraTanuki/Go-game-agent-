@@ -1,0 +1,6 @@
+(;GE[endgame]DI[25k]DP[79]SO[gogalar gomidensha6]CO[0]SZ[6]AB[dc]AW[cc]AB[cd]AW[bd]AB[dd]AW[cb]AB[db]AW[da]AB[ea]AW[ca]AB[eb]AW[be]AB[ce]AW[cf]LB[dc:1]LB[cc:2]LB[cd:3]LB[bd:4]LB[dd:5]LB[cb:6]LB[db:7]LB[da:8]LB[ea:9]LB[ca:10]LB[eb:11]LB[be:12]LB[ce:13]LB[cf:14]C[What should Black do ? Black: gogalar gomidensha6 vs White: AI. I did winning AI even on the 6x6 board.]AP[goproblems]
+(;B[df]C[FORCE];W[bf]C[RIGHT])
+(;B[de]C[FORCE];W[df];B[ef]C[FORCE];W[bf]
+(;B[fe])
+(;B[ee])
+(;B[ed])))

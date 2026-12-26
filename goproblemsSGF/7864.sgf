@@ -1,0 +1,11 @@
+(;GE[elementary]DI[5k]DP[32]SO[lakeland]CO[7]SZ[19]AW[aq]AW[bq]AW[cq]AW[dq]AW[dr]AW[er]AW[as]AW[es]AB[ap]AB[bp]AB[cp]AB[dp]AB[eq]AB[fq]AB[ar]AB[fr]AB[fs]GM[1]FF[4]CA[UTF-8]AP[CGoban:2]ST[2]
+(;B[cs];W[br]
+(;B[bs]C[10.000 year ko. Neither player wants to start it as that means needing an extra threat. In the end, if there are no threats left, White cannot connect it, but Black can, making it seki.
+Even though Black may need an extra threat to win it, White's threat needs to be as big as the group while Blacks threats only need to be worth more than making it seki. Black has a lot to win and little to lose by making it ko.RIGHT])
+(;B[cr]C[White is alive with points.]))
+(;B[bs];W[cs]C[Gote seki (you still need B2). You could have killed with ko.])
+(;B[br];W[cs]
+(;B[bs]C[Gote seki. You could have killed with ko.])
+(;B[cr];W[bs]))
+(;B[cr];W[br];B[cs]C[White is alive with points.])
+(;B[ds];W[br]))

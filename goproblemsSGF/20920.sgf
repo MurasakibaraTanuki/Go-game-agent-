@@ -1,0 +1,25 @@
+(;GE[life and death]DI[1d]DP[17]SO[kazuuun]CO[0]AW[qo]AW[rp]AW[sq]AW[rn]AW[po]AW[pn]AW[pm]AW[pp]AB[qp]AB[qq]AB[rq]AB[rr]AB[pq]AB[op]AB[oq]AB[oo]AB[on]AB[om]AB[pl]AB[qm]AB[rm]AB[rl]AB[ol]AW[ql]AW[qk]AW[rk]AW[rj]AW[qi]AW[ri]AW[pj]AB[pi]AB[oi]AB[nj]AB[nk]AB[rh]AB[qh]AB[rf]TR[rn]TR[rp]TR[sq]TR[qo]TR[pp]TR[pn]TR[po]TR[pm]TR[ql]TR[qk]TR[rk]TR[ri]TR[rj]TR[qi]TR[pj]AP[goproblems]
+(;B[sn];W[ro]
+(;B[so];W[sm]
+(;B[sl];W[sp]
+(;B[sr];W[sm]
+(;B[sn]C[RIGHT])
+(;B[so];W[sn]))
+(;B[qn];W[sm];B[sn];W[sk])
+(;B[sm];W[sk];B[sr];W[qn]))
+(;B[sr];W[sp]
+(;B[sn];W[so];B[sl];W[sk];B[sn])
+(;B[sl];W[sn])))
+(;B[sr];W[so]
+(;B[sm];W[sk];B[sp])
+(;B[sl];W[sk];B[sp];W[sm]))
+(;B[sp];W[so];B[sl];W[sk];B[sr];W[sm])
+(;B[qn];W[sl])
+(;B[sl];W[so];B[sr];W[sk];B[sp];W[sm])
+(;B[sm];W[so];B[sr];W[sk];B[sp]))
+(;B[qn];W[ro])
+(;B[so];W[sn];B[ro];W[sp];B[ro];W[qn])
+(;B[ro];W[so];B[qn];W[ro])
+(;B[sp];W[so];B[qn];W[ro])
+(;B[sm];W[sn])
+(;B[sl];W[sn]))

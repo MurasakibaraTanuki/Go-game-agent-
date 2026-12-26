@@ -63,11 +63,12 @@ def label(text, timeout=100):
 
 
 def exact(text, timeout=100):
-    return wait_for(lambda n: text.casefold() == n.get("text", "").casefold(), timeout=timeout)
+    return wait_for(lambda n: text.casefold() in (n.get("text", "").casefold(),
+                    n.get("content-desc", "").casefold()), timeout=timeout)
 
 
 def menu(text):
-    center(wait_for(lambda n: n.get("content-desc")=="Часы и меню партии"))
+    center(wait_for(lambda n: n.get("content-desc")=="Меню партии"))
     center(exact(text))
 
 
@@ -84,9 +85,36 @@ def center(node):
     tap((l+r)/2,(t+b)/2)
 
 
-def launch():
-    adb("shell","am","start","-W","-n",PACKAGE+"/.MainActivity")
-    label("Ваш ход")
+def open_home():
+    adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
+    label("Yuki Go")
+
+
+def scroll_to_start():
+    for _ in range(7):
+        nodes, _ = snapshot()
+        for node in nodes:
+            if node.get("text") == "Начать партию":
+                center(node)
+                return
+        for node in nodes:
+            if node.get("scrollable") == "true":
+                left, top, right, bottom = bounds(node)
+                x = str(left + (right - left) // 25)
+                adb("shell", "input", "swipe", x, str(top + 3 * (bottom - top) // 4),
+                    x, str(top + (bottom - top) // 4), "300")
+                break
+    raise AssertionError("Start button was not reachable in the game setup")
+
+
+def check_puzzles():
+    center(wait_for(lambda n: n.get("content-desc")=="Задачи" and n.get("clickable")=="true"))
+    label("Доступно задач: 12088")
+    center(exact("Решать"))
+    board("Координаты показаны.")
+    adb("shell", "input", "keyevent", "4")
+    adb("shell", "input", "keyevent", "4")
+    label("Yuki Go")
 
 
 def main():
@@ -114,29 +142,42 @@ def main():
         if not airplane_on:
             adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
         assert adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == "1"
-        launch()
+        open_home()
+        check_puzzles()
+        center(exact("Новая партия"))
+        scroll_to_start()
+        label("Ваш ход")
+        board("3D-доска.")
+        menu("Перейти в 2D")
         l,t,r,b=bounds(board("Ходов: 0."))
         x,y=(l+r)/2,(t+b)/2
         tap(x,y)
         board("Выбран пункт: K10.")
         # Choose a neighbor after zoom and commit it with a second tap there.
-        x+=min(r-l,b-t)*2.6/19.2
+        x+=min(r-l,b-t)*2.6/20.7
         tap(x,y)
         candidate=board("Выбран пункт: L10.")
         assert "Ходов: 0." in candidate.get("content-desc")
         tap(x,y)
         board("Ходов: 2.")
-        center(wait_for(lambda n: n.get("content-desc")=="Часы и меню партии"))
+        center(wait_for(lambda n: n.get("content-desc")=="Меню партии"))
         center(label("Режим фокуса"))
         board("Ходов: 2.")
         nodes, diagnostic = snapshot()
         assert nodes, diagnostic
         assert not any("Меню" in n.get("text","") for n in nodes)
-        center(wait_for(lambda n: n.get("content-desc")=="Часы и меню партии"))
+        assert not any(n.get("content-desc")=="Часы партии" for n in nodes)
+        center(wait_for(lambda n: n.get("content-desc")=="Меню партии"))
+        center(exact("Часы партии"))
+        label("Ход чёрных")
+        center(exact("Закрыть"))
+        center(wait_for(lambda n: n.get("content-desc")=="Меню партии"))
         center(label("Выйти из фокуса"))
         label("Ваш ход")
         adb("shell","am","force-stop",PACKAGE)
-        launch()
+        open_home()
+        center(wait_for(lambda n: n.get("content-desc")=="Продолжить партию" and n.get("clickable")=="true"))
+        label("Ваш ход")
         board("Ходов: 2.")
         print("Passed offline cold start, touch preview, adjustment, confirmation, real Human SL reply, focus and restore.", flush=True)
         menu("Сдаться")
@@ -144,74 +185,35 @@ def main():
         label("Ваш ход")
         menu("Сдаться")
         center(wait_for(lambda n: n.get("text","").casefold()=="сдаться" and n.get("clickable")=="true"))
-        label("Партия завершена: вы сдались")
+        label("Сохранить партию в архив?")
+        center(exact("Да"))
+        label("Чёрные сдались")
+        label("Ключевые моменты",timeout=390)
+        center(exact("Графики"))
+        exact("График вероятности победы чёрных")
+        center(exact("Закрыть"))
+        label("Партия завершена · вы сдались")
         adb("shell","am","force-stop",PACKAGE)
-        adb("shell","am","start","-W","-n",PACKAGE+"/.MainActivity")
-        label("Партия завершена: вы сдались")
+        open_home()
+        center(wait_for(lambda n:n.get("content-desc")=="Последняя партия" and n.get("clickable")=="true"))
         board("Ходов: 2.")
-        menu("Просмотр партии / SGF")
         center(wait_for(lambda n:n.get("content-desc")=="Предыдущий ход"))
         board("Ходов: 1.")
-        nodes, _ = snapshot()
-        if not any("График партии." in n.get("content-desc","") for n in nodes):
-            center(exact("График"))
-        label("Перевес чёрных в очках",timeout=390)
-        center(exact("Очки"))
-        label("Шанс победы чёрных")
-        center(exact("График"))
         center(exact("Спросить тренера"))
-        label("KataGo предлагает",timeout=390)
-        board("Ходов: 1.")
+        label("После хода 1")
+        label("Я бы сыграла",timeout=390)
         center(exact("Карта"))
-        center(exact("Атари"))
-        center(wait_for(lambda n: n.get("text","").startswith("A ") and n.get("clickable")=="true"))
-        label("Линия KataGo 1/")
+        exact("Скрыть")
+        center(wait_for(lambda n:n.get("text","").startswith("A · ")))
+        label("Исходная позиция")
+        center(exact("▶"))
+        label("1 /")
         board("Ходов: 2.")
-        center(exact("К партии"))
-        board("Ходов: 1.")
-        # Enter a different first move. Two-tap accuracy stays centered despite natural stone offsets.
-        center(wait_for(lambda n:n.get("content-desc")=="Начало партии"))
-        center(exact("Попробовать ход"))
-        l,t,r,b=bounds(board("Ходов: 0."))
-        tap((l+r)/2,(t+b)/2)
-        board("Выбран пункт: K10.")
-        tap((l+r)/2,(t+b)/2)
-        label("Ваш вариант")
-        board("Последний ход: K10.")
-        center(exact("К партии"))
-        board("Ходов: 0.")
-        adb("shell","input","keyevent","4")
-        label("Партия завершена: вы сдались")
-        adb("shell","am","force-stop",PACKAGE)
-        adb("shell","am","start","-W","-n",PACKAGE+"/.MainActivity")
-        label("Партия завершена: вы сдались")
-        menu("Просмотр партии / SGF")
-        center(wait_for(lambda n:n.get("content-desc")=="Начало партии"))
-        center(exact("Ветки"))
-        center(exact("Вариант: K10"))
-        board("Последний ход: K10.")
-        center(exact("К партии"))
-        center(wait_for(lambda n:n.get("content-desc")=="Следующий ход"))
-        board("Последний ход: L10.")
-        print("Passed offline coach, candidate preview, two-tap branching, process restart and original-game recall.",flush=True)
-        adb("shell","input","keyevent","4")
-        label("Партия завершена: вы сдались")
-        menu("Ввод и отображение")
-        label("Тема: Светлое дерево")
-        center(exact("Орех"))
-        label("Тема: Орех")
-        center(exact("Контраст"))
-        label("Тема: Контраст")
-        center(exact("Готово"))
-        adb("shell","am","force-stop",PACKAGE)
-        adb("shell","am","start","-W","-n",PACKAGE+"/.MainActivity")
-        label("Партия завершена: вы сдались")
-        menu("Ввод и отображение")
-        label("Тема: Контраст")
-        center(exact("Светлое дерево"))
-        label("Тема: Светлое дерево")
-        center(exact("Готово"))
-        print("Passed live theme preview, switching all three palettes, and persistence after restart.",flush=True)
+        center(exact("Закрыть"))
+        center(exact("Закрыть"))
+        center(exact("Закрыть"))
+        label("Yuki Go")
+        print("Passed resignation, restore, move review, native KataGo analysis, ownership and variation navigation.",flush=True)
     except Exception:
         Path("android/out").mkdir(parents=True,exist_ok=True)
         Path("android/out/device-logcat.txt").write_text(adb("logcat","-d","-t","1500",check=False), encoding="utf-8")

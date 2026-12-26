@@ -1,0 +1,8 @@
+(;GE[best move]DI[12k]DP[55]SO[Irregular go]CO[0]AW[sr]AW[rr]AW[qr]AW[ss]AB[qs]AW[ps]AW[os]AW[ns]AW[ms]AW[mr]AW[nr]AW[mq]AW[nq]AW[oq]AW[pq]AB[pr]AB[sq]AB[rq]AB[qq]AB[qp]AB[pp]AB[op]AB[np]AB[mp]AW[lq]AW[lp]AW[lo]AW[ln]AW[lm]AW[ll]AW[lk]AB[mo]AB[mn]AB[mm]AB[ml]AB[mk]AB[mj]AB[lj]AB[kj]AW[kq]AW[kr]AW[ls]AW[ks]AW[lr]AB[jp]AB[jq]AB[jr]AB[js]AW[kp]AW[ko]AW[kn]AW[km]AW[kl]AW[kk]AB[jo]AB[jm]AB[jn]AB[jl]AB[jk]AB[jj]AB[ql]AB[sp]AB[rp]AB[nj]AB[nk]AB[oj]AB[ok]AB[pj]AB[pk]AB[qj]AB[qk]AB[rj]AB[sj]AB[ji]AB[ki]AB[li]AB[mi]AB[ni]AB[oi]AB[pi]AB[qi]AB[ri]AB[si]AB[sh]AB[rh]AB[qh]AB[ph]AB[oh]AB[nh]AB[mh]AB[lh]AB[kh]AB[jh]AB[jg]AB[jf]AB[kf]AB[lf]AB[mf]AB[nf]AB[of]AB[pf]AB[qf]AB[rf]AB[sf]AB[kg]AB[mg]AB[og]AB[qg]AB[sg]AW[ro]AW[so]AW[rn]AW[rm]AW[rl]AW[rk]AW[sk]AB[qm]AB[qn]AB[qo]AB[sl]AB[po]AB[oo]AB[no]AW[nn]AW[om]AW[pn]AW[nl]AW[pl]AW[ol]AW[on]AB[nm]AP[goproblems]
+(;B[sm]C[FORCE]
+(;W[or];B[pr]C[RIGHT])
+(;W[rs];B[qs]C[RIGHT]))
+(;B[sn]C[FORCE];W[sm])
+(;B[pm]C[FORCE];W[sm])
+(;B[or]C[FORCE];W[sm])
+(;B[rs]C[FORCE];W[sm]))

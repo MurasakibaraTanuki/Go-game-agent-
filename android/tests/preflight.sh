@@ -8,8 +8,9 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/tests" "$work/classes"
 javac -encoding UTF-8 --release 8 -d "$work/tests" \
   "$src/GameRecord.java" "$src/ReviewTree.java" "$src/CoachText.java" "$src/BoardInsights.java" \
-  android/tests/GameRecordTest.java android/tests/ReviewTreeTest.java android/tests/CoachTextTest.java android/tests/BoardInsightsTest.java
-for test in GameRecordTest ReviewTreeTest CoachTextTest BoardInsightsTest; do
+  "$src/GameTiming.java" "$src/PuzzleLibrary.java" "$src/PuzzleCatalog.java" "$src/PlayerRating.java" "$src/GoEngine.java" \
+  android/tests/{GameRecord,ReviewTree,CoachText,BoardInsights,GameTiming,PuzzleLibrary,PlayerRating,GoEngine}Test.java
+for test in GameRecordTest ReviewTreeTest CoachTextTest BoardInsightsTest GameTimingTest PuzzleLibraryTest PlayerRatingTest GoEngineTest; do
   java -cp "$work/tests" "org.gomasters.mobile.$test"
 done
 python3 -m py_compile android/prepare_studio.py android/verify_apk.py android/tests/device.py
@@ -21,3 +22,6 @@ if [[ ! -f "$platform" ]]; then
 fi
 javac -encoding UTF-8 --release 8 -cp "$platform" -d "$work/classes" "$src/"*.java
 echo "Android Java sources compile successfully"
+
+javac -encoding UTF-8 --release 8 -cp "$work/classes:$platform" -d "$work/tests" android/tests/ReviewSummaryTest.java
+java -cp "$work/classes:$work/tests" org.gomasters.mobile.ReviewSummaryTest

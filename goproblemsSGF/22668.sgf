@@ -1,0 +1,9 @@
+(;GE[endgame]DI[25k]DP[77]SO[Irregular go]CO[0]SZ[7]AB[ec]AB[ee]AB[cc]AB[ce]AW[bd]AB[cd]AW[bc]AB[cb]AW[bb]AB[da]AW[ba]AB[db]AW[be]AB[cf]AW[bf]AB[dg]AW[bg]AB[df]LB[bd:1]LB[cd:2]LB[bc:3]LB[cb:4]LB[bb:5]LB[da:6]LB[ba:7]LB[db:8]LB[be:9]LB[cf:10]LB[bf:11]LB[dg:12]LB[bg:13]LB[df:14]AW[dd]LB[dd:15]C[Black to fill the dame.]AP[goproblems]
+(;B[ca];W[cg]C[RIGHT])
+(;B[cg];W[ca]C[RIGHT])
+(;B[ag]
+(;W[ca])
+(;W[cg]))
+(;B[aa]
+(;W[ca])
+(;W[cg])))

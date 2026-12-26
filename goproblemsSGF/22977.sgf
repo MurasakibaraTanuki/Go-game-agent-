@@ -1,0 +1,48 @@
+(;GE[elementary]DI[10k]DP[52]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gp][gq][gr][gs][ho][io][ir][jp][jq][jr][kr][ks]AW[fp][fq][fr][fs][gn][go][hn][hp][hq][in][jo][kp][kq][lq][lr][ls]
+C[B to move]
+(;B[hr]
+(;W[is]
+(;B[ip]
+C[Right! RIGHT])
+(;B[iq]
+;W[ip])
+(;B[ko]
+;W[ip])
+(;B[jn]
+;W[ip]))
+(;W[ip]
+;B[is]
+C[RIGHT]))
+(;B[ip]
+;W[hr]
+(;B[hs]
+;W[is])
+(;B[is]
+;W[hs])
+(;B[iq]
+;W[hs])
+(;B[ko]
+;W[jn])
+(;B[jn]
+;W[ko]))
+(;B[is]
+;W[hr]
+(;B[hs]
+;W[ip])
+(;B[ip]
+;W[hs])
+(;B[ko]
+;W[ip])
+(;B[jn]
+;W[ip]))
+(;B[hs]
+;W[ip])
+(;B[iq]
+;W[ip]TR[hr][is])
+(;B[ko]
+;W[ip]TR[hr][is])
+(;B[jn]
+;W[ip]TR[hr][is])
+(;B[js]TR[hr][ip]
+C[(dead in gote)]))

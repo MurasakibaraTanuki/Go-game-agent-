@@ -1,0 +1,29 @@
+(;GE[tesuji]DI[1k]DP[18]SO[TelegraphGo]CO[0]AB[fq]AB[fp]AB[eo]AB[fn]AB[gn]AB[ho]AB[em]AB[dl]AB[ck]AB[bk]AB[bg]AB[ch]AB[di]AB[ei]AB[fi]AB[gh]AB[hh]AB[ih]AB[ij]AB[jj]AB[kj]AB[lj]AB[mj]AW[dq]AW[dp]AW[do]AW[cn]AW[bn]AW[gm]AW[hm]AW[il]AW[hk]AW[gk]AW[fj]AW[ej]AW[dj]AW[cj]AW[bi]AW[kl]AW[ml]AW[nk]AW[nj]AW[ni]AW[kh]AW[ii]AW[mh]AB[fg]C[White to capture some black stones.]AP[goproblems]
+(;W[el]
+(;B[dm]
+(;W[ji];B[hj];W[hi];B[gj];W[gi]C[Nice one! Black is cleanly captured.CHOICERIGHT])
+(;W[hi];B[ji]
+(;W[jh];B[hj])
+(;W[hj];B[jh])
+(;W[gj];B[jh])
+(;W[gi];B[jh])))
+(;B[hj];W[dm]C[B is captured.RIGHT]))
+(;W[ji];B[hj]
+(;W[hi];B[gj];W[gi];B[fk]
+(;W[fl];B[ek]
+(;W[el];B[dk];W[dm];B[bj]C[B wins the capturing race.])
+(;W[dk];B[el];W[cl];B[cm]C[W is captured]))
+(;W[el];B[ek]
+(;W[dk];B[fl];W[cl];B[cm]C[W is captured.])
+(;W[fl];B[dk];W[dm];B[bj]C[B wins the capturing race.]))
+(;W[ek];B[fl];W[el];B[fm];W[dm];B[cm];W[dn];B[bj];W[ci];B[dk]C[W loses the liberty race.]))
+(;W[el]
+(;B[dm];W[hi];B[gj];W[gi]C[Nice one! Black is cleanly captured.CHOICERIGHT])
+(;B[hi];W[dm]C[RIGHT])))
+(;W[hi];B[ji]
+(;W[jh];B[hj])
+(;W[hj];B[jh])
+(;W[gi];B[jh])
+(;W[gj];B[jh]))
+(;W[hj];B[ji];W[hi];B[jh])
+(;W[dk];B[hj];W[cl];B[cm]C[D9 was not a threat.]))

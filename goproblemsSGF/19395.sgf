@@ -1,0 +1,29 @@
+(;GE[tesuji]DI[20k]DP[71]SO[1234boys]CO[0]SZ[3]LB[bb:X]C[please think there is no tengen on this board. and no komi.FORCE]AP[goproblems]
+(;B[ab]LB[bb:X]C[FORCE];W[cb]LB[bb:X]C[FORCE]
+(;B[aa]LB[bb:X]C[FORCE];W[bc]LB[bb:X]C[FORCE]
+(;B[ac]LB[bb:X]AW[bb]C[FORCE];W[ba]LB[bb:X])
+(;B[ba]LB[bb:X]C[tie is the best in this case.RIGHT])
+(;B[ca]LB[bb:X]AW[cb]AW[bb]C[FORCE];W[ba]LB[bb:X]))
+(;B[ba]LB[bb:X]C[FORCE];W[bc]LB[bb:X]C[tie is the best in this case.RIGHT])
+(;B[ca]LB[bb:X]AW[bb]C[FORCE];W[ba]LB[bb:X])
+(;B[cc]LB[bb:X]AW[bb]C[FORCE];W[bc]LB[bb:X])
+(;B[bc]LB[bb:X]C[FORCE];W[ba]LB[bb:X]C[tie is the best in this case.RIGHT])
+(;B[ac]LB[bb:X]C[FORCE];W[ba]LB[bb:X]C[FORCE]
+(;B[aa]LB[bb:X]AW[bb]C[FORCE];W[bc]LB[bb:X])
+(;B[cc]LB[bb:X]AW[bb]C[FORCE];W[bc]LB[bb:X])
+(;B[bc]LB[bb:X]C[tie is the best in this case.RIGHT])))
+(;B[aa]LB[bb:X]C[FORCE];W[cc]LB[bb:X]C[FORCE]
+(;B[ba]LB[bb:X]C[FORCE];W[bc]LB[bb:X]C[FORCE]
+(;B[ca]LB[bb:X]C[FORCE];W[ac]LB[bb:X]C[tie is the best in this case.RIGHT])
+(;B[cb]LB[bb:X]AW[bb]C[FORCE];W[ca]LB[bb:X])
+(;B[ac]LB[bb:X]AW[bb]C[FORCE];W[ab]LB[bb:X])
+(;B[ab]LB[bb:X]C[FORCE];W[cb]LB[bb:X]C[tie is the best in this case.RIGHT]))
+(;B[ca]LB[bb:X]C[FORCE];W[ac]LB[bb:X]C[tie is the best in this case.FORCERIGHT])
+(;B[cb]LB[bb:X]AW[bb]C[FORCE];W[ca]LB[bb:X])
+(;B[bc]LB[bb:X]AW[bb]C[FORCE];W[ac]LB[bb:X])
+(;B[ac]LB[bb:X]C[FORCE];W[ca]LB[bb:X]C[tie is the best in this case.FORCERIGHT])
+(;B[ab]LB[bb:X]C[FORCE];W[cb]LB[bb:X]C[FORCE]
+(;B[ba]LB[bb:X]C[FORCE];W[bc]LB[bb:X]C[tie is the best in this case.RIGHT])
+(;B[ca]LB[bb:X]AW[bb]C[FORCE];W[ba]LB[bb:X])
+(;B[bc]LB[bb:X]AW[bb]C[FORCE];W[ac]LB[bb:X])
+(;B[ac]LB[bb:X]C[FORCE];W[ca]LB[bb:X]C[tie is the best in this case.RIGHT]))))

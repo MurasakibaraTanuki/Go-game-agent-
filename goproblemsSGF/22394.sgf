@@ -1,0 +1,66 @@
+(;GE[best move]DI[5d]DP[4]SO[SoDesuNe]CO[0]GM[1]FF[4]CA[UTF-8]AP[CGoban:3]ST[2]
+RU[Japanese]SZ[19]KM[0.50]
+PW[SoDesuNe]PB[Schwarz]AW[dc][fc][cd][ce][dl][dm][hm][cn][dn][en][hn][qn][ho][io][cp][gp][hp][ip][jp][qp][cq][dq][iq][nq][qq][pr][qr]AB[pd][de][cf][df][cj][dk][cl][cm][fm][gn][in][jn][do][fo][go][jo][po][dp][ep][kp][np][pp][eq][jq][kq][oq][pq][or]TR[dk]C[Black just played the marked shape move but is it really?]
+;W[fl]
+;B[co]
+;W[bo]
+;B[el]
+(;W[gl]
+;B[bp]
+(;W[bm]
+;B[ek]
+;W[em]
+;B[bq]
+(;W[er]
+;B[cr]
+;W[dr]
+;B[fr]
+;W[br]
+;B[bs]
+;W[cs]
+;B[ar]
+;W[fq]
+;B[fp]
+;W[gq]
+;B[cr]
+;W[gr]TR[fl]C[RIGHT
+
+Could you read this all the way before playing the marked stone? ; )])
+(;W[br]
+;B[cr]
+;W[dr]
+;B[er]
+(;W[cs]
+;B[fs]LB[ir:B][ds:A]C[Either ko in the corner or connection.])
+(;W[ds]
+;B[bs]
+;W[cs]
+;B[ao]C[You sure you want to fight like this?
+
+You could have it all a lot cleaner.])))
+(;W[bn]C[NOTTHIS]))
+(;W[em]
+;B[gl]
+(;W[gm]
+;B[fk]
+;W[fn]
+;B[bn]
+;W[fl]
+;B[bp]C[Unneccessary exchange.])
+(;W[ek]
+;B[gm]C[Too easy on Black.]))
+(;W[gm]
+;B[fn]
+(;W[fk]
+;B[ek]LB[em:A][bn:B]C[Can't cut A because of B.])
+(;W[em]
+;B[bn]
+;W[ek]
+;B[eo]
+;W[el]
+;B[bp]
+;W[ao]
+;B[an]
+;W[er]
+;B[ap]C[Tasty dangos all around us.]))
+(;W[ek]C[NOTTHIS]))

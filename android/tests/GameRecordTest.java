@@ -18,7 +18,7 @@ public final class GameRecordTest {
         check(white.position(4)[0]=='.',"white captures black");
         check(Arrays.equals(white.position(2),white.position(3)),"pass leaves board unchanged");
         GameRecord edges=record(0,360,361,361);
-        check(edges.sgf().equals("(;GM[1]FF[4]CA[UTF-8]AP[Go Masters:0.1]SZ[19]RU[Chinese]KM[7.5];B[aa];W[ss];B[];W[])\n"),"SGF orientation and passes");
+        check(edges.sgf().equals("(;GM[1]FF[4]CA[UTF-8]AP[Yuki Go:0.2]SZ[19]RU[Chinese]KM[7.5];B[aa];W[ss];B[];W[])\n"),"SGF orientation and passes");
         check(edges.last(0)==-1 && edges.last(4)==361 && edges.size()==4,"navigation bounds");
         char[] copy=edges.position(1); copy[0]='O';
         check(edges.position(1)[0]=='X',"immutable snapshots");
@@ -37,11 +37,20 @@ public final class GameRecordTest {
         check(original.position(3)[0]=='.',"played record remains unchanged");
         check(Arrays.equals(original.position(2),alternative.position(2)),"variation root identical");
         check(original.variation(0,Arrays.asList(361)).last(1)==361,"variation pass from empty board");
+        GameRecord ko=record(1,20,19,2,39,22,361,40).extend(21);
+        boolean repeats=false;
+        try {ko.extend(20);} catch(IllegalArgumentException ex) {repeats=true;}
+        check(repeats,"variation rejects immediate ko recapture");
+        check(ko.extend(361).last(ko.size()+1)==361,"variation accepts pass in ko");
+        check(ko.extend(361).extend(361).extend(20).position(ko.size()+3)[20]=='O',
+            "simple ko permits recapture after intervening moves");
         check(edges.sgf("W+R").contains("RE[W+R]"),"white wins by resignation");
         check(edges.sgf("B+R").contains("RE[B+R]"),"black wins by resignation");
+        check(edges.sgf("B+1.5").contains("RE[B+1.5]"),"point result preserved");
+        check(edges.sgf("0").contains("RE[0]"),"draw result preserved");
         check(!edges.sgf().contains("RE["),"no fabricated result");
         boolean invalidResult=false;
-        try {edges.sgf("B+1");} catch(IllegalArgumentException ex) {invalidResult=true;}
+        try {edges.sgf("B+1]C[injected");} catch(IllegalArgumentException ex) {invalidResult=true;}
         check(invalidResult,"reject unsupported result");
         System.out.println("GameRecord tests passed");
     }

@@ -1,0 +1,28 @@
+(;GE[endgame]DI[1d]DP[15]SO[adum]CO[8]SZ[19]AW[qb]AW[kc]AW[mc]AW[pc]AW[md]AW[od]AW[pd]AW[qd]AW[me]AB[rb]AB[oc]AB[rc]AB[rd]AB[ne]AB[oe]AB[pe]AB[qe]AB[re]C[best endgame?]GM[1]FF[4]CA[UTF-8]AP[CGoban:2]ST[2]RU[Japanese]KM[0.00]TM[]PW[White]PB[Black]
+(;B[ob];W[pb]
+(;B[qa]
+(;W[nd];B[pa]C[RIGHT])
+(;W[pa];B[nd];W[nc];B[oa];W[ra];B[qc]C[RIGHT]))
+(;B[nd];W[nc]
+(;B[qa];W[nb];B[oa];W[na])
+(;B[pa];W[nb])
+(;B[oa];W[nb];B[qa];W[na]))
+(;B[oa];W[nd])
+(;B[pa];W[qa]
+(;B[nd];W[nc]
+(;B[ra];W[oa]
+(;B[qc];W[nb])
+(;B[nb];W[mb]))
+(;B[oa];W[nb]))
+(;B[oa];W[nd])
+(;B[ra];W[nd]))
+(;B[nc];W[nd]))
+(;B[nd];W[ob];B[nc];W[nb]C[good for white])
+(;B[qc];W[ob])
+(;B[pb];W[ob])
+(;B[nb];W[ob];B[nc];W[nd];B[oa];W[pb];B[qa];W[pa])
+(;B[oa];W[ob];B[nc];W[nd];B[nb];W[pb];B[qa];W[pa])
+(;B[pa];W[ob])
+(;B[qa];W[ob])
+(;B[nc];W[nd])
+(;B[ra];W[ob]))

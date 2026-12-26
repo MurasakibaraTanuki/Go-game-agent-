@@ -1,0 +1,21 @@
+(;GE[best move]DI[4k]DP[29]SO[Bigfatsnoozy]CO[0]AB[rr]AB[sr]AW[rs]AW[qr]AB[qq]AB[qp]AB[pp]AB[op]AB[np]AW[pq]AW[oq]AW[nq]AB[mr]AW[mp]AB[mq]AW[lq]AW[lr]AW[lp]C[From GoGameGuru'You shouldn't always be satisfied with small gains']AP[goproblems]
+(;B[nr];W[os]
+(;B[or];W[pr]
+(;B[ps];W[qs]
+(;B[ss]C[Great job! If you can get more, do it!RIGHT])
+(;B[ns];W[ms])
+(;B[rq]))
+(;B[qs];W[ps]
+(;B[ss];W[ms]C[You get nothing but a small ko.])
+(;B[ns];W[ms])
+(;B[ms];W[ls]))
+(;B[ss];W[ms]C[You get nothing but a small ko.])
+(;B[ns];W[ms]))
+(;B[ns];W[or])
+(;B[pr];W[or];B[qs];W[ms]C[That's only a small gain!])
+(;B[ps];W[or])
+(;B[ms];W[or]))
+(;B[os];W[nr])
+(;B[ns];W[nr])
+(;B[pr];W[nr]C['You shouldn't always be satisfied with small gains'])
+(;B[or];W[nr]))

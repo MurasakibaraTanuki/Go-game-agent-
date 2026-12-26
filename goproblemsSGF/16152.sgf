@@ -1,0 +1,24 @@
+(;GE[best move]DI[4k]DP[31]SO[stefliew]CO[0]AB[pa]AB[pb]AB[qc]AB[rb]AB[qd]AB[qe]AB[re]AB[sd]AW[oa]AW[ob]AW[oc]AW[pc]AW[pd]AW[pe]AW[pf]AW[qf]AW[rf]AW[sf]AW[se]AW[ra]TR[ra]C[White has just played the triangled stone. Black to defend the best way he can.]AP[goproblems]
+(;B[sb];W[qb];B[rc]C[Alive in gote, but White has 4 points while you have only 2. White recaptures at the marked stone if you take that.]TR[qb])
+(;B[rc];W[qb];B[sb]C[Alive in gote, but White has 4 points while you have only 2. White recaptures at the marked stone if you take that.]TR[qb])
+(;B[qb];W[sc]
+(;B[rd];W[sb]C[Sente seki. If White plays ar R19 then Black T19, White S19 and the position is the same as now - but White lost another point.RIGHT])
+(;B[sb];W[rd]C[Black has only one eye now.])
+(;B[rc];W[rd]C[Ko for life, White takes first. Black can do better.]))
+(;B[qa];W[qb]C[Oops. Snapback.])
+(;B[sa];W[sb]
+(;B[qb];W[sc]
+(;B[rd]C[Seki. Not the best Black can do.])
+(;B[rc];W[rd]C[Ko, White takes first.]))
+(;B[sc];W[qb]
+(;B[sa];W[qa])
+(;B[qa];W[qb])
+(;B[rc];W[rd])))
+(;B[sc];W[qb]
+(;B[qa];W[qb]C[Black is dead.])
+(;B[rc]C[Dead in gote. If you take the marked stone White replays there to capture 3 of yours.]TR[qb])
+(;B[sb]TR[qb]C[Dead in gote. If you take the marked stone White replays there to capture 3 of yours.]))
+(;B[rd];W[qb]
+(;B[sc]C[Dead in gote. If you take the marked stone White replays there to capture 3 of yours.]TR[qb])
+(;B[qa];W[qb])
+(;B[sa];W[sb])))

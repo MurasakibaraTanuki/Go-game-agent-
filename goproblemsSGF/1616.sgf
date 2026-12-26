@@ -1,0 +1,10 @@
+(;GE[elementary]DI[8k]DP[47]SO[Bass]CO[6]PL[B]C[Please place a 9-stone handicap.FORCE]
+(;B[pd];W[tt]C[FORCE];B[dp];W[tt]C[FORCE];B[pp];W[tt]C[FORCE];B[dd];W[tt]C[FORCE]
+(;B[pj];W[tt]C[FORCE];B[dj];W[tt]C[FORCE]
+(;B[jd];W[tt]C[FORCE];B[jp];W[tt]C[FORCE];B[jj]C[Correct.RIGHT])
+(;B[jj]C[RIGHT]))
+(;B[jj]C[RIGHT])))
+
+
+(;SZ[4]C[Black to put 4 handicap on this 4x4 board.]
+(;B[cb];W[tt]C[FORCE];B[bc];W[tt]C[FORCE];B[cc];W[tt]C[FORCE];B[bb]C[RIGHT])(;B[bc])(;B[cc])(;B[bb])(;B[da])(;B[ad])(;B[dd])(;B[aa])(;B[ab])(;B[db])(;B[ac])(;B[dc])(;B[ba])(;B[ca])(;B[bd])(;B[cd]))

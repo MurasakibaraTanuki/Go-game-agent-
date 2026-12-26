@@ -1,0 +1,142 @@
+(;GE[life and death]DI[1k]DP[18]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gp][gq][gr][gs][ho][hp][io][ir][jp][jq]AW[fp][fq][fr][fs][gn][go][hn][in][iq][is][jn][jo][kq][kr][lo]
+C[B to move]
+(;B[jr]
+;W[js]
+(;B[kp]
+;W[lp]
+(;B[hq]
+;W[hs]
+(;B[lq]
+;W[lr]
+(;B[ks]
+;W[ls]
+(;B[mq]
+C[Right! RIGHT])
+(;B[hr]
+;W[ks]LB[ko:2][mq:1]))
+(;B[hr]
+;W[ks]LB[ko:2][mq:1])
+(;B[mq]
+C[Right! RIGHT]))
+(;B[hr]
+;W[ks]LB[ko:2][lq:1]))
+(;B[lq]
+;W[lr]
+(;B[hq]
+;W[hs]
+(;B[ks]
+;W[ls]
+(;B[hr]
+;W[ks]
+;B[mq]
+;W[ko])
+(;B[mq]
+C[Right! RIGHT]))
+(;B[mq]
+C[Right! RIGHT]))
+(;B[ks]
+;W[hq]
+;B[mq]
+;W[mr]
+;B[hs]
+;W[js]
+(;B[nq]
+;W[nr]
+(;B[oq]
+;W[or]
+(;B[pq]
+;W[pr]
+(;B[qq]
+;W[qr]
+(;B[rr])
+(;B[ko]))
+(;B[qr]
+;W[qq]
+;B[rr]
+;W[rq]))
+(;B[pr]
+;W[pq]))
+(;B[or]
+;W[oq]))
+(;B[nr]
+;W[nq]))
+(;B[mq]
+C[Right! RIGHT]))
+(;B[hs]
+;W[hq]
+(;B[ks]
+;W[js]LB[lq:1][lr:2]
+C[W can fight this!])
+(;B[lq]
+;W[lr]
+C[W can fight this!]))
+(;B[ko]
+;W[kn]
+(;B[lq]
+;W[hr]
+;B[ip]
+;W[hs])
+(;B[hq]
+;W[hs]
+;B[lq]
+;W[lr]
+C[B is in trouble!])))
+(;B[hq]
+;W[hs]
+;B[kp]
+;W[lp]
+(;B[lq]
+C[Right! RIGHT])
+(;B[hr]
+;W[ks]LB[ko:2][lq:1])
+(;B[ko]
+;W[kn]))
+(;B[hs]
+;W[hq]
+C[W can fight this!]))
+(;B[hq]
+;W[jr]
+(;B[hs]
+;W[hr]SQ[ir]
+C[Ko!])
+(;B[kp]
+;W[lp]
+(;B[hs]
+;W[hr]SQ[ir]
+C[Ko!])
+(;B[ko]
+;W[kn]
+;B[ip]
+;W[hs])))
+(;B[hs]
+;W[hq]
+(;B[jr]
+;W[js]
+(;B[ks]
+;W[js]
+;B[kp]
+;W[lp]LB[lq:1][lr:2]
+C[W can fight this!])
+(;B[kp]
+;W[lp]
+(;B[lq]
+;W[lr]
+;B[ks]
+;W[js]
+C[W can fight this!])
+(;B[ks]
+;W[js]LB[lq:1][lr:2]
+C[W can fight this!])))
+(;B[kp]
+;W[lp]
+(;B[jr]
+;W[js]
+;B[ks]
+;W[js]LB[lq:1][lr:2]
+C[W can fight this!])
+(;B[lq]
+;W[lr]LB[jr:1][js:2]
+C[W can fight this!])))
+(;B[kp]
+C[RIGHT NOTTHIS]))

@@ -1,0 +1,43 @@
+(;GE[elementary]DI[10k]DP[52]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gp][gq][gr][gs][ho][io][ir][jp][jq][jr][kr][ks]AW[fp][fq][fr][fs][gn][go][hn][hs][in][ip][iq][jn][jo][kp][kq][lq][lr][ls]
+C[W to move]
+(;W[hr]
+(;B[hp]
+(;W[hq]
+C[Right! RIGHT CHOICE])
+(;W[is]
+;B[hq])
+(;W[js]
+;B[hq]))
+(;B[is]
+(;W[js]
+C[Right! RIGHT CHOICE])
+(;W[hq]
+;B[hp])
+(;W[hp]
+;B[hq]))
+(;B[hq]
+;W[hp]
+C[RIGHT]))
+(;W[is]
+;B[hp]
+(;W[hr]
+;B[hq])
+(;W[hq]
+;B[hr]))
+(;W[hp]
+;B[is]
+(;W[hq]
+;B[hr])
+(;W[hr]
+;B[hq]))
+(;W[hq]
+;B[hr]TR[hp][is])
+(;W[js]
+;B[hp]
+(;W[hr]
+;B[hq])
+(;W[hq]
+;B[hr])
+(;W[is]
+;B[hr])))

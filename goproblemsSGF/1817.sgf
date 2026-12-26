@@ -1,0 +1,45 @@
+(;GE[endgame]DI[2d]DP[14]SO[Kijana]CO[9]SZ[19]AW[da]AW[ea]AW[eb]AW[fb]AW[gc]AW[ic]AW[jd]AW[kd]AW[ke]AB[ca]AB[db]AB[dc]AB[ec]AB[fd]AB[gd]AB[hd]AB[id]AB[ce]AB[je]AB[jf]LB[ca:2]LB[da:1]LB[ea:3]C[White connects at 3, what is the best response for black?]GM[1]FF[4]CA[UTF-8]AP[CGoban:2]ST[2]RU[Japanese]KM[0.00]TM[]
+(;B[cb]C[If that was the solution, it wouldnt be much of a problem, would it?])
+(;B[gb];W[hb]
+(;B[hc];W[ga];B[ib];W[jc]
+(;B[jb];W[kb])
+(;B[fc];W[gb]C[Now what?]))
+(;B[fc];W[ga];B[hc];W[gb];B[ib];W[jc]C[Black fails])
+(;B[ga];W[ha]
+(;B[fc];W[fa]
+(;B[gb];W[ga];B[hc];W[jb]C[Far from best answer])
+(;B[hc];W[jb];B[gb];W[ga]C[Far from best answer]))
+(;B[hc];W[fa]
+(;B[gb];W[ga];B[ib];W[jc]
+(;B[jb];W[kb])
+(;B[ia];W[jb])
+(;B[fc];W[jb]))
+(;B[fc]
+(;W[ib])
+(;W[jb];B[gb];W[ga]C[And you were so close...]))
+(;B[ib];W[jc]
+(;B[fc];W[jb]
+(;B[gb]C[ Good job!RIGHT])
+(;B[ga];W[gb]C[Now what?]))
+(;B[gb];W[ga]C[And you were soooooo close to the good answer :)]
+(;B[jb];W[kb])
+(;B[ia];W[jb])
+(;B[fc];W[jb])))))
+(;B[fa];W[ga]C[^_^]))
+(;B[bb]C[If that was the solution, it would not be much of a problem, would it ?])
+(;B[hb];W[hc]
+(;B[fc];W[gb]C[This is far worse than the best answer])
+(;B[gb];W[fc]C[Ekhem...]))
+(;B[fc];W[gb]
+(;B[hc];W[hb];B[ib];W[jc]
+(;B[ha];W[jb]C[Black accomplishes nothing])
+(;B[jb];W[kb]C[Black accomplishes nothing]))
+(;B[jc];W[ib]C[Black accomplishes nothing]))
+(;B[hc];W[hb]
+(;B[ib];W[jc];B[ha];W[gb]
+(;B[ia];W[jb]C[Black accomplishes nothing])
+(;B[ga];W[jb];B[ia];W[ja]C[Black attack fails]))
+(;B[fc];W[gb];B[ib];W[jc]
+(;B[ha];W[jb]C[Black accomplishes nothing])
+(;B[jb];W[kb]C[Black accomplishes nothing])))
+(;B[ga];W[hc];B[fc];W[gb]C[Thats far from the best answer]))

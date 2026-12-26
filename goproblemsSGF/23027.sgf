@@ -1,0 +1,24 @@
+(;GE[elementary]DI[10k]DP[50]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gp][gq][gr][gs][ho][io][ir][is][jp][jq][jr][js]AW[fo][fp][fq][fr][fs][gn][hn][in][ip][iq][jn][jo][kp][kq][kr][ks]
+C[W to move]
+(;W[hr]
+;B[hs]
+(;W[go]
+(;B[hp]
+;W[hq]
+C[Right! RIGHT CHOICE])
+(;B[hq]
+;W[hp]
+C[Right! RIGHT CHOICE]))
+(;W[hq]
+C[B can capture a living shape now!])
+(;W[hp]
+;B[hq]))
+(;W[hq]
+;B[hr])
+(;W[hp]
+;B[hq])
+(;W[go]
+;B[hp]LB[hq:2][hr:1])
+(;W[hs]
+;B[hr]))

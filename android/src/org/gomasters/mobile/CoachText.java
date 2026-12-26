@@ -30,7 +30,7 @@ final class CoachText {
     }
 
     static String describe(char[] board,boolean black,Candidate best,Candidate alternative,int played) {
-        String advice="KataGo предлагает "+vertex(best.point)+".";
+        String advice="Я бы сыграла "+vertex(best.point)+".";
         String comparison="";
         if(played==best.point) comparison=" Сыгранный ход совпадает с рекомендацией.";
         else if(played>=0) {
@@ -42,7 +42,7 @@ final class CoachText {
             } else comparison=" Для надёжного сравнения с "+vertex(played)+" пока недостаточно расчёта.";
         }
         String tactical=tactic(board,black,best.point);
-        if(tactical.isEmpty() && played<0) tactical=" Это приоритет поиска, а не доказательство единственного правильного хода.";
+        if(tactical.isEmpty()&&played<0)tactical=" Давай посмотрим, как соперник может ответить.";
         return advice+comparison+tactical;
     }
 

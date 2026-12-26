@@ -1,0 +1,29 @@
+(;GE[tesuji]DI[15k]DP[60]SO[KTX-CRH]CO[0]C[Irregular rules: When White does one move, this board increases unto next alphabet and no changing in points counting.FORCE]TR[cs]TR[cr]TR[cq]TR[bq]TR[aq]AP[goproblems]
+(;B[ar]TR[cs]TR[cr]TR[cq]TR[bq]TR[aq]C[.FORCE];W[br]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[This would be capturing, escaping, and increasing forever(Draw).])
+(;B[as]TR[cs]TR[cr]TR[cq]TR[bq]TR[aq]C[.FORCE];W[bs]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[This would be capturing, escaping, and increasing forever(Draw).])
+(;B[br]TR[cs]TR[cr]TR[cq]TR[bq]TR[aq]C[.FORCE]
+(;W[as]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE]
+(;B[ar]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE];W[cs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[aq]TR[bq]C[Lose:(])
+(;B[bs]TR[dq]TR[cq]TR[bq]TR[aq]TR[dr]TR[ds]C[Win:)RIGHT])
+(;B[cs]TR[ds]TR[dr]TR[dq]TR[cq]TR[aq]TR[bq]C[Win:)RIGHT])
+(;B[cr]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[Win:)RIGHT]))
+(;W[bs]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE]
+(;B[ar]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE];W[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[Lose:(])
+(;B[as]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[This would be capturing, escaping, and increasing forever(Draw).])
+(;B[cr]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE];W[cs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE]
+(;B[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[Win:)RIGHT])
+(;B[ds]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[Win:)RIGHT]))
+(;B[cs]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[Win:) Even if White plays on C2, this board increases so impossible to capture.RIGHT])))
+(;B[bs]TR[cs]TR[cr]TR[cq]TR[bq]TR[aq]C[.FORCE]
+(;W[ar]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE]
+(;B[as]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE];W[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[Lose:(])
+(;B[br]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[Win:)RIGHT])
+(;B[cr]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[Win:)RIGHT])
+(;B[cs]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[Win:)RIGHT]))
+(;W[br]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE]
+(;B[ar]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[This would be capturing, escaping, and increasing forever(Draw).])
+(;B[as]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE];W[cs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[Lose:(])
+(;B[cr]TR[ds]TR[dq]TR[dr]TR[cq]TR[bq]TR[aq]C[Win:) Even if White plays on C1, this board increases so impossible to capture.RIGHT])
+(;B[cs]TR[ds]TR[dr]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE];W[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[.FORCE]
+(;B[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[aq]TR[bq]C[Win:)RIGHT])
+(;B[ds]TR[es]TR[er]TR[eq]TR[dq]TR[bq]TR[cq]TR[aq]C[Win:)RIGHT])))))

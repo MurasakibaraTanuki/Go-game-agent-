@@ -1,0 +1,14 @@
+(;GE[tesuji]DI[5k]DP[35]SO[mountain root]CO[0]AB[qc]AB[rc]AB[rb]AW[qb]AW[pc]AW[ob]AW[nc]AB[pd]AB[pe]AB[nd]AB[ne]AB[mc]AB[lc]AW[md]AW[me]AW[nf]AW[qd]AB[qf]AW[pf]AB[qg]AW[mf]AB[ld]AW[mb]AB[lb]AP[goproblems]
+(;W[qe];B[of]
+(;W[od]C[RIGHT])
+(;W[oe];B[od]))
+(;W[od];B[oe]
+(;W[qe];B[oc]C[Ko.])
+(;W[oc];B[of])
+(;W[of];B[qe]))
+(;W[oe];B[od]
+(;W[qe];B[of])
+(;W[oc];B[of])
+(;W[of];B[qe]))
+(;W[of];B[qe])
+(;W[oc];B[qe]))

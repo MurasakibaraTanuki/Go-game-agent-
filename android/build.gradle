@@ -18,21 +18,23 @@ android {
         applicationId = 'org.gomasters.mobile'
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = '0.1'
+        versionCode = 2
+        versionName = '0.2'
     }
 
     sourceSets {
         main {
             manifest.srcFile 'AndroidManifest.xml'
             java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDir 'assets'
             assets.srcDir generatedAssets.get().asFile
             jniLibs.srcDirs = [new File(offline, 'lib')]
         }
     }
 
     androidResources {
-        noCompress += 'model'
+        noCompress += ['model', 'png', 'bin']
     }
 
     packaging {
@@ -54,6 +56,9 @@ def prepareOfflineAssets = tasks.register('prepareOfflineAssets', Sync) {
     }
     inputs.files(engines.collect { new File(offline, it) })
     doFirst {
+        if (!file('assets/go-problems.bin').isFile()) {
+            throw new GradleException('Missing assets/go-problems.bin. See android/README.ru.md.')
+        }
         def missing = (models.collect { "assets/$it" } + engines).findAll {
             !new File(offline, it).isFile()
         }

@@ -1,0 +1,135 @@
+(;GE[endgame]DI[2k]DP[23]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[bd][be][ce][ec][ee][ef][fc][gc][hc]AW[bc][cc][cd][eb][fb]
+C[B to move]
+(;B[bb]
+;W[ab]
+(;B[db]
+(;W[cb]
+;B[dc]
+(;W[ba]
+C[Nice! W is reduced to 3 while the side s blocked + Can still take the 2 stones! RIGHT])
+(;W[da]
+;B[ba]
+C[RIGHT]))
+(;W[dc]
+;B[cb]LB[ba:1][dd:2]
+C[RIGHT])
+(;W[ba]
+;B[cb]LB[dc:1][dd:2]
+C[RIGHT]))
+(;B[cb]
+;W[db]
+C[W lives with everything])
+(;B[dc]
+;W[db]
+C[W lives with everything])
+(;B[ba]
+;W[cb]
+C[W lives with everything]))
+(;B[ac]
+(;W[ab]
+(;B[bb]
+;W[ad]
+(;B[db]
+;W[cb]
+(;B[dc]
+;W[ba]TR[ac]
+C[Nice! W is reduced to 3 while the side s blocked + Can still take the 2 stones! Though maybe you didn't have to give W an extra capture. RIGHT])
+(;B[ba]
+;W[dc]))
+(;B[dc]
+;W[db]
+C[W lives with everything])
+(;B[cb]
+;W[db]
+C[W lives with everything])
+(;B[ba]
+(;W[cb]
+C[W lives with everything])
+(;W[dc])))
+(;B[db]
+;W[dc]LB[aa:3][ad:5][bb:1][ca:4][cb:2][da:6])
+(;B[ba]
+;W[cb]))
+(;W[bb]
+;B[ab]
+;W[db]
+;B[ca]
+(;W[ba]
+;B[gb]
+;W[fa]
+;B[da])
+(;W[gb]
+;B[hb]
+;W[ba]
+;B[ga]TR[da][fa]
+C[RIGHT])))
+(;B[db]
+;W[dc]
+(;B[bb]
+;W[cb]
+;B[ac]
+(;W[da])
+(;W[ca]
+(;B[ab]
+;W[da])
+(;B[da]
+;W[ea]
+(;B[ab]
+;W[gb]
+;B[hb]
+;W[ga])
+(;B[gb]
+;W[ab]
+;B[aa]
+;W[ba])
+(;B[ad]
+;W[gb]
+;B[hb]
+;W[ga]))
+(;B[gb]
+;W[da]
+(;B[ab]
+;W[fa])
+(;B[fa]
+;W[ab]
+;B[aa]
+;W[ba])
+(;B[ad]
+;W[fa]))))
+(;B[dd]
+;W[cb]
+C[W lives with everything])
+(;B[ac]
+;W[cb]
+C[W lives with everything])
+(;B[gb]
+;W[da]
+;B[fa]
+;W[cb]
+C[B blocks the side but W got 6 points already]))
+(;B[dc]
+;W[db]LB[ab:2][bb:1]
+C[W lives with everything])
+(;B[gb]
+;W[db]
+(;B[fa]
+(;W[bb]
+C[W lives with everything])
+(;W[ca]
+C[W lives with everything]))
+(;B[ca]
+;W[fa]
+;B[da]
+;W[ba]
+;B[bb]
+;W[ab]
+;B[aa]
+;W[ac]
+C[W lives with everything]))
+(;B[ab]
+;W[ac]TR[db][dc]
+C[W lives with everything])
+(;B[cb]
+;W[bb]TR[db][dc]
+C[W lives with everything]))

@@ -1,0 +1,35 @@
+(;GE[life and death]DI[6k]DP[38]SO[Bigfatsnoozy]CO[0]AW[qq]AW[qp]AB[pp]AB[pq]AB[pr]AB[qo]AB[qn]AB[qm]AW[rm]AW[rn]AW[ro]AW[ql]AW[po]AW[oo]AW[op]AW[oq]AW[ol]AB[on]AB[no]AB[np]C[The answer is most likely not what comes to mind immediately!]AP[goproblems]
+(;B[nr];W[pn]
+(;B[pm];W[om]C[Sorry, you don't have enough liberties to use the net tesuji!])
+(;B[om];W[pm]C[Fail...])
+(;B[pl];W[pm]C[Fail...])
+(;B[nq];W[pm]C[Fail...])
+(;B[or];W[pm]C[Fail...])
+(;B[nn];W[pm]C[Fail...])
+(;B[qr];W[pm]C[Fail...]))
+(;B[or];W[nq]
+(;B[mq];W[nr]
+(;B[mr];W[qr]
+(;B[ns]C[Right! The net does not work here because you are short on liberties.RIGHT])
+(;B[pn]C[Right! The net does not work because you have too little liberties.RIGHT])
+(;B[os];W[ns]C[Fail...])
+(;B[ps];W[qs]C[Fail...])
+(;B[ms];W[os]C[Fail...]))
+(;B[ns];W[mr];B[lr];W[mp]C[Uh-oh!];B[lq];W[nn];B[mo];W[pn]C[:(]))
+(;B[nr];W[mq]C[Fail...])
+(;B[mr];W[mq]C[Fail...])
+(;B[mp];W[nr]C[Fail...])
+(;B[qr];W[pn]C[Fail...])
+(;B[pn];W[nr]C[Fail...]))
+(;B[nq];W[or]
+(;B[nr];W[ps]C[Fail...])
+(;B[os];W[nr]
+(;B[mr];W[ns]
+(;B[ms];W[ps]C[Fail...])
+(;B[ps];W[qr]C[Fail...]))
+(;B[ns];W[mr]C[Fail...]))
+(;B[ns];W[ps]C[Fail...])
+(;B[pn];W[ps]C[Fail...]))
+(;B[pn];W[or]C[Fail...])
+(;B[qr];W[pn]C[Fail...])
+(;B[rr];W[qr]C[Fail...]))

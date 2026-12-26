@@ -1,0 +1,9 @@
+(;GE[fuseki]DI[10k]DP[50]SO[zuuzuu]CO[0]AB[dp]AW[jq]AW[pq]AW[qo]AW[cd]AB[ed]AW[ec]AB[fc]AW[dc]AB[fd]AW[kc]AB[ce]AW[be]AB[cf]AW[bf]AB[ch]AW[bc]AB[pd]AB[pj]AB[dd]LB[dn:A]LB[pf:B]LB[eq:C]LB[mc:D]LB[ic:E]C[FORCE]LB[ed:1]LB[ec:2]LB[fc:3]LB[dc:4]LB[fd:5]LB[kc:6]LB[ce:7]LB[be:8]LB[dd:9]LB[bc:10]LB[cf:11]LB[bf:12]LB[ch:13]LB[jq:14]AP[goproblems]
+(;B[mc]C[This puts more pressure on white.];W[hc]C[Good, you've pushed White toward your influence and got a nice enclosure at the same time. See A, B or C for possible continuations.FORCERIGHT]LB[id:A]LB[ke:B]LB[le:C]
+(;B[ke];W[ld]TR[mf]C[FORCE];B[mf];W[he]TR[hg]C[FORCE];B[hg]C[Black's stones are working together, there is potential on the right and the center. White isn't settled yet.RIGHT]TR[ch]TR[hg]TR[ke]TR[mf]TR[pj])
+(;B[id];W[ic]TR[kd]C[FORCE];B[kd];W[jd]TR[je]C[FORCE];B[je];W[jc]TR[ld]C[FORCE];B[ld];W[ie]TR[jf]C[FORCE];B[jf];W[he]C[Black has a lot of potential.RIGHT]TR[jf]TR[pj]TR[pd])
+(;B[le]C[];W[ke]TR[kf]C[FORCE];B[kf];W[je]TR[lf]C[FORCE];B[lf];W[ig]C[White can still be attacked and Black has a lot of potential on the right.RIGHT]TR[kf]TR[pj]TR[pd]TR[lf]))
+(;B[ic];W[nc]TR[oc]C[FORCE];B[oc];W[nd]TR[pf]C[FORCE];B[pf];W[kf]C[White has a stable position, your influence on the top is ineffective and there is aji at R17.]TR[fd]TR[fc]TR[ic]MA[qc]TR[ed]TR[dd]TR[ce]TR[cf]TR[ch])
+(;B[pf];W[nc]TR[oc]C[FORCE];B[oc];W[nd]TR[ic]C[FORCE];B[ic];W[kf]C[White has a stable position, your influence on the top is ineffective and there is aji at R17.]TR[ic]TR[fc]TR[fd]TR[ed]TR[dd]TR[ce]TR[cf]TR[ch])
+(;B[dn];W[nc]C[This influence is getting less valuable, keep in mind what happened in this corner.]TR[fc]TR[fd])
+(;B[eq];W[nc]TR[fc]TR[fd]C[This influence is getting less valuable, keep in mind what happened in the corner.]))

@@ -15,7 +15,9 @@ def verify(path, require_x86_64=False):
         names = set(apk.namelist())
         required = {
             "AndroidManifest.xml", "classes.dex", "assets/game.cfg",
-            "assets/analysis.cfg", "assets/notices/KataGo-networks.txt",
+            "assets/analysis.cfg", "assets/go-hero.png", "assets/banner-match.jpg",
+            "assets/banner-archive.jpg", "assets/go-problems.bin", "assets/notices/KataGo-networks.txt",
+            "assets/yuki.png", "assets/goban-table.png", "assets/goban-kaya.png",
         }
         engines = {"lib/arm64-v8a/libkatago.so": 183, "lib/x86_64/libkatago.so": 62}
         arm64, x86_64 = engines
@@ -29,6 +31,10 @@ def verify(path, require_x86_64=False):
         missing = sorted((required | models.keys()) - names)
         if missing:
             raise ValueError("Missing APK entries: " + ", ".join(missing))
+        with apk.open("assets/go-problems.bin") as puzzles:
+            header = puzzles.read(8)
+            if header[:4] != b"GOP1" or not 1 <= int.from_bytes(header[4:], "big") <= 16000:
+                raise ValueError("Missing or invalid offline puzzle catalog")
 
         for entry, machine in engines.items():
             if entry in names:

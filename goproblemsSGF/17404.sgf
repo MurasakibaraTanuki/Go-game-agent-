@@ -1,0 +1,19 @@
+(;GE[tesuji]DI[18k]DP[67]SO[Plokijuh]CO[0]AW[bc]AW[cc]AW[cd]AW[de]AW[ee]AW[hi]AW[ii]AW[mi]AW[cj]AW[hj]AW[lj]AW[mj]AW[ek]AW[ik]AW[jk]AW[kk]AW[mk]AW[kl]AW[ll]AB[cb]AB[dc]AB[ic]AB[dd]AB[kd]AB[ce]AB[cf]AB[ig]AB[kh]AB[mh]AB[li]AB[gj]AB[ij]AB[jj]AB[kj]AB[hk]AB[el]AB[gl]AB[il]AB[jl]AB[hm]C[This is from a game between two beginners. Black responded to white's last move in this way, to try to keep white separated. That was a mistake; white can demolish black. Do it!]SZ[13]MA[gj]PL[W]GM[1]FF[3]
+(;W[ji];B[ki]C[White played this way in the game, and let black off easy.])
+(;W[ki]
+(;B[ji];W[jh];B[ki];W[kg]C[RIGHT];B[lh]C[]
+(;W[lg]C[RIGHT])
+(;W[mg]C[RIGHT])
+(;W[jg]C[RIGHT]))
+(;B[lh]
+(;W[ji]C[gote])
+(;W[jh]C[senteRIGHT])))
+(;W[jh]
+(;B[jg]C[CHOICE]
+(;W[ki]C[RIGHT])
+(;W[kg];B[lg]
+(;W[ki]C[RIGHT])
+(;W[kf];B[lf];W[ki]C[RIGHT])))
+(;B[ki]C[CHOICEFORCE];W[kg];B[jg];W[lg];B[ih]
+(;W[lh]C[RIGHT])
+(;W[ji]C[RIGHT]))))

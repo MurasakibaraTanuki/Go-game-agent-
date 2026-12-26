@@ -1,0 +1,49 @@
+(;GE[life and death]DI[6k]DP[36]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gi][gj][gk][gl][hh][hm][ih][im][jh][ji][jj][jk][jl][jm]AW[fi][fj][fk][fl][gg][gh][gm][gn][hg][hl][hn][ig][in][jg][jn][kh][ki][kj][kk][kl][km]
+C[W to move]
+(;W[hi]
+;B[hj]
+(;W[ij]
+;B[ii]
+;W[ik]
+C[Seki! Right! RIGHT])
+(;W[hk]
+;B[ij])
+(;W[ik]
+;B[ij]))
+(;W[ij]
+(;B[hk]
+(;W[ik]
+;B[il]
+;W[hi]
+C[Seki! Right! RIGHT])
+(;W[hi]
+;B[ik])
+(;W[hj]
+C[(gote)]))
+(;B[hi]
+(;W[hk]
+;B[ik]
+;W[hj]
+C[RIGHT])
+(;W[ik]
+;B[hk]
+;W[il]
+C[RIGHT]))
+(;B[ik]
+;W[hk]
+;B[hi]
+;W[hj]
+C[RIGHT]))
+(;W[hj]
+;B[hk]
+(;W[ik]
+;B[il])
+(;W[hi]
+;B[ik])
+(;W[ij]
+C[(gote)]))
+(;W[hk]
+;B[ij])
+(;W[ik]
+;B[ij]))

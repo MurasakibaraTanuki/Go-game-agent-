@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'GoMasters'
+rootProject.name = 'YukiGo'
 include ':android'

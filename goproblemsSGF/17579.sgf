@@ -1,0 +1,6 @@
+(;GE[life and death]DI[12k]DP[55]SO[ptyrna]CO[0]AB[ar]AB[aq]AB[bq]AB[bp]AB[cp]AB[co]AB[do]AB[eo]AB[fo]AB[go]AB[gp]AB[hp]AB[hq]AB[hr]AB[ir]AW[bs]AW[br]AW[cr]AW[cq]AW[dq]AW[dp]AW[ep]AW[fp]AW[fq]AW[gq]AW[gr]AW[gs]AW[fs]AB[dr]AB[er]AB[fr]AB[es]C[White to live.Use 'T' for tenuki.]LB[jn:T]AP[goproblems]
+(;W[ds];B[cs];W[eq];B[hs];W[ds]C[White is alive!RIGHT])
+(;W[cs];B[ds]TR[fr]TR[er]TR[dr]TR[ds]TR[es]C[The triangled stones compose a nakade.White is dead.])
+(;W[eq];B[ds]TR[dr]TR[er]TR[fr]TR[es]TR[ds]C[The triangled stones compose a nakade.White is dead.])
+(;W[jn];B[ds]TR[ds]TR[dr]TR[es]TR[er]TR[fr]C[The triangled stones compose a nakade.
+White is dead.]))

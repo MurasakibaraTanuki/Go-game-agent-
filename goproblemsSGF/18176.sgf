@@ -1,0 +1,7 @@
+(;GE[life and death]DI[5k]DP[35]SO[vougalar]CO[0]SZ[13]AB[aa]AB[bb]AB[ac]AB[cc]AB[dc]AB[ec]AB[fc]AB[fa]AB[fb]AW[bc]AW[bd]AW[cd]AW[cf]AW[ed]AW[fd]AW[gd]AW[gc]AW[gb]AW[ga]AW[db]AW[da]AP[goproblems]
+(;B[cb]
+(;W[ad];B[ab];W[ca];B[ea]C[sekiRIGHT])
+(;W[ca];B[ea];W[ad];B[ab]C[sekiRIGHT]))
+(;B[ca];W[ad]
+(;B[ab];W[cb]C[CHOICE])
+(;B[cb];W[ab]C[koCHOICE])))

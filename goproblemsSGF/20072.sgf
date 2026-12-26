@@ -1,0 +1,23 @@
+(;GE[best move]DI[3k]DP[24]SO[vougalar]CO[0]AB[ss]AB[sr]AB[sq]AB[sp]AB[so]AB[sn]AB[sm]AB[sk]AB[sl]AB[rs]AB[rq]AB[rl]AB[rm]AB[ro]AB[rn]AB[rp]AB[ql]AB[qm]AB[qn]AB[qo]AB[qp]AB[pp]AB[pq]AB[oq]AB[or]AB[nr]AB[ns]AB[ms]AB[mr]AB[nq]AW[ps]AW[qs]AW[qr]AW[qq]AW[rr]AW[pr]AW[ks]AW[kr]AW[lr]AW[js]AW[is]AW[hs]AW[hr]AW[hq]AW[hp]AW[ip]AW[io]AB[jr]AB[ir]AB[iq]AB[jq]AB[jp]AB[kq]AW[lq]AW[mq]AW[kp]AW[lp]AW[ko]AW[jn]AW[np]AW[op]AW[oo]AW[po]AW[pn]AW[pm]AW[pl]AW[pk]AW[qk]AW[rk]AW[sj]AW[rj]AW[ri]AW[rh]AW[sh]AW[qi]AW[pi]AW[pj]AB[mp]AB[mo]AB[no]AB[lo]AB[ln]AB[kn]AB[nn]AB[on]AB[om]AB[ol]AB[ok]AB[oj]AB[nj]AB[ni]AB[in]AB[hn]AB[ho]AB[go]AB[fo]AB[fn]AB[en]AB[eo]AB[ep]AB[er]AB[es]AB[eq]AB[gp]AB[gq]AB[gs]AB[gr]AB[mi]AB[li]AB[ki]AB[ji]AB[ii]AB[hi]AB[gi]AB[fi]AB[ej]AB[ek]AB[el]AB[em]AB[fj]AW[gn]AW[gm]AW[gl]AW[gk]AW[gj]AW[fk]AW[fl]AW[fm]AW[hm]AW[im]AW[jm]AW[km]AW[lm]AW[mm]AW[nm]AW[mn]AW[nl]AW[nk]AW[mk]AW[mj]AW[lj]AW[kj]AW[jj]AW[ij]AW[hj]AW[hk]AW[hl]AW[il]AW[jl]AW[kl]AW[ll]AW[ml]AW[lk]AW[kk]AW[jk]AW[ik]C[Play T for tenuki or try your luck]LB[pd:T]AP[goproblems]
+(;B[pd]C[RIGHT])
+(;B[os]
+(;W[jo]
+(;B[qr];W[jq]C[RIGHT]TR[ls])
+(;B[jq];W[qr]TR[ls]))
+(;W[qr]
+(;B[jo];W[jn];B[jq];W[jm])
+(;B[ls];W[jo];B[jq];W[qs])
+(;B[pd];W[jo];B[jq];W[qf])))
+(;B[jo];W[jn]
+(;B[os];W[qr])
+(;B[jq];W[jm]C[CHOICE];B[jo];W[jp];B[jl];W[im];B[il];W[hm];B[gm];W[hl];B[hk];W[km];B[kl];W[lm];B[ll];W[mm];B[ml];W[ls];B[os];W[qr];B[gl];W[pr];B[nm];W[rr];B[mn];W[qq];B[jo];W[jn];B[jm];W[qs];B[ps];W[qr];B[kq];W[rr];B[iq];W[pr];B[jr];W[qq];B[qs];W[qr];B[jo];W[ir];B[jq];W[rr])
+(;B[jm]
+(;W[ls]
+(;B[jo];W[os])
+(;B[os];W[qr];B[jq];W[pr];B[jo];W[jp]C[extra liberty with ko at K6])
+(;B[jq];W[os]))
+(;W[jq]C[CHOICE]
+(;B[jo];W[jp];B[jn];W[ls];B[os];W[qr])
+(;B[os];W[qr];B[jo];W[jp])))
+(;B[jo];W[jq];B[jm];W[ls];B[os];W[qr]))
+(;B[ls];W[os];B[jo];W[jn]))

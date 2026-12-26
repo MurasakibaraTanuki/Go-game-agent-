@@ -1,0 +1,7 @@
+(;GE[endgame]DI[7k]DP[43]SO[KTX-CRH]CO[0]SZ[4]TR[ad]TR[bc]TR[cb]TR[da]AB[ac]AB[aa]AB[ab]AW[bd]AW[cd]AW[dd]C[The triangles are not intersections, no komi, and I'll ignore even if you flag down or vote down irregular boards.FORCE]AP[goproblems]
+(;B[ba]TR[ad]TR[bc]TR[cb]TR[da]C[The result is...FORCE];W[dc]TR[ad]TR[bc]TR[cb]TR[da]C[Draw.RIGHT])
+(;B[dc]TR[ad]TR[bc]TR[cb]TR[da]C[The result is...FORCE];W[ba]TR[ad]TR[bc]TR[cb]TR[da]C[Draw.RIGHT])
+(;B[bb]TR[ad]TR[bc]TR[cb]TR[da]C[Black sucks...FORCE];W[dc]TR[ad]TR[bc]TR[cb]TR[da]LB[ac:X]LB[ab:X]LB[bb:X]LB[aa:X]C[Black loses many stones.])
+(;B[cc]TR[ad]TR[bc]TR[cb]TR[da]AW[bc]AW[cb]C[Black would be...FORCE];W[dc]TR[ad]TR[bc]TR[cb]TR[da]AW[cb]C[Captured.FORCE];B[ba]TR[ad]TR[bc]TR[cb]TR[da]C[Both stones are alive. But White wins by 1 point(By the captured stone).])
+(;B[ca]TR[ad]TR[bc]TR[cb]TR[da]C[Black sucks...FORCE];W[dc]TR[ad]TR[bc]TR[cb]TR[da]LB[ac:X]LB[ab:X]LB[aa:X]LB[ca:X]C[Black loses many stones.])
+(;B[db]TR[ad]TR[bc]TR[cb]TR[da]AW[cb]AW[da]C[Black would be...FORCE];W[dc]TR[ad]TR[bc]TR[cb]TR[da]C[Captured.FORCE];B[ba]TR[ad]TR[bc]TR[cb]TR[da]C[Both stones are alive. But White wins by 1 point(By the captured stone).]))

@@ -1,0 +1,29 @@
+(;GE[elementary]DI[6k]DP[39]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gi][gj][gk][gl][hh][hi][hm][ih][im][ji][jj][jk][jl]AW[fi][fj][fk][fl][gg][gh][gm][gn][hg][hn][ig][ii][in][jg][jh][jm][jn][ki][kj][kk][kl][km]
+C[W to move]
+(;W[ij]
+(;B[ik]
+(;W[hl]
+C[Right! RIGHT])
+(;W[hk]
+;B[hj])
+(;W[il]
+;B[hl])
+(;W[hj]TR[ij][il]LB[hk:3][hl:2]
+C[(B might chose to tenuki here since after W2 B3, the triangles are still miai)]))
+(;B[il]
+;W[ik])
+(;B[hl]
+;W[ik])
+(;B[hk]
+;W[ik])
+(;B[hj]
+;W[ik]))
+(;W[ik]
+;B[ij])
+(;W[il]
+;B[hl]TR[ij][ik])
+(;W[hl]
+;B[il]TR[hk][ij])
+(;W[hk]
+;B[ij]))

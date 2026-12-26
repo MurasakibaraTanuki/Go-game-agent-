@@ -1,0 +1,12 @@
+(
+;GE[endgame]DI[5d]DP[5]SO[:go]CO[0]
+
+SZ [5]
+
+AB [cd]
+
+C [Chinese rules. Komi is 3 points. White to play the best sequence.]
+
+(; W [cc]; B [dc] (; W [dd]; B [de] (; W [bd]; B [ed] (; W [cb]; B [be] (; W [ad]; B [db] (; W [ca]; B [ab] (; W [bb] C [RIGHT][Multiple continuations from here result in jigo, best for both. See continuation in solution tree.])(; W [da]; B [bb]))(; W [da]; B [ab] (; W [bb]; B [ac])(; W [ca]; B [bb])(; W [ba]; B [bb])))(; W [ac]; B [db] (; W [ca]; B [bb])(; W [bb]; B [da] C [White lives but loses in points. See continuation for details.]))(; W [db]; B [bc]))(; W [bc]; B [cb])(; W [bb]; B [cb])(; W [db]; B [cb]))(; W [ed]; B [bd] (; W [db]; B [cb] (; W [bc]; B [bb] (; W [ac]; B [ad]; W [ec]; B [ab]; W [dc]; B [da] C [White loses. See continuation in solution tree.])(; W [ec]; B [ac]))(; W [ec]; B [bc]))(; W [cb]; B [ec])))(; W [cb] (; B [bd] C [Black wins. See continuation in solution tree.])(; B [bc] C [B3 is a mistake. Thanks to jmdingess for pointing this out!]))(; W [bc] (; B [db] C [Black wins. See continuation in solution tree.])(; B [cb] C [C4 is a mistake. Thanks to jmdingess for pointing this out!])))
+
+)

@@ -1,0 +1,27 @@
+(;GE[life and death]DI[1d]DP[18]SO[benson1875]CO[0]GM[1]FF[4]CA[UTF-8]AP[CGoban:3]ST[2]
+
+AW[ha][eb][gb][kb][fc][hc][ic][jc][kc]AB[da][db][lb][dc][gc][lc][ed][fd][gd][hd][id][jd][kd]
+(;B[ka]
+;W[ja]
+;B[ib]
+;W[fa]
+(;B[ea])
+(;B[hb]
+;W[la]
+;B[ea]
+;W[ia]
+;B[ec]
+;W[jb]
+;B[fb]C[RIGHT]))
+(;B[ja]
+;W[ka]
+;B[ib]
+;W[hb]
+;B[fa]
+;W[ia])
+(;B[ib]
+;W[fa]
+;B[ja]
+;W[hb]
+;B[ka]
+;W[ia]))

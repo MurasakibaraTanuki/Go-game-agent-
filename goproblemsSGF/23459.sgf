@@ -1,0 +1,38 @@
+(;GE[elementary]DI[7k]DP[40]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gp][gq][gr][gs][ho][io][iq][jp][jq]AW[fp][fq][fr][fs][gn][go][hn][in][ip][jn][jo][js][kp][kq][kr]
+C[B to move]
+(;B[hp]
+(;W[hr]
+(;B[ir]
+;W[is]
+;B[hs]
+C[Right! RIGHT])
+(;B[is]
+;W[ir]
+(;B[jr]
+;W[hs]MA[hq]
+C[B cannot approach!])
+(;B[hs]
+;W[jr])
+(;B[hq]
+;W[jr]))
+(;B[hs]
+;W[ir])
+(;B[jr]
+;W[is]))
+(;W[ir]
+(;B[hr]
+C[RIGHT])
+(;B[jr]
+;W[hr]
+;B[is]
+;W[hs]MA[hq]
+C[B cannot approach!])))
+(;B[is]
+;W[hp]TR[hr][jr])
+(;B[hr]
+;W[hp]TR[is][jr])
+(;B[jr]
+;W[hp]TR[hr][is])
+(;B[ir]
+;W[hp]))

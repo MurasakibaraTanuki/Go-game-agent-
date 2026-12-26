@@ -14,13 +14,16 @@ final class PositionAnalysis implements AutoCloseable {
     private int serial;
 
     // analysis.cfg pins reportAnalysisWinratesAs = BLACK for both root and candidates.
-    static final class GraphPoint {
-        final int ply;
-        final double blackScoreLead, blackWinrate;
-        GraphPoint(int ply,double blackScoreLead,double blackWinrate) {
-            if(!Double.isFinite(blackScoreLead) || !Double.isFinite(blackWinrate) || blackWinrate<0 || blackWinrate>1)
-                throw new IllegalArgumentException("Invalid KataGo root evaluation");
-            this.ply=ply;this.blackScoreLead=blackScoreLead;this.blackWinrate=blackWinrate;
+    static final class TimelinePoint {
+        final int turn,best;
+        final double winrate, score;
+        TimelinePoint(int turn,double winrate,double score) {
+            this(turn,winrate,score,-1);
+        }
+        TimelinePoint(int turn,double winrate,double score,int best) {
+            if(!Double.isFinite(score)||!(winrate>=0&&winrate<=1)||best< -1||best>361)
+                throw new IllegalArgumentException("Invalid evaluation");
+            this.turn=turn;this.winrate=winrate;this.score=score;this.best=best;
         }
     }
 
@@ -31,7 +34,7 @@ final class PositionAnalysis implements AutoCloseable {
         final List<Variation> variations;
         Result(CoachText.Candidate best,CoachText.Candidate played, Search root) {
             this.best=best;this.played=played;ownership=root.ownership;
-            blackScoreLead=root.point.blackScoreLead;blackWinrate=root.point.blackWinrate;
+            blackScoreLead=root.point.score;blackWinrate=root.point.winrate;
             variations=Collections.unmodifiableList(new ArrayList<>(root.variations));
         }
     }
@@ -46,7 +49,7 @@ final class PositionAnalysis implements AutoCloseable {
         final List<CoachText.Candidate> candidates=new ArrayList<>();
         final List<Variation> variations=new ArrayList<>();
         double[] ownership;
-        GraphPoint point;
+        TimelinePoint point;
     }
 
     private synchronized void attach(Process p) throws IOException {
@@ -73,7 +76,7 @@ final class PositionAnalysis implements AutoCloseable {
                 CoachText.Candidate preferred=CoachText.best(query(p,in,out,record,turn,best.point,32).candidates);
                 CoachText.Candidate selected=CoachText.best(query(p,in,out,record,turn,played,32).candidates);
                 if(preferred.point!=best.point||selected.point!=played)
-                    throw new IOException("KataGo не подтвердил заданные варианты");
+                    throw new IOException("Не удалось проверить варианты");
                 best=preferred; actual=selected;
             }
             return new Result(best,actual,root);
@@ -82,8 +85,8 @@ final class PositionAnalysis implements AutoCloseable {
 
     /** Emits independently evaluated plies from one low-budget request and one engine process.
      * Responses may arrive out of order and callers must preserve missing plies on cancellation or failure. */
-    void runGraph(File executable,File directory,File config,File model,GameRecord record,
-        java.util.function.Consumer<GraphPoint> emit) throws IOException,JSONException {
+    void timeline(File executable,File directory,File config,File model,GameRecord record,TimelinePoint[] saved,
+        java.util.function.Consumer<TimelinePoint> emit) throws IOException,JSONException {
         Process p=new ProcessBuilder(executable.getAbsolutePath(),"analysis","-config",
             config.getAbsolutePath(),"-model",model.getAbsolutePath()).directory(directory)
             .redirectError(new File(directory,"graph-engine.log")).start();
@@ -92,15 +95,15 @@ final class PositionAnalysis implements AutoCloseable {
             BufferedWriter out=new BufferedWriter(new OutputStreamWriter(p.getOutputStream(),StandardCharsets.UTF_8))) {
             String id="graph-"+(++serial);
             JSONArray turns=new JSONArray();
-            for(int i=0;i<=record.size();i++)turns.put(i);
-            write(out,request(record,record.size(),id,12).put("analyzeTurns",turns));
+            for(int i=0;i<=record.size();i++)if(saved[i]==null)turns.put(i);
+            write(out,request(record,record.size(),id,12).put("analyzeTurns",turns).put("analysisPVLen",1));
             BitSet seen=new BitSet(record.size()+1);
-            for(int i=0;i<=record.size();i++){
+            for(int i=0;i<turns.length();i++){
                 JSONObject response=read(p,in,id);
                 int ply=response.getInt("turnNumber");
-                if(ply<0||ply>record.size()||seen.get(ply))
-                    throw new IOException("Неожиданный ход на графике KataGo");
-                GraphPoint point=rootPoint(response,ply);
+                if(ply<0||ply>record.size()||seen.get(ply)||saved[ply]!=null)
+                    throw new IOException("Неожиданный ход на графике Юки");
+                TimelinePoint point=rootPoint(response,ply);
                 seen.set(ply);
                 emit.accept(point);
             }
@@ -112,7 +115,7 @@ final class PositionAnalysis implements AutoCloseable {
         for(int ply=0;ply<turn;ply++)
             moves.put(new JSONArray().put((ply&1)==0?"B":"W").put(GoEngine.vertex(record.last(ply+1))));
         return new JSONObject().put("id",id).put("moves",moves).put("rules","chinese")
-            .put("komi",7.5).put("boardXSize",19).put("boardYSize",19).put("maxVisits",visits);
+            .put("komi",record.komi).put("boardXSize",19).put("boardYSize",19).put("maxVisits",visits);
     }
 
     private static void write(BufferedWriter out,JSONObject request) throws IOException {
@@ -128,23 +131,32 @@ final class PositionAnalysis implements AutoCloseable {
         ScheduledFuture<?> timeout=armTimeout(p);
         try {
             String line=in.readLine();
-            if(line==null)throw new IOException("KataGo завершился или превышено время анализа");
+            if(line==null)throw new IOException("Время разбора истекло");
             JSONObject response=new JSONObject(line);
-            if(!id.equals(response.optString("id")))throw new IOException("Неожиданный ответ KataGo");
+            if(!id.equals(response.optString("id")))throw new IOException("Неожиданный ответ Юки");
             if(response.has("error"))throw new IOException(response.optString("error"));
-            // Fail closed on warnings: KataGo may otherwise silently change rules or settings.
-            if(response.has("warning"))throw new IOException("Предупреждение KataGo: "+response.optString("warning"));
-            if(response.optBoolean("isDuringSearch"))throw new IOException("KataGo не закончил анализ");
+            // Fail closed on warnings: Юки may otherwise silently change rules or settings.
+            if(response.has("warning"))throw new IOException("Предупреждение Юки: "+response.optString("warning"));
+            if(response.optBoolean("isDuringSearch"))throw new IOException("Юки ещё не закончила разбор");
             return response;
         } finally {timeout.cancel(false);}
     }
 
-    private static GraphPoint rootPoint(JSONObject response,int turn) throws IOException,JSONException {
+    private static TimelinePoint rootPoint(JSONObject response,int turn) throws IOException,JSONException {
         String player=(turn&1)==0?"B":"W";
         JSONObject root=response.getJSONObject("rootInfo");
         if(response.getInt("turnNumber")!=turn||!player.equals(root.getString("currentPlayer")))
             throw new IOException("Ответ не соответствует позиции");
-        return new GraphPoint(turn,root.getDouble("scoreLead"),root.getDouble("winrate"));
+        int best=-1;
+        JSONArray moves=response.optJSONArray("moveInfos");
+        if(moves!=null)for(int i=0;i<moves.length();i++) {
+            JSONObject candidate=moves.getJSONObject(i);
+            if(candidate.optInt("order",i)==0) {
+                best=point(candidate.getString("move"));
+                break;
+            }
+        }
+        return new TimelinePoint(turn,root.getDouble("winrate"),root.getDouble("scoreLead"),best);
     }
 
     private Search query(Process p,BufferedReader in,BufferedWriter out,
@@ -156,7 +168,7 @@ final class PositionAnalysis implements AutoCloseable {
             .put("player",player).put("moves",new JSONArray().put(GoEngine.vertex(forced))).put("untilDepth",1)));
         write(out,request);
         JSONObject response=read(p,in,id);
-        GraphPoint root=rootPoint(response,turn);
+        TimelinePoint root=rootPoint(response,turn);
         JSONArray list=response.getJSONArray("moveInfos");
         Search search=new Search();
         search.point=root;
@@ -185,7 +197,7 @@ final class PositionAnalysis implements AutoCloseable {
 
     static int point(String vertex) throws IOException {
         if("pass".equalsIgnoreCase(vertex))return GoEngine.PASS;
-        if(!vertex.matches("[A-HJ-T](?:[1-9]|1[0-9])"))throw new IOException("Неизвестная координата KataGo");
+        if(!vertex.matches("[A-HJ-T](?:[1-9]|1[0-9])"))throw new IOException("Неизвестная координата Юки");
         return (19-Integer.parseInt(vertex.substring(1)))*19+GoEngine.COLS.indexOf(vertex.charAt(0));
     }
 

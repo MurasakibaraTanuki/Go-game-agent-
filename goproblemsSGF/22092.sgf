@@ -1,0 +1,27 @@
+(;GE[endgame]DI[10k]DP[50]SO[niihao zhong guo]CO[0]SZ[6]AW[ca]AW[cc]AW[cd]AW[bd]AW[ad]AW[ae]AB[dd]AB[dc]AB[db]AB[da]AB[ed]AW[af]AW[cb]AB[fd]AB[fe]AB[ff]AW[be]AB[ee]AW[bb]AW[ab]AB[eb]AB[fb]C[(CHINESE RULES, NO KOMI)]AP[goproblems]
+(;B[cf];W[ce];B[de];W[bf];B[df]C[RIGHT])
+(;B[ce];W[cf];B[de];W[df];B[ef];W[bf])
+(;B[de];W[cf];B[df];W[ce])
+(;B[df];W[cf];B[de];W[ce])
+(;B[ef]
+(;W[de];B[df];W[ce];B[cf];W[bf])
+(;W[ce]
+(;B[cf]
+(;W[de];B[df];W[bf])
+(;W[bf];B[df];W[de]))
+(;B[de];W[cf];B[df])
+(;B[df];W[cf];B[de]))
+(;W[cf];B[df];W[ce];B[de])
+(;W[bf]
+(;B[ce];W[cf];B[de];W[df])
+(;B[de]
+(;W[cf]
+(;B[ce];W[df])
+(;B[df];W[ce]))
+(;W[ce];B[df];W[cf]))
+(;B[df];W[ce]
+(;B[cf];W[de])
+(;B[de];W[cf]))
+(;B[cf]
+(;W[de];B[df];W[ce])
+(;W[ce];B[df];W[de])))))

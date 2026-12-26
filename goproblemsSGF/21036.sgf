@@ -1,0 +1,16 @@
+(;GE[endgame]DI[30k]DP[98]SO[KTX-CRH]CO[0]SZ[4]AB[ad]AB[dd]AB[ac]AB[ab]AB[aa]AB[ba]AB[ca]AB[da]AW[dc]AB[bb]AB[cb]AB[db]C[FORCE]AP[goproblems]
+(;B[bc]C[FORCE];W[cd])
+(;B[cc]C[RIGHT])
+(;B[bd]C[FORCE]
+(;W[cc])
+(;W[cd]))
+(;B[cd]C[FORCE]
+(;W[bc]C[FORCE]
+(;B[bd]C[FORCE];W[cc])
+(;B[cc]C[RIGHT]))
+(;W[cc]C[FORCE]
+(;B[bc]C[RIGHT])
+(;B[bd]C[FORCE];W[bc]))
+(;W[bd]C[FORCE]
+(;B[bc]C[RIGHT])
+(;B[cc]C[RIGHT]))))

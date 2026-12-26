@@ -1,0 +1,7 @@
+(;GE[best move]DI[20k]DP[75]SO[Irregular go]CO[0]AW[rs]AW[rr]AW[sr]AW[pr]AW[os]AW[or]AB[ns]AB[nr]AB[nq]AB[oq]AB[pp]AB[qp]AB[rp]AB[sp]AB[op]AB[qs]AB[qq]AW[so]AW[ro]AW[qo]AW[po]AW[pn]AW[pm]AW[qm]AW[rm]AW[sm]AW[sn]AW[om]AW[nm]AW[nl]AW[nk]AW[nj]AW[oj]AW[pj]AW[pk]AW[pl]AW[kl]AW[km]AW[kn]AW[kp]AW[ko]AW[kq]AW[kr]AW[ks]AW[ls]AB[js]AB[jr]AB[jq]AB[jp]AB[jo]AB[jn]AB[jm]AB[jl]AB[jk]AB[jj]AB[kj]AB[kk]AB[lk]AB[lm]AB[mm]AB[ln]AB[lo]AB[lp]AB[lq]AB[lr]AB[mr]AB[ms]AB[mn]AB[nn]AB[on]AB[oo]AB[mk]AB[mj]AB[mi]AB[ni]AB[oi]AB[pi]AB[qi]AB[qj]AB[ql]AB[qk]AB[rl]AB[sl]AP[goproblems]
+(;B[qr]C[FORCE]
+(;W[ml];B[ll]C[RIGHT])
+(;W[ll];B[ml]C[RIGHT]))
+(;B[ps]C[FORCE];W[qr])
+(;B[ll]C[FORCE];W[qr])
+(;B[ml]C[FORCE];W[qr]))

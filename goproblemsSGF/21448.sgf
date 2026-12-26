@@ -1,0 +1,16 @@
+(;GE[endgame]DI[30k]DP[81]SO[KTX-CRH]CO[0]SZ[6]AB[fe]AB[ff]AB[ef]AB[ee]AB[df]AB[de]AB[cf]AB[ce]AB[af]AB[be]AB[bf]AB[ae]AW[da]AW[ca]AW[ba]AW[ea]AW[aa]AW[fa]AW[db]AW[cb]AW[bb]AW[ab]AW[eb]AW[fb]AB[bd]AB[dd]AB[dc]AW[ec]AW[fd]AW[ed]C[No komi. Black to make this game draw.FORCE]AP[goproblems]
+(;B[bc]C[FORCE]
+(;W[ac]C[FORCE]
+(;B[cc]C[RIGHT])
+(;B[cd])
+(;B[ad]))
+(;W[cc]C[FORCE]
+(;B[ac]C[RIGHT])
+(;B[ad])
+(;B[cd])))
+(;B[cc]C[FORCE]
+(;W[ac]C[RIGHT])
+(;W[bc]C[RIGHT]))
+(;B[ac]C[FORCE];W[bc])
+(;B[cd])
+(;B[ad]C[FORCE];W[cc]))

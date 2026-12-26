@@ -1,0 +1,17 @@
+(
+;GE[life and death]DI[1k]DP[19]SO[:go]CO[0]
+
+AB [bp][cp][dp][dq][br][cr]
+AW [ao][bo][co][do][ep][eq][dr][er][ds]
+
+LB [eo:T]
+C [White to play for the best result, or tenuki at 'T' (E5) if you have nothing.]
+
+(; W [bs]; B [cs] (; W [aq] (; B [ap] (; W [bq]; B [cq]; W [ar] C [RIGHT])(; W [ar]; B [as] C [Ko.]))(; B [bq] C [This line will not be played by the computer.]; W [ar] (; B [as]; W [ap] C [RIGHT])(; B [ap]; W [cq] C [RIGHT])))(; W [ar]; B [aq])(; W [ap]; B [aq])(; W [bq]; B [aq]))
+(; W [cs]; B [bs] (; W [aq]; B [bq])(; W [ar]; B [aq])(; W [bq]; B [aq]))
+(; W [aq]; B [bq] (; W [ar]; B [ap]; W [bs]; B [as] (; W [ar]; B [cs])(; W [cs]; B [ar]))(; W [bs]; B [ar])(; W [ap]; B [ar])(; W [cs]; B [ap]))
+(; W [ar]; B [aq])
+(; W [eo]; B [aq] C [Nope, you had an unconditional kill here, but your tenuki allowed black to live.])
+
+
+)

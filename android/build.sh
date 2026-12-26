@@ -13,6 +13,8 @@ out="$root/android/out"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$out" "$work"/{assets/notices,classes,dex,lib/arm64-v8a}
+cp -r android/assets/. "$work/assets/"
+test -s "$work/assets/go-problems.bin"
 # Fast JVM regression test; no Android runtime or neural models required.
 mkdir -p "$work/tests"
 javac -encoding UTF-8 --release 8 -d "$work/tests" \
@@ -48,8 +50,9 @@ cp android/licenses/* "$work/assets/notices/"
 cp external/masame/src-tauri/resources/licenses/katago/* "$work/assets/notices/"
 cp external/masame/src-tauri/resources/licenses/linux-engine/eigen-MPL-2.0.txt "$work/assets/notices/"
 cp "$ANDROID_HOME/ndk/27.2.12479018/NOTICE" "$work/assets/notices/Android-NDK-NOTICE.txt"
+"$tools/aapt2" compile --dir android/res -o "$work/resources.zip"
 "$tools/aapt2" link -o "$work/base.apk" -I "$platform" --manifest android/AndroidManifest.xml \
-  --min-sdk-version 26 --target-sdk-version 34 -A "$work/assets" -0 model
+  --min-sdk-version 26 --target-sdk-version 34 -A "$work/assets" -0 model "$work/resources.zip"
 javac -encoding UTF-8 --release 8 -cp "$platform" -d "$work/classes" android/src/org/gomasters/mobile/*.java
 jar cf "$work/classes.jar" -C "$work/classes" .
 "$tools/d8" --min-api 26 --lib "$platform" --output "$work/dex" "$work/classes.jar"
