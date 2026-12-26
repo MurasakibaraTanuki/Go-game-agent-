@@ -1,0 +1,95 @@
+"""A5-ish print manuscript with clickable scene links. Run build.py first."""
+import json, os
+from pathlib import Path
+from xml.sax.saxutils import escape
+from reportlab.pdfgen import canvas
+from reportlab.lib.colors import HexColor, Color
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+ROOT=Path(__file__).parent
+OUT=ROOT/'dist'
+data=json.loads((OUT/'Seventh_Board_Novel.json').read_text())
+fontroot=Path(os.environ.get('NOVEL_FONT_DIR','/usr/share/fonts/truetype/artifacts'))
+for name,path in [('Lora','lora/Lora_400Regular.ttf'),('LoraBold','lora/Lora_700Bold.ttf'),('Inter','inter/Inter_400Regular.ttf')]:
+    pdfmetrics.registerFont(TTFont(name,str(fontroot/path)))
+W,H=540,760
+PAPER=HexColor('#fbf7ec'); INK=HexColor('#292822'); GREEN=HexColor('#28594a'); MUTED=HexColor('#77705f'); LINE=HexColor('#d7cbb2')
+c=canvas.Canvas(str(OUT/'Seventh_Board_Novel.pdf'),pagesize=(W,H),pageCompression=1)
+c.setTitle('Седьмая доска. Интерактивная новелла');c.setAuthor('Go Masters')
+page=0
+style=ParagraphStyle('body',fontName='Lora',fontSize=11.7,leading=15.8,textColor=INK,spaceAfter=0)
+choice=ParagraphStyle('choice',fontName='Inter',fontSize=10,leading=14,textColor=GREEN)
+title=ParagraphStyle('title',fontName='LoraBold',fontSize=22,leading=27,textColor=GREEN)
+small=ParagraphStyle('small',fontName='Inter',fontSize=9.2,leading=13,textColor=MUTED)
+def paragraph(t,st,x,y,width):
+    p=Paragraph(escape(t).replace('\n','<br/>'),st);a,h=p.wrap(width,1000);p.drawOn(c,x,y-h);return y-h
+def page_start(label):
+    global page
+    page+=1;c.setFillColor(PAPER);c.rect(0,0,W,H,fill=1,stroke=0)
+    c.setFillColor(GREEN);c.setFont('Inter',8);c.drawString(42,H-28,'СЕДЬМАЯ ДОСКА  •  '+label)
+    c.setStrokeColor(LINE);c.line(42,H-36,W-42,H-36);c.line(42,39,W-42,39)
+    c.setFillColor(MUTED);c.setFont('Inter',9);c.drawRightString(W-42,24,str(page))
+    return H-56
+page_start('ИНТЕРАКТИВНАЯ НОВЕЛЛА')
+# geometric stones and lines, no borrowed artwork
+c.setStrokeColor(LINE);c.setLineWidth(0.6)
+for i in range(14):
+    c.line(42+i*30,200,42+i*30,590);c.line(42,200+i*30,432,200+i*30)
+for x,y,col in [(222,500,INK),(252,470,INK),(282,500,HexColor('#fffffc')),(252,530,HexColor('#fffffc')),(312,440,INK)]:
+    c.setFillColor(col);c.setStrokeColor(MUTED);c.circle(x,y,13,fill=1,stroke=1)
+c.setFillColor(PAPER);c.rect(34,210,410,152,fill=1,stroke=0)
+c.setFont('LoraBold',37);c.setFillColor(GREEN);c.drawString(42,304,'Седьмая доска')
+c.setFont('Lora',15);c.setFillColor(INK);c.drawString(44,266,'Двенадцать четвергов в школе го')
+c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.0')
+c.showPage()
+y=page_start('КАК ЧИТАТЬ');y=paragraph('История, в которой ваш выбор имеет значение.',title,42,y,W-84)-18
+for t in ['Начните со сцены 001. В конце каждой сцены выберите один переход. В PDF нажмите на ссылку или найдите номер сцены. Собственные записи о пройденных сценах нужны только при чтении PDF: автономный HTML делает это автоматически.','Три тура кубка: в книге выберите исход по результату собственной партии или условно представьте его. В приложении результат передаст движок. Отношения не требуют победы.','Когда указано «только после», переход доступен, если соответствующая сцена пройдена. «Не после» означает, что переход закрыт при её наличии. Для варианта «иначе» выберите соответствующий номер.','Все события происходят в учебном зале, турнирном зале и кафе школы Кая. Все основные персонажи взрослые. Ни одной действительной покупки, облачного режима или генерации текста.','Вы читаете многоветвевую книгу. Один проход короче всей рукописи; чтобы увидеть другие судьбы, начните заново.']:
+    y=paragraph(t,style,42,y,W-84)-12
+y=paragraph('Начать: сцена 001',choice,42,y-15,W-84);c.linkRect('', 's001',(42,y-5,W-42,y+20),relative=0,thickness=0);c.showPage()
+sources=['01_common','02_rin','03_nana','04_mio','05_aya','06_go','07_alternatives','08_yuki','09_cup','10_shared']
+sections=['Общая история','Рин','Нана','Мио','Ая','Свободная игра','Другие развязки','Юки','Три тура кубка','Общая развязка']
+for sid,s in data['scenes'].items():
+    sect=sections[sources.index(s['source'].split('.')[0])]
+    y=page_start(sect.upper())
+    c.bookmarkPage('s'+sid)
+    c.setFillColor(MUTED);c.setFont('Inter',9);c.drawString(42,y-8,'СЦЕНА '+sid)
+    y=paragraph(s['title'],title,42,y-19,W-84)-12
+    # Paragraphs stay together where possible; split long ones by reportlab.
+    variant_text='';
+    for condition,v in s.get('variants',{}).items():
+        variant_text+=f'После сцены {condition}: {v}\n\n'
+    if variant_text: variant_text='Прочитайте только вставку, соответствующую исходу школы.\n\n'+variant_text+'Далее читайте общий текст.\n\n'
+    for text in (variant_text+s['text']).split('\n\n'):
+        p=Paragraph(escape(text).replace('\n','<br/>'),style)
+        queue=[p]
+        while queue:
+            pp=queue.pop(0);_,h=pp.wrap(W-84,10000)
+            if h>y-60:
+                pieces=pp.split(W-84,y-60) if y-60>style.leading*2 else []
+                if pieces:
+                    first,*rest=pieces;_,fh=first.wrap(W-84,10000);first.drawOn(c,42,y-fh)
+                    queue=rest+queue
+                else:queue.insert(0,pp)
+                c.showPage();y=page_start(sect.upper()+'  /  '+sid)
+            else:pp.drawOn(c,42,y-h);y-=h+6
+    if s['choices']:
+        if y<95:c.showPage();y=page_start(sect.upper()+'  /  '+sid)
+        y-=5;c.setStrokeColor(LINE);c.line(42,y,W-42,y);y-=12
+        for ch in s['choices']:
+            items=[(ch['to'],ch['label'],('если пройдена '+ch['ifVisited']) if ch['ifVisited'] else '')]
+            if ch['otherwise']:items.append((ch['otherwise'],'тот же выбор','если не пройдена '+ch['ifVisited']))
+            for dest,lab,condition in items:
+                cons=[condition] if condition else []
+                if ch['requires']:cons.append('только после '+', '.join(ch['requires']))
+                if ch['forbids']:cons.append('не после '+', '.join(ch['forbids']))
+                t=lab+' → '+dest+(' ('+'; '.join(cons)+')' if cons else '')
+                p=Paragraph(escape(t),choice);_,h=p.wrap(W-84,1000)
+                if y-h<60:c.showPage();y=page_start(sect.upper()+'  /  '+sid)
+                old=y;p.drawOn(c,42,y-h);y-=h+8
+                c.linkRect('', 's'+dest,(42,y+4,W-42,old+2),relative=0,thickness=0)
+    c.showPage()
+c.save()
+print('PDF pages',page)

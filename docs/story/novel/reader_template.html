@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Седьмая доска</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8f4ea;--ink:#292722;--muted:#716c5d;--line:#d9d0bf;--accent:#28594a;--panel:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.72 Georgia,serif}main{max-width:750px;margin:auto;padding:24px 26px 100px}
+header{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;margin-bottom:36px;font:13px/1.4 system-ui,sans-serif}
+.brand{display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:700;letter-spacing:1px;text-transform:uppercase}.stones{display:inline-flex;align-items:center;gap:3px}.stones i{height:13px;width:13px;background:#242321;border-radius:50%;display:block}.stones i+i{background:#fff;border:1px solid #7f796b}
+h1{font-size:clamp(28px,6vw,43px);font-weight:normal;line-height:1.2;margin:12px 0 28px;color:var(--accent)}.scene{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.1em}p{white-space:pre-wrap;margin:0 0 1em}
+article{min-height:50vh}.choices{display:grid;gap:9px;margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
+button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:15px/1.5 system-ui,sans-serif;padding:12px 15px;cursor:pointer;text-align:left}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:space-between;gap:12px}.nav{display:flex;gap:7px}button.small{font-size:12px;padding:7px 10px}.scores{margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font:13px/1.5 system-ui,sans-serif}.scores h2{margin:0 0 8px;color:var(--accent);font-size:16px}.scores table{border-collapse:collapse;width:100%}.scores th,.scores td{padding:6px;text-align:left;border-bottom:1px solid var(--line)}.scores p{margin:8px 0 0}.hint{font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:20px}
+@media(prefers-color-scheme:dark){:root{--paper:#1d221e;--ink:#ebe5d5;--muted:#b5b6a6;--line:#495047;--accent:#b0cfb9;--panel:#252d27}}
+@media(max-width:450px){main{padding:16px 18px 70px}header{gap:8px;margin-bottom:24px}.brand{font-size:11px;letter-spacing:.5px}.nav{gap:4px}button.small{padding:6px 7px}}
+</style></head><body><main>
+<header><span class="brand"><span class="stones" aria-hidden="true"><i></i><i></i></span>Седьмая доска</span><div class="nav"><button id="back" class="small">Назад</button><button id="reset" class="small">Сначала</button></div></header>
+<div class="scene" id="scene"></div><h1 id="title"></h1><article id="story"></article><div class="choices" id="choices"></div>
+<div class="hint">Автономная книга. Выборы сохраняются на этом устройстве. Результат партии при чтении выбирайте сами; в приложении он будет приходить из игрового движка.</div>
+</main>
+<script>
+'use strict';
+const book=/*__NOVEL_DATA__*/;
+const KEY='seventh-board-book-v2';
+let history=['001'],seed=Math.floor(Math.random()*4294967295)>>>0;
+try{const h=JSON.parse(localStorage.getItem(KEY));if(h&&Array.isArray(h.history)&&h.history.length&&h.history[0]==='001'&&h.history.every(x=>book.scenes[x])){history=h.history;seed=h.seed>>>0}}catch(e){}
+const el=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({history,seed}))}catch(e){}}
+function currentChoices(s){const seen=new Set(history);return s.choices.filter(c=>c.requires.every(x=>seen.has(x))&&!c.forbids.some(x=>seen.has(x))).map(c=>({label:c.label,to:c.ifVisited&&!seen.has(c.ifVisited)?c.otherwise:c.to}));}
+const ranks={'Рин':5,'Кэй':4,'Юки':4,'Ая':2,'Нана':1,'Дзюн':1,'Мио':0,'Сота':0,'Я':1};
+function randomFor(key){let x=(seed^key)>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return (x/4294967296)}}
+function pairsFor(round,seen){
+ let player=seen.has('014')?'Сота':'Кэй';
+ let teams=player==='Сота'?[['Я','Сота'],['Рин','Нана'],['Кэй','Ая'],['Мио','Дзюн']]:[['Я','Кэй'],['Рин','Ая'],['Сота','Нана'],['Мио','Дзюн']];
+ const replace=seen.has('122')||seen.has('142')||round>=2&&seen.has('176')||round>=3&&seen.has('177');
+ if(replace)teams[0][0]='Юки';
+ return teams;
+}
+function scoreTable(id){
+ const seen=new Set(history);
+ const max=seen.has('156')?3:seen.has('151')?2:seen.has('146')?1:0;
+ const display=['141','146','147','151','152','156','157','162','163','164','165'].includes(id);
+ if(!display)return;
+ const teams=pairsFor(Math.max(1,max),seen),points=[0,0,0,0],results=[[],[],[],[]],rounds=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
+ const heading=document.createElement('h2');heading.textContent=max?'Таблица школьного кубка':'Составы пар';
+ const box=document.createElement('section');box.className='scores';box.append(heading);
+ for(let r=1;r<=max;r++){
+  const rt=pairsFor(r,seen);
+  for(let i=0;i<2;i++){
+   const [a,b]=rounds[r-1][i];let win;
+   const manual=[['144','145'],['149','150'],['154','155']][r-1];
+   if(rt[a].includes('Я')||rt[b].includes('Я')){
+    const my=rt[a].includes('Я')?a:b,other=my===a?b:a;
+    win=seen.has(manual[0])?my:other;
+   }else{
+    const rng=randomFor(r*9137+i*717+23);
+    const skill=j=>rt[j].reduce((x,n)=>x+ranks[n],0);
+    let aa,bb;do{aa=2*(1+Math.floor(rng()*12))+skill(a);bb=2*(1+Math.floor(rng()*12))+skill(b)}while(aa===bb);
+    win=aa>bb?a:b;
+   }
+   points[win]++;results[a].push(win===a?'1':'0');results[b].push(win===b?'1':'0');
+  }
+ }
+ const addText=(parent,tag,t)=>{let v=document.createElement(tag);v.textContent=t;parent.append(v);return v};
+ const table=document.createElement('table'),tr=document.createElement('tr');['Пара','I','II','III','Очки'].forEach(x=>addText(tr,'th',x));table.append(tr);
+ const nextRound=id==='141'?1:id==='147'?2:id==='152'?3:Math.max(1,max);const labelTeams=pairsFor(nextRound,seen);
+ [0,1,2,3].sort((a,b)=>points[b]-points[a]||a-b).forEach(i=>{const row=document.createElement('tr');addText(row,'td',labelTeams[i].join(' / '));for(let j=0;j<3;j++)addText(row,'td',results[i][j]??'·');addText(row,'td',String(points[i]));table.append(row)});
+ box.append(table);
+ if(id==='164'){
+   const rng=randomFor(73999),tie=points.map(()=>rng());
+   const order=[0,1,2,3].sort((a,b)=>points[b]-points[a]||tie[a]-tie[b]);
+   addText(box,'p','Первые приглашения: '+order.slice(0,2).flatMap(i=>teams[i]).join(', ')+'. При отказе — очередь следующих участников.');
+ }
+ if(['141','147','152'].includes(id)){const rr=nextRound;addText(box,'p','Матчи тура: '+rounds[rr-1].map(([a,b])=>labelTeams[a].join(' / ')+' — '+labelTeams[b].join(' / ')).join('; ')+'.');}
+ addText(box,'p','Результаты других пар рассчитаны автоматически по D12; броски стабильны при возврате к сцене. Исход своей партии выбирает читатель.');el('story').append(box);
+}
+function go(to){history.push(to);persist();render()}
+function render(){const id=history[history.length-1],s=book.scenes[id];el('scene').textContent='СЦЕНА '+id+' · ПРОЧИТАНО '+history.length;el('title').textContent=s.title;el('story').replaceChildren();
+const outcome=['163','164','165'].find(x=>history.includes(x));const prose=(s.variants&&s.variants[outcome]?s.variants[outcome]+'\n\n':'')+s.text;
+for(const paragraph of prose.split(/\n\s*\n/)){const node=document.createElement('p');node.textContent=paragraph;el('story').append(node)}
+scoreTable(id);el('choices').replaceChildren();const options=currentChoices(s);for(const o of options){let b=document.createElement('button');b.type='button';b.className='choice';let label=document.createElement('span');label.textContent=o.label;let arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(label,arrow);b.onclick=()=>go(o.to);el('choices').append(b)}
+if(!options.length){let b=document.createElement('button');b.textContent='Начать другую историю';b.onclick=()=>restart();el('choices').append(b)}
+el('back').disabled=history.length===1;window.scrollTo({top:0,behavior:'instant'});}
+function restart(){if(history.length>1&&!confirm('Начать заново? Текущее прохождение будет сброшено.'))return;history=['001'];seed=Math.floor(Math.random()*4294967295)>>>0;persist();render()}
+el('reset').onclick=restart;el('back').onclick=()=>{if(history.length>1){history.pop();persist();render()}};
+render();
+</script></body></html>

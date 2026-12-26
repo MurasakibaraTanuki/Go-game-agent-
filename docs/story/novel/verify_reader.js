@@ -1,0 +1,41 @@
+/* CPU-only logic smoke test. A real Android/browser UI test remains separate. */
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
+const file=path.join(__dirname,'dist','Seventh_Board_Novel.html');
+const src=fs.readFileSync(file,'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const data=JSON.parse(fs.readFileSync(path.join(__dirname,'dist','Seventh_Board_Novel.json')));
+class El{
+ constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.disabled=false}
+ append(...vals){this.children.push(...vals)}
+ replaceChildren(...vals){this.children=vals}
+ setAttribute(){}
+}
+let total=0;
+for(const end of data.stats.terminalScenes){
+ for(const closure of ['163','164','165']){
+  const dfs=(id,h)=>{
+   if(id===end)return h.includes(closure)?h:null;
+   for(const c of data.scenes[id].choices){
+    if(!c.requires.every(x=>h.includes(x))||c.forbids.some(x=>h.includes(x)))continue;
+    const x=c.ifVisited&&!h.includes(c.ifVisited)?c.otherwise:c.to;
+    if((['163','164','165'].includes(x)&&x!==closure))continue;
+    const z=dfs(x,[...h,x]);if(z)return z;
+   }return null;
+  };
+  const h=dfs('001',['001']);assert(h,closure+' '+end);
+  const els={};const store={};
+  const context={console,Math,JSON,Set,window:{scrollTo(){}},confirm:()=>true,document:{createElement:t=>new El(t),getElementById:id=>els[id]??(els[id]=new El(id))},localStorage:{getItem:k=>store[k],setItem:(k,v)=>{store[k]=v}}};
+  vm.createContext(context);vm.runInContext(src,context);
+  for(let i=1;i<h.length;i++){
+   const options=vm.runInContext('currentChoices(book.scenes[history.at(-1)])',context);
+   assert(options.some(o=>o.to===h[i]),h.slice(0,i).join(' '));
+   vm.runInContext('go('+JSON.stringify(h[i])+')',context);
+   if(h[i]==='164')assert(els.story.children.some(x=>x.className==='scores'));
+  }
+  assert.equal(els.scene.textContent.split(' ')[1],end);
+  assert.equal(vm.runInContext('currentChoices(book.scenes[history.at(-1)]).length',context),0);
+  assert.equal(JSON.parse(store['seventh-board-book-v2']).history.at(-1),end);
+  els.back.onclick();assert.notEqual(vm.runInContext('history.at(-1)',context),end);
+  total++;
+ }
+}
+console.log('Passed '+total+' personal-ending × school-outcome routes (JavaScript logic and storage).');
