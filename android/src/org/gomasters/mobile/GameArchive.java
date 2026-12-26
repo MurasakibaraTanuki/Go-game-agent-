@@ -10,24 +10,29 @@ import java.util.List;
 
 final class GameArchive {
     static final class Entry {
-        final String id,rank,result,label;
+        final String id,rank,result,label,opponent;
         final long date;
         final double komi;
         final List<Integer> moves;
 
         Entry(String id,String rank,String result,String label,long date,double komi,List<Integer> history) {
+            this(id,rank,result,label,date,komi,history,"Юки");
+        }
+
+        Entry(String id,String rank,String result,String label,long date,double komi,List<Integer> history,String opponent) {
+            this.opponent=opponent;
             this.id=id;this.rank=rank;this.result=result;this.label=label;this.date=date;this.komi=komi;
             this.moves=new ArrayList<>(history);
         }
 
         Entry(JSONObject data) throws JSONException {
             this(data.getString("id"),data.getString("rank"),data.optString("result",null),data.getString("label"),
-                data.getLong("date"),data.getDouble("komi"),readMoves(data.getJSONArray("moves")));
+                data.getLong("date"),data.getDouble("komi"),readMoves(data.getJSONArray("moves")),data.optString("opponent","Юки"));
         }
 
         JSONObject encode() throws JSONException {
             return new JSONObject().put("id",id).put("rank",rank).put("result",result).put("label",label)
-                .put("date",date).put("komi",komi).put("moves",new JSONArray(moves));
+                .put("opponent",opponent).put("date",date).put("komi",komi).put("moves",new JSONArray(moves));
         }
 
         private static List<Integer> readMoves(JSONArray data) throws JSONException {

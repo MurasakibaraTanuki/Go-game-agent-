@@ -17,6 +17,9 @@ def verify(path, require_x86_64=False):
             "AndroidManifest.xml", "classes.dex", "assets/game.cfg",
             "assets/analysis.cfg", "assets/go-hero.png", "assets/banner-match.jpg",
             "assets/banner-archive.jpg", "assets/go-problems.bin", "assets/notices/KataGo-networks.txt",
+            "assets/school-classmates.png", "assets/school-date.png",
+            "assets/school-portrait.png", "assets/school-garden.png", "assets/school-room.png",
+            "assets/PixelifySans.ttf", "assets/PixelifySans-OFL.txt",
             "assets/yuki.png", "assets/goban-table.png", "assets/goban-kaya.png",
         }
         engines = {"lib/arm64-v8a/libkatago.so": 183, "lib/x86_64/libkatago.so": 62}

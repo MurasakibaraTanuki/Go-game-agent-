@@ -3,7 +3,10 @@ package org.gomasters.mobile;
 import android.app.Activity;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.function.Consumer;
 import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
@@ -18,29 +21,43 @@ import java.util.Locale;
 
 final class MobileScreens {
     enum Artwork {
-        HOME("yuki.png"), MATCH("banner-match.jpg"), ARCHIVE("banner-archive.jpg");
+        GARDEN("school-garden.png"), ROOM("school-room.png"), YUKI("school-portrait.png"),
+        CLASS("school-classmates.png"), FESTIVAL("school-date.png");
         final String file;
         Artwork(String file) {this.file=file;}
     }
 
-    static final int BACKGROUND=0xff1c1916, TEXT=0xffffedcf, GOLD=0xffe9ac58;
-    private static final int MUTED=0xffcebca5, SURFACE=0xff302821, BORDER=0xff775638;
+    static final int BACKGROUND=0xff131b26, TEXT=0xfffff1cf, GOLD=0xffffc56b;
+    private static final int MUTED=0xffd4e2d9, BORDER=0xff608780;
     private final Activity activity;
-    private final EnumMap<Artwork,CompletableFuture<Drawable.ConstantState>> artwork=new EnumMap<>(Artwork.class);
+    private final Typeface pixelFont;
+    private final EnumMap<Artwork,CompletableFuture<Bitmap>> artwork=new EnumMap<>(Artwork.class);
 
     MobileScreens(Activity activity) {
         this.activity=activity;
+        pixelFont=new Typeface.Builder(activity.getAssets(),"PixelifySans.ttf").setWeight(650).build();
     }
 
-    private Drawable.ConstantState loadArtwork(Artwork kind) {
-        Drawable.ConstantState state=null;
+    private Bitmap loadArtwork(Artwork kind) {
         try(InputStream in=activity.getAssets().open(kind.file)) {
-            Drawable image=Drawable.createFromStream(in,kind.file);
-            if(image!=null)state=image.getConstantState();
+            BitmapFactory.Options opts=new BitmapFactory.Options();
+            opts.inSampleSize=kind==Artwork.YUKI?4:2;
+            Bitmap image=BitmapFactory.decodeStream(in,null,opts);
+            if(image==null)return null;
+            if(kind==Artwork.CLASS)return Bitmap.createScaledBitmap(image,336,336,true);
+            int w=kind==Artwork.YUKI?120:324;
+            return Bitmap.createScaledBitmap(image,w,kind==Artwork.YUKI?w:w*3/2,true);
         } catch(IOException ex) {
             android.util.Log.w("GoMasters","Could not load "+kind.file,ex);
+            return null;
         }
-        return state;
+    }
+
+    void load(Artwork kind,Consumer<Bitmap> display) {
+        artwork.computeIfAbsent(kind,key->CompletableFuture.supplyAsync(()->loadArtwork(key)))
+            .thenAccept(image->activity.runOnUiThread(()->{
+                if(!activity.isDestroyed()&&image!=null)display.accept(image);
+            }));
     }
 
     int dp(int size) {return Math.round(size*activity.getResources().getDisplayMetrics().density);}
@@ -51,26 +68,22 @@ final class MobileScreens {
         return result;
     }
 
-    TextView text(String value,int size,int color,boolean serif) {
+    TextView text(String value,int size,int color,boolean heading) {
         TextView view=new TextView(activity);
         view.setText(value); view.setTextSize(size); view.setTextColor(color);
-        if(serif) view.setTypeface(Typeface.SERIF,Typeface.BOLD);
+        if(heading)view.setTypeface(pixelFont);
         return view;
     }
 
-    GradientDrawable surface(boolean prominent) {
-        GradientDrawable result=new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            prominent?new int[]{0xffffcf86,GOLD}:new int[]{0xff383027,SURFACE});
-        result.setCornerRadius(dp(12));
-        result.setStroke(dp(1),prominent?0xffffdca8:BORDER);
-        return result;
+    Drawable surface(boolean prominent) {
+        return new SchoolFrame(dp(2),prominent);
     }
 
     Button button(String label, boolean prominent,Runnable action) {
         Button view=new Button(activity);
         view.setText(label); view.setAllCaps(false); view.setTextSize(16);
         view.setTextColor(prominent?0xff241608:TEXT);
-        view.setTypeface(Typeface.DEFAULT,Typeface.BOLD);
+        view.setTypeface(pixelFont);
         view.setMinHeight(dp(48)); view.setMinimumHeight(dp(48));
         view.setPadding(dp(12),dp(8),dp(12),dp(8));
         styleButton(view,prominent); view.setOnClickListener(v->action.run());
@@ -93,50 +106,50 @@ final class MobileScreens {
     }
 
     LinearLayout page(String title,Runnable back) {
-        return page(title,back,null);
-    }
-
-    LinearLayout page(String title,Runnable back,Artwork cover) {
         ScrollView scroll=new ScrollView(activity);
         scroll.setFillViewport(true);
-        scroll.setBackgroundColor(BACKGROUND);
         LinearLayout body=column();
-        body.setPadding(dp(18),dp(14),dp(18),dp(22));
+        body.setPadding(dp(16),dp(14),dp(16),dp(22));
         scroll.addView(body);
-        activity.setContentView(scroll);
-        if(back!=null) action(body,"‹  Назад",false,back);
-        TextView brand=text("Yuki Go",back==null?34:24,TEXT,true);
-        brand.setGravity(Gravity.CENTER);
-        add(body,brand,-2,12);
+        activity.setContentView(classroom(scroll));
+        LinearLayout header=new LinearLayout(activity);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        if(back!=null)header.addView(button("‹  Назад",false,back));
+        TextView brand=text("Yuki Go",25,TEXT,true);
+        brand.setShadowLayer(dp(3),0,dp(2),0xff101520);
+        brand.setGravity(back==null?Gravity.CENTER:Gravity.END);
+        header.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
+        add(body,header,-2,0);
         if(!title.isEmpty()) {
-            TextView heading=text(title,30,TEXT,true);
-            heading.setGravity(Gravity.CENTER);
-            add(body,heading,-2,8);
+            TextView heading=text(title,31,TEXT,true);
+            heading.setShadowLayer(dp(4),0,dp(2),0xff101520);
+            add(body,heading,-2,70);
         }
-        if(cover!=null)hero(body,cover,112);
         return body;
     }
 
-    private void hero(LinearLayout root,Artwork kind,int height) {
-        ImageView hero=artwork(kind);
-        hero.setBackground(surface(false)); hero.setClipToOutline(true);
-        add(root,hero,height,10);
+    FrameLayout classroom(View content) {
+        FrameLayout root=new FrameLayout(activity);
+        root.addView(new SchoolScene(activity,this,false));
+        root.addView(content);
+        return root;
     }
 
-    ImageView artwork() {
-        return artwork(Artwork.HOME);
-    }
+    ImageView artwork() {return portrait(SchoolStory.Person.YUKI);}
 
-    ImageView artwork(Artwork kind) {
-        ImageView hero=new ImageView(activity);
-        CompletableFuture<Drawable.ConstantState> image=artwork.computeIfAbsent(kind,
-            key->CompletableFuture.supplyAsync(()->loadArtwork(key)));
-        image.thenAccept(state->activity.runOnUiThread(()->{
-            if(!activity.isDestroyed()&&state!=null)hero.setImageDrawable(state.newDrawable(activity.getResources()));
-        }));
-        hero.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        hero.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        return hero;
+    ImageView portrait(SchoolStory.Person person) {
+        ImageView portrait=new ImageView(activity);
+        int slot=person.portrait;
+        load(slot<0?Artwork.YUKI:Artwork.CLASS,image->{
+            int side=image.getWidth()/2;
+            Bitmap face=slot<0?image:Bitmap.createBitmap(image,slot%2*side,slot/2*side,side,side);
+            BitmapDrawable sprite=new BitmapDrawable(activity.getResources(),face);
+            sprite.setFilterBitmap(false);
+            portrait.setImageDrawable(sprite);
+        });
+        portrait.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        portrait.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return portrait;
     }
 
     void section(LinearLayout root,String label) {
@@ -157,10 +170,10 @@ final class MobileScreens {
         add(root,text(label,15,MUTED,false),-2,5);
     }
 
-    void loading() {
+    void loading(SchoolStory.Person opponent) {
         LinearLayout page=page("",null);
-        hero(page,Artwork.MATCH,220);
-        section(page,"Юки готовит доску");
+        add(page,portrait(opponent),128,90);
+        section(page,opponent.name+" готовит доску");
         ProgressBar bar=new ProgressBar(activity,null,android.R.attr.progressBarStyleHorizontal);
         bar.setIndeterminate(true);
         bar.setIndeterminateTintList(ColorStateList.valueOf(GOLD));
@@ -203,9 +216,9 @@ final class MobileScreens {
         void play(String rank,int color,double komi,int minutes,int periodSeconds,int periods,boolean[] display);
     }
 
-    void setup(String rank,int selectedColor,double komi,int minutes,int periodSeconds,int periods,boolean[] display,
+    void setup(SchoolStory.Person rival,String rank,int selectedColor,double komi,int minutes,int periodSeconds,int periods,boolean[] display,
                Runnable back,Start start) {
-        LinearLayout root=page("Новая партия",back,Artwork.MATCH);
+        LinearLayout root=page("Новая партия",back);
         LinearLayout color=card(root);
         add(color,text("Цвет камней",16,TEXT,false),-2,0);
         LinearLayout row=new LinearLayout(activity);
@@ -228,10 +241,19 @@ final class MobileScreens {
         for(int k=20;k>=1;k--) levels.add(k+"k");
         for(int d=1;d<=9;d++) levels.add(d+"d");
         LinearLayout strength=card(root);
-        NumberPicker rankWheel=selection(strength,"Сила Юки",levels,levels.indexOf(rank));
+        NumberPicker rankWheel=rival==null?selection(strength,"Сила Юки",levels,levels.indexOf(rank)):null;
+        if(rival!=null) {
+            LinearLayout match=new LinearLayout(activity);
+            match.setGravity(Gravity.CENTER_VERTICAL);
+            match.addView(portrait(rival),new LinearLayout.LayoutParams(dp(64),dp(64)));
+            TextView title=text(rival.name+"  ·  "+rival.rank,21,GOLD,true);
+            title.setPadding(dp(14),0,0,0);
+            match.addView(title);
+            strength.addView(match);
+        }
 
         LinearLayout rules=card(root);
-        detail(rules,"Юки · 19 × 19 · китайские правила");
+        detail(rules,(rival==null?"Юки":rival.name)+" · 19 × 19 · китайские правила");
         LinearLayout komiRow=new LinearLayout(activity);
         komiRow.setGravity(Gravity.CENTER_VERTICAL);
         komiRow.addView(text("Коми",16,TEXT,false),new LinearLayout.LayoutParams(0,-2,1));
@@ -269,7 +291,7 @@ final class MobileScreens {
             picker.setOnValueChangedListener((v,oldValue,newValue)->summarize.run());
         summarize.run();
         touchOptions(root,display,(index,on)->display[index]=on);
-        action(root,"Начать партию",true,()->start.play(levels.get(rankWheel.getValue()),choice[0],
+        action(root,"Начать партию",true,()->start.play(rival==null?levels.get(rankWheel.getValue()):rival.rank,choice[0],
             (komiWheel.getValue()-19)/2.0,mainWheel.getValue(),secondsWheel.getValue(),countWheel.getValue(),display));
     }
 

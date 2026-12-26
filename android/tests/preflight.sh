@@ -7,10 +7,10 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/tests" "$work/classes"
 javac -encoding UTF-8 --release 8 -d "$work/tests" \
-  "$src/GameRecord.java" "$src/ReviewTree.java" "$src/CoachText.java" "$src/BoardInsights.java" \
+  "$src/SchoolStory.java" "$src/SchoolDay.java" "$src/GameRecord.java" "$src/ReviewTree.java" "$src/CoachText.java" "$src/BoardInsights.java" \
   "$src/GameTiming.java" "$src/PuzzleLibrary.java" "$src/PuzzleCatalog.java" "$src/PlayerRating.java" "$src/GoEngine.java" \
-  android/tests/{GameRecord,ReviewTree,CoachText,BoardInsights,GameTiming,PuzzleLibrary,PlayerRating,GoEngine}Test.java
-for test in GameRecordTest ReviewTreeTest CoachTextTest BoardInsightsTest GameTimingTest PuzzleLibraryTest PlayerRatingTest GoEngineTest; do
+  android/tests/{SchoolDay,SchoolStory,GameRecord,ReviewTree,CoachText,BoardInsights,GameTiming,PuzzleLibrary,PlayerRating,GoEngine}Test.java
+for test in SchoolDayTest SchoolStoryTest GameRecordTest ReviewTreeTest CoachTextTest BoardInsightsTest GameTimingTest PuzzleLibraryTest PlayerRatingTest GoEngineTest; do
   java -cp "$work/tests" "org.gomasters.mobile.$test"
 done
 python3 -m py_compile android/prepare_studio.py android/verify_apk.py android/tests/device.py
