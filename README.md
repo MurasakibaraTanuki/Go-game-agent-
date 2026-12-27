@@ -1,68 +1,20 @@
-# Go Masters AI
+# Пока не убраны камни
+*Двенадцать четвергов в школе го*
 
-Offline-first Go training and play. Android is the primary play platform. The Android preview bundles KataGo and both neural networks for offline 19×19 games. First tap to zoom, then confirm the selected intersection. Desktop remains a reference client for engine and profile development.
+В первый вечер вы уже успели проиграть партию, хотя даже не сняли пальто. Через двенадцать четвергов вам и остальным ученикам предстоит решить, останется ли в «Кая» место для тех, кто никогда не войдёт в первую четвёрку.
 
-[Android instructions (RU)](android/README.ru.md) · [Android APK builds](https://github.com/MurasakibaraTanuki/Go-game-agent-/actions/workflows/android.yml)
+Интерактивная новелла о соперничестве, близости и цене места в команде. Можно сблизиться с одним из пяти персонажей, остаться друзьями или сосредоточиться на го. Редакция 2.2 включает 178 сцен и 12 личных развязок. Часть замечаний критика ещё открыта.
 
-## Play on desktop
+## Читать
 
-Windows x64 or Debian-compatible Linux x64, AVX2/FMA CPU, Python 3.10+ with Tk. On Linux, the setup also uses `dpkg-deb`. Open a terminal in the repository and run:
+[Скачать HTML](docs/story/novel/dist/Seventh_Board_Novel.html) · [Открыть PDF](docs/story/novel/dist/Seventh_Board_Novel.pdf) · [Читать текст](docs/story/novel/dist/Seventh_Board_Novel.md)
 
-```sh
-python scripts/play.py --setup
-python scripts/play.py
-```
+Для интерактивного чтения скачайте HTML через Download raw file и откройте локально в браузере. Переходы в PDF работают по номерам сцен. Исходы своих партий читатель отмечает вручную.
 
-On Windows the Python launcher also accepts `py` in place of `python`. Setup fetches checksum-pinned engine and model files once (about 120 MB on Windows, 155 MB on Linux). Later launches open the board offline. To play White against the 3k Human SL profile with no display delay:
+## Обсуждать и редактировать
 
-```sh
-python scripts/play.py --color W --rank 3k --delay 0
-```
+- [Отзывы, критика и открытые задачи](docs/story/novel/reviews/README.md) · [Рецензия пятого круга](docs/story/novel/reviews/critic_round5.md)
+- [Персонажи](docs/story/CHARACTER_BIBLE.ru.md) · [Композиция и развязки](docs/story/novel/EDITORIAL.ru.md) · [Вычитка](docs/story/novel/PROOFREAD.ru.md)
+- [Рукопись и сборка](docs/story/novel/README.ru.md) · [Исходные файлы](docs/story/novel/)
 
-Click an intersection to play. Pass with **Пас**. Press **F11** for the board and clocks alone. Click a clock or press **Esc** to return. New game starts a fresh position and cancels any pending reply. Clocks display time used by each side. Two passes end the game with KataGo's score estimate.
-
-![Desktop game in progress](docs/desktop-preview.png)
-
-[Отчёт первой игровой сборки](docs/FIRST_PLAY.ru.md) · [План](docs/PLAN.ru.md) · [Architecture](docs/ARCHITECTURE.md) · [Sources](docs/SOURCES.md) · [Validation](docs/VALIDATION.md)
-
-## Quick start (Python 3.10+)
-
-```sh
-python -m pip install -e .
-python -m unittest discover -s tests -v
-python -m gomasters.demo
-```
-
-The demo samples synthetic policy probabilities only. It does not play a full game. No dependencies are required for these tests. For real positions, install KataGo, a standard model, Human SL model and the matching upstream analysis config; then run:
-
-```sh
-python -m gomasters.engine --exe /path/to/katago --config /path/to/analysis_example.cfg --model /path/to/main.bin.gz --human-model /path/to/b18c384nbt-humanv0.bin.gz --rank 5k
-```
-
-The command requests the empty 19x19 board and samples a legal move from humanPolicy. The one-shot JSON probe and the persistent GTP game client were both exercised with real models. Use `--help` for more options.
-
-## Material acquisition (online once)
-
-```sh
-python scripts/fetch_sources.py --list
-python scripts/fetch_sources.py --get cwi-sgf --acknowledge-terms
-python scripts/fetch_sources.py --clone katago katrain katadroid sabaki kaya igoki izis --acknowledge-terms
-```
-
-Read the source register first. Downloads are cached under external/ (ignored by Git); upstream repositories retain their history and licenses. The script records SHA-256 for archives and exact Git commit hashes for clones. It does not automatically execute third-party code or extract archives. PAGE and model weights require manual selection/download from their official pages. Check each source's terms before redistributing. Never add restricted data or multi-GB weights to normal Git history.
-
-## Repository
-
-https://github.com/MurasakibaraTanuki/Go-game-agent-
-
-Clone this repository for local development. The repository is public; do not commit private game histories or materials without redistribution permission.
-
-## SGF corpus
-
-```sh
-python -m pip install -e ".[corpus]"
-python scripts/fetch_sources.py --get cwi-sgf --acknowledge-terms
-python scripts/index_sgf.py external/cwi-sgf.tgz external/cwi.sqlite
-```
-
-The index streams archive members, reads main lines, excludes handicap/setup and non-19×19 games, and rebuilds a local SQLite file atomically. Its report lists duplicates and skipped records. See the session report for the observed counts and limits of deduplication.
+Эта ветка самостоятельна. Создавайте ветки правок от `work/seventh-board-novel` и выбирайте её же целевой веткой PR. [Yuki Go для Android](https://github.com/MurasakibaraTanuki/Go-game-agent-/tree/main) развивается в `main`. Новелла в приложение не встроена. Для чтения и редактирования Android SDK и KataGo не нужны.
