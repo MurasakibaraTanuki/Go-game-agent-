@@ -443,7 +443,7 @@ public final class MainActivity extends Activity {
         String words=talk.say(opponent(),moment,moves.size());
         if(words==null)return;
         ui.removeCallbacks(hush);
-        speech.setText(words);
+        showWords(words);
         speech.setVisibility(widePanel&&balanceBox.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE);
         if(moment!=RivalTalk.Moment.WIN&&moment!=RivalTalk.Moment.LOSE)ui.postDelayed(hush,9000);
     }
@@ -470,6 +470,21 @@ public final class MainActivity extends Activity {
             if(gameOver||listener!=talk||moves.size()<ply)return;
             speak(listener.judge(new ArrayList<>(moves.subList(0,ply)),playerMoved,win));
         });
+    }
+
+    private void showWords(String words) {
+        speech.setText(words);
+        if(speech.getWidth()==0) {
+            // The greeting comes before the first layout of the game screen.
+            speech.post(()->{if(speech.getWidth()>0&&words.contentEquals(speech.getText()))showWords(words);});
+            return;
+        }
+        if(!widePanel)return;
+        // A long word must not break in the narrow strip: shrink the text until it fits.
+        float room=speech.getWidth()-speech.getPaddingLeft()-speech.getPaddingRight(),longest=0;
+        speech.setTextSize(13);
+        for(String word:words.split(" "))longest=Math.max(longest,speech.getPaint().measureText(word));
+        if(room>0&&longest>room)speech.setTextSize(Math.max(9,(float)Math.floor(130*room/longest)/10));
     }
 
     private void silence() {
