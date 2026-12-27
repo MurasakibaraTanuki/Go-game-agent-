@@ -117,6 +117,31 @@ def check_puzzles():
     label("Yuki Go")
 
 
+def rotate(quarter):
+    adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
+    adb("shell", "settings", "put", "system", "user_rotation", str(quarter))
+
+
+def check_landscape():
+    """The game survives rotation and the board takes the full height of a wide screen."""
+    rotate(1)
+    try:
+        def wide(node):
+            if not node.get("content-desc", "").startswith("Доска го"):
+                return False
+            left, top, right, bottom = bounds(node)
+            return right - left > bottom - top and "Ходов: 2." in node.get("content-desc")
+        left, top, right, bottom = bounds(wait_for(wide))
+        label("Ваш ход")
+        menu_button = bounds(wait_for(lambda n: n.get("content-desc") == "Меню партии"))
+        assert menu_button[0] >= right, "The side panel covers the board"
+    finally:
+        rotate(0)
+    wait_for(lambda n: n.get("content-desc", "").startswith("Доска го")
+             and bounds(n)[3] - bounds(n)[1] > bounds(n)[2] - bounds(n)[0])
+    label("Ваш ход")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apk", type=Path, default=Path("android/out/GoMasters-Android.apk"))
@@ -179,6 +204,8 @@ def main():
         center(wait_for(lambda n: n.get("content-desc")=="Продолжить партию" and n.get("clickable")=="true"))
         label("Ваш ход")
         board("Ходов: 2.")
+        check_landscape()
+        print("Passed landscape rotation.", flush=True)
         print("Passed offline cold start, touch preview, adjustment, confirmation, real Human SL reply, focus and restore.", flush=True)
         menu("Сдаться")
         center(exact("Отмена"))

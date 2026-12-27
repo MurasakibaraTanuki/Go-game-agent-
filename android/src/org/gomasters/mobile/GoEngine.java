@@ -19,11 +19,15 @@ final class GoEngine implements AutoCloseable {
 
     GoEngine(File executable, File dir, String config, String main, String human) throws IOException {
         process = new ProcessBuilder(executable.getAbsolutePath(), "gtp", "-config", config,
-                "-model", main, "-human-model", human).directory(dir)
+                "-model", main, "-human-model", human,
+                "-override-config", "numEigenThreadsPerModel=" + threads(Runtime.getRuntime().availableProcessors())).directory(dir)
                 .redirectError(new File(dir, "engine.log")).start();
         input = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8));
         output = new BufferedWriter(new OutputStreamWriter(process.getOutputStream(), StandardCharsets.US_ASCII));
     }
+
+    /** Half of the cores: the fast cluster on common phones, two threads on small devices. */
+    static int threads(int cores) { return Math.max(1, Math.min(4, cores / 2)); }
 
     void awaitReady() throws IOException {
         command("protocol_version");
@@ -121,28 +125,9 @@ final class GoEngine implements AutoCloseable {
         return total > 0 && first / total < .45 && second >= first * .6;
     }
 
-    boolean legal(int point) throws IOException { return point == PASS || policy()[point] >= 0; }
-
     void play(int ply, int point) throws IOException {
         command("play " + ((ply & 1) == 0 ? "B " : "W ") + vertex(point));
         cachedPolicy = null;
-    }
-
-    char[] board() throws IOException {
-        char[] stones = new char[PASS];
-        int next = SIZE;
-        for (String line : command("showboard").split("\n")) {
-            String trimmed = line.trim();
-            if (!trimmed.matches("[0-9]+\\s+[.XO0-9\\s]+")) continue;
-            String[] parts = trimmed.split("\\s+", 2);
-            String cells = parts[1].replaceAll("[^XO.]","");
-            if (Integer.parseInt(parts[0]) != next || cells.length() != SIZE)
-                throw new IOException("Некорректная строка доски");
-            cells.getChars(0, SIZE, stones, (SIZE-next)*SIZE);
-            next--;
-        }
-        if (next != 0) throw new IOException("Неполная доска");
-        return stones;
     }
 
     String score() throws IOException { return command("final_score"); }

@@ -75,6 +75,8 @@ final class MobileScreens {
         return view;
     }
 
+    void pixelFont(TextView view) {view.setTypeface(pixelFont);}
+
     Drawable surface(boolean prominent) {
         return new SchoolFrame(dp(2),prominent);
     }
@@ -170,17 +172,6 @@ final class MobileScreens {
         add(root,text(label,15,MUTED,false),-2,5);
     }
 
-    void loading(SchoolStory.Person opponent) {
-        LinearLayout page=page("",null);
-        add(page,portrait(opponent),128,90);
-        section(page,opponent.name+" готовит доску");
-        ProgressBar bar=new ProgressBar(activity,null,android.R.attr.progressBarStyleHorizontal);
-        bar.setIndeterminate(true);
-        bar.setIndeterminateTintList(ColorStateList.valueOf(GOLD));
-        add(page,bar,12,18);
-        detail(page,"Секунду, расставлю камни…");
-    }
-
     void touchOptions(LinearLayout root,boolean[] enabled,
                       java.util.function.BiConsumer<Integer,Boolean> changed) {
         LinearLayout card=card(root);
@@ -232,6 +223,8 @@ final class MobileScreens {
                 choice[0]=index;
                 for(int j=0;j<options.length;j++) styleButton(options[j],j==index);
             });
+            options[i].setMaxLines(1);
+            options[i].setPadding(dp(4),options[i].getPaddingTop(),dp(4),options[i].getPaddingBottom());
             LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);
             if(i>0)p.leftMargin=dp(5);
             row.addView(options[i],p);

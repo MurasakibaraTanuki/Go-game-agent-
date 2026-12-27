@@ -26,7 +26,8 @@ public final class MainActivity extends Activity {
     private final int[] periods = {GameTiming.PERIODS, GameTiming.PERIODS};
     private final Random pace = new Random();
     private volatile int epoch;
-    private GoEngine engine;
+    // Written by the worker and the UI, read by queued worker tasks.
+    private volatile GoEngine engine;
     private GoEngine warmedEngine;
     private int warmGeneration;
     private boolean warmPending;
@@ -42,7 +43,10 @@ public final class MainActivity extends Activity {
     private SharedPreferences gamePrefs;
     private LocalProfiles profiles;
     private PlayerStats playerStats;
-    private boolean focus, foreground, botWhite, inGame, started, sessionStarted, loading, homeShown;
+    private boolean focus, foreground, botWhite, inGame, started, sessionStarted, engineReady, homeShown;
+    private boolean widePanel;
+    private char[] previousPosition;
+    private LinearLayout rivalSlot;
     private int ticking = -1;
     private long since;
     private long mainTime, turnBase, releaseAt;
@@ -84,10 +88,8 @@ public final class MainActivity extends Activity {
         profiles=new LocalProfiles(this);
         gamePrefs=profiles.data("game");
         pendingSgf=state==null?null:state.getString("pendingSgf");
-        LinearLayout layout=new LinearLayout(this);
         gameView=new FrameLayout(this);
         gameView.setBackgroundColor(MobileScreens.BACKGROUND);
-        gameView.addView(layout,new FrameLayout.LayoutParams(-1,-1));
         screens=new MobileScreens(this);
         dashboard=new HomeDashboard(this,screens);
         club=new SchoolClub(this,screens,profiles.data("school-club"),this::schoolMatch);
@@ -100,14 +102,13 @@ public final class MainActivity extends Activity {
             profiles.data("puzzle-progress"),profiles.data("puzzle-attempts"));
         getWindow().setStatusBarColor(MobileScreens.BACKGROUND);
         getWindow().setNavigationBarColor(MobileScreens.BACKGROUND);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setBackgroundColor(MobileScreens.BACKGROUND);
         clock=new GameClock(this); clock.setGravity(Gravity.CENTER); clock.setTextSize(20);
-        clock.setMinHeight(dp(54));
         clock.setContentDescription("Часы партии");
-        layout.addView(clock);
         board=newBoard(this::human);
-        layout.addView(board,new LinearLayout.LayoutParams(-1,0,1));
+        LinearLayout controls=screens.column();
+        rivalSlot=screens.column();
+        rivalSlot.setPadding(dp(14),dp(6),dp(14),0);
+        controls.addView(rivalSlot);
         balanceBox=screens.column();
         balanceBox.setPadding(dp(16),0,dp(16),dp(7));
         balanceBox.setBackground(screens.surface(false));
@@ -125,11 +126,15 @@ public final class MainActivity extends Activity {
         balanceBar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0xfff9e7ca));
         balanceBar.setScaleY(2.5f);
         screens.add(balanceBox,balanceBar,18,0);
-        layout.addView(balanceBox);
+        controls.addView(balanceBox);
         hideBalance();
         clock.setTextColor(MobileScreens.TEXT);
         status=new TextView(this);status.setTextColor(MobileScreens.TEXT); status.setTextSize(16); status.setGravity(Gravity.CENTER);
-        status.setMinHeight(dp(54)); layout.addView(status);
+        screens.pixelFont(status);
+        status.setMinHeight(dp(54)); controls.addView(status);
+        BoardFrame frame=new BoardFrame(this,clock,board,BoardFrame.scrolling(controls));
+        frame.onShape(wide->{widePanel=wide;clock.stack(wide);updatePanel();});
+        gameView.addView(frame,new FrameLayout.LayoutParams(-1,-1));
         TextView more=screens.text("⋮",27,MobileScreens.TEXT,true);
         more.setGravity(Gravity.CENTER);
         more.setBackground(screens.surface(false));
@@ -177,7 +182,12 @@ public final class MainActivity extends Activity {
         int n=moves.size();
         return n>=2 && moves.get(n-1)==GameRecord.PASS && moves.get(n-2)==GameRecord.PASS;
     }
-    private void message(String text) { status.setText(text); }
+    private void message(String text) {
+        // The digits of the pixel font are hard to tell from letters.
+        if(text.matches(".*[0-9].*"))status.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        else screens.pixelFont(status);
+        status.setText(text);
+    }
 
     private void leaveGame() {
         if(inGame) turnClock(ticking);
@@ -200,6 +210,10 @@ public final class MainActivity extends Activity {
         dashboard.show(last,running,puzzles.solvedCount(),this::openPage,()->{
             if(running)openGame();else if(last!=null)reviewEntry(last);
         });
+        // Load the networks while the player is still looking at the garden.
+        if(running&&!sessionStarted)ui.postDelayed(()->{
+            if(homeShown&&foreground&&!sessionStarted&&!isDestroyed())prepareEngine();
+        },700);
     }
 
     private void openPage(HomeDashboard.Page page) {
@@ -337,21 +351,31 @@ public final class MainActivity extends Activity {
         inGame=true;
         homeShown=false;
         since=SystemClock.elapsedRealtime();
-        if(!sessionStarted||loading) {
-            loading=true;
-            setFocus();
-            screens.loading(opponent());
-            if(!sessionStarted) start();
-        } else {
-            cancelWarmup();
-            revealBoard();
-        }
+        updateRival();
+        if(sessionStarted) {
+            if(engineReady)cancelWarmup();
+        } else start();
+        revealBoard();
+    }
+
+    private void updateRival() {
+        rivalSlot.removeAllViews();
+        rivalSlot.addView(screens.portrait(opponent()),new LinearLayout.LayoutParams(-1,dp(96)));
+        TextView name=screens.text(opponent().name,18,MobileScreens.GOLD,true);
+        name.setGravity(Gravity.CENTER);
+        rivalSlot.addView(name);
+        TextView level=screens.text(rank,15,MobileScreens.TEXT,false);
+        level.setGravity(Gravity.CENTER);
+        rivalSlot.addView(level);
+    }
+
+    private void updatePanel() {
+        rivalSlot.setVisibility(widePanel&&!focus?View.VISIBLE:View.GONE);
     }
 
     private void revealBoard() {
-        loading=false;
         if(inGame) {
-            setContentView(gameView);
+            if(gameView.getParent()==null||!gameView.isAttachedToWindow())setContentView(gameView);
             setFocus();
             renderTime();
         }
@@ -361,15 +385,16 @@ public final class MainActivity extends Activity {
         board.setMenuClearance(focus?dp(54):0);
         clock.setVisibility(focus?View.GONE:View.VISIBLE);
         status.setVisibility(focus?View.GONE:View.VISIBLE);
+        updatePanel();
         int flags=View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
-        getWindow().getDecorView().setSystemUiVisibility(inGame&&!loading&&focus?flags:0);
+        getWindow().getDecorView().setSystemUiVisibility(inGame&&focus?flags:0);
     }
     @Override public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus); if(hasFocus && status!=null) setFocus();
     }
 
     private void renderTime() {
-        if(!focus)clock.showTime("●  "+clockText(0)+"       ○  "+clockText(1));
+        if(!focus)clock.showTime(clockText(0),clockText(1),ticking);
     }
 
     private long used(int side) {
@@ -410,31 +435,62 @@ public final class MainActivity extends Activity {
     }
 
     private static final class GameClock extends TextView {
-        private String time = "";
+        private String black="",white="";
+        private int active=-1;
+        private boolean stacked;
+        private final Paint sprite=new Paint();
 
         GameClock(Context context) { super(context); }
 
-        void showTime(String value) {
-            if (value.equals(time)) return;
-            time = value;
+        /** One row above an upright board, two rows beside a wide one. */
+        void stack(boolean value) {
+            stacked=value;
+            setMinHeight(Math.round((value?88:54)*getResources().getDisplayMetrics().density));
+        }
+
+        void showTime(String blackTime,String whiteTime,int side) {
+            if(blackTime.equals(black)&&whiteTime.equals(white)&&side==active)return;
+            black=blackTime;white=whiteTime;active=side;
             // Redraw the stopwatch without broadcasting a text change every second.
             invalidate();
         }
 
+        private int unit() {return Math.max(1,Math.round(.9f*getResources().getDisplayMetrics().density));}
+
+        private void row(Canvas canvas,String text,int side,int left,int middle) {
+            int unit=unit();
+            sprite.setColor(android.graphics.Color.WHITE);
+            canvas.save();
+            canvas.translate(left,middle);
+            canvas.scale(unit,unit);
+            canvas.drawBitmap(PixelBoard.stone(19,19,side==0,BoardAppearance.Stones.GLOSS,0),0,-10,sprite);
+            sprite.setColor(side==active?MobileScreens.GOLD:MobileScreens.TEXT);
+            PixelBoard.time(canvas,text,26,-7,2,sprite);
+            canvas.restore();
+        }
+
         @Override protected void onDraw(Canvas canvas) {
-            Paint paint = getPaint();
-            paint.setColor(getCurrentTextColor());
-            canvas.drawText(time, (getWidth() - paint.measureText(time)) / 2f, getBaseline(), paint);
+            int unit=unit();
+            if(stacked) {
+                int left=Math.round(18*getResources().getDisplayMetrics().density);
+                row(canvas,black,0,left,Math.round(getHeight()*.34f));
+                row(canvas,white,1,left,Math.round(getHeight()*.76f));
+                return;
+            }
+            int first=(26+2*PixelBoard.timeWidth(black))*unit,second=(26+2*PixelBoard.timeWidth(white))*unit,gap=22*unit;
+            int left=(getWidth()-first-gap-second)/2;
+            row(canvas,black,0,left,getHeight()/2);
+            row(canvas,white,1,left+first+gap,getHeight()/2);
         }
 
         @Override public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
             super.onInitializeAccessibilityNodeInfo(info);
-            info.setText(time);
+            info.setText("●  "+black+"       ○  "+white);
         }
     }
 
     private static String format(long ms) {
-        long sec=ms/1000; return String.format(Locale.ROOT,"%02d:%02d",sec/60,sec%60);
+        long min=ms/60000,sec=ms/1000%60; return (min<10?"0":"")+min+(sec<10?":0":":")+sec;
     }
     private void turnClock(int next) {
         long now=SystemClock.elapsedRealtime();
@@ -491,7 +547,7 @@ public final class MainActivity extends Activity {
     }
 
     private synchronized void prepareEngine() {
-        if(engine!=null||loading||warmPending||warmedEngine!=null)return;
+        if(engine!=null||(sessionStarted&&!engineReady&&!gameOver)||warmPending||warmedEngine!=null)return;
         int generation=++warmGeneration;
         warmPending=true;
         worker.execute(()->{
@@ -549,25 +605,28 @@ public final class MainActivity extends Activity {
     private void start() {
         sessionStarted=true;
         gameOver=false;
+        engineReady=false;
         stopEngine(); int id=epoch;
-        board.active=false; board.moveCount=0; board.last=-1; board.resetCamera(); Arrays.fill(board.stones,'.');
+        board.active=false; board.moveCount=0; board.last=-1; board.resetCamera();
+        board.stones=new char[GameRecord.PASS];Arrays.fill(board.stones,'.');previousPosition=null;
         turnClock(-1); message(opponent().name+" готовит доску…");
         if(resigned||timedOut>=0||(twoPasses()&&scoreText!=null)) {
             cancelWarmup();
             try {
-                GameRecord record=new GameRecord(moves,komi);
-                board.stones=record.position(record.size());
-                board.moveCount=record.size();board.last=record.last(record.size());
-                board.describe();board.invalidate();
-                revealBoard();
+                showPosition();
                 gameOver=true;
                 if(focus){focus=false;setFocus();}
                 message(endMessage());
                 offerArchive();
-            } catch(IllegalArgumentException ex) {revealBoard();message("Ошибка записи: "+ex.getMessage());}
+            } catch(IllegalArgumentException ex) {message("Ошибка записи: "+ex.getMessage());}
             return;
         }
         final ArrayList<Integer> previous=new ArrayList<>(moves);
+        final boolean over=twoPasses();
+        // The saved position needs no engine. The player can already move while the networks load.
+        try {showPosition();}
+        catch(IllegalArgumentException ex) {sessionStarted=false;message("Ошибка записи: "+ex.getMessage());return;}
+        if(humanTurn()&&!over)nextTurn(null);
         final String selectedRank=rank;
         final double selectedKomi=komi;
         worker.execute(()->{
@@ -578,15 +637,22 @@ public final class MainActivity extends Activity {
                 if(!attach(id,g)) return;
                 g.initialize(selectedRank,selectedKomi);
                 for(int i=0;i<previous.size();i++) g.play(i,previous.get(i));
-                char[] snapshot=g.board();
-                boolean over=previous.size()>=2 && previous.get(previous.size()-1)==361 && previous.get(previous.size()-2)==361;
                 String score=over?g.score():null;
                 post(id,()->{
-                    board.stones=snapshot; board.last=previous.isEmpty()?-1:previous.get(previous.size()-1);
-                    board.moveCount=previous.size(); board.describe(); board.invalidate(); revealBoard(); nextTurn(score);
+                    engineReady=true;
+                    if(score!=null||!humanTurn()&&!twoPasses())nextTurn(score);
                 });
             } catch(Exception ex) { error(id,ex); }
         });
+    }
+
+    private void showPosition() {
+        GameRecord record=new GameRecord(moves,komi);
+        int ply=record.size();
+        board.stones=record.position(ply);
+        previousPosition=ply>0?record.position(ply-1):null;
+        board.moveCount=ply;board.last=record.last(ply);
+        board.describe();board.invalidate();
     }
 
     private void nextTurn(String result) {
@@ -594,33 +660,45 @@ public final class MainActivity extends Activity {
             scoreText=result;
             finishGame();return;
         }
-        if(balanceBox.getVisibility()==View.VISIBLE)showEvaluation(true);
+        boolean human=humanTurn();
+        if(!human&&!engineReady) {
+            // The opponent's clock starts only when the engine can actually think.
+            turnClock(-1);message(opponent().name+" готовит доску…");
+            return;
+        }
+        // Evaluate on the player's time: it must not delay the reply.
+        if(human&&engineReady&&balanceBox.getVisibility()==View.VISIBLE)showEvaluation(true);
         int side=moves.size()&1;
         if(clockPly!=moves.size()) {
             clockPly=moves.size();
             turnBase=elapsed[side];
         }
         turnClock(side);
-        if(humanTurn()) {
+        if(human) {
             board.active=true;
             boolean passed=!moves.isEmpty()&&moves.get(moves.size()-1)==361;
             message(passed?opponent().name+" пасует. Ваш ход":"Ваш ход");
         } else {
-            message("Ход · "+opponent().name); int id=epoch; GoEngine g=engine;
+            message("Ход · "+opponent().name); int id=epoch;
             final int ply=moves.size();
             final char[] snapshot=board.stones.clone();
             final long budget=mainTime, base=turnBase;
             final long remaining=GameTiming.remaining(budget,Math.min(budget,base),periods[side],periodLength(),0);
             worker.execute(()->{
+                GoEngine g=engine;
+                if(g==null||id!=epoch)return;
                 try {
                     int move=g.choose();
                     boolean difficult=g.difficultPosition(ply,snapshot);
                     post(id,()->{
                         boolean adaptive=prefs.getBoolean("adaptivePace",true);
                         long extraDelay=GameTiming.manualDelay(prefs.getInt("manualPace",0));
-                        releaseAt=base+GameTiming.response(pace,difficult,ply,budget,base,remaining,adaptive,extraDelay);
+                        releaseAt=base+(prefs.getBoolean("quickReplies",true)?GameTiming.QUICK_REPLY:
+                            GameTiming.response(pace,difficult,ply,budget,base,remaining,adaptive,extraDelay));
                         pendingMove=move;
                         updateClock();
+                        // Do not wait for the next clock tick.
+                        if(pendingMove>=0&&ticking>=0)ui.postDelayed(this::updateClock,Math.max(1,releaseAt-used(ticking)));
                     });
                 } catch(Exception ex) { error(id,ex); }
             });
@@ -628,38 +706,47 @@ public final class MainActivity extends Activity {
     }
     private void human(int point) { if(board.active&&inGame) play(point,true); }
     private void play(int point,boolean human) {
-        int id=epoch,ply=moves.size(); GoEngine g=engine;
+        int id=epoch,ply=moves.size();
         boolean ends=ply>0 && point==361 && moves.get(ply-1)==361;
+        char[] next;
+        // The same rules as the KataGo "chinese" preset: simple ko, no suicide.
+        try {next=GameRecord.after(board.stones,previousPosition,point,(ply&1)==0?'X':'O');}
+        catch(IllegalArgumentException ex) {
+            if(!human) {error(id,ex);return;}
+            board.selected=-1;
+            board.describe();
+            board.invalidate();
+            message("Недопустимый ход");
+            if(focus)Toast.makeText(this,"Недопустимый ход",Toast.LENGTH_SHORT).show();
+            return;
+        }
         board.active=false;
+        if(available(ply&1)==0) {
+            timedOut=ply&1;
+            finishTimeout();
+            return;
+        }
+        turnClock(-1);
+        periods[ply&1]-=GameTiming.spentPeriods(mainTime,Math.min(mainTime,turnBase),
+            periodLength(),elapsed[ply&1]-turnBase);
+        previousPosition=board.stones;
+        board.stones=next; board.last=point;
+        moves.add(point); board.moveCount=moves.size();
+        if(human) board.committed(); else board.invalidate();
+        board.describe();
         worker.execute(()->{
+            GoEngine g=engine;
+            if(g==null||id!=epoch)return;
             try {
-                if(human && !g.legal(point)) {
-                    post(id,()->{
-                        board.selected=-1;
-                        board.describe();
-                        board.active=true;
-                        board.invalidate();
-                        message("Недопустимый ход");
-                        if(focus)Toast.makeText(this,"Недопустимый ход",Toast.LENGTH_SHORT).show();
-                    });
-                    return;
+                g.play(ply,point);
+                if(ends) {
+                    String result=g.score();
+                    post(id,()->{nextTurn(result);save();});
                 }
-                g.play(ply,point); char[] snapshot=g.board(); String result=ends?g.score():null;
-                post(id,()->{
-                    if(available(ply&1)==0) {
-                        timedOut=ply&1;
-                        finishTimeout();
-                        return;
-                    }
-                    turnClock(-1);
-                    periods[ply&1]-=GameTiming.spentPeriods(mainTime,Math.min(mainTime,turnBase),
-                        periodLength(),elapsed[ply&1]-turnBase);
-                    board.stones=snapshot; board.last=point;
-                    if(human) board.committed(); else board.invalidate();
-                    moves.add(point); board.moveCount=moves.size(); board.describe(); nextTurn(result); save();
-                });
             } catch(Exception ex) {error(id,ex);}
         });
+        if(ends)message("Считаем очки…");else nextTurn(null);
+        save();
     }
 
     private void finishResignation() {
@@ -701,11 +788,11 @@ public final class MainActivity extends Activity {
     }
 
     private void resignDialog() {
-        if(!inGame||loading||gameOver)return;
+        if(!inGame||gameOver)return;
         new AlertDialog.Builder(this).setTitle("Сдаться?")
             .setMessage("Партия завершится. После этого можно разобрать ходы.")
             .setNegativeButton("Отмена",null).setPositiveButton("Сдаться",(d,w)->{
-                if(inGame&&!loading&&!gameOver)finishResignation();
+                if(inGame&&!gameOver)finishResignation();
             }).show();
     }
 
@@ -715,7 +802,7 @@ public final class MainActivity extends Activity {
         items.add(0,1,0,"Подсчёт очков");
         items.add(0,2,1,"Баланс позиции");
         items.add(0,3,2,"Пас").setEnabled(!gameOver&&board.active&&humanTurn());
-        items.add(0,4,3,"Сдаться").setEnabled(!gameOver&&!loading);
+        items.add(0,4,3,"Сдаться").setEnabled(!gameOver);
         items.add(0,5,4,"Ввод и отображение");
         items.add(0,6,5,focus?"Выйти из фокуса":"Режим фокуса");
         items.add(0,7,6,"Отменить выбор / вся доска");
@@ -820,14 +907,10 @@ public final class MainActivity extends Activity {
 
     private void review(GameRecord record,String result,boolean canAnalyze,String id,int initial) {
         final Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
-        LinearLayout root=new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(MobileScreens.BACKGROUND);
+        LinearLayout root=screens.column();
         TextView heading=screens.text("",18,MobileScreens.TEXT,true);
         heading.setGravity(Gravity.CENTER); heading.setMinHeight(dp(48));
-        root.addView(heading);
         Goban replay=newBoard(p->{});
-        root.addView(replay,new LinearLayout.LayoutParams(-1,0,1));
         SeekBar slider=reviewSlider();
         slider.setMax(record.size()); slider.setEnabled(record.size()>0);
         root.addView(slider,new LinearLayout.LayoutParams(-1,-2));
@@ -881,7 +964,7 @@ public final class MainActivity extends Activity {
         });
         close.setOnClickListener(v->dialog.dismiss());
         slider.setProgress(initial);show.accept(initial);
-        dialog.setContentView(root); dialog.show();
+        dialog.setContentView(new BoardFrame(this,heading,replay,BoardFrame.scrolling(root))); dialog.show();
         if(dialog.getWindow()!=null) dialog.getWindow().setLayout(-1,-1);
     }
 
@@ -929,7 +1012,7 @@ public final class MainActivity extends Activity {
         LinearLayout row=new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(35));
-        row.addView(screens.text(title,15,color,false),new LinearLayout.LayoutParams(0,-2,2.4f));
+        row.addView(screens.text(title,15,color,false),new LinearLayout.LayoutParams(0,-2,1.8f));
         for(String value:new String[]{black,white}) {
             TextView cell=screens.text(value,15,MobileScreens.TEXT,false);
             cell.setGravity(Gravity.END);row.addView(cell,new LinearLayout.LayoutParams(0,-2,1));
@@ -954,19 +1037,17 @@ public final class MainActivity extends Activity {
                               java.util.function.IntConsumer open,SchoolStory.Person storyRival) {
         Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
         LinearLayout root=screens.column();
-        root.setBackgroundColor(MobileScreens.BACKGROUND);
-        root.setPadding(dp(10),dp(6),dp(10),dp(6));
+        LinearLayout header=screens.column();
         TextView title=screens.text(resultTitle(result),20,MobileScreens.TEXT,true);
-        title.setGravity(Gravity.CENTER);root.addView(title);
+        title.setGravity(Gravity.CENTER);header.addView(title);
         if(storyRival!=null) {
             Button after=screens.button("После партии · "+storyRival.name,true,()->{
                 dialog.dismiss();showHome();club.show(storyRival);
             });
-            root.addView(after,new LinearLayout.LayoutParams(-1,-2));
+            header.addView(after,new LinearLayout.LayoutParams(-1,-2));
         }
         Goban replay=newBoard(p->{});
         replay.setEnabled(false);
-        root.addView(replay,new LinearLayout.LayoutParams(-1,0,1.1f));
         TextView selection=screens.text("",14,MobileScreens.GOLD,false);
         selection.setGravity(Gravity.CENTER);root.addView(selection);
         SeekBar slider=reviewSlider();
@@ -1044,7 +1125,9 @@ public final class MainActivity extends Activity {
         };
         graph.listener=render;
         dialog.setOnDismissListener(d->{if(graph.listener==render)graph.listener=null;});
-        dialog.setContentView(root);dialog.show();render.run();
+        BoardFrame frame=new BoardFrame(this,header,replay,root,.54f);
+        frame.setPadding(dp(10),dp(6),dp(10),dp(6));
+        dialog.setContentView(frame);dialog.show();render.run();
     }
 
     private File analysisExecutable() {
@@ -1086,10 +1169,8 @@ public final class MainActivity extends Activity {
     private void editBranch(ReviewBranch branch) {
         Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
         LinearLayout root=screens.column();
-        root.setBackgroundColor(MobileScreens.BACKGROUND);
         TextView heading=screens.text("",17,MobileScreens.TEXT,true);
         heading.setPadding(dp(12),dp(12),dp(12),dp(6));
-        root.addView(heading);
         LinearLayout movesRow=new LinearLayout(this);
         Button undo=reviewButton(movesRow,"Отменить ход"),pass=reviewButton(movesRow,"Пас");
         Runnable[] render=new Runnable[1];
@@ -1103,7 +1184,6 @@ public final class MainActivity extends Activity {
         };
         Goban board=newBoard(play);
         board.active=true;board.precision=false;
-        root.addView(board,new LinearLayout.LayoutParams(-1,0,1));
         root.addView(movesRow);
         LinearLayout actions=new LinearLayout(this);
         Button coach=reviewButton(actions,"Спросить тренера"),close=reviewButton(actions,"К партии");
@@ -1122,7 +1202,7 @@ public final class MainActivity extends Activity {
         coach.setOnClickListener(v->coach(branch.current,branch.current.size()));
         close.setOnClickListener(v->dialog.dismiss());
         render[0].run();
-        dialog.setContentView(root);dialog.show();
+        dialog.setContentView(new BoardFrame(this,heading,board,BoardFrame.scrolling(root)));dialog.show();
     }
 
     private void coach(GameRecord record,int selected) {
@@ -1133,8 +1213,7 @@ public final class MainActivity extends Activity {
         final PositionAnalysis task=new PositionAnalysis();
         analysis=task;
         Dialog panel=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
-        LinearLayout root=new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(MobileScreens.BACKGROUND);
+        LinearLayout root=screens.column();
         TextView header=screens.text("",18,MobileScreens.TEXT,true);header.setGravity(Gravity.CENTER);
         header.setPadding(dp(12),dp(8),dp(12),dp(8));
         header.setText("Юки   ·   "+(selected==0?"Начальная позиция":"После хода "+selected));
@@ -1142,23 +1221,21 @@ public final class MainActivity extends Activity {
         intro.setGravity(Gravity.CENTER);
         ImageView portrait=screens.artwork();portrait.setBackground(screens.surface(false));portrait.setClipToOutline(true);
         intro.addView(portrait,new LinearLayout.LayoutParams(dp(56),dp(56)));intro.addView(header);
-        root.addView(intro);
         Goban preview=newBoard(p->{});
         preview.stones=position; preview.moveCount=turn; preview.last=record.last(turn);
         preview.playedSuggestion=played; preview.describe();
-        root.addView(preview,new LinearLayout.LayoutParams(-1,0,1));
         TextView explanation=screens.text("",16,MobileScreens.TEXT,false);
         explanation.setPadding(dp(16),dp(10),dp(16),dp(10));
         explanation.setText("М-м, давай посмотрим, что здесь можно придумать…");
         ScrollView scroll=new ScrollView(this);scroll.addView(explanation);
-        root.addView(scroll,new LinearLayout.LayoutParams(-1,dp(136)));
+        root.addView(scroll,new LinearLayout.LayoutParams(-1,dp(136),1));
         LinearLayout layers=new LinearLayout(this);
         Button map=reviewButton(layers,"Карта");
         root.addView(layers);
         map.setEnabled(false);
         screens.action(root,"Закрыть",false,panel::dismiss);
         panel.setOnDismissListener(d->{task.close();if(analysis==task)analysis=null;});
-        panel.setContentView(root);panel.show();
+        panel.setContentView(new BoardFrame(this,intro,preview,root));panel.show();
         if(panel.getWindow()!=null)panel.getWindow().setLayout(-1,-1);
         analysisWorker.execute(()->{
             try {
@@ -1199,12 +1276,10 @@ public final class MainActivity extends Activity {
             Toast.makeText(this,"Не удалось воспроизвести вариант",Toast.LENGTH_LONG).show();return;
         }
         Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
-        LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(MobileScreens.BACKGROUND);
+        LinearLayout root=screens.column();
         TextView title=screens.text("",17,MobileScreens.TEXT,true);title.setGravity(Gravity.CENTER);
-        title.setMinHeight(dp(48));root.addView(title);
+        title.setMinHeight(dp(48));
         Goban replay=newBoard(p->{});
-        root.addView(replay,new LinearLayout.LayoutParams(-1,0,1));
         TextView note=screens.text("Вариант Юки",14,MobileScreens.TEXT,false);
         note.setGravity(Gravity.CENTER);root.addView(note);
         SeekBar slider=reviewSlider();slider.setMax(line.moves.size());root.addView(slider);
@@ -1227,7 +1302,7 @@ public final class MainActivity extends Activity {
         prev.setOnClickListener(v->slider.setProgress(Math.max(0,slider.getProgress()-1)));
         next.setOnClickListener(v->slider.setProgress(Math.min(line.moves.size(),slider.getProgress()+1)));
         close.setOnClickListener(v->dialog.dismiss());
-        show.accept(0);dialog.setContentView(root);dialog.show();
+        show.accept(0);dialog.setContentView(new BoardFrame(this,title,replay,BoardFrame.scrolling(root)));dialog.show();
         if(dialog.getWindow()!=null)dialog.getWindow().setLayout(-1,-1);
     }
 
@@ -1346,17 +1421,31 @@ public final class MainActivity extends Activity {
         appearanceOption(page,"Подписи",BoardAppearance.SIDES_KEY,
             Arrays.asList("Со всех сторон","Снизу и слева"),preview);
         screens.section(page,"Темп игры");
+        Switch quick=new Switch(this);
+        quick.setText("Быстрые ответы");quick.setTextColor(MobileScreens.TEXT);
+        quick.setMinHeight(dp(48));quick.setChecked(prefs.getBoolean("quickReplies",true));
+        screens.add(page,quick,-2,4);
+        screens.detail(page,"Соперник отвечает сразу после расчёта. Выключите, чтобы вернуть паузы на раздумья.");
         Switch adaptive=new Switch(this);
         adaptive.setText("Адаптивный темп");adaptive.setTextColor(MobileScreens.TEXT);
         adaptive.setMinHeight(dp(48));adaptive.setChecked(prefs.getBoolean("adaptivePace",true));
         screens.add(page,adaptive,-2,4);
         NumberPicker manual=screens.selection(page,"Ручной темп",
             Arrays.asList("Обычный","Спокойный (+2 с)","Медленный (+5 с)"),prefs.getInt("manualPace",0));
-        manual.setEnabled(!adaptive.isChecked());
+        Runnable refresh=()->{
+            boolean paced=!quick.isChecked();
+            adaptive.setEnabled(paced);adaptive.setAlpha(paced?1f:.4f);
+            manual.setEnabled(paced&&!adaptive.isChecked());manual.setAlpha(manual.isEnabled()?1f:.4f);
+        };
+        refresh.run();
+        quick.setOnCheckedChangeListener((button,enabled)->{
+            prefs.edit().putBoolean("quickReplies",enabled).apply();
+            refresh.run();
+        });
         manual.setOnValueChangedListener((picker,old,position)->prefs.edit().putInt("manualPace",position).apply());
         adaptive.setOnCheckedChangeListener((button,enabled)->{
             prefs.edit().putBoolean("adaptivePace",enabled).apply();
-            manual.setEnabled(!enabled);
+            refresh.run();
         });
     }
 
@@ -1457,8 +1546,8 @@ public final class MainActivity extends Activity {
     }
     @Override public void onBackPressed() {
         if(puzzles.backToFilters())return;
-        if(inGame&&!loading&&board.cancelSelection()) return;
-        if(inGame&&!loading&&focus){ focus=false;setFocus();return;}
+        if(inGame&&board.cancelSelection()) return;
+        if(inGame&&focus){ focus=false;setFocus();return;}
         if(!homeShown){showHome();return;}
         super.onBackPressed();
     }

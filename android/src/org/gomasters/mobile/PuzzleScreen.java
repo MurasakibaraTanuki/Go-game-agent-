@@ -265,7 +265,7 @@ final class PuzzleScreen {
         leaveExercise();
         library=false;
         exercise=new Exercise(tasks,index);
-        activity.setContentView(ui.classroom(exercise.build()));
+        activity.setContentView(exercise.build());
     }
 
     boolean backToFilters() {
@@ -300,13 +300,12 @@ final class PuzzleScreen {
 
         LinearLayout build() {
             root=ui.column();
-            root.setBackgroundColor(0x99131b26);
-            LinearLayout content=ui.column();
-            content.setPadding(ui.dp(14),ui.dp(7),ui.dp(14),ui.dp(8));
-            root.addView(content,new LinearLayout.LayoutParams(-1,0,1));
+            LinearLayout top=ui.column(),content=ui.column();
+            top.setPadding(ui.dp(14),ui.dp(7),ui.dp(14),ui.dp(6));
+            content.setPadding(ui.dp(14),0,ui.dp(14),ui.dp(8));
             TextView brand=ui.text("Yuki Go",23,MobileScreens.GOLD,true);
             brand.setGravity(Gravity.CENTER);
-            ui.add(content,brand,-2,0);
+            ui.add(top,brand,-2,0);
             LinearLayout header=new LinearLayout(activity);
             header.setGravity(Gravity.CENTER_VERTICAL);
             Button back=ui.button("‹",false,PuzzleScreen.this::showLibrary);
@@ -323,14 +322,13 @@ final class PuzzleScreen {
             if(!category.isEmpty()||!puzzle.rank.isEmpty())
                 info.addView(ui.text(category+(category.isEmpty()||puzzle.rank.isEmpty()?"":"  ·  ")+puzzle.rank,
                     14,MobileScreens.GOLD,false));
-            ui.add(content,header,-2,6);
+            ui.add(top,header,-2,6);
             turn=ui.text("",16,MobileScreens.GOLD,true);
             turn.setGravity(Gravity.CENTER);
-            ui.add(content,turn,-2,6);
+            ui.add(top,turn,-2,6);
             board=new Goban(activity,puzzle.size,this::tryMove);
             board.precision=false;
             appearance.accept(board);
-            content.addView(board,new LinearLayout.LayoutParams(-1,0,1));
             LinearLayout controls=new LinearLayout(activity);
             if(index+1<tasks.size())addControl(controls,"Следующая задача",true,2.2f,()->solve(tasks,index+1));
             if(index>0)addControl(controls,"Назад",false,1,()->solve(tasks,index-1));
@@ -353,7 +351,17 @@ final class PuzzleScreen {
             });
             feedback.addView(instruction);
             ui.add(content,feedback,-2,7);
-            root.addView(navigation.get());
+            LinearLayout below=ui.column();
+            below.addView(content);
+            View tabs=navigation.get();
+            below.addView(tabs);
+            BoardFrame frame=new BoardFrame(activity,top,board,BoardFrame.scrolling(below));
+            // The side panel has no room for the brand and tabs. The back button leads to them.
+            frame.onShape(wide->{
+                brand.setVisibility(wide?View.GONE:View.VISIBLE);
+                tabs.setVisibility(wide?View.GONE:View.VISIBLE);
+            });
+            root.addView(frame,new LinearLayout.LayoutParams(-1,-1));
             reset();
             return root;
         }

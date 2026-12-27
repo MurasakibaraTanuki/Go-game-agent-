@@ -28,6 +28,7 @@ public final class GameTimingTest {
         check(GameTiming.spentPeriods(60_000,55_000,15_000,20_001)==1);
         check(GameTiming.remaining(60_000,55_000,0,15_000,5_000)==0);
         check(GameTiming.remaining(0,0,0,15_000,600_000)==Long.MAX_VALUE);
+        check(GameTiming.QUICK_REPLY<1000);
         System.out.println("Game timing tests passed");
     }
 

@@ -49,6 +49,16 @@ final class GameRecord {
         return next;
     }
 
+    /** Position after a move, or an exception for an occupied point, suicide or simple ko.
+     * "before" is the position one ply earlier. Neither argument is modified. */
+    static char[] after(char[] position,char[] before,int point,char color) {
+        if(point==PASS)return position;
+        char[] next=position.clone();
+        applyStone(next,SIZE,point,color);
+        if(before!=null&&Arrays.equals(next,before))throw new IllegalArgumentException("Повтор позиции (ко)");
+        return next;
+    }
+
     static void applyStone(char[] board,int size,int point,char color) {
         if(point<0||point>=board.length||board[point]!='.')
             throw new IllegalArgumentException("Invalid move");

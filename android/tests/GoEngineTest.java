@@ -12,6 +12,8 @@ public final class GoEngineTest {
             GoEngine.Evaluation.parse("whiteLoss 0.5 whiteWin 0.5");
             throw new AssertionError("Incomplete KataGo evaluation accepted");
         } catch(IOException expected) {}
+        if(GoEngine.threads(1)!=1||GoEngine.threads(4)!=2||GoEngine.threads(8)!=4||GoEngine.threads(12)!=4)
+            throw new AssertionError("Unexpected thread count");
         System.out.println("GoEngine evaluation tests passed");
     }
 }

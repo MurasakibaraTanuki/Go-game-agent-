@@ -2,7 +2,7 @@
   <application android:label="Yuki Go" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
       android:theme="@android:style/Theme.Material.NoActionBar" android:extractNativeLibs="true"
       android:hardwareAccelerated="false" android:allowBackup="false" android:usesCleartextTraffic="false">
-    <activity android:name=".MainActivity" android:exported="true" android:configChanges="keyboardHidden|orientation|screenSize">
+    <activity android:name=".MainActivity" android:exported="true" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>

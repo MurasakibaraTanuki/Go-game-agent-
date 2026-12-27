@@ -52,6 +52,20 @@ public final class GameRecordTest {
         boolean invalidResult=false;
         try {edges.sgf("B+1]C[injected");} catch(IllegalArgumentException ex) {invalidResult=true;}
         check(invalidResult,"reject unsupported result");
+        int last=ko.size();
+        char[] now=ko.position(last),before=ko.position(last-1),same=now.clone();
+        boolean koRejected=false;
+        try {GameRecord.after(now,before,20,'O');} catch(IllegalArgumentException ex) {koRejected=true;}
+        check(koRejected,"instant check rejects immediate ko recapture");
+        check(Arrays.equals(now,same),"instant check leaves the position alone");
+        check(GameRecord.after(now,null,20,'O')[21]=='.',"capture without a previous position");
+        check(Arrays.equals(GameRecord.after(now,before,GameRecord.PASS,'O'),now),"pass keeps the board");
+        char[] trapped=record(1,360,19).position(3);
+        for(int illegal:new int[]{0,1}) {
+            boolean refused=false;
+            try {GameRecord.after(trapped,null,illegal,'O');} catch(IllegalArgumentException ex) {refused=true;}
+            check(refused,"instant check rejects suicide and occupied points");
+        }
         System.out.println("GameRecord tests passed");
     }
 }

@@ -1,6 +1,6 @@
 # Yuki Go school illustrations
 
-Original backgrounds and portrait generated with the built-in ImageGen tool. Only the scenery and portrait are pixel art. The playable board is rendered separately.
+Original backgrounds and portrait generated with the built-in ImageGen tool. The playable board, stones, bowls, labels and tatami floor are pixel art too, but they are drawn by the app (`Goban`, `PixelBoard`, `Tatami`) and need no image files.
 
 ## assets/school-garden.png
 
