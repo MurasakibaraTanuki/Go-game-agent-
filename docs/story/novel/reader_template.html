@@ -21,13 +21,17 @@ button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:s
 <script>
 'use strict';
 const book=/*__NOVEL_DATA__*/;
-const KEY='seventh-board-book-v2.1';
+const KEY='seventh-board-book-v2.3';
 let history=['001'],seed=Math.floor(Math.random()*4294967295)>>>0;
 try{const h=JSON.parse(localStorage.getItem(KEY));if(h&&Array.isArray(h.history)&&h.history.length&&h.history[0]==='001'&&h.history.every(x=>book.scenes[x])){history=h.history;seed=h.seed>>>0}}catch(e){}
 const el=id=>document.getElementById(id);
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({history,seed}))}catch(e){}}
-function currentChoices(s){const seen=new Set(history);return s.choices.filter(c=>c.requires.every(x=>seen.has(x))&&!c.forbids.some(x=>seen.has(x))).map(c=>({label:c.label,to:c.ifVisited&&!seen.has(c.ifVisited)?c.otherwise:c.to}));}
-const ranks={'Рин':5,'Кэй':4,'Юки':4,'Ая':2,'Нана':1,'Дзюн':1,'Мио':0,'Сота':0,'Я':1};
+function currentChoices(s){const seen=new Set(history),cup=cupState(seen),mine=cup.invited.includes('Я');return s.choices.filter(c=>c.requires.every(x=>seen.has(x))&&!c.forbids.some(x=>seen.has(x))&&(!c.place||(c.place==='in')===mine)).map(c=>({label:c.label,to:c.ifVisited&&!seen.has(c.ifVisited)?c.otherwise:c.to}));}
+/* Single games between characters: D12 plus the rank code, ties are rolled again. Mori plays Aya with a handicap, so his code is 3. */
+const npcMatches={rin_kei:['Рин','Кэй',7101],yuki_rin:['Юки','Рин',7202],aya_mori:['Ая','Мори',7303]};
+function npcWinner(key){const [a,b,k]=npcMatches[key],rng=randomFor(k);let x,y;do{x=1+Math.floor(rng()*12)+ranks[a];y=1+Math.floor(rng()*12)+ranks[b]}while(x===y);return x>y?a:b;}
+function applies(x,seen,cup){return (x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y))&&(!x.any||x.any.some(y=>seen.has(y)))&&(!x.npc||npcWinner(x.npc.match)===x.npc.winner)&&(!x.cup||(cup.max===3&&(x.cup.in||[]).every(n=>cup.invited.includes(n))&&!(x.cup.out||[]).some(n=>cup.invited.includes(n))));}
+const ranks={'Рин':5,'Кэй':4,'Юки':4,'Ая':2,'Нана':1,'Дзюн':1,'Мио':0,'Сота':0,'Я':1,'Мори':3};
 function randomFor(key){let x=(seed^key)>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return (x/4294967296)}}
 function pairsFor(round,seen){
  let player=seen.has('014')?'Сота':'Кэй';
@@ -43,7 +47,7 @@ function cupState(seen){
   const rt=pairsFor(r,seen);
   for(let i=0;i<2;i++){
    const [a,b]=rounds[r-1][i];let win;
-   const wins=[['144','179'],['149'],['154']][r-1];
+   const wins=[['144','179'],['149','182'],['154']][r-1];
    if(rt[a].includes('Я')||rt[b].includes('Я')){
     const my=rt[a].includes('Я')?a:b,other=my===a?b:a;
     win=wins.some(x=>seen.has(x))?my:other;
@@ -72,7 +76,7 @@ function scoreTable(id,seen,cup){
  const nextRound=id==='141'?1:id==='147'?2:id==='152'?3:Math.max(1,max);const labelTeams=pairsFor(nextRound,seen);
  [0,1,2,3].sort((a,b)=>points[b]-points[a]||a-b).forEach(i=>{const row=document.createElement('tr');addText(row,'td',labelTeams[i].join(' / '));for(let j=0;j<3;j++)addText(row,'td',results[i][j]??'·');addText(row,'td',String(points[i]));table.append(row)});
  box.append(table);
- if(id==='164'){
+ if(id==='162'||id==='164'){
    addText(box,'p','Первые приглашения: '+invited.join(', ')+'. При отказе — очередь следующих участников.');
  }
  if(['141','147','152'].includes(id)){const rr=nextRound;addText(box,'p','Матчи тура: '+rounds[rr-1].map(([a,b])=>labelTeams[a].join(' / ')+' — '+labelTeams[b].join(' / ')).join('; ')+'.');}
@@ -81,7 +85,7 @@ function scoreTable(id,seen,cup){
 function go(to){history.push(to);persist();render()}
 function render(){const id=history[history.length-1],s=book.scenes[id];el('scene').textContent='СЦЕНА '+id+' · ПРОЧИТАНО '+history.length;el('title').textContent=s.title;el('story').replaceChildren();
 const seen=new Set(history),cup=cupState(seen);
-const outcome=['163','164','165'].find(x=>seen.has(x));const context=(s.historyInserts||[]).filter(x=>(x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y)));
+const outcome=['163','164','165'].find(x=>seen.has(x));const context=(s.historyInserts||[]).filter(x=>applies(x,seen,cup));
 const appendProse=t=>{for(const paragraph of t.split(/\n\s*\n/)){if(!paragraph)continue;const node=document.createElement('p');node.textContent=paragraph;el('story').append(node)}};
 if(s.variants&&s.variants[outcome])appendProse(s.variants[outcome]);
 for(const x of context.filter(x=>x.position==='before'))appendProse(x.text);

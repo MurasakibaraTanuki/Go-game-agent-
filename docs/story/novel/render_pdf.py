@@ -66,10 +66,7 @@ for sid,s in data['scenes'].items():
         lines=[]
         for item in s.get('historyInserts',[]):
             if item['position']!=pos: continue
-            conditions=[]
-            if item.get('requires'): conditions.append('если пройдены '+', '.join(item['requires']))
-            if item.get('forbids'): conditions.append('если не пройдены '+', '.join(item['forbids']))
-            lines.append('Вставка ('+'; '.join(conditions)+'): '+item['text'])
+            lines.append('Вставка ('+item['when']+'): '+item['text'])
         return '\n\n'.join(lines)+('\n\n' if lines else '')
     sport_text=''
     for item in s.get('sportReactions',[]):
@@ -99,6 +96,7 @@ for sid,s in data['scenes'].items():
                 cons=[condition] if condition else []
                 if ch['requires']:cons.append('только после '+', '.join(ch['requires']))
                 if ch['forbids']:cons.append('не после '+', '.join(ch['forbids']))
+                if ch['place']:cons.append('если вы в списке четырёх' if ch['place']=='in' else 'если вас нет в списке')
                 t=lab+' → '+dest+(' ('+'; '.join(cons)+')' if cons else '')
                 p=Paragraph(escape(t),choice);_,h=p.wrap(W-84,1000)
                 if y-h<60:c.showPage();y=page_start(sect.upper()+'  /  '+sid)

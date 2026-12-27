@@ -7,7 +7,7 @@ ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
 OUT.mkdir(exist_ok=True)
 SCENES={}
-pattern=re.compile(r'^(\d{3})(?:\?(\d{3}):(\d{3}))?(?:@(\d{3}(?:,\d{3})*))?(?:!(\d{3}(?:,\d{3})*))?$')
+pattern=re.compile(r'^(\d{3})(?:\?(\d{3}):(\d{3}))?(?:@(\d{3}(?:,\d{3})*))?(?:!(\d{3}(?:,\d{3})*))?(?:#(in|out))?$')
 for f in sorted(ROOT.glob('[0-9]*.txt')):
     for chunk in re.split(r'^@@ ',f.read_text(encoding='utf-8'),flags=re.M)[1:]:
         header,*lines=chunk.strip().splitlines()
@@ -19,8 +19,8 @@ for f in sorted(ROOT.glob('[0-9]*.txt')):
                 rule,label=line[3:].split(' | ',1)
                 m=pattern.fullmatch(rule)
                 if not m: raise ValueError((sid,line))
-                dest,condition,alt,req,forbid=m.groups()
-                choices.append(dict(to=dest,label=label,ifVisited=condition,otherwise=alt,requires=req.split(',') if req else [],forbids=forbid.split(',') if forbid else []))
+                dest,condition,alt,req,forbid,place=m.groups()
+                choices.append(dict(to=dest,label=label,ifVisited=condition,otherwise=alt,requires=req.split(',') if req else [],forbids=forbid.split(',') if forbid else [],place=place))
             else: body.append(line)
         SCENES[sid]={'title':title,'text':'\n'.join(body).strip(),'choices':choices,'source':f.name}
 assert set(SCENES)=={f'{i:03d}' for i in range(1,len(SCENES)+1)}
@@ -32,56 +32,85 @@ for sid,items in history_inserts.items():
     for item in items:
         assert item['position'] in ('before','after'),item
         assert item['text'].strip(),item
-        assert set(item.get('requires',[]))|set(item.get('forbids',[])) <= SCENES.keys(),item
     SCENES[sid]['historyInserts']=items
 for sid,items in sport_reactions.items():
     assert sid in SCENES,sid
     assert len({item['person'] for item in items})==len(items)
     for item in items: assert item['invited'] and item['notInvited'],item
     SCENES[sid]['sportReactions']=items
-FLAGS=set()
+# Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (final list of invitations).
+NPC={'rin_kei':('Рин','Кэй'),'yuki_rin':('Юки','Рин'),'aya_mori':('Ая','Мори')}
+def when(x):
+    out=[]
+    if x.get('requires'): out.append('если пройдены '+', '.join(x['requires']))
+    if x.get('any'): out.append('если пройдена одна из '+', '.join(x['any']))
+    if x.get('forbids'): out.append('если не пройдены '+', '.join(x['forbids']))
+    if x.get('npc'): out.append('если партию '+' – '.join(NPC[x['npc']['match']])+' выиграл(а) '+x['npc']['winner'])
+    c=x.get('cup',{})
+    if c.get('in'): out.append('в четвёрке: '+', '.join(c['in']))
+    if c.get('out'): out.append('вне четвёрки: '+', '.join(c['out']))
+    return '; '.join(out)
+def item_flags(x): return set(x.get('requires',[]))|set(x.get('forbids',[]))|set(x.get('any',[]))
+def words(s): return len(re.findall(r'\b[\w-]+\b',s['text']))
+GRAPH=set()
 for sid,s in SCENES.items():
     if not s['choices']: assert '[КОНЕЦ' in s['text'],sid
-    for item in s.get('historyInserts',[]):
-        FLAGS.update(item.get('requires',[]));FLAGS.update(item.get('forbids',[]))
+    places={c['place'] for c in s['choices']}
+    assert places=={None} or not places or places=={'in','out'},(sid,'place options must cover both cases')
+    for x in s.get('historyInserts',[]):
+        assert item_flags(x)<=SCENES.keys(),(sid,x)
+        if x.get('npc'): assert x['npc']['winner'] in NPC[x['npc']['match']],x
+        x['when']=when(x)
     for c in s['choices']:
-        for flag in [c['ifVisited'],*c['requires'],*c['forbids']]:
-            if flag: FLAGS.add(flag)
+        GRAPH.update(f for f in [c['ifVisited'],*c['requires'],*c['forbids']] if f)
         for dest in [c['to'],c['otherwise']]:
             if dest: assert dest in SCENES,(sid,dest)
-assert FLAGS<=SCENES.keys()
-bits={flag:1<<i for i,flag in enumerate(sorted(FLAGS))}
-def available(sid,mask):
+assert GRAPH<=SCENES.keys()
+def available(sid,seen):
     for c in SCENES[sid]['choices']:
-        if all(mask&bits[x] for x in c['requires']) and not any(mask&bits[x] for x in c['forbids']):
-            yield c['otherwise'] if c['ifVisited'] and not mask&bits[c['ifVisited']] else c['to']
-reached=set();ends=set();active=set();counts=Counter();reached_inserts=set()
-def words(s): return len(re.findall(r'\b[\w-]+\b',s['text']))
-@lru_cache(None)
-def walk(sid,mask,school=False,romance=False):
-    if sid in active: raise ValueError(f'cycle: {sid}')
-    active.add(sid);reached.add(sid)
-    school=school or sid in ('163','164','165')
-    romance=romance or sid in ('036','052','076','096','135')
-    choices=list(available(sid,mask))
-    w=words(SCENES[sid])
-    for i,item in enumerate(SCENES[sid].get('historyInserts',[])):
-        if all(mask&bits[x] for x in item.get('requires',[])) and not any(mask&bits[x] for x in item.get('forbids',[])):
-            reached_inserts.add((sid,i)); w+=words(item)
-    if not choices:
-        assert not SCENES[sid]['choices'],f'deadend {sid}'
-        assert school,f'no school resolution {sid}'
-        ends.add(sid);result=(1,1,1,w,w)
+        if all(x in seen for x in c['requires']) and not any(x in seen for x in c['forbids']):
+            yield c['otherwise'] if c['ifVisited'] and c['ifVisited'] not in seen else c['to']
+def explore(flags):
+    """All reachable (scene, relevant history) states. Small flag sets keep this exhaustive."""
+    flags=frozenset(flags)
+    start=('001',frozenset({'001'})&flags);stack=[start];states={start};edges={}
+    while stack:
+        state=stack.pop();sid,seen=state
+        nxt=[(d,seen|({d}&flags)) for d in available(sid,seen)]
+        assert len({d for d,_ in nxt})==len(nxt) or any(c['place'] for c in SCENES[sid]['choices']),(sid,'duplicate destination')
+        if not nxt: assert not SCENES[sid]['choices'],f'deadend {sid}'
+        edges[state]=nxt
+        for n in nxt:
+            if n not in states: states.add(n);stack.append(n)
+    return states,edges,start
+SCHOOL={'163','164','165'}
+states,edges,start=explore(GRAPH|SCHOOL)
+reached={s for s,_ in states};assert reached==SCENES.keys(),sorted(SCENES.keys()-reached)
+ends=set();memo={}
+import sys;sys.setrecursionlimit(10000)
+active=set()
+def walk(state):
+    if state in memo: return memo[state]
+    assert state not in active,('cycle',state);active.add(state)
+    sid,seen=state;w=words(SCENES[sid]);kids=list(dict.fromkeys(edges[state]))
+    if not kids:
+        assert seen&SCHOOL,f'no school resolution {sid}';ends.add(sid);r=(1,1,1,w,w)
     else:
-        assert len(choices)==len(set(choices)),(sid,'duplicate destination',choices)
-        children=[walk(x,mask|bits.get(x,0),school,romance) for x in choices]
-        result=(sum(c[0] for c in children),1+min(c[1] for c in children),1+max(c[2] for c in children),w+min(c[3] for c in children),w+max(c[4] for c in children))
-    active.remove(sid)
-    return result
-paths,short,long,minwords,maxwords=walk('001',bits.get('001',0))
-assert reached==SCENES.keys(),sorted(SCENES.keys()-reached)
-assert reached_inserts=={(sid,i) for sid,items in history_inserts.items() for i in range(len(items))}, 'unreachable prose insert'
-stats=dict(scenes=len(SCENES),words=sum(map(words,SCENES.values())),contextWords=sum(words(x) for items in history_inserts.values() for x in items),sportVariantWords=sum(words({'text':x['invited']})+words({'text':x['notInvited']}) for items in sport_reactions.values() for x in items),contextVariants=len(reached_inserts),terminalScenes=sorted(ends),pathCount=paths,minScenes=short,maxScenes=long,minWords=minwords,maxWords=maxwords,states=walk.cache_info().currsize)
+        c=[walk(k) for k in kids]
+        r=(sum(x[0] for x in c),1+min(x[1] for x in c),1+max(x[2] for x in c),w+min(x[3] for x in c),w+max(x[4] for x in c))
+    active.discard(state);memo[state]=r
+    return r
+paths,short,long,minwords,maxwords=walk(start)
+reached_inserts=0
+cache={}
+for sid,s in SCENES.items():
+    for x in s.get('historyInserts',[]):
+        key=frozenset(item_flags(x))
+        if key not in cache: cache[key]=explore(GRAPH|key)[0]
+        ok=any(q==sid and all(f in seen or f==sid for f in x.get('requires',[])) and not any(f in seen for f in x.get('forbids',[])) and (not x.get('any') or any(f in seen for f in x['any'])) for q,seen in cache[key])
+        assert ok,('unreachable prose insert',sid,x['when'],x['text'][:60]);reached_inserts+=1
+inserts=[x for s in SCENES.values() for x in s.get('historyInserts',[])]
+stats=dict(scenes=len(SCENES),words=sum(map(words,SCENES.values())),contextWords=sum(words(x) for x in inserts),sportVariantWords=sum(words({'text':x['invited']})+words({'text':x['notInvited']}) for items in sport_reactions.values() for x in items),contextVariants=reached_inserts,terminalScenes=sorted(ends),pathCount=paths,minScenes=short,maxScenes=long,minWords=minwords,maxWords=maxwords,states=len(states))
 print(json.dumps(stats,ensure_ascii=False,indent=2))
 variants=json.loads((ROOT/'epilogue_variants.json').read_text())
 groups={'rin':['040','118'],'nana':['060','121'],'mio':['080','119'],'aya':['100','120'],'yuki':['139','140'],'go':['112']}
@@ -101,8 +130,7 @@ for sid,s in SCENES.items():
     for condition,variant in s.get('variants',{}).items():
         out.append(f'\nВставка после {condition}: {variant}\n')
     for item in s.get('historyInserts',[]):
-        conditions='; '.join(([('после '+', '.join(item.get('requires',[])))] if item.get('requires') else [])+([('не после '+', '.join(item.get('forbids',[])))] if item.get('forbids') else []))
-        out.append(f"\nВставка ({item['position']}; {conditions}): {item['text']}\n")
+        out.append(f"\nВставка ({item['position']}; {item['when']}): {item['text']}\n")
     for item in s.get('sportReactions',[]):
         out.append(f"\nРеакция ({item['person']} в списке четырёх первых приглашений): {item['invited']}\n")
         out.append(f"\nРеакция ({item['person']} вне первого списка): {item['notInvited']}\n")
@@ -111,5 +139,6 @@ for sid,s in SCENES.items():
         if c['ifVisited']: trail+=f' (если пройдена {c["ifVisited"]}; иначе {c["otherwise"]})'
         if c['requires']: trail+='; только после '+', '.join(c['requires'])
         if c['forbids']: trail+='; исключить после '+', '.join(c['forbids'])
+        if c['place']: trail+='; если вы в списке четырёх' if c['place']=='in' else '; если вас нет в списке'
         out.append(f'- {c["label"]}{trail}')
 (OUT/'Seventh_Board_Novel.md').write_text('\n'.join(out)+'\n',encoding='utf-8')
