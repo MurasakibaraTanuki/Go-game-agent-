@@ -43,7 +43,7 @@ for x,y,col in [(222,500,INK),(252,470,INK),(282,500,HexColor('#fffffc')),(252,5
 c.setFillColor(PAPER);c.rect(34,210,410,152,fill=1,stroke=0)
 c.setFont('LoraBold',37);c.setFillColor(GREEN);c.drawString(42,304,'Седьмая доска')
 c.setFont('Lora',15);c.setFillColor(INK);c.drawString(44,266,'Двенадцать четвергов в школе го')
-c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.0')
+c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.2')
 c.showPage()
 y=page_start('КАК ЧИТАТЬ');y=paragraph('История, в которой ваш выбор имеет значение.',title,42,y,W-84)-18
 for t in ['Начните со сцены 001. В конце каждой сцены выберите один переход. В PDF нажмите на ссылку или найдите номер сцены. Собственные записи о пройденных сценах нужны только при чтении PDF: автономный HTML делает это автоматически.','Три тура кубка: в книге выберите исход по результату собственной партии или условно представьте его. В приложении результат передаст движок. Отношения не требуют победы.','Когда указано «только после», переход доступен, если соответствующая сцена пройдена. «Не после» означает, что переход закрыт при её наличии. Для варианта «иначе» выберите соответствующий номер.','Все события происходят в учебном зале, турнирном зале и кафе школы Кая. Все основные персонажи взрослые. Ни одной действительной покупки, облачного режима или генерации текста.','Вы читаете многоветвевую книгу. Один проход короче всей рукописи; чтобы увидеть другие судьбы, начните заново.']:
@@ -62,7 +62,21 @@ for sid,s in data['scenes'].items():
     for condition,v in s.get('variants',{}).items():
         variant_text+=f'После сцены {condition}: {v}\n\n'
     if variant_text: variant_text='Прочитайте только вставку, соответствующую исходу школы.\n\n'+variant_text+'Далее читайте общий текст.\n\n'
-    for text in (variant_text+s['text']).split('\n\n'):
+    def context_prose(pos):
+        lines=[]
+        for item in s.get('historyInserts',[]):
+            if item['position']!=pos: continue
+            conditions=[]
+            if item.get('requires'): conditions.append('если пройдены '+', '.join(item['requires']))
+            if item.get('forbids'): conditions.append('если не пройдены '+', '.join(item['forbids']))
+            lines.append('Вставка ('+'; '.join(conditions)+'): '+item['text'])
+        return '\n\n'.join(lines)+('\n\n' if lines else '')
+    sport_text=''
+    for item in s.get('sportReactions',[]):
+        sport_text+=f"\n\nКогда определены первые четыре приглашения: {item['person']} в списке: {item['invited']}\n\n{item['person']} вне списка: {item['notInvited']}"
+    manuscript=variant_text+context_prose('before')+s['text']+'\n\n'+context_prose('after')+sport_text
+    for text in manuscript.split('\n\n'):
+        if not text.strip(): continue
         p=Paragraph(escape(text).replace('\n','<br/>'),style)
         queue=[p]
         while queue:

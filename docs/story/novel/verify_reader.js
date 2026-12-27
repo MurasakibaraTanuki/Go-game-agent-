@@ -29,11 +29,21 @@ for(const end of data.stats.terminalScenes){
    const options=vm.runInContext('currentChoices(book.scenes[history.at(-1)])',context);
    assert(options.some(o=>o.to===h[i]),h.slice(0,i).join(' '));
    vm.runInContext('go('+JSON.stringify(h[i])+')',context);
-   if(h[i]==='164')assert(els.story.children.some(x=>x.className==='scores'));
+   if(h[i]==='164'){
+     assert(els.story.children.some(x=>x.className==='scores'));
+     const cup=vm.runInContext('cupState(new Set(history))',context);
+     assert.equal(new Set(cup.invited).size,4);
+     for(const x of data.scenes['164'].sportReactions)assert(els.story.children.some(e=>e.textContent===(cup.invited.includes(x.person)?x.invited:x.notInvited)));
+   }
+   for(const item of data.scenes[h[i]].historyInserts||[]){
+     const seen=new Set(h.slice(0,i+1));
+     const applies=(item.requires||[]).every(x=>seen.has(x))&&!(item.forbids||[]).some(x=>seen.has(x));
+     assert.equal(els.story.children.some(e=>e.textContent===item.text),applies,h[i]+' context mismatch');
+   }
   }
   assert.equal(els.scene.textContent.split(' ')[1],end);
   assert.equal(vm.runInContext('currentChoices(book.scenes[history.at(-1)]).length',context),0);
-  assert.equal(JSON.parse(store['seventh-board-book-v2']).history.at(-1),end);
+  assert.equal(JSON.parse(store['seventh-board-book-v2.1']).history.at(-1),end);
   els.back.onclick();assert.notEqual(vm.runInContext('history.at(-1)',context),end);
   total++;
  }

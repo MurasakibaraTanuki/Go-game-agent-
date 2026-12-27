@@ -1,6 +1,9 @@
 {
-  "scenes": 177,
-  "words": 36112,
+  "scenes": 178,
+  "words": 34192,
+  "contextWords": 1042,
+  "sportVariantWords": 314,
+  "contextVariants": 33,
   "terminalScenes": [
     "040",
     "080",
@@ -15,10 +18,10 @@
     "139",
     "140"
   ],
-  "pathCount": 222208,
+  "pathCount": 333312,
   "minScenes": 44,
-  "maxScenes": 55,
-  "minWords": 8572,
-  "maxWords": 11076,
-  "states": 10224
+  "maxScenes": 56,
+  "minWords": 7879,
+  "maxWords": 10489,
+  "states": 22201
 }

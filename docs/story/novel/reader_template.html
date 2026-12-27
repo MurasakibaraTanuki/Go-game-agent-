@@ -21,7 +21,7 @@ button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:s
 <script>
 'use strict';
 const book=/*__NOVEL_DATA__*/;
-const KEY='seventh-board-book-v2';
+const KEY='seventh-board-book-v2.1';
 let history=['001'],seed=Math.floor(Math.random()*4294967295)>>>0;
 try{const h=JSON.parse(localStorage.getItem(KEY));if(h&&Array.isArray(h.history)&&h.history.length&&h.history[0]==='001'&&h.history.every(x=>book.scenes[x])){history=h.history;seed=h.seed>>>0}}catch(e){}
 const el=id=>document.getElementById(id);
@@ -36,14 +36,9 @@ function pairsFor(round,seen){
  if(replace)teams[0][0]='Юки';
  return teams;
 }
-function scoreTable(id){
- const seen=new Set(history);
+function cupState(seen){
  const max=seen.has('156')?3:seen.has('151')?2:seen.has('146')?1:0;
- const display=['141','146','147','151','152','156','157','162','163','164','165'].includes(id);
- if(!display)return;
  const teams=pairsFor(Math.max(1,max),seen),points=[0,0,0,0],results=[[],[],[],[]],rounds=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
- const heading=document.createElement('h2');heading.textContent=max?'Таблица школьного кубка':'Составы пар';
- const box=document.createElement('section');box.className='scores';box.append(heading);
  for(let r=1;r<=max;r++){
   const rt=pairsFor(r,seen);
   for(let i=0;i<2;i++){
@@ -61,24 +56,40 @@ function scoreTable(id){
    points[win]++;results[a].push(win===a?'1':'0');results[b].push(win===b?'1':'0');
   }
  }
+ const rng=randomFor(73999),tie=points.map(()=>rng());
+ const order=[0,1,2,3].sort((a,b)=>points[b]-points[a]||tie[a]-tie[b]);
+ const invited=order.slice(0,2).flatMap(i=>teams[i]);
+ return {max,teams,points,results,rounds,invited};
+}
+function scoreTable(id,seen,cup){
+ const display=['141','146','147','151','152','156','157','162','163','164','165'].includes(id);
+ if(!display)return;
+ const {max,teams,points,results,rounds,invited}=cup;
+ const heading=document.createElement('h2');heading.textContent=max?'Таблица школьного кубка':'Составы пар';
+ const box=document.createElement('section');box.className='scores';box.append(heading);
  const addText=(parent,tag,t)=>{let v=document.createElement(tag);v.textContent=t;parent.append(v);return v};
  const table=document.createElement('table'),tr=document.createElement('tr');['Пара','I','II','III','Очки'].forEach(x=>addText(tr,'th',x));table.append(tr);
  const nextRound=id==='141'?1:id==='147'?2:id==='152'?3:Math.max(1,max);const labelTeams=pairsFor(nextRound,seen);
  [0,1,2,3].sort((a,b)=>points[b]-points[a]||a-b).forEach(i=>{const row=document.createElement('tr');addText(row,'td',labelTeams[i].join(' / '));for(let j=0;j<3;j++)addText(row,'td',results[i][j]??'·');addText(row,'td',String(points[i]));table.append(row)});
  box.append(table);
  if(id==='164'){
-   const rng=randomFor(73999),tie=points.map(()=>rng());
-   const order=[0,1,2,3].sort((a,b)=>points[b]-points[a]||tie[a]-tie[b]);
-   addText(box,'p','Первые приглашения: '+order.slice(0,2).flatMap(i=>teams[i]).join(', ')+'. При отказе — очередь следующих участников.');
+   addText(box,'p','Первые приглашения: '+invited.join(', ')+'. При отказе — очередь следующих участников.');
  }
  if(['141','147','152'].includes(id)){const rr=nextRound;addText(box,'p','Матчи тура: '+rounds[rr-1].map(([a,b])=>labelTeams[a].join(' / ')+' — '+labelTeams[b].join(' / ')).join('; ')+'.');}
  addText(box,'p','Результаты других пар рассчитаны автоматически по D12; броски стабильны при возврате к сцене. Исход своей партии выбирает читатель.');el('story').append(box);
 }
 function go(to){history.push(to);persist();render()}
 function render(){const id=history[history.length-1],s=book.scenes[id];el('scene').textContent='СЦЕНА '+id+' · ПРОЧИТАНО '+history.length;el('title').textContent=s.title;el('story').replaceChildren();
-const outcome=['163','164','165'].find(x=>history.includes(x));const prose=(s.variants&&s.variants[outcome]?s.variants[outcome]+'\n\n':'')+s.text;
-for(const paragraph of prose.split(/\n\s*\n/)){const node=document.createElement('p');node.textContent=paragraph;el('story').append(node)}
-scoreTable(id);el('choices').replaceChildren();const options=currentChoices(s);for(const o of options){let b=document.createElement('button');b.type='button';b.className='choice';let label=document.createElement('span');label.textContent=o.label;let arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(label,arrow);b.onclick=()=>go(o.to);el('choices').append(b)}
+const seen=new Set(history),cup=cupState(seen);
+const outcome=['163','164','165'].find(x=>seen.has(x));const context=(s.historyInserts||[]).filter(x=>(x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y)));
+const appendProse=t=>{for(const paragraph of t.split(/\n\s*\n/)){if(!paragraph)continue;const node=document.createElement('p');node.textContent=paragraph;el('story').append(node)}};
+if(s.variants&&s.variants[outcome])appendProse(s.variants[outcome]);
+for(const x of context.filter(x=>x.position==='before'))appendProse(x.text);
+appendProse(s.text);
+for(const x of context.filter(x=>x.position==='after'))appendProse(x.text);
+scoreTable(id,seen,cup);
+if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[])appendProse(cup.invited.includes(x.person)?x.invited:x.notInvited);
+el('choices').replaceChildren();const options=currentChoices(s);for(const o of options){let b=document.createElement('button');b.type='button';b.className='choice';let label=document.createElement('span');label.textContent=o.label;let arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(label,arrow);b.onclick=()=>go(o.to);el('choices').append(b)}
 if(!options.length){let b=document.createElement('button');b.textContent='Начать другую историю';b.onclick=()=>restart();el('choices').append(b)}
 el('back').disabled=history.length===1;window.scrollTo({top:0,behavior:'instant'});}
 function restart(){if(history.length>1&&!confirm('Начать заново? Текущее прохождение будет сброшено.'))return;history=['001'];seed=Math.floor(Math.random()*4294967295)>>>0;persist();render()}
