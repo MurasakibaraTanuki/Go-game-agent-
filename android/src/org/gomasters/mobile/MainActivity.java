@@ -32,7 +32,13 @@ public final class MainActivity extends Activity {
     private int warmGeneration;
     private boolean warmPending;
     private Goban board;
-    private GameClock clock;
+    private SeatView rivalSeat,ownSeat;
+    private TextView speech;
+    private LinearLayout header,footer,controls;
+    private ClubMember member;
+    private RivalTalk.Script script;
+    private RivalTalk talk;
+    private final Runnable hush=()->speech.setVisibility(View.INVISIBLE);
     private TextView status;
     private FrameLayout gameView;
     private View gameMenu;
@@ -46,7 +52,6 @@ public final class MainActivity extends Activity {
     private boolean focus, foreground, botWhite, inGame, started, sessionStarted, engineReady, homeShown;
     private boolean widePanel;
     private char[] previousPosition;
-    private LinearLayout rivalSlot;
     private int ticking = -1;
     private long since;
     private long mainTime, turnBase, releaseAt;
@@ -92,7 +97,11 @@ public final class MainActivity extends Activity {
         gameView.setBackgroundColor(MobileScreens.BACKGROUND);
         screens=new MobileScreens(this);
         dashboard=new HomeDashboard(this,screens);
-        club=new SchoolClub(this,screens,profiles.data("school-club"),this::schoolMatch);
+        script=RivalTalk.Script.parse(readLines());
+        for(String problem:script.problems)android.util.Log.w("GoMasters","rival-lines.txt: "+problem);
+        talk=new RivalTalk(pace,script);
+        member=new ClubMember(profiles.data("club-member"),profiles.login());
+        club=new SchoolClub(this,screens,profiles.data("school-club"),this::schoolMatch,member,this::showApplication);
         rival=SchoolStory.Person.find(gamePrefs.getString("rival",""));
         archive=new GameArchive(profiles.data("game-archive"));
         playerStats=new PlayerStats(profiles.data("player-stats"));
@@ -102,13 +111,21 @@ public final class MainActivity extends Activity {
             profiles.data("puzzle-progress"),profiles.data("puzzle-attempts"));
         getWindow().setStatusBarColor(MobileScreens.BACKGROUND);
         getWindow().setNavigationBarColor(MobileScreens.BACKGROUND);
-        clock=new GameClock(this); clock.setGravity(Gravity.CENTER); clock.setTextSize(20);
-        clock.setContentDescription("Часы партии");
         board=newBoard(this::human);
-        LinearLayout controls=screens.column();
-        rivalSlot=screens.column();
-        rivalSlot.setPadding(dp(6),dp(4),dp(6),0);
-        controls.addView(rivalSlot);
+        rivalSeat=new SeatView(this,screens);ownSeat=new SeatView(this,screens);
+        // The opponent's words have a fixed place, so that the board never moves when they speak.
+        speech=screens.text("",13,0xff241a14,false);
+        speech.setBackground(new SpeechBubble(dp(2)));
+        speech.setGravity(Gravity.CENTER_VERTICAL);
+        speech.setPadding(dp(11),dp(4),dp(7),dp(4));
+        speech.setIncludeFontPadding(false);
+        speech.setMaxLines(6);speech.setMinHeight(dp(36));
+        speech.setVisibility(View.INVISIBLE);
+        speech.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        header=new LinearLayout(this);
+        header.addView(rivalSeat);header.addView(speech);
+        controls=screens.column();
+        controls.setGravity(Gravity.BOTTOM);
         balanceBox=screens.column();
         balanceBox.setPadding(dp(16),0,dp(16),dp(7));
         balanceBox.setBackground(screens.surface(false));
@@ -127,14 +144,33 @@ public final class MainActivity extends Activity {
         balanceBar.setScaleY(2.5f);
         screens.add(balanceBox,balanceBar,18,0);
         controls.addView(balanceBox);
-        hideBalance();
-        clock.setTextColor(MobileScreens.TEXT);
+        balanceBox.setVisibility(View.GONE);
         status=new TextView(this);status.setTextColor(MobileScreens.TEXT); status.setTextSize(16); status.setGravity(Gravity.CENTER);
         screens.pixelFont(status);
-        status.setMinHeight(dp(54)); controls.addView(status);
-        BoardFrame frame=new BoardFrame(this,clock,board,BoardFrame.scrolling(controls)).slim();
+        footer=new LinearLayout(this);
+        footer.addView(ownSeat);footer.addView(status);
+        controls.addView(footer);
+        BoardFrame frame=new BoardFrame(this,header,board,BoardFrame.scrolling(controls)).slim();
         frame.onShape(wide->{
-            widePanel=wide;clock.stack(wide);
+            widePanel=wide;
+            rivalSeat.stack(wide,86);ownSeat.stack(wide,134);
+            for(LinearLayout group:new LinearLayout[]{header,footer}) {
+                group.setOrientation(wide?LinearLayout.VERTICAL:LinearLayout.HORIZONTAL);
+                group.setGravity(Gravity.CENTER_VERTICAL);
+            }
+            rivalSeat.setLayoutParams(new LinearLayout.LayoutParams(wide?-1:-2,-2));
+            ownSeat.setLayoutParams(new LinearLayout.LayoutParams(wide?-1:-2,-2));
+            LinearLayout.LayoutParams words=new LinearLayout.LayoutParams(wide?-1:0,wide?-2:dp(54),wide?0:1);
+            // The menu button stands to the right of the bubble in an upright window.
+            words.setMargins(dp(wide?4:0),0,dp(wide?4:58),0);
+            speech.setLayoutParams(words);
+            // Longer lines shrink a little in the fixed place of an upright window.
+            if(wide) {
+                speech.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_NONE);
+                speech.setTextSize(13);
+            } else speech.setAutoSizeTextTypeUniformWithConfiguration(10,13,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+            status.setLayoutParams(new LinearLayout.LayoutParams(wide?-1:0,-2,wide?0:1));
+            status.setPadding(dp(4),0,dp(4),wide?dp(6):0);
             // The strip beside the board has no room for the text and the button in one row.
             details.setOrientation(wide?LinearLayout.VERTICAL:LinearLayout.HORIZONTAL);
             balanceLabel.setLayoutParams(new LinearLayout.LayoutParams(wide?-1:0,-2,wide?0:1));
@@ -183,6 +219,7 @@ public final class MainActivity extends Activity {
         ui.postDelayed(()->{if(!isDestroyed()&&homeShown)puzzles.preload();},2200);
         if(state!=null&&state.getBoolean("openLocalProfile"))showProfile();
         else if(state!=null&&state.getBoolean("gameScreen")&&started) openGame();
+        else if(!member.asked())showApplication();
         else showHome();
     }
 
@@ -245,9 +282,17 @@ public final class MainActivity extends Activity {
         homeShown=false;
         LinearLayout page=screens.page("Профиль",this::showHome);
         String login=profiles.login();
-        if(login.isEmpty())screens.detail(page,"Локальный профиль на этом устройстве");
-        else screens.section(page,login);
-        screens.action(page,login.isEmpty()?"Войти по логину":"Сменить логин",login.isEmpty(),this::loginDialog);
+        LinearLayout card=new LinearLayout(this);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.addView(screens.avatar(member.avatar(),member.name()),new LinearLayout.LayoutParams(dp(84),dp(84)));
+        TextView title=screens.text(member.title(),22,MobileScreens.GOLD,false);
+        title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        title.setPadding(dp(14),0,0,0);
+        card.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+        screens.add(page,card,-2,8);
+        screens.action(page,member.joined()?"Изменить анкету":"Заполнить анкету клуба",!member.joined(),this::showApplication);
+        screens.detail(page,login.isEmpty()?"Локальный профиль на этом устройстве":"Логин: "+login);
+        screens.action(page,login.isEmpty()?"Войти по логину":"Сменить логин",false,this::loginDialog);
         PlayerStats.Snapshot summary=playerStats.snapshot();
         screens.section(page,"Партии");
         screens.detail(page,"Сыграно: "+summary.games()+"   ·   В архиве: "+archive.entries().size());
@@ -361,28 +406,78 @@ public final class MainActivity extends Activity {
         inGame=true;
         homeShown=false;
         since=SystemClock.elapsedRealtime();
-        updateRival();
+        updateSeats();
         if(sessionStarted) {
             if(engineReady)cancelWarmup();
         } else start();
         revealBoard();
     }
 
-    private void updateRival() {
-        rivalSlot.removeAllViews();
-        rivalSlot.addView(screens.portrait(opponent()),new LinearLayout.LayoutParams(-1,dp(72)));
-        TextView name=screens.text(opponent().name,18,MobileScreens.GOLD,true);
-        name.setGravity(Gravity.CENTER);
-        rivalSlot.addView(name);
-        TextView level=screens.text(rank,15,MobileScreens.TEXT,false);
-        level.setGravity(Gravity.CENTER);
-        rivalSlot.addView(level);
+    private void updateSeats() {
+        rivalSeat.show(screens.portrait(opponent()),opponent().name+" · "+rank);
+        ownSeat.show(screens.avatar(member.avatar(),member.name()),member.title());
     }
 
     private void updatePanel() {
-        // Without the clock the menu button lies above the first control of the side strip.
-        ((View)rivalSlot.getParent()).setPadding(0,widePanel&&focus?dp(54):0,0,0);
-        rivalSlot.setVisibility(widePanel&&!focus&&balanceBox.getVisibility()!=View.VISIBLE?View.VISIBLE:View.GONE);
+        boolean balance=balanceBox.getVisibility()==View.VISIBLE;
+        header.setVisibility(focus?View.GONE:View.VISIBLE);
+        footer.setVisibility(focus?View.GONE:View.VISIBLE);
+        // The balance takes the place of the words in the narrow strip.
+        if(widePanel&&balance)speech.setVisibility(View.GONE);
+        else if(speech.getVisibility()==View.GONE)speech.setVisibility(View.INVISIBLE);
+        ownSeat.showFace(!(widePanel&&balance));
+        status.setVisibility(widePanel&&balance?View.GONE:View.VISIBLE);
+        // Without the header the menu button lies above the first control of the side strip.
+        controls.setPadding(0,widePanel&&focus?dp(54):0,0,0);
+    }
+
+    private void speak(RivalTalk.Moment moment) {
+        String words=talk.say(opponent(),moment,moves.size());
+        if(words==null)return;
+        ui.removeCallbacks(hush);
+        speech.setText(words);
+        speech.setVisibility(widePanel&&balanceBox.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE);
+        if(moment!=RivalTalk.Moment.WIN&&moment!=RivalTalk.Moment.LOSE)ui.postDelayed(hush,9000);
+    }
+
+    private String readLines() {
+        try(java.io.InputStream in=getAssets().open("rival-lines.txt")) {
+            java.io.ByteArrayOutputStream text=new java.io.ByteArrayOutputStream();
+            byte[] part=new byte[4096];
+            for(int count;(count=in.read(part))>0;)text.write(part,0,count);
+            return new String(text.toByteArray(),java.nio.charset.StandardCharsets.UTF_8);
+        } catch(IOException missing) {return "";}
+    }
+
+    /** Runs on the engine thread. A failed estimate only costs a remark. */
+    private void estimate(int id,GoEngine g,int ply,boolean playerMoved) {
+        RivalTalk listener=talk;
+        if(!listener.listens(opponent()))return;
+        double win;
+        try {
+            GoEngine.Evaluation value=g.evaluate();
+            win=botWhite?value.blackWin:value.whiteWin;
+        } catch(IOException silent) {return;}
+        post(id,()->{
+            if(gameOver||listener!=talk||moves.size()<ply)return;
+            speak(listener.judge(new ArrayList<>(moves.subList(0,ply)),playerMoved,win));
+        });
+    }
+
+    private void silence() {
+        ui.removeCallbacks(hush);
+        speech.setText("");
+        if(speech.getVisibility()==View.VISIBLE)speech.setVisibility(View.INVISIBLE);
+    }
+
+    private void showApplication() {
+        homeShown=false;
+        boolean first=!member.asked()&&!member.joined();
+        screens.application(member,first?null:this::showHome,first?()->{member.postpone();showHome();}:null,moved->{
+            // Yuki suggests a game at the player's own level.
+            if(moved)gamePrefs.edit().putString("trainingRank",member.rank()).apply();
+            showHome();
+        });
     }
 
     private void revealBoard() {
@@ -395,8 +490,6 @@ public final class MainActivity extends Activity {
 
     private void setFocus() {
         board.setMenuClearance(focus?dp(54):0);
-        clock.setVisibility(focus?View.GONE:View.VISIBLE);
-        status.setVisibility(focus?View.GONE:View.VISIBLE);
         updatePanel();
         int flags=View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
         getWindow().getDecorView().setSystemUiVisibility(inGame&&focus?flags:0);
@@ -406,7 +499,10 @@ public final class MainActivity extends Activity {
     }
 
     private void renderTime() {
-        if(!focus)clock.showTime(clockText(0),clockText(1),ticking);
+        if(focus)return;
+        int own=botWhite?0:1,other=1-own;
+        rivalSeat.time(clockText(other),other==0,ticking==other);
+        ownSeat.time(clockText(own),own==0,ticking==own);
     }
 
     private long used(int side) {
@@ -443,65 +539,6 @@ public final class MainActivity extends Activity {
             int move=pendingMove;
             pendingMove=-1;
             play(move,false);
-        }
-    }
-
-    private static final class GameClock extends TextView {
-        private String black="",white="";
-        private int active=-1;
-        private boolean stacked;
-        /** Height of the menu button above the stacked clock, in dp. */
-        private static final int MENU=54;
-        private final Paint sprite=new Paint();
-
-        GameClock(Context context) { super(context); }
-
-        /** One row above an upright board, two rows beside a wide one. */
-        void stack(boolean value) {
-            stacked=value;
-            setMinHeight(Math.round((value?MENU+68:54)*getResources().getDisplayMetrics().density));
-        }
-
-        void showTime(String blackTime,String whiteTime,int side) {
-            if(blackTime.equals(black)&&whiteTime.equals(white)&&side==active)return;
-            black=blackTime;white=whiteTime;active=side;
-            // Redraw the stopwatch without broadcasting a text change every second.
-            invalidate();
-        }
-
-        private int unit() {return Math.max(1,Math.round(.9f*getResources().getDisplayMetrics().density));}
-
-        private void row(Canvas canvas,String text,int side,int left,int middle) {
-            int unit=unit();
-            sprite.setColor(android.graphics.Color.WHITE);
-            canvas.save();
-            canvas.translate(left,middle);
-            canvas.scale(unit,unit);
-            canvas.drawBitmap(PixelBoard.stone(19,19,side==0,BoardAppearance.Stones.GLOSS,0),0,-10,sprite);
-            sprite.setColor(side==active?MobileScreens.GOLD:MobileScreens.TEXT);
-            PixelBoard.time(canvas,text,26,-7,2,sprite);
-            canvas.restore();
-        }
-
-        @Override protected void onDraw(Canvas canvas) {
-            int unit=unit();
-            if(stacked) {
-                float density=getResources().getDisplayMetrics().density;
-                int widest=(26+2*Math.max(PixelBoard.timeWidth(black),PixelBoard.timeWidth(white)))*unit;
-                int left=(getWidth()-widest)/2;
-                row(canvas,black,0,left,Math.round((MENU+20)*density));
-                row(canvas,white,1,left,Math.round((MENU+49)*density));
-                return;
-            }
-            int first=(26+2*PixelBoard.timeWidth(black))*unit,second=(26+2*PixelBoard.timeWidth(white))*unit,gap=22*unit;
-            int left=(getWidth()-first-gap-second)/2;
-            row(canvas,black,0,left,getHeight()/2);
-            row(canvas,white,1,left+first+gap,getHeight()/2);
-        }
-
-        @Override public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
-            super.onInitializeAccessibilityNodeInfo(info);
-            info.setText("●  "+black+"       ○  "+white);
         }
     }
 
@@ -654,6 +691,7 @@ public final class MainActivity extends Activity {
                 g.initialize(selectedRank,selectedKomi);
                 for(int i=0;i<previous.size();i++) g.play(i,previous.get(i));
                 String score=over?g.score():null;
+                if(!over&&previous.size()%2==0==botWhite)estimate(id,g,previous.size(),false);
                 post(id,()->{
                     engineReady=true;
                     if(score!=null||!humanTurn()&&!twoPasses())nextTurn(score);
@@ -694,6 +732,7 @@ public final class MainActivity extends Activity {
             board.active=true;
             boolean passed=!moves.isEmpty()&&moves.get(moves.size()-1)==361;
             message(passed?opponent().name+" пасует. Ваш ход":"Ваш ход");
+            if(mainTime>0&&available(side)<60_000)speak(RivalTalk.Moment.HURRY);
         } else {
             message("Ход · "+opponent().name); int id=epoch;
             final int ply=moves.size();
@@ -715,6 +754,8 @@ public final class MainActivity extends Activity {
                         // Do not wait for the next clock tick.
                         if(pendingMove>=0&&ticking>=0)ui.postDelayed(this::updateClock,Math.max(1,releaseAt-used(ticking)));
                     });
+                    // The estimate runs during the pause before the reply.
+                    estimate(id,g,ply,true);
                 } catch(Exception ex) { error(id,ex); }
             });
         }
@@ -741,6 +782,9 @@ public final class MainActivity extends Activity {
             finishTimeout();
             return;
         }
+        if(human&&point==GameRecord.PASS&&!ends)speak(RivalTalk.Moment.PASS);
+        else if(RivalTalk.captured(board.stones,next,(ply&1)==0?'X':'O')>=RivalTalk.GROUP)
+            speak(human?RivalTalk.Moment.LOST:RivalTalk.Moment.CAPTURE);
         turnClock(-1);
         periods[ply&1]-=GameTiming.spentPeriods(mainTime,Math.min(mainTime,turnBase),
             periodLength(),elapsed[ply&1]-turnBase);
@@ -754,6 +798,7 @@ public final class MainActivity extends Activity {
             if(g==null||id!=epoch)return;
             try {
                 g.play(ply,point);
+                if(!human&&!ends)estimate(id,g,ply+1,false);
                 if(ends) {
                     String result=g.score();
                     post(id,()->{nextTurn(result);save();});
@@ -799,6 +844,9 @@ public final class MainActivity extends Activity {
         recordOutcome();
         stopEngine(); board.active=false; turnClock(-1);
         if(focus){focus=false;setFocus();}
+        String result=gameResult();
+        if(result!=null&&(result.startsWith("B+")||result.startsWith("W+")))
+            speak(result.charAt(0)==(botWhite?'B':'W')?RivalTalk.Moment.LOSE:RivalTalk.Moment.WIN);
         message(endMessage());save();offerArchive();
     }
 
@@ -1537,6 +1585,7 @@ public final class MainActivity extends Activity {
                     moves.clear(); Arrays.fill(elapsed,0); Arrays.fill(periods,minutes==0?0:periodCount);
                     sessionStarted=false;
                     save();openGame();
+                    talk=new RivalTalk(pace,script);silence();speak(RivalTalk.Moment.START);
                 };
                 if(started&&!gameOver&&!moves.isEmpty())
                     new AlertDialog.Builder(this).setTitle("Начать новую партию?")

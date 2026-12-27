@@ -90,11 +90,11 @@ def open_home():
     label("Yuki Go")
 
 
-def scroll_to_start():
+def scroll_to_start(text="Начать партию"):
     for _ in range(7):
         nodes, _ = snapshot()
         for node in nodes:
-            if node.get("text") == "Начать партию":
+            if node.get("text") == text:
                 center(node)
                 return
         for node in nodes:
@@ -104,7 +104,7 @@ def scroll_to_start():
                 adb("shell", "input", "swipe", x, str(top + 3 * (bottom - top) // 4),
                     x, str(top + (bottom - top) // 4), "300")
                 break
-    raise AssertionError("Start button was not reachable in the game setup")
+    raise AssertionError(f"{text} was not reachable")
 
 
 def check_puzzles():
@@ -168,6 +168,13 @@ def main():
             adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
         assert adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == "1"
         open_home()
+        # A clean installation begins with the club application.
+        center(exact("Аватарка 2"))
+        center(exact("Имя"))
+        adb("shell", "input", "text", "Tester")
+        adb("shell", "input", "keyevent", "111")
+        scroll_to_start("Вступить в клуб")
+        label("Новая партия")
         check_puzzles()
         center(exact("Новая партия"))
         scroll_to_start()

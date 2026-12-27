@@ -1,0 +1,94 @@
+# Реплики соперника во время партии.
+#
+# После знака = впишите фразу. Несколько вариантов разделяйте чертой: первая|вторая|третья
+# Пока после = пусто, соперник в этот момент молчит. Длина фразы — до 60 знаков.
+# Строки, которые начинаются с #, приложение не читает.
+#
+# START      начало партии
+# GOOD_MOVE  удачный ход игрока: винрейт игрока вырос
+# JOSEKI     дзёсеки в углу сыграно без ошибок
+# BLUNDER    винрейт игрока сильно просел из-за его хода, место для издёвки
+# CAPTURE    соперник снял три камня или больше
+# LOST       игрок снял у соперника три камня или больше
+# PASS       игрок спасовал
+# HURRY      у игрока осталось меньше минуты
+# WIN        соперник победил
+# LOSE       соперник проиграл
+
+# для всех, у кого нет своих реплик
+[ALL]
+START =
+GOOD_MOVE =
+JOSEKI =
+BLUNDER =
+CAPTURE =
+LOST =
+PASS =
+HURRY =
+WIN =
+LOSE =
+
+# Юки
+[YUKI]
+START =
+GOOD_MOVE =
+JOSEKI =
+BLUNDER =
+CAPTURE =
+LOST =
+PASS =
+HURRY =
+WIN =
+LOSE =
+
+# Хана
+[HANA]
+START =
+GOOD_MOVE =
+JOSEKI =
+BLUNDER =
+CAPTURE =
+LOST =
+PASS =
+HURRY =
+WIN =
+LOSE =
+
+# Рэн
+[REN]
+START =
+GOOD_MOVE =
+JOSEKI =
+BLUNDER =
+CAPTURE =
+LOST =
+PASS =
+HURRY =
+WIN =
+LOSE =
+
+# Мио
+[MIO]
+START =
+GOOD_MOVE =
+JOSEKI =
+BLUNDER =
+CAPTURE =
+LOST =
+PASS =
+HURRY =
+WIN =
+LOSE =
+
+# Хару
+[HARU]
+START =
+GOOD_MOVE =
+JOSEKI =
+BLUNDER =
+CAPTURE =
+LOST =
+PASS =
+HURRY =
+WIN =
+LOSE =

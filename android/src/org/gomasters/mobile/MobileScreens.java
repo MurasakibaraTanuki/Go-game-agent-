@@ -154,6 +154,113 @@ final class MobileScreens {
         return portrait;
     }
 
+    private static final int[] TILES={0xff2f6f78,0xffa8623a,0xff4f7a4a,0xff54427e,0xff9a4a52,0xff3d5e8c,0xff9a7430,0xff3c7a72};
+    private final java.util.Map<Integer,CompletableFuture<Bitmap>> avatars=new java.util.HashMap<>();
+
+    /** The player's picture from assets/avatar-1.png … avatar-8.png, or a tile with the initial until the file is added. */
+    View avatar(int index,String name) {
+        FrameLayout box=new FrameLayout(activity);
+        TextView tile=text(name.isEmpty()?"?":name.substring(0,name.offsetByCodePoints(0,1)).toUpperCase(Locale.getDefault()),24,TEXT,true);
+        tile.setGravity(Gravity.CENTER);
+        tile.setBackgroundColor(TILES[index%TILES.length]);
+        box.addView(tile,new FrameLayout.LayoutParams(-1,-1));
+        avatars.computeIfAbsent(index,key->CompletableFuture.supplyAsync(()->{
+            try(InputStream in=activity.getAssets().open("avatar-"+(key+1)+".png")) {
+                Bitmap image=BitmapFactory.decodeStream(in);
+                if(image==null)return null;
+                int side=Math.min(image.getWidth(),image.getHeight());
+                Bitmap square=Bitmap.createBitmap(image,(image.getWidth()-side)/2,(image.getHeight()-side)/2,side,side);
+                return side>168?Bitmap.createScaledBitmap(square,168,168,true):square;
+            } catch(IOException missing) {return null;}
+        })).thenAccept(image->{
+            if(image!=null)activity.runOnUiThread(()->{
+                BitmapDrawable sprite=new BitmapDrawable(activity.getResources(),image);
+                sprite.setFilterBitmap(false);
+                tile.setText("");tile.setBackground(sprite);
+            });
+        });
+        box.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        return box;
+    }
+
+    static List<String> ranks() {
+        List<String> levels=new ArrayList<>();
+        for(int k=20;k>=1;k--) levels.add(k+"k");
+        for(int d=1;d<=9;d++) levels.add(d+"d");
+        return levels;
+    }
+
+    /** The club application. "later" is null when the form was opened to edit it. */
+    void application(ClubMember member,Runnable back,Runnable later,Consumer<Boolean> saved) {
+        LinearLayout root=page("Анкета клуба",back);
+        detail(root,"Заполните анкету, чтобы вступить в школьный клуб го. Соперники увидят вас за доской.");
+        LinearLayout looks=card(root);
+        add(looks,text("Аватарка",16,TEXT,true),-2,0);
+        int[] choice={member.avatar()};
+        String[] typed={member.joined()?member.name():""};
+        FrameLayout[] cells=new FrameLayout[ClubMember.AVATARS];
+        Runnable mark=()->{
+            for(int i=0;i<cells.length;i++) {
+                cells[i].setBackgroundColor(i==choice[0]?GOLD:0xff38505a);
+                cells[i].setSelected(i==choice[0]);
+            }
+        };
+        LinearLayout row=null;
+        for(int i=0;i<cells.length;i++) {
+            if(i%4==0) {row=new LinearLayout(activity);row.setGravity(Gravity.CENTER);add(looks,row,-2,7);}
+            int index=i;
+            FrameLayout cell=cells[i]=new FrameLayout(activity);
+            cell.setPadding(dp(3),dp(3),dp(3),dp(3));
+            cell.setClickable(true);cell.setFocusable(true);
+            cell.setContentDescription("Аватарка "+(i+1));
+            cell.setOnClickListener(v->{choice[0]=index;mark.run();});
+            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(66),dp(66));
+            p.setMargins(dp(3),0,dp(3),0);
+            row.addView(cell,p);
+        }
+        Runnable faces=()->{
+            for(int i=0;i<cells.length;i++) {
+                cells[i].removeAllViews();
+                cells[i].addView(avatar(i,typed[0].trim()),new FrameLayout.LayoutParams(-1,-1));
+            }
+        };
+        faces.run();mark.run();
+        LinearLayout about=card(root);
+        add(about,text("Имя",16,TEXT,true),-2,0);
+        EditText name=new EditText(activity);
+        name.setSingleLine(true);name.setTextColor(TEXT);name.setHintTextColor(0xff8ea39c);
+        name.setHint("Как вас зовут?");name.setContentDescription("Имя");
+        name.setBackgroundTintList(ColorStateList.valueOf(BORDER));
+        name.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PERSON_NAME|
+            android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        name.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE|android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        name.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(ClubMember.NAME_LENGTH)});
+        name.setText(typed[0]);
+        name.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence value,int start,int count,int after) {}
+            @Override public void onTextChanged(CharSequence value,int start,int before,int count) {}
+            @Override public void afterTextChanged(android.text.Editable value) {
+                String old=typed[0].trim(),now=value.toString().trim();
+                typed[0]=value.toString();
+                name.setError(null);
+                if(!old.regionMatches(0,now,0,1)||old.isEmpty()!=now.isEmpty())faces.run();
+            }
+        });
+        add(about,name,-2,2);
+        List<String> levels=ranks();
+        int known=levels.indexOf(member.rank());
+        NumberPicker rank=selection(about,"Ранг",levels,known<0?levels.indexOf("15k"):known);
+        action(root,member.joined()?"Сохранить анкету":"Вступить в клуб",true,()->{
+            String level=levels.get(rank.getValue());
+            boolean moved=!level.equals(member.rank());
+            try {member.join(name.getText().toString(),choice[0],level);}
+            catch(IllegalArgumentException ex) {name.setError(ex.getMessage());name.requestFocus();return;}
+            activity.getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(name.getWindowToken(),0);
+            saved.accept(moved);
+        });
+        if(later!=null)action(root,"Позже",false,later);
+    }
+
     void section(LinearLayout root,String label) {
         add(root,text(label,23,TEXT,true),-2,19);
         View rule=new View(activity);rule.setBackgroundColor(BORDER);
@@ -230,9 +337,7 @@ final class MobileScreens {
             row.addView(options[i],p);
         }
 
-        List<String> levels=new ArrayList<>();
-        for(int k=20;k>=1;k--) levels.add(k+"k");
-        for(int d=1;d<=9;d++) levels.add(d+"d");
+        List<String> levels=ranks();
         LinearLayout strength=card(root);
         NumberPicker rankWheel=rival==null?selection(strength,"Сила Юки",levels,levels.indexOf(rank)):null;
         if(rival!=null) {

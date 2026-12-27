@@ -16,9 +16,13 @@ final class SchoolClub {
     private final MobileScreens ui;
     private final SharedPreferences prefs;
     private final Consumer<Person> challenge;
+    private final ClubMember member;
+    private final Runnable application;
 
-    SchoolClub(Activity host,MobileScreens ui,SharedPreferences prefs,Consumer<Person> challenge) {
+    SchoolClub(Activity host,MobileScreens ui,SharedPreferences prefs,Consumer<Person> challenge,
+               ClubMember member,Runnable application) {
         this.host=host;this.ui=ui;this.prefs=prefs;this.challenge=challenge;
+        this.member=member;this.application=application;
     }
 
     SchoolStory read(Person person) {
@@ -108,6 +112,22 @@ final class SchoolClub {
         heading.addView(title,new LinearLayout.LayoutParams(0,-2,1));
         body.addView(heading);
         body.addView(new View(host),new LinearLayout.LayoutParams(-1,dp(60),1));
+        LinearLayout own=new LinearLayout(host);
+        own.setGravity(Gravity.CENTER_VERTICAL);
+        own.setPadding(dp(12),dp(12),dp(12),dp(14));
+        own.setBackground(ui.surface(false));
+        own.addView(ui.avatar(member.avatar(),member.name()),new LinearLayout.LayoutParams(dp(56),dp(56)));
+        LinearLayout labels=ui.column();
+        labels.setPadding(dp(12),0,0,0);
+        TextView me=ui.text(member.title(),17,MobileScreens.TEXT,false);
+        me.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        labels.addView(me);
+        labels.addView(ui.text(member.joined()?"Ваша анкета":"Заполнить анкету клуба",14,0xff9cdfc6,false));
+        own.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
+        own.addView(ui.text("›",24,MobileScreens.GOLD,false));
+        own.setFocusable(true);
+        own.setOnClickListener(v->{dialog.dismiss();application.run();});
+        ui.add(body,own,-2,5);
         for(Person p:Person.values()) {
             LinearLayout row=card(p,read(p),true);
             row.setFocusable(true);
