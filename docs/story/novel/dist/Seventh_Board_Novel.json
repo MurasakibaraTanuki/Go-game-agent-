@@ -1,6 +1,6 @@
 {
   "title": "Пока не убраны камни",
-  "version": "2.7-draft",
+  "version": "2.8-draft",
   "start": "001",
   "scenes": {
     "001": {
@@ -7973,6 +7973,7 @@
     ]
   ],
   "club": {
+    "hero": "2k",
     "evenings": [
       {
         "week": 2,

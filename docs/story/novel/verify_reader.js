@@ -14,6 +14,7 @@ function reader(){
  const context={console,Math,JSON,Set,window:{scrollTo(){}},confirm:()=>true,document:{createElement:t=>new El(t),getElementById:id=>els[id]??(els[id]=new El(id))},localStorage:{getItem:k=>store[k],setItem:(k,v)=>{store[k]=v}}};
  vm.createContext(context);vm.runInContext(src,context);
  const run=code=>vm.runInContext(code,context);
+ assert.equal(run('view&&view.step'),'rank','a new reader is asked for the rank');run('view=null');
  return {els,store,run,open(h){run('history='+JSON.stringify(h)+';render()')},setSeed(n){run('seed='+n)},go(x){run('go('+JSON.stringify(x)+')')},options:()=>run('currentChoices(book.scenes[history.at(-1)])'),cup:()=>run('cupState(new Set(history))')};
 }
 const paragraphs=t=>t.split(/\n\s*\n/);
@@ -167,6 +168,18 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
   const x=data.scenes[scene].historyInserts.find(x=>x.club);r.run('play=emptyPlay()');r.open(['001',scene]);assert(!shown(r,x.text));r.run('play.games.push('+play+')');r.open(['001',scene]);assert(shown(r,x.text));
  }
  console.log('Passed '+games+' training games, '+FAIR.length+' visits to the fair, '+data.problems.length+' problems and '+FAIR.length*data.fair.gifts.length+' gifts.');
+}
+/* The shift keeps every distance to the reader, except at the ends of the Human SL range. */
+{
+ const r=reader(),codes=[...Array(20)].map((_,i)=>20-i+'k').concat([...Array(9)].map((_,i)=>i+1+'d')),step=c=>r.run('rankStep('+JSON.stringify(c)+')'),people=[...data.club.people,...data.fair.people];let clipped=0;
+ for(const code of codes){
+  r.run('level='+JSON.stringify(code));
+  for(const p of people){const e=r.run('engineRank('+JSON.stringify(p.kata)+')'),want=step(p.kata)-step(data.club.hero)+step(code);assert(codes.includes(e));if(want<-19||want>9){clipped++;assert.equal(step(e),want<0?-19:9)}else assert.equal(step(e),want)}
+ }
+ r.run("level='2k'");for(const p of people)assert.equal(r.run('engineRank('+JSON.stringify(p.kata)+')'),p.kata);
+ r.run("level='10k'");assert.equal(r.run("engineRank('3d')"),'6k');
+ for(const [h,text] of [[['001','014','143'],'напарник Сота 11 кю, соперники Рин 6 кю и Нана 10 кю'],[['001','015','148'],'напарник Кэй 7 кю, соперники Сота 11 кю и Нана 10 кю'],[['001','014','153'],'напарник Сота 11 кю, соперники Мио 11 кю и Дзюн 10 кю'],[['001','030'],'Кэй 7 кю'],[['001','131'],'Юки 7 кю']]){r.open(h);assert.equal(r.run('storyStrength('+JSON.stringify(h.at(-1))+')'),text)}
+ console.log('Passed '+codes.length*people.length+' shifted ranks, '+clipped+' of them at the edge of the range.');
 }
 const missed=ALL.filter(x=>!hits.has(x));
 /* 5. Exact tables from review 7: who drew lots, what Kei says, and both answers to the invitation in 112. */
