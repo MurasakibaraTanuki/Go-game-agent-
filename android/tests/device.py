@@ -170,9 +170,10 @@ def main():
         open_home()
         # A clean installation begins with the club application.
         center(exact("Аватарка 2"))
-        center(exact("Имя"))
+        center(wait_for(lambda n: n.get("class") == "android.widget.EditText"))
         adb("shell", "input", "text", "Tester")
         adb("shell", "input", "keyevent", "111")
+        label("Tester")
         scroll_to_start("Вступить в клуб")
         label("Новая партия")
         check_puzzles()
