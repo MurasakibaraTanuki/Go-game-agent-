@@ -23,7 +23,7 @@ button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:s
 <script>
 'use strict';
 const book=/*__NOVEL_DATA__*/;
-const KEY='seventh-board-book-v2.3';
+const KEY='seventh-board-book-v2.4';
 let history=['001'],seed=Math.floor(Math.random()*4294967295)>>>0;
 try{const h=JSON.parse(localStorage.getItem(KEY));if(h&&Array.isArray(h.history)&&h.history.length&&h.history[0]==='001'&&h.history.every(x=>book.scenes[x])){history=h.history;seed=h.seed>>>0}}catch(e){}
 const el=id=>document.getElementById(id);
@@ -33,7 +33,11 @@ function currentChoices(s){const seen=new Set(history),cup=cupState(seen),mine=c
 /* Single games between characters: D12 plus the rank code, ties are rolled again. Mori plays Aya with a handicap, so his code is 3. */
 const npcMatches={rin_kei:['Рин','Кэй',7101],yuki_rin:['Юки','Рин',7202],aya_mori:['Ая','Мори',7303]};
 function npcWinner(key){const [a,b,k]=npcMatches[key],rng=randomFor(k);let x,y;do{x=1+Math.floor(rng()*12)+ranks[a];y=1+Math.floor(rng()*12)+ranks[b]}while(x===y);return x>y?a:b;}
-function applies(x,seen,cup){return (x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y))&&(!x.any||x.any.some(y=>seen.has(y)))&&(!x.npc||npcWinner(x.npc.match)===x.npc.winner)&&(!x.cup||(cup.max===3&&(x.cup.in||[]).every(n=>cup.invited.includes(n))&&!(x.cup.out||[]).some(n=>cup.invited.includes(n))));}
+function applies(x,seen,cup){return (x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y))&&(!x.any||x.any.some(y=>seen.has(y)))&&(!x.npc||npcWinner(x.npc.match)===x.npc.winner)&&(!x.cup||(cup.max===3&&(x.cup.in||[]).every(n=>cup.invited.includes(n))&&!(x.cup.out||[]).some(n=>cup.invited.includes(n))&&(x.cup.won||[]).every(n=>lastRound(cup,n)==='1')&&(x.cup.lost||[]).every(n=>lastRound(cup,n)==='0')&&(x.cup.lot||[]).every(n=>byLot(cup,n))&&!(x.cup.noLot||[]).some(n=>byLot(cup,n))));}
+const teamOf=(cup,n)=>cup.teams.findIndex(t=>t.includes(n));
+function lastRound(cup,n){return cup.results[teamOf(cup,n)][2];}
+/* A place is decided by the draw when the second and the third pair have equal points and this pair has the same number. */
+function byLot(cup,n){const s=[...cup.points].sort((a,b)=>b-a);return s[1]===s[2]&&cup.points[teamOf(cup,n)]===s[1];}
 const ranks={'Рин':5,'Кэй':4,'Юки':4,'Ая':2,'Нана':1,'Дзюн':1,'Мио':0,'Сота':0,'Я':1,'Мори':3};
 function randomFor(key){let x=(seed^key)>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return (x/4294967296)}}
 function pairsFor(round,seen){

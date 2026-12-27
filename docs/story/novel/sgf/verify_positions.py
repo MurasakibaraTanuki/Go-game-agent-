@@ -112,6 +112,9 @@ def check_corner():
     group, libs = after.group(DAME)
     assert len(group) == 11, len(group)
     assert libs <= set(WHITE5), "других дамэ у чёрных нет"
+    # угол погиб ещё до взятия: если чёрные не берут, белые сами снимают десять камней
+    _, lost = b.play(DAME, "W")
+    assert lost == len(BLACK10), "без взятия белые снимают всю чёрную группу"
     alive = {}
     for s in WHITE5:
         nxt, _ = after.play(s, "W")
@@ -121,7 +124,8 @@ def check_corner():
     assert first is True, "если бы внутрь первыми пошли чёрные, они бы жили"
     kills = [k for k, v in alive.items() if not v]
     print("001: чёрные сняли 5; белые убивают ходом", ", ".join(kills),
-          "- погибает камней:", len(group))
+          "- погибает камней:", len(group),
+          "| без взятия белые снимают:", lost)
     assert kills == ["b1"]
 
 

@@ -1,9 +1,9 @@
 {
-  "scenes": 208,
-  "words": 33607,
-  "contextWords": 5827,
-  "sportVariantWords": 380,
-  "contextVariants": 190,
+  "scenes": 214,
+  "words": 33573,
+  "contextWords": 7270,
+  "sportVariantWords": 391,
+  "contextVariants": 237,
   "terminalScenes": [
     "040",
     "080",
@@ -19,10 +19,10 @@
     "140",
     "205"
   ],
-  "pathCount": 24999936,
-  "minScenes": 46,
-  "maxScenes": 59,
-  "minWords": 7075,
-  "maxWords": 9214,
-  "states": 13369
+  "pathCount": 153856512,
+  "minScenes": 44,
+  "maxScenes": 62,
+  "minWords": 6841,
+  "maxWords": 9291,
+  "states": 13609
 }
