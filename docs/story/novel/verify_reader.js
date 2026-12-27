@@ -38,7 +38,7 @@ for(const end of data.stats.terminalScenes){
    for(const item of data.scenes[h[i]].historyInserts||[]){
      const seen=new Set(h.slice(0,i+1));
      const applies=(item.requires||[]).every(x=>seen.has(x))&&!(item.forbids||[]).some(x=>seen.has(x));
-     assert.equal(els.story.children.some(e=>e.textContent===item.text),applies,h[i]+' context mismatch');
+     assert.equal(item.text.split(/\n\s*\n/).every(t=>els.story.children.some(e=>e.textContent===t)),applies,h[i]+' context mismatch');
    }
   }
   assert.equal(els.scene.textContent.split(' ')[1],end);
@@ -48,4 +48,21 @@ for(const end of data.stats.terminalScenes){
   total++;
  }
 }
+let cupChecks=0;
+for(const partner of ['014','015'])for(const [out,won] of [['179',1],['144',1],['145',0],['180',0],['181',0]]){
+ const store={},els={};
+ const context={console,Math,JSON,Set,window:{scrollTo(){}},confirm:()=>true,document:{createElement:t=>new El(t),getElementById:id=>els[id]??(els[id]=new El(id))},localStorage:{getItem:k=>store[k],setItem:(k,v)=>{store[k]=v}}};
+ vm.createContext(context);vm.runInContext(src,context);
+ vm.runInContext('history='+JSON.stringify(['001',partner,'141','143',out,'146'])+';render()',context);
+ const cup=vm.runInContext('cupState(new Set(history))',context);
+ assert.equal(cup.points[0],won,partner+' '+out);
+ for(const scene of [out,'147']){
+  vm.runInContext('history='+JSON.stringify(['001',partner,'141','143',...(scene===out?[out]:[out,'146','147'])])+';render()',context);
+  const shown=(data.scenes[scene].historyInserts||[]).filter(x=>x.requires.every(y=>[partner,out].includes(y)));
+  assert.equal(shown.length,1,scene+' needs one reaction for '+partner+' '+out);
+  assert(shown[0].text.split('\n\n').every(t=>els.story.children.some(e=>e.textContent===t)));
+ }
+ cupChecks++;
+}
+console.log('Passed '+cupChecks+' first-round outcome × partner checks.');
 console.log('Passed '+total+' personal-ending × school-outcome routes (JavaScript logic and storage).');

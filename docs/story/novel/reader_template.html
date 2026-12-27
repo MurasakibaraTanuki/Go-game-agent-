@@ -43,10 +43,10 @@ function cupState(seen){
   const rt=pairsFor(r,seen);
   for(let i=0;i<2;i++){
    const [a,b]=rounds[r-1][i];let win;
-   const manual=[['144','145'],['149','150'],['154','155']][r-1];
+   const wins=[['144','179'],['149'],['154']][r-1];
    if(rt[a].includes('Я')||rt[b].includes('Я')){
     const my=rt[a].includes('Я')?a:b,other=my===a?b:a;
-    win=seen.has(manual[0])?my:other;
+    win=wins.some(x=>seen.has(x))?my:other;
    }else{
     const rng=randomFor(r*9137+i*717+23);
     const skill=j=>rt[j].reduce((x,n)=>x+ranks[n],0);
