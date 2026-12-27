@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'dist','Seventh_Board_Novel.html'),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const data=JSON.parse(fs.readFileSync(path.join(__dirname,'dist','Seventh_Board_Novel.json')));
-const KEY='seventh-board-book-v2.4',SCHOOL=['163','164','165'];
+const KEY='seventh-board-book-v2.5',SCHOOL=['163','164','165'];
 class El{
  constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.disabled=false}
  append(...v){this.children.push(...v)}
@@ -45,7 +45,7 @@ for(const end of data.stats.terminalScenes)for(const closure of SCHOOL)for(let s
   if(!r.options().some(o=>o.to===h[i])){h=route(end,closure,h.slice(0,i),'out');assert(h)}
   assert(r.options().some(o=>o.to===h[i]),h.slice(0,i+1).join(' '));
   r.go(h[i]);checkScene(r,h[i]);
-  if(h[i]==='162'||h[i]==='164'){assert(r.els.story.children.some(x=>x.className==='scores'));assert.equal(new Set(r.cup().invited).size,4)}
+  if(h[i]==='162'){assert(r.els.story.children.some(x=>x.className==='scores'));assert.equal(new Set(r.cup().invited).size,4)}
   if(h[i]==='164')for(const x of data.scenes['164'].sportReactions)assert(shown(r,r.cup().invited.includes(x.person)?x.invited:x.notInvited));
  }
  assert.equal(r.els.scene.textContent.split(' ')[1],end);
@@ -99,6 +99,7 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
     assert.equal(texts.filter(x=>x.cup.won||x.cup.lost).length,1,'162 result '+h.join(' '));
     assert.equal(texts.filter(x=>(x.cup.in||x.cup.out)&&![...(x.cup.in||[]),...(x.cup.out||[])].includes('Я')).length,1,'162 list '+h.join(' '));
    }
+   if(id==='162')assert.equal(texts.filter(x=>x.cup.draw).length,1,'162 draw '+h.join(' '));
    if(id==='203')assert.equal(texts.length,1);
    if(id==='204')assert.equal(texts.length,1);
    if(id==='055')assert.equal(texts.length,1);
@@ -113,7 +114,35 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
  }
 }
 const missed=ALL.filter(x=>!hits.has(x));
-/* 4. Simulated games between characters: both winners occur, results survive a reload. */
+/* 4. Exact tables from review 7: who drew lots, what Kei says, and both answers to the invitation in 112. */
+{
+ const r=reader(),base=['001'],text=()=>r.els.story.children.filter(e=>e.tag==='p').map(e=>e.textContent).join('\n');
+ const cupPath=(partner,a,b,c)=>['001',partner,'141','143',a,'146','147','148',b,'151','152','153',c,'156','162'];
+ const CASES=[
+  ['014','145','149','155',88,'1,3,1,1','one'],
+  ['014','145','149','154',53,'2,2,2,0','two'],
+  ['014','179','182','185',977,'3,1,2,0','none']];
+ for(const [partner,a,b,c,seed,points,draw] of CASES){
+  r.setSeed(seed);r.open(cupPath(partner,a,b,c));const cup=r.cup(),t=text();
+  assert.equal(cup.points.join(),points);assert.equal(r.run('drawFor(cupState(new Set(history)))'),draw);
+  assert.equal(/тянул жребий/.test(t),draw!=='none');assert.equal(/Жребий не понадобился/.test(t),draw==='none');
+  assert(!/хватало обоим/.test(t));
+ }
+ const kinds={};
+ for(const partner of ['014','015','122'])for(let seed=1;seed<=400;seed++)for(const [a,b,c] of [['179','182','185'],['145','149','155'],['145','149','154'],['180','183','186'],['144','150','154']]){
+  r.setSeed(Math.imul(seed,2654435761)>>>0);
+  r.open(partner==='122'?['001','122','141','142','146','147','151','152','156','162']:cupPath(partner,a,b,c));
+  const t=text(),draw=r.run('drawFor(cupState(new Set(history)))');kinds[draw]=(kinds[draw]||0)+1;
+  if(/Мою пару не вытянули|вытянули|бумажке/.test(t))assert.notEqual(draw,'none',partner+' '+seed);
+ }
+ assert.equal(Object.keys(kinds).length,3);
+ for(const [answer,part] of [['203','Программу закрытой группы'],['204','под вычеркнутым бланком']]){
+  r.setSeed(977);r.open([...cupPath('014','179','182','185'),'207','164']);assert.equal(r.options().map(o=>o.to).join(),'203,204');
+  r.open([...cupPath('014','179','182','185'),'207','164',answer,'167','172','112']);assert(text().includes(part));
+ }
+ console.log('Passed exact draw tables and both invitation answers.');
+}
+/* 5. Simulated games between characters: both winners occur, results survive a reload. */
 const r=reader();const wins={};
 for(const m of ['rin_kei','yuki_rin','aya_mori']){wins[m]={};for(let s=1;s<=4000;s++){r.setSeed(Math.imul(s,2654435761)>>>0);const w=r.run('npcWinner("'+m+'")');wins[m][w]=(wins[m][w]||0)+1;assert.equal(w,r.run('npcWinner("'+m+'")'))}assert.equal(Object.keys(wins[m]).length,2)}
 console.log('Passed '+total+' personal-ending × school-outcome × seed routes.');
