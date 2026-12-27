@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="720" viewBox="0 0 1220 720" role="img" aria-labelledby="title desc">
+<title id="title">Гобан: хранение и партия</title><desc id="desc">Слева чистый гобан с двумя закрытыми чашами на центральной части. Справа партия: два игрока напротив друг друга, открытые чаши вне поля по противоположным диагональным углам.</desc>
+<rect width="1220" height="720" fill="#faf6eb"/>
+<g font-family="Arial, sans-serif" fill="#302721">
+<text x="610" y="42" font-size="27" font-weight="bold" text-anchor="middle">Гобан · вид сверху · 19×19</text>
+<rect x="20" y="65" width="580" height="630" rx="12" fill="#ede6d8" stroke="#bfb3a0"/>
+<rect x="620" y="65" width="580" height="630" rx="12" fill="#ede6d8" stroke="#bfb3a0"/>
+<text x="310" y="103" font-size="23" font-weight="bold" text-anchor="middle">Свободная доска</text>
+<text x="910" y="103" font-size="23" font-weight="bold" text-anchor="middle">Идёт партия</text>
+</g>
+<rect x="127" y="158" width="366" height="366" rx="5" fill="#cc9d5c" stroke="#755038" stroke-width="2"/>
+<path d="M139 170 V512 M139 170 H481" stroke="#795135" stroke-width="1"/>
+<path d="M158 170 V512 M139 189 H481" stroke="#795135" stroke-width="1"/>
+<path d="M177 170 V512 M139 208 H481" stroke="#795135" stroke-width="1"/>
+<path d="M196 170 V512 M139 227 H481" stroke="#795135" stroke-width="1"/>
+<path d="M215 170 V512 M139 246 H481" stroke="#795135" stroke-width="1"/>
+<path d="M234 170 V512 M139 265 H481" stroke="#795135" stroke-width="1"/>
+<path d="M253 170 V512 M139 284 H481" stroke="#795135" stroke-width="1"/>
+<path d="M272 170 V512 M139 303 H481" stroke="#795135" stroke-width="1"/>
+<path d="M291 170 V512 M139 322 H481" stroke="#795135" stroke-width="1"/>
+<path d="M310 170 V512 M139 341 H481" stroke="#795135" stroke-width="1"/>
+<path d="M329 170 V512 M139 360 H481" stroke="#795135" stroke-width="1"/>
+<path d="M348 170 V512 M139 379 H481" stroke="#795135" stroke-width="1"/>
+<path d="M367 170 V512 M139 398 H481" stroke="#795135" stroke-width="1"/>
+<path d="M386 170 V512 M139 417 H481" stroke="#795135" stroke-width="1"/>
+<path d="M405 170 V512 M139 436 H481" stroke="#795135" stroke-width="1"/>
+<path d="M424 170 V512 M139 455 H481" stroke="#795135" stroke-width="1"/>
+<path d="M443 170 V512 M139 474 H481" stroke="#795135" stroke-width="1"/>
+<path d="M462 170 V512 M139 493 H481" stroke="#795135" stroke-width="1"/>
+<path d="M481 170 V512 M139 512 H481" stroke="#795135" stroke-width="1"/>
+<circle cx="196" cy="227" r="3" fill="#5b3a29"/>
+<circle cx="196" cy="341" r="3" fill="#5b3a29"/>
+<circle cx="196" cy="455" r="3" fill="#5b3a29"/>
+<circle cx="310" cy="227" r="3" fill="#5b3a29"/>
+<circle cx="310" cy="341" r="3" fill="#5b3a29"/>
+<circle cx="310" cy="455" r="3" fill="#5b3a29"/>
+<circle cx="424" cy="227" r="3" fill="#5b3a29"/>
+<circle cx="424" cy="341" r="3" fill="#5b3a29"/>
+<circle cx="424" cy="455" r="3" fill="#5b3a29"/>
+<ellipse cx="265" cy="344" rx="42" ry="37" fill="#805039" stroke="#482d22" stroke-width="2"/>
+<circle cx="265" cy="341" r="39" fill="#9f6846" stroke="#573726" stroke-width="2"/><circle cx="265" cy="341" r="32" fill="none" stroke="#c68e64" stroke-width="1.5"/><ellipse cx="265" cy="341" rx="12" ry="6" fill="#583725"/>
+<ellipse cx="355" cy="344" rx="42" ry="37" fill="#805039" stroke="#482d22" stroke-width="2"/>
+<circle cx="355" cy="341" r="39" fill="#9f6846" stroke="#573726" stroke-width="2"/><circle cx="355" cy="341" r="32" fill="none" stroke="#c68e64" stroke-width="1.5"/><ellipse cx="355" cy="341" rx="12" ry="6" fill="#583725"/>
+<rect x="727" y="158" width="366" height="366" rx="5" fill="#cc9d5c" stroke="#755038" stroke-width="2"/>
+<path d="M739 170 V512 M739 170 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M758 170 V512 M739 189 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M777 170 V512 M739 208 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M796 170 V512 M739 227 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M815 170 V512 M739 246 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M834 170 V512 M739 265 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M853 170 V512 M739 284 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M872 170 V512 M739 303 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M891 170 V512 M739 322 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M910 170 V512 M739 341 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M929 170 V512 M739 360 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M948 170 V512 M739 379 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M967 170 V512 M739 398 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M986 170 V512 M739 417 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M1005 170 V512 M739 436 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M1024 170 V512 M739 455 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M1043 170 V512 M739 474 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M1062 170 V512 M739 493 H1081" stroke="#795135" stroke-width="1"/>
+<path d="M1081 170 V512 M739 512 H1081" stroke="#795135" stroke-width="1"/>
+<circle cx="796" cy="227" r="3" fill="#5b3a29"/>
+<circle cx="796" cy="341" r="3" fill="#5b3a29"/>
+<circle cx="796" cy="455" r="3" fill="#5b3a29"/>
+<circle cx="910" cy="227" r="3" fill="#5b3a29"/>
+<circle cx="910" cy="341" r="3" fill="#5b3a29"/>
+<circle cx="910" cy="455" r="3" fill="#5b3a29"/>
+<circle cx="1024" cy="227" r="3" fill="#5b3a29"/>
+<circle cx="1024" cy="341" r="3" fill="#5b3a29"/>
+<circle cx="1024" cy="455" r="3" fill="#5b3a29"/>
+<circle cx="796" cy="227" r="8.4" fill="#20201f" stroke="#504133" stroke-width="1"/>
+<circle cx="1024" cy="455" r="8.4" fill="#20201f" stroke="#504133" stroke-width="1"/>
+<circle cx="1005" cy="227" r="8.4" fill="#20201f" stroke="#504133" stroke-width="1"/>
+<circle cx="796" cy="455" r="8.4" fill="#20201f" stroke="#504133" stroke-width="1"/>
+<circle cx="853" cy="227" r="8.4" fill="#20201f" stroke="#504133" stroke-width="1"/>
+<circle cx="1024" cy="227" r="8.4" fill="#f8f2dc" stroke="#504133" stroke-width="1"/>
+<circle cx="796" cy="436" r="8.4" fill="#f8f2dc" stroke="#504133" stroke-width="1"/>
+<circle cx="986" cy="455" r="8.4" fill="#f8f2dc" stroke="#504133" stroke-width="1"/>
+<circle cx="815" cy="227" r="8.4" fill="#f8f2dc" stroke="#504133" stroke-width="1"/>
+<circle cx="967" cy="227" r="8.4" fill="#f8f2dc" stroke="#504133" stroke-width="1"/>
+<ellipse cx="672" cy="195" rx="42" ry="37" fill="#805039" stroke="#482d22" stroke-width="2"/>
+<circle cx="672" cy="192" r="35" fill="#493226" stroke="#c28b59" stroke-width="4"/>
+<circle cx="672" cy="192" r="8" fill="#f8f2dc" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="655" cy="192" r="8" fill="#f8f2dc" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="689" cy="192" r="8" fill="#f8f2dc" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="672" cy="175" r="8" fill="#f8f2dc" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="672" cy="209" r="8" fill="#f8f2dc" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="660" cy="180" r="8" fill="#f8f2dc" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="684" cy="204" r="8" fill="#f8f2dc" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="684" cy="180" r="8" fill="#f8f2dc" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="660" cy="204" r="8" fill="#f8f2dc" stroke="#5c4b3b" stroke-width=".7"/>
+<ellipse cx="1148" cy="493" rx="42" ry="37" fill="#805039" stroke="#482d22" stroke-width="2"/>
+<circle cx="1148" cy="490" r="35" fill="#493226" stroke="#c28b59" stroke-width="4"/>
+<circle cx="1148" cy="490" r="8" fill="#20201f" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="1131" cy="490" r="8" fill="#20201f" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="1165" cy="490" r="8" fill="#20201f" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="1148" cy="473" r="8" fill="#20201f" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="1148" cy="507" r="8" fill="#20201f" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="1136" cy="478" r="8" fill="#20201f" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="1160" cy="502" r="8" fill="#20201f" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="1160" cy="478" r="8" fill="#20201f" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="1136" cy="502" r="8" fill="#20201f" stroke="#5c4b3b" stroke-width=".7"/>
+<circle cx="674" cy="252" r="24" fill="#a8714c" stroke="#573726" stroke-width="2"/><circle cx="674" cy="252" r="18" fill="none" stroke="#d19d6b"/>
+<circle cx="1146" cy="430" r="24" fill="#a8714c" stroke="#573726" stroke-width="2"/><circle cx="1146" cy="430" r="18" fill="none" stroke="#d19d6b"/>
+<rect x="835" y="114" width="150" height="44" rx="22" fill="#f8f2dc" stroke="#685849" stroke-width="1.5"/>
+<text x="910" y="142" font-family="Arial,sans-serif" font-size="16" fill="#33291f" text-anchor="middle">Белые · игрок</text>
+<rect x="835" y="524" width="150" height="44" rx="22" fill="#38312d" stroke="#685849" stroke-width="1.5"/>
+<text x="910" y="552" font-family="Arial,sans-serif" font-size="16" fill="#fff" text-anchor="middle">Чёрные · игрок</text>
+<g font-family="Arial,sans-serif" font-size="16" fill="#302721" text-anchor="middle">
+<text x="310" y="557">Две закрытые чаши в центре доски.</text>
+<text x="310" y="581">Камней на сетке нет. Игроков нет.</text>
+<text x="910" y="601">Два игрока напротив друг друга.</text>
+<text x="910" y="625">Открытые чаши по диагонали вне поля.</text>
+<text x="910" y="649">Камни на пересечениях; крышки рядом.</text>
+</g></svg>
