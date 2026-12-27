@@ -27,16 +27,18 @@ function checkScene(r,id){
 }
 /* 1. Every personal ending under every school outcome. */
 let total=0;
-function route(end,closure,h,banned){
- const id=h.at(-1);
+const FLAGS=new Set(SCHOOL);for(const s of Object.values(data.scenes))for(const c of s.choices)for(const x of [c.ifVisited,...c.requires,...c.forbids])if(x)FLAGS.add(x);
+/* Branches that cannot reach the ending are remembered by scene and relevant history. */
+function route(end,closure,h,banned,dead=new Set()){
+ const id=h.at(-1),state=id+'|'+[...new Set(h)].filter(x=>FLAGS.has(x)).sort().join();if(dead.has(state))return null;
  if(id===end)return h.includes(closure)?h:null;
  for(const c of data.scenes[id].choices){
   if(!c.requires.every(x=>h.includes(x))||c.forbids.some(x=>h.includes(x))||(c.place&&c.place===banned))continue;
   const x=c.ifVisited&&!h.includes(c.ifVisited)?c.otherwise:c.to;
   if(SCHOOL.includes(x)&&x!==closure)continue;
-  const z=route(end,closure,[...h,x],banned);if(z)return z;
+  const z=route(end,closure,[...h,x],banned,dead);if(z)return z;
  }
- return null;
+ dead.add(state);return null;
 }
 for(const end of data.stats.terminalScenes)for(const closure of SCHOOL)for(let seed=1;seed<=3;seed++){
  const r=reader();r.setSeed(seed*977);
@@ -84,7 +86,7 @@ for(const partner of ['014','015']){
 /* 3. Random full walks: conditions that depend on who left, who was invited and who won. */
 const TALK=['216','217','219','220','222','223','225','226','228','229'];
 const RANDOM=Number(process.env.NOVEL_WALKS||3000);const hits=new Map(),ALL=[];
-for(const [id,s] of Object.entries(data.scenes))for(const [i,x] of (s.historyInserts||[]).entries())ALL.push(id+'#'+i);
+for(const [id,s] of Object.entries(data.scenes))for(const [i,x] of (s.historyInserts||[]).entries())if(!x.club&&!x.gift)ALL.push(id+'#'+i);
 let left=0,placed={yes:0,no:0,wait:0,absent:0};
 {
  let z=20261227;const rnd=n=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return Math.floor(z/4294967296*n)};
@@ -117,8 +119,57 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
   }
  }
 }
+/* 4. Training, the fair, problems and gifts. */
+{
+ const FAIR=Object.keys(data.fair.companions),r=reader(),text=()=>r.els.story.children.filter(e=>e.tag==='p').map(e=>e.textContent);
+ let games=0;const talked=new Set(),met=new Set(),PATHS=['014','015','122'];
+ for(let seed=1;seed<=300;seed++){
+  r.setSeed(Math.imul(seed,2654435761)>>>0);r.run('play=emptyPlay();view=null');
+  data.club.evenings.forEach((e,i)=>{
+   const id=e.end?'112':e.scenes[seed%e.scenes.length],h=['001',PATHS[seed%3],...Array(i).fill('002'),id];r.open(h);
+   assert.equal(r.run('eveningOf('+JSON.stringify(id)+').week'),e.week);
+   r.run("view={step:'list',week:"+e.week+'};render()');
+   const o=JSON.parse(r.run('JSON.stringify((()=>{const o=opponentsFor('+e.week+');return [...o.members,...o.guests].map(p=>p.id)})())'));
+   assert(o.length>=2,'nobody to play in week '+e.week);assert.equal(new Set(o).size,o.length);
+   for(const who of o){
+    met.add(who);const p=data.club.people.find(x=>x.id===who),outs=p.kind==='member'?['win+','win','loss','loss+','stop']:['win','loss','stop'];
+    for(let n=0;n<2;n++){
+     r.run('startGame('+JSON.stringify(who)+','+e.week+')');assert(text().join('').length>5);
+     r.run('endGame('+JSON.stringify(outs[(seed+n+i)%outs.length])+')');assert(text().length>=2);games++;
+     const talk=r.run('view.talk');if(n)assert.equal(talk,'','second talk on one evening');
+     if(talk){assert(p.texts.talk.includes(talk));talked.add(who+p.texts.talk.indexOf(talk))}
+    }
+    if(seed===1){r.run("view={step:'list',week:"+e.week+'}');const again=JSON.parse(r.run('JSON.stringify(opponentsFor('+e.week+').guests.map(p=>p.id))'));assert(p.kind==='member'||again.includes(who),'visitor left after one game')}
+   }
+  });
+  const kept=r.run('play.games.length');r.run('view=null');r.els.back.onclick();assert(r.run('play.games.length')<kept,'going back keeps later games');
+ }
+ for(const p of data.club.people){assert(met.has(p.id),p.id+' never comes');p.texts.talk.forEach((_,i)=>assert(talked.has(p.id+i),p.id+' talk '+(i+1)+' is never told'))}
+ for(const [flag,week,who] of [['113',11,'rin'],['205',13,'rin'],['103',9,'kei'],['229',11,'yuki']]){r.open(['001',flag,'112']);assert(!JSON.parse(r.run('JSON.stringify(opponentsFor('+week+').members.map(p=>p.id))')).includes(who),who+' after '+flag)}
+ for(const id of FAIR){
+  r.run('play=emptyPlay()');r.open(['001',id]);r.run("view={step:'fair',fair:true};render()");assert.equal(r.run('tokens()'),0);
+  for(const t of data.problems){
+   r.run('openTask('+JSON.stringify(t.id)+','+(t.place==='fair')+')');
+   for(const p of Object.keys(t.replies)){r.run('tryPoint('+p+')');assert.equal(r.run('view.state'),'wrong');assert.equal(r.run('view.board['+t.replies[p]+']'),'W');r.run("view={...view,state:'open'}")}
+   r.run('tryPoint('+t.answer+')');assert.equal(r.run('view.state'),'solved');
+  }
+  assert.equal(r.run('tokens()'),data.problems.filter(p=>p.place==='fair').length);
+  for(const p of data.fair.people)for(const out of ['win','loss','stop','win','win','win']){r.run('startGame('+JSON.stringify(p.id)+',0)');r.run('endGame('+JSON.stringify(out)+')')}
+  for(const g of data.fair.gifts){r.run('give('+JSON.stringify(g.id)+')');assert(text().join('\n').includes(data.fair.companions[id].gifts[g.id].split('\n')[0]))}
+  assert(r.run('tokens()')>=0);r.run("view={step:'fair',fair:true};render()");
+  r.run('view=null');r.els.back.onclick();assert.equal(r.run('play.gifts.length'),0);
+ }
+ for(const [end,id] of [['040','230'],['060','231'],['080','232'],['100','233'],['139','234']]){
+  const x=data.scenes[end].historyInserts.find(x=>x.gift);r.run('play=emptyPlay();view=null');r.open(['001',id,end]);assert(!shown(r,x.text));
+  r.run("play.gifts.push({id:'book',at:2})");r.open(['001',id,end]);assert(shown(r,x.text),end+' forgets the gift');
+ }
+ for(const [scene,play] of [['207',"{who:'midori',week:5,out:'win',at:1}"],['172',"...Array(6).fill({who:'rin',week:3,out:'win',at:1})"]]){
+  const x=data.scenes[scene].historyInserts.find(x=>x.club);r.run('play=emptyPlay()');r.open(['001',scene]);assert(!shown(r,x.text));r.run('play.games.push('+play+')');r.open(['001',scene]);assert(shown(r,x.text));
+ }
+ console.log('Passed '+games+' training games, '+FAIR.length+' visits to the fair, '+data.problems.length+' problems and '+FAIR.length*data.fair.gifts.length+' gifts.');
+}
 const missed=ALL.filter(x=>!hits.has(x));
-/* 4. Exact tables from review 7: who drew lots, what Kei says, and both answers to the invitation in 112. */
+/* 5. Exact tables from review 7: who drew lots, what Kei says, and both answers to the invitation in 112. */
 {
  const r=reader(),base=['001'],text=()=>r.els.story.children.filter(e=>e.tag==='p').map(e=>e.textContent).join('\n');
  const cupPath=(partner,a,b,c)=>['001',partner,'141','143',a,'146','147','148',b,'151','152','153',c,'156','162'];
@@ -146,7 +197,7 @@ const missed=ALL.filter(x=>!hits.has(x));
  }
  console.log('Passed exact draw tables and both invitation answers.');
 }
-/* 5. Simulated games between characters: both winners occur, results survive a reload. */
+/* 6. Simulated games between characters: both winners occur, results survive a reload. */
 const r=reader();const wins={};
 for(const m of ['rin_kei','yuki_rin','aya_mori']){wins[m]={};for(let s=1;s<=4000;s++){r.setSeed(Math.imul(s,2654435761)>>>0);const w=r.run('npcWinner("'+m+'")');wins[m][w]=(wins[m][w]||0)+1;assert.equal(w,r.run('npcWinner("'+m+'")'))}assert.equal(Object.keys(wins[m]).length,2)}
 console.log('Passed '+total+' personal-ending × school-outcome × seed routes.');

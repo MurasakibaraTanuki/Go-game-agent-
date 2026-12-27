@@ -7,7 +7,7 @@
 header{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;margin-bottom:36px;font:13px/1.4 system-ui,sans-serif}
 .brand{display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:700;letter-spacing:1px;text-transform:uppercase}.stones{display:inline-flex;align-items:center;gap:3px}.stones i{height:13px;width:13px;background:#242321;border-radius:50%;display:block}.stones i+i{background:#fff;border:1px solid #7f796b}
 h1{font-size:clamp(28px,6vw,43px);font-weight:normal;line-height:1.2;margin:12px 0 28px;color:var(--accent)}.scene{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.1em}p{white-space:pre-wrap;margin:0 0 1em}
-article{min-height:50vh}.choices{display:grid;gap:9px;margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
+article{min-height:50vh}article.short{min-height:0}.choices{display:grid;gap:9px;margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
 button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:15px/1.5 system-ui,sans-serif;padding:12px 15px;cursor:pointer;text-align:left}
 button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
 button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:space-between;gap:12px}.nav{display:flex;gap:7px}button.small{font-size:12px;padding:7px 10px}.scores{margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font:13px/1.5 system-ui,sans-serif}.scores h2{margin:0 0 8px;color:var(--accent);font-size:16px}.scores table{border-collapse:collapse;width:100%}.scores th,.scores td{padding:6px;text-align:left;border-bottom:1px solid var(--line)}.scores p{margin:8px 0 0}.hint{font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:20px}
@@ -15,26 +15,35 @@ button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:s
 @media(max-width:450px){main{padding:16px 18px 70px}header{gap:8px;margin-bottom:24px}.brand{font-size:11px;letter-spacing:.5px}.nav{gap:4px}button.small{padding:6px 7px}}
 .play{font:14px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 12px}
 .glossary{margin-top:30px;font:14px/1.6 system-ui,sans-serif;color:var(--muted)}.glossary summary{cursor:pointer;padding:8px 0;color:var(--accent)}.glossary dt{font-weight:600;color:var(--ink)}.glossary dd{margin:0 0 8px}
+.side{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px;font:14px/1.55 system-ui,sans-serif;color:var(--muted)}.side p{margin:0 0 12px}.side button{width:100%;background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:600}
+.who{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.who small{color:var(--muted);font-size:13px;font-weight:400;white-space:nowrap}
+.group{font:600 13px/1.4 system-ui,sans-serif;color:var(--muted);margin:14px 0 0}
+.board{max-width:430px;margin:0 auto 18px;touch-action:manipulation}.board svg{display:block;width:100%;height:auto;border-radius:10px}.board [data-p]{cursor:pointer;outline:none}.board [data-p]:focus-visible{stroke:var(--accent);stroke-width:4}
+.gift{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}.gift svg,.shelf svg{display:block;width:100%;height:auto}.gift b{display:block}.gift small{color:var(--muted);font-size:13px}
+.shelf{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.shelf span{width:64px}.big{width:190px;margin:0 auto 22px}.big svg{display:block;width:100%}
 </style></head><body><main>
 <header><span class="brand"><span class="stones" aria-hidden="true"><i></i><i></i></span>Пока не убраны камни</span><div class="nav"><button id="back" class="small">Назад</button><button id="reset" class="small">Сначала</button></div></header>
 <div class="scene" id="scene"></div><h1 id="title"></h1><article id="story"></article><div class="choices" id="choices"></div>
 <details class="glossary"><summary>Слова го</summary><dl id="glossary"></dl></details>
-<div class="hint">Автономная книга. Выборы сохраняются на этом устройстве. Результат партии при чтении выбирайте сами; в приложении он будет приходить из игрового движка.</div>
+<div class="hint">Автономная книга. Выборы сохраняются на этом устройстве. Результат партии отмечайте сами, движка здесь нет.</div>
 </main>
 <script>
 'use strict';
 const book=/*__NOVEL_DATA__*/;
 const KEY='seventh-board-book-v2.6';
 let history=['001'],seed=Math.floor(Math.random()*4294967295)>>>0;
-try{const h=JSON.parse(localStorage.getItem(KEY));if(h&&Array.isArray(h.history)&&h.history.length&&h.history[0]==='001'&&h.history.every(x=>book.scenes[x])){history=h.history;seed=h.seed>>>0}}catch(e){}
+/* Optional games, solved problems and gifts. "at" is the length of the history, so going back removes later entries. */
+const emptyPlay=()=>({games:[],solved:[],gifts:[]});
+let play=emptyPlay(),view=null;
+try{const h=JSON.parse(localStorage.getItem(KEY));if(h&&Array.isArray(h.history)&&h.history.length&&h.history[0]==='001'&&h.history.every(x=>book.scenes[x])){history=h.history;seed=h.seed>>>0;const q=h.play;if(q&&['games','solved','gifts'].every(k=>Array.isArray(q[k])))play=q}}catch(e){}
 const el=id=>document.getElementById(id);
 for(const [term,meaning] of book.glossary||[]){const g=el('glossary'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=term;b.textContent=meaning;g.append(a,b)}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({history,seed}))}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({history,seed,play}))}catch(e){}}
 function currentChoices(s){const seen=new Set(history),cup=cupState(seen),mine=cup.invited.includes('Я');return s.choices.filter(c=>c.requires.every(x=>seen.has(x))&&!c.forbids.some(x=>seen.has(x))&&(!c.place||(c.place==='in')===mine)).map(c=>({label:c.label,to:c.ifVisited&&!seen.has(c.ifVisited)?c.otherwise:c.to}));}
 /* Single games between characters: D12 plus the rank code, ties are rolled again. Mori plays Aya with a handicap, so his code is 3. */
 const npcMatches={rin_kei:['Рин','Кэй',7101],yuki_rin:['Юки','Рин',7202],aya_mori:['Ая','Мори',7303]};
 function npcWinner(key){const [a,b,k]=npcMatches[key],rng=randomFor(k);let x,y;do{x=1+Math.floor(rng()*12)+ranks[a];y=1+Math.floor(rng()*12)+ranks[b]}while(x===y);return x>y?a:b;}
-function applies(x,seen,cup){return (x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y))&&(!x.any||x.any.some(y=>seen.has(y)))&&(!x.npc||npcWinner(x.npc.match)===x.npc.winner)&&(!x.cup||x.cup.mine===undefined||cup.max===2&&cup.points[0]===x.cup.mine)&&(!x.cup||x.cup.mine!==undefined||(cup.max===3&&(!x.cup.champ||leaders(cup).length===1&&x.cup.champ.every(n=>leaders(cup)[0]===teamOf(cup,n)))&&(!x.cup.share||leaders(cup).length===x.cup.share)&&(x.cup.in||[]).every(n=>cup.invited.includes(n))&&!(x.cup.out||[]).some(n=>cup.invited.includes(n))&&(x.cup.won||[]).every(n=>lastRound(cup,n)==='1')&&(x.cup.lost||[]).every(n=>lastRound(cup,n)==='0')&&(!x.cup.draw||x.cup.draw===drawFor(cup))&&(x.cup.lot||[]).every(n=>byLot(cup,n))&&!(x.cup.noLot||[]).some(n=>byLot(cup,n))));}
+function applies(x,seen,cup){return (!x.gift||play.gifts.length>0)&&Object.entries(x.club||{}).every(([who,n])=>play.games.filter(g=>g.week&&(who==='total'||g.who===who)).length>=n)&&(x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y))&&(!x.any||x.any.some(y=>seen.has(y)))&&(!x.npc||npcWinner(x.npc.match)===x.npc.winner)&&(!x.cup||x.cup.mine===undefined||cup.max===2&&cup.points[0]===x.cup.mine)&&(!x.cup||x.cup.mine!==undefined||(cup.max===3&&(!x.cup.champ||leaders(cup).length===1&&x.cup.champ.every(n=>leaders(cup)[0]===teamOf(cup,n)))&&(!x.cup.share||leaders(cup).length===x.cup.share)&&(x.cup.in||[]).every(n=>cup.invited.includes(n))&&!(x.cup.out||[]).some(n=>cup.invited.includes(n))&&(x.cup.won||[]).every(n=>lastRound(cup,n)==='1')&&(x.cup.lost||[]).every(n=>lastRound(cup,n)==='0')&&(!x.cup.draw||x.cup.draw===drawFor(cup))&&(x.cup.lot||[]).every(n=>byLot(cup,n))&&!(x.cup.noLot||[]).some(n=>byLot(cup,n))));}
 function leaders(cup){const top=Math.max(...cup.points);return [0,1,2,3].filter(i=>cup.points[i]===top);}
 const teamOf=(cup,n)=>cup.teams.findIndex(t=>t.includes(n));
 function lastRound(cup,n){return cup.results[teamOf(cup,n)][2];}
@@ -94,8 +103,136 @@ function scoreTable(id,seen,cup){
  if(['141','147','152'].includes(id)){const rr=nextRound;addText(box,'p','Матчи тура: '+rounds[rr-1].map(([a,b])=>labelTeams[a].join(' / ')+' — '+labelTeams[b].join(' / ')).join('; ')+'.');}
  addText(box,'p','Результаты других пар рассчитаны автоматически по D12; броски стабильны при возврате к сцене. Исход своей партии выбирает читатель.');el('story').append(box);
 }
-function go(to){history.push(to);persist();render()}
-function render(){const id=history[history.length-1],s=book.scenes[id];el('scene').textContent='СЦЕНА '+id+' · ПРОЧИТАНО '+history.length;el('title').textContent=s.title;el('story').replaceChildren();
+function go(to){view=null;history.push(to);persist();render()}
+/* --- Training in the club and the go fair ------------------------------------------------ */
+const club=book.club,fair=book.fair,problemById=id=>book.problems.find(p=>p.id===id);
+const personById=id=>club.people.concat(fair.people).find(p=>p.id===id);
+const here=()=>history[history.length-1];
+function eveningOf(id){return club.evenings.find(e=>e.end?!book.scenes[id].choices.length:e.scenes.includes(id));}
+function weeksBefore(who,week){return new Set(play.games.filter(g=>g.who===who&&g.week&&g.week!==week).map(g=>g.week)).size;}
+/* Regulars come on fixed evenings; two visitors are chosen by the seed, and one of them is somebody you have met once. */
+function opponentsFor(week){
+ const seen=new Set(history),members=club.people.filter(p=>p.kind==='member'&&p.where.some(w=>w.evening===week&&!w.forbids.some(x=>seen.has(x))));
+ const rng=randomFor(week*5021+77),guests=club.people.filter(p=>p.kind==='guest').map(p=>({p,visits:weeksBefore(p.id,week),r:rng()})).filter(g=>{const [a,b]=g.p.where[Math.min(g.visits,1)];return week>=a&&week<=b}).sort((a,b)=>a.r-b.r);
+ const known=guests.find(g=>g.visits===1),rest=guests.filter(g=>g!==known).sort((a,b)=>(a.visits>1)-(b.visits>1)||a.r-b.r);
+ return {members,guests:(known?[known,...rest]:rest).slice(0,2).map(g=>g.p)};
+}
+function nameOf(p,week){return p.kind==='guest'?p.labels[Math.min(weeksBefore(p.id,week),1)]:p.labels[0];}
+function rankOf(p,week){return p.kind==='guest'&&!play.games.some(g=>g.who===p.id)?'сила неизвестна':p.rank;}
+function startGame(who,week){
+ const p=personById(who),same=play.games.filter(g=>g.who===who&&(g.week||0)===(week||0)).length,before=p.texts.before;
+ const text=same?club.before[(play.games.length)%club.before.length]:p.kind==='guest'?before[Math.min(weeksBefore(who,week),1)]:before[weeksBefore(who,week)%before.length];
+ view={step:'game',who,week,text};render();
+}
+function endGame(out){
+ const {who,week}=view,p=personById(who),again=play.games.some(g=>g.who===who&&g.out===out),same=play.games.some(g=>g.who===who&&(g.week||0)===(week||0));
+ const talks=p.texts.talk||[],done=play.games.filter(g=>g.who===who&&g.talk).length,talk=!same&&week&&done<talks.length&&(p.kind!=='guest'||done===weeksBefore(who,week))?talks[done]:'';
+ const text=again?club.after[play.games.length%club.after.length]:p.texts[out][0];
+ play.games.push({who,week:week||0,out,talk:talk?1:0,at:history.length});persist();
+ view={step:'after',who,week,text,talk};render();
+}
+const isWin=o=>o==='win'||o==='win+',isLoss=o=>o==='loss'||o==='loss+';
+function tally(who){const g=play.games.filter(x=>x.who===who);return [g.filter(x=>isWin(x.out)).length,g.filter(x=>isLoss(x.out)).length,g.filter(x=>x.out==='stop').length];}
+function tokens(){return play.solved.filter(s=>problemById(s.id).place==='fair').length+play.games.filter(g=>!g.week).reduce((n,g)=>n+(isWin(g.out)?2:isLoss(g.out)?1:0),0)-play.gifts.reduce((n,g)=>n+fair.gifts.find(x=>x.id===g.id).cost,0);}
+function neighbours(p){const x=p%9,y=(p-x)/9,o=[];if(x)o.push(p-1);if(x<8)o.push(p+1);if(y)o.push(p-9);if(y<8)o.push(p+9);return o;}
+function place(board,p,colour){
+ const b=board.split('');b[p]=colour;
+ const chain=q=>{const c=b[q],s=new Set([q]),st=[q];let free=0;while(st.length)for(const n of neighbours(st.pop())){if(b[n]==='.')free++;else if(b[n]===c&&!s.has(n)){s.add(n);st.push(n)}}return {s,free}};
+ for(const n of neighbours(p))if(b[n]!=='.'&&b[n]!==colour){const c=chain(n);if(!c.free)for(const q of c.s)b[q]='.'}
+ return b.join('');
+}
+function boardSvg(board,active,marks,last){
+ const c=i=>24+i*34;let s='<svg viewBox="0 0 320 320" role="group" aria-label="Доска 9 на 9"><rect width="320" height="320" fill="#e3bf78"/><path d="';
+ for(let i=0;i<9;i++)s+='M24 '+c(i)+'H296M'+c(i)+' 24V296';
+ s+='" stroke="#7a5c33" stroke-width="1.2"/>';
+ for(const p of [20,24,40,56,60])s+='<circle cx="'+c(p%9)+'" cy="'+c((p-p%9)/9)+'" r="3" fill="#7a5c33"/>';
+ for(let p=0;p<81;p++){const x=c(p%9),y=c((p-p%9)/9),v=board[p];
+  if(v==='B')s+='<circle cx="'+x+'" cy="'+y+'" r="15.6" fill="#25262a"/>';
+  else if(v==='W')s+='<circle cx="'+x+'" cy="'+y+'" r="15.2" fill="#fbfaf5" stroke="#7f796b"/>';
+  else if(active)s+='<rect data-p="'+p+'" x="'+(x-17)+'" y="'+(y-17)+'" width="34" height="34" fill="transparent" tabindex="0" role="button" aria-label="'+'АБВГДЕЖЗИ'[p%9]+((p-p%9)/9+1)+'"/>';
+  if(v!=='.'&&marks.includes(p))s+='<path d="M'+x+' '+(y-8)+'l7 12h-14z" fill="none" stroke="#c8553d" stroke-width="2.4"/>';
+  if(v!=='.'&&p===last)s+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="none" stroke="#c8553d" stroke-width="2.6"/>';
+ }
+ return s+'</svg>';
+}
+const voice=kind=>{const c=fair.companions[here()],l=view.fair&&c?c[kind]:club[kind];return l[(play.solved.length+view.tries)%l.length]};
+function tryPoint(p){
+ const t=problemById(view.id);if(view.step!=='task'||view.state==='solved'||t.board[p]!=='.')return;
+ if(p===t.answer){const text=voice('right');if(!play.solved.some(s=>s.id===t.id)){play.solved.push({id:t.id,at:history.length});persist()}view={...view,state:'solved',board:place(t.board,p,'B'),last:p,text};}
+ else{const reply=t.replies[p],b=place(t.board,p,'B');view={...view,state:'wrong',tries:view.tries+1,board:reply===undefined?b:place(b,reply,'W'),last:reply===undefined?p:reply,text:voice('wrong'),note:reply===undefined?'Этот ход слишком далеко от дела.':'Белые ответили, и ничего не вышло.'};}
+ render();
+}
+function openTask(id,isFair){view={step:'task',id,fair:isFair,state:'open',tries:0};render()}
+function give(id){play.gifts.push({id,at:history.length});persist();view={step:'gift',id,fair:true};render()}
+const make=(parent,tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;parent.append(n);return n};
+function button(label,note,fn,cls){const b=make(el('choices'),'button',cls||'choice');b.type='button';const a=make(b,'span','',label);if(note){b.className+=' who';make(b,'small','',note)}else if(!cls){const r=make(b,'span','','→');r.setAttribute('aria-hidden','true')}b.onclick=fn;return a;}
+function side(text,label,fn){const box=make(el('choices'),'section','side');make(box,'p','',text);const b=make(box,'button','',label);b.type='button';b.onclick=fn;}
+const picture=(parent,cls,art)=>{const n=make(parent,'div',cls);n.innerHTML=art;return n};
+function renderPlay(){
+ const v=view,story=el('story'),prose=t=>{for(const x of t.split(/\n\s*\n/))if(x)make(story,'p','',x)};
+ story.className='short';story.replaceChildren();el('choices').replaceChildren();el('back').disabled=false;
+ const week=v.week,isFair=v.fair||!week&&v.step!=='task'&&v.step!=='list';
+ const head=(a,b)=>{el('scene').textContent=a;el('title').textContent=b};
+ const home=()=>{view=null;render()},list=()=>{view=isFair?{step:'fair',fair:true}:{step:'list',week:eveningOf(here()).week};render()};
+ if(v.step==='list'){
+  head('ТРЕНИРОВКА','Свободная доска');prose(eveningOf(here()).text);
+  const o=opponentsFor(week),row=p=>button(nameOf(p,week),rankOf(p,week),()=>startGame(p.id,week));
+  if(o.members.length){make(el('choices'),'p','group','Свои');o.members.forEach(row)}
+  if(o.guests.length){make(el('choices'),'p','group','Незнакомцы в кафе');o.guests.forEach(row)}
+  const tasks=book.problems.filter(p=>p.place==='club'),next=tasks.find(p=>!play.solved.some(s=>s.id===p.id));
+  make(el('choices'),'p','group','Одному');button(next?'Решить задачу':'Перерешать задачи',play.solved.filter(s=>problemById(s.id).place==='club').length+' из '+tasks.length,()=>openTask((next||tasks[0]).id,false));
+  button('Вернуться к истории','',home);
+ }
+ if(v.step==='fair'){
+  const c=fair.companions[here()],n=tokens();head('ЯРМАРКА ГО · ЖЕТОНОВ: '+n,'Прилавки');prose(fair.intro);
+  if(play.gifts.length){make(story,'p','group',c.name+': подарки');const s=make(story,'div','shelf');for(const g of play.gifts)picture(s,'',fair.gifts.find(x=>x.id===g.id).art).setAttribute('style','width:64px')}
+  const tasks=book.problems.filter(p=>p.place==='fair'),done=tasks.filter(p=>play.solved.some(s=>s.id===p.id)),next=tasks.find(p=>!done.includes(p));
+  make(el('choices'),'p','group','Стенд с задачами');button(next?'Решить задачу':'Все задачи решены. Повторить',done.length+' из '+tasks.length,()=>openTask((next||tasks[0]).id,true));
+  make(el('choices'),'p','group','Партии на доске 9×9');for(const p of fair.people)button(p.labels[0],p.rank,()=>startGame(p.id,0));
+  make(el('choices'),'p','group','Призы');
+  for(const g of fair.gifts){const own=play.gifts.some(x=>x.id===g.id),b=make(el('choices'),'button','gift');b.type='button';picture(b,'',g.art);const t=make(b,'span');make(t,'b','',g.name);make(t,'small','',own?'уже подарено':n>=g.cost?'жетонов: '+g.cost+' · подарить '+c.to:'жетонов: '+g.cost);b.disabled=own||n<g.cost;b.onclick=()=>give(g.id)}
+  button('Уйти с ярмарки','',home);
+ }
+ if(v.step==='game'){
+  const p=personById(v.who);head(week?'ТРЕНИРОВКА':'ЯРМАРКА ГО · ДОСКА 9×9',nameOf(p,week));prose(v.text);
+  make(el('choices'),'p','play','Сыграйте эту партию на доске и отметьте, чем она закончилась. Если играть не хочется, выберите исход сами.');
+  const outs=p.kind==='member'?[['win+','Я выиграл с большим запасом'],['win','Я выиграл, разница в несколько очков'],['loss','Я проиграл, разница в несколько очков'],['loss+','Я проиграл с большим отставанием'],['stop','Я сдался или не уложился во время']]:[['win','Я выиграл'],['loss','Я проиграл'],['stop','Партию не доиграли']];
+  for(const [k,t] of outs)button(t,'',()=>endGame(k));
+ }
+ if(v.step==='after'){
+  const p=personById(v.who),[a,b,c]=tally(v.who);head(week?'ТРЕНИРОВКА':'ЯРМАРКА ГО · ЖЕТОНОВ: '+tokens(),'После партии');prose(v.text);if(v.talk)prose(v.talk);
+  make(story,'p','play',(p.kind==='guest'?'Сила соперника: '+p.rank+'. ':'')+'Счёт ваших партий: '+a+':'+b+(c?', не доиграно: '+c:'')+'.');
+  button('Сыграть ещё раз','',()=>startGame(v.who,week));button(week?'Выбрать другого соперника':'Вернуться к прилавкам','',list);if(week)button('Вернуться к истории','',home);
+ }
+ if(v.step==='task'){
+  const t=problemById(v.id),pool=book.problems.filter(p=>p.place===t.place),next=pool.find(p=>!play.solved.some(s=>s.id===p.id));
+  head(v.fair?'ЯРМАРКА ГО · ЖЕТОНОВ: '+tokens():'ТРЕНИРОВКА','Задача '+(pool.indexOf(t)+1)+' из '+pool.length);
+  prose('Ход чёрных. '+t.task);
+  const box=picture(story,'board',boardSvg(v.state==='open'?t.board:v.board,v.state==='open',t.marks,v.last));
+  const hit=e=>{const p=e.target&&e.target.dataset&&e.target.dataset.p;if(p!==undefined&&p!=='')tryPoint(Number(p))};
+  box.onclick=hit;box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(e)}};
+  if(v.state!=='open'){prose(v.state==='solved'?t.solved:v.note);prose(v.text)}
+  if(v.state==='wrong')button('Попробовать ещё раз','',()=>{view={...view,state:'open',last:undefined};render()});
+  if(v.state==='solved'){const after=next||pool[(pool.indexOf(t)+1)%pool.length];button('Следующая задача','',()=>openTask(after.id,v.fair))}
+  button(v.fair?'Вернуться к прилавкам':'Вернуться к списку','',list);
+ }
+ if(v.step==='gift'){
+  const c=fair.companions[here()],g=fair.gifts.find(x=>x.id===v.id);head('ПОДАРОК',g.name);picture(story,'big',g.art);prose(c.gifts[g.id]);
+  button('Вернуться к прилавкам','',list);button('Уйти с ярмарки','',home);
+ }
+ window.scrollTo({top:0,behavior:'instant'});
+}
+/* Shown on the last page: the games of this season, those of the story included. */
+function seasonBox(){
+ const seen=new Set(history),own=[['Кэй',['191','192'],['193','194','195']],['Юки',['197','198'],['199','200','201']],['Кубок',['144','179','149','182','154','185'],['145','180','181','150','183','184','155','186','187']]];
+ const rows=new Map(),add=(k,a,b)=>{const r=rows.get(k)||[0,0];r[0]+=a;r[1]+=b;rows.set(k,r)};
+ for(const [k,w,l] of own){const a=w.filter(x=>seen.has(x)).length,b=l.filter(x=>seen.has(x)).length;if(a+b)add(k,a,b)}
+ for(const g of play.games){const p=personById(g.who);add(p.kind==='member'?p.labels[0]:g.week?'Незнакомцы в кафе':'Ярмарка',isWin(g.out)?1:0,isWin(g.out)?0:1)}
+ if(!rows.size)return;
+ const box=make(el('story'),'section','scores');make(box,'h2','','Партии за сезон');const t=make(box,'table'),h=make(t,'tr');for(const x of ['С кем','Победы','Остальные'])make(h,'th','',x);
+ for(const [k,[a,b]] of rows){const r=make(t,'tr');make(r,'td','',k);make(r,'td','',String(a));make(r,'td','',String(b))}
+}
+function render(){if(view){renderPlay();return}const id=history[history.length-1],s=book.scenes[id];el('scene').textContent='СЦЕНА '+id+' · ПРОЧИТАНО '+history.length;el('title').textContent=s.title;el('story').className='';el('story').replaceChildren();
 const seen=new Set(history),cup=cupState(seen);
 const outcome=['163','164','165'].find(x=>seen.has(x));const context=(s.historyInserts||[]).filter(x=>applies(x,seen,cup));
 const appendProse=t=>{for(const paragraph of t.split(/\n\s*\n/)){if(!paragraph)continue;const node=document.createElement('p');node.textContent=paragraph;el('story').append(node)}};
@@ -105,10 +242,12 @@ appendProse(s.text);
 for(const x of context.filter(x=>x.position==='after'))appendProse(x.text);
 scoreTable(id,seen,cup);
 if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[])appendProse(cup.invited.includes(x.person)?x.invited:x.notInvited);
-el('choices').replaceChildren();if(PLAY.has(id)){const n=document.createElement('p');n.className='play';n.textContent='Сыграйте эту партию на доске и отметьте, чем она закончилась. Если играть не хочется, выберите исход сами.';el('choices').append(n)}const options=currentChoices(s);for(const o of options){let b=document.createElement('button');b.type='button';b.className='choice';let label=document.createElement('span');label.textContent=o.label;let arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(label,arrow);b.onclick=()=>go(o.to);el('choices').append(b)}
+if(!s.choices.length)seasonBox();
+el('choices').replaceChildren();if(fair.companions[id])side('На ярмарке есть стенд с задачами, доски 9×9 и прилавок с призами. Подарок можно вручить сразу.','Пройтись по ярмарке',()=>{view={step:'fair',fair:true};render()});if(PLAY.has(id)){const n=document.createElement('p');n.className='play';n.textContent='Сыграйте эту партию на доске и отметьте, чем она закончилась. Если играть не хочется, выберите исход сами.';el('choices').append(n)}const options=currentChoices(s);for(const o of options){let b=document.createElement('button');b.type='button';b.className='choice';let label=document.createElement('span');label.textContent=o.label;let arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(label,arrow);b.onclick=()=>go(o.to);el('choices').append(b)}
 if(!options.length){let b=document.createElement('button');b.textContent='Начать другую историю';b.onclick=()=>restart();el('choices').append(b)}
+const evening=eveningOf(id);if(evening)side(evening.text,evening.end?'Сыграть после сезона':'Потренироваться в клубе',()=>{view={step:'list',week:evening.week};render()});
 el('back').disabled=history.length===1;window.scrollTo({top:0,behavior:'instant'});}
-function restart(){if(history.length>1&&!confirm('Начать заново? Текущее прохождение будет сброшено.'))return;history=['001'];seed=Math.floor(Math.random()*4294967295)>>>0;persist();render()}
-el('reset').onclick=restart;el('back').onclick=()=>{if(history.length>1){history.pop();persist();render()}};
+function restart(){if(history.length>1&&!confirm('Начать заново? Текущее прохождение будет сброшено.'))return;history=['001'];play=emptyPlay();view=null;seed=Math.floor(Math.random()*4294967295)>>>0;persist();render()}
+el('reset').onclick=restart;el('back').onclick=()=>{if(view){view=view.step==='list'||view.step==='fair'?null:view.fair||!view.week&&view.step!=='task'?{step:'fair',fair:true}:{step:'list',week:eveningOf(here()).week};render();return}if(history.length>1){history.pop();for(const k of ['games','solved','gifts'])play[k]=play[k].filter(x=>x.at<=history.length);persist();render()}};
 render();
 </script></body></html>

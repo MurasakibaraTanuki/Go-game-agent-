@@ -43,14 +43,14 @@ for x,y,col in [(222,500,INK),(252,470,INK),(282,500,HexColor('#fffffc')),(252,5
 c.setFillColor(PAPER);c.rect(34,210,410,152,fill=1,stroke=0)
 c.setFont('LoraBold',33);c.setFillColor(GREEN);c.drawString(42,304,'Пока не убраны камни')
 c.setFont('Lora',15);c.setFillColor(INK);c.drawString(44,266,'Двенадцать четвергов в школе го')
-c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.6, ЧЕРНОВИК')
+c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.7, ЧЕРНОВИК')
 c.showPage()
 y=page_start('КАК ЧИТАТЬ');y=paragraph('История, в которой ваш выбор имеет значение.',title,42,y,W-84)-18
-for t in ['Начните со сцены 001. В конце каждой сцены выберите один переход. В PDF нажмите на ссылку или найдите номер сцены. Собственные записи о пройденных сценах нужны только при чтении PDF: автономный HTML делает это автоматически.','Три тура кубка: в книге выберите исход по результату собственной партии или условно представьте его. В приложении результат передаст движок. Отношения не требуют победы.','Когда указано «только после», переход доступен, если соответствующая сцена пройдена. «Не после» означает, что переход закрыт при её наличии. Для варианта «иначе» выберите соответствующий номер.','Все события происходят в учебном зале, турнирном зале и кафе школы Кая. Все основные персонажи взрослые. Ни одной действительной покупки, облачного режима или генерации текста.','Вы читаете многоветвевую книгу. Один проход короче всей рукописи; чтобы увидеть другие судьбы, начните заново.']:
+for t in ['Начните со сцены 001. В конце каждой сцены выберите один переход. В PDF нажмите на ссылку или найдите номер сцены. Собственные записи о пройденных сценах нужны только при чтении PDF: автономный HTML делает это автоматически.','Три тура кубка: в книге выберите исход по результату собственной партии или условно представьте его. В приложении результат передаст движок. Отношения не требуют победы.','Когда указано «только после», переход доступен, если соответствующая сцена пройдена. «Не после» означает, что переход закрыт при её наличии. Для варианта «иначе» выберите соответствующий номер.','События происходят в учебном зале, турнирном зале и кафе школы Кая, а одна суббота проходит на ярмарке го. Все основные персонажи взрослые. Ни одной действительной покупки, облачного режима или генерации текста.','Вы читаете многоветвевую книгу. Один проход короче всей рукописи; чтобы увидеть другие судьбы, начните заново.']:
     y=paragraph(t,style,42,y,W-84)-12
 y=paragraph('Начать: сцена 001',choice,42,y-15,W-84);c.linkRect('', 's001',(42,y-5,W-42,y+20),relative=0,thickness=0);c.showPage()
-sources=['01_common','02_rin','03_nana','04_mio','05_aya','06_go','07_alternatives','08_yuki','09_cup','10_shared']
-sections=['Общая история','Рин','Нана','Мио','Ая','Свободная игра','Другие развязки','Юки','Три тура кубка','Общая развязка']
+sources=['01_common','02_rin','03_nana','04_mio','05_aya','06_go','07_alternatives','08_yuki','09_cup','10_shared','11_fair']
+sections=['Общая история','Рин','Нана','Мио','Ая','Свободная игра','Другие развязки','Юки','Три тура кубка','Общая развязка','Ярмарка го']
 for sid,s in data['scenes'].items():
     sect=sections[sources.index(s['source'].split('.')[0])]
     y=page_start(sect.upper())
@@ -103,6 +103,50 @@ for sid,s in data['scenes'].items():
                 old=y;p.drawOn(c,42,y-h);y-=h+8
                 c.linkRect('', 's'+dest,(42,y+4,W-42,old+2),relative=0,thickness=0)
     c.showPage()
+# Appendix: training games, the fair and the problems. The reader handles the conditions, here they are printed.
+heading=ParagraphStyle('heading',fontName='LoraBold',fontSize=14,leading=18,textColor=GREEN)
+def flow(items,label):
+    y=page_start(label)
+    for st,t,gap in items:
+        for part in t.split('\n\n'):
+            p=Paragraph(escape(part).replace('\n','<br/>'),st);_,h=p.wrap(W-84,1000);need=h+(70 if st in (heading,title) else 0)
+            if y-need<56:c.showPage();y=page_start(label)
+            p.drawOn(c,42,y-h);y-=h+gap
+    return y
+NAMES={'before':'Перед партией','win+':'Победа с запасом','win':'Победа','loss':'Поражение','loss+':'Поражение с большим отставанием','stop':'Партия не доиграна','talk':'Разговор'}
+def opponents(people):
+    out=[]
+    for q in people:
+        out.append((heading,' / '.join(q['labels'])+', '+q['rank'],8))
+        for k,v in q['texts'].items():
+            for i,t in enumerate(v):out+=[(small,NAMES[k]+(f' {i+1}' if len(v)>1 else ''),2),(style,t,7)]
+    return out
+flow([(title,'Тренировки в клубе',12),(style,'Необязательные партии. Их предлагают в конце некоторых сцен. Сыграйте с выбранным соперником и прочитайте ответ по результату. Один новый разговор с каждым за вечер. У случайных посетителей кафе две встречи.',14)]
+     +[(small,('После финала' if e['end'] else 'Четверг '+str(e['week'])+', сцены '+', '.join(e['scenes']))+': '+e['text'],5) for e in data['club']['evenings']]+opponents(data['club']['people']),'ТРЕНИРОВКИ')
+c.showPage()
+fair=data['fair'];items=[(title,'Ярмарка го',12),(style,fair['intro'],8)]+[(small,g['name']+', жетонов: '+str(g['cost']),3) for g in fair['gifts']]+opponents(fair['people'])
+for sid,q in fair['companions'].items():
+    items.append((heading,q['name']+', сцена '+sid,8))
+    for g in fair['gifts']:items+=[(small,g['name'],2),(style,q['gifts'][g['id']],7)]
+flow(items,'ЯРМАРКА ГО');c.showPage()
+def diagram(board,x,top,size,mark=None):
+    s=size/9;px=lambda i:x+s/2+i*s;py=lambda i:top-s/2-i*s
+    c.setFillColor(HexColor('#e3bf78'));c.rect(x,top-size,size,size,fill=1,stroke=0);c.setStrokeColor(HexColor('#7a5c33'));c.setLineWidth(.6)
+    for i in range(9):c.line(px(0),py(i),px(8),py(i));c.line(px(i),py(0),px(i),py(8))
+    for p,v in enumerate(board):
+        if v!='.':c.setFillColor(INK if v=='B' else HexColor('#fffffc'));c.setStrokeColor(INK);c.circle(px(p%9),py(p//9),s*.46,fill=1,stroke=1)
+    if mark is not None:c.setFillColor(HexColor('#c8553d'));c.circle(px(mark%9),py(mark//9),s*.2,fill=1,stroke=0)
+for start in range(0,len(data['problems']),4):
+    y=page_start('ЗАДАЧИ')
+    if not start:y=paragraph('Задачи. Ход чёрных',title,42,y,W-84)-10
+    else:y-=37
+    for i,q in enumerate(data['problems'][start:start+4]):
+        x=42+(i%2)*236;top=y-(i//2)*300;t=paragraph(f"{start+i+1}. {q['task']}",small,x,top,220);diagram(q['board'],x,top-32,220)
+    c.showPage()
+y=page_start('ОТВЕТЫ');y=paragraph('Ответы к задачам',title,42,y,W-84)-14
+for i,q in enumerate(data['problems']):
+    col,row=i%4,i//4;x=42+col*116;top=y-row*190;paragraph(str(i+1),small,x,top,100);b=list(q['board']);b[q['answer']]='B';diagram(b,x,top-16,104,q['answer']);paragraph(q['solved'],ParagraphStyle('tiny',parent=small,fontSize=7.6,leading=10),x,top-124,104)
+c.showPage()
 y=page_start('СЛОВАРИК');y=paragraph('Слова го',title,42,y,W-84)-14
 for term,meaning in data['glossary']:
     y=paragraph(term+': '+meaning,style,42,y,W-84)-7
