@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'dist','Seventh_Board_Novel.html'),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const data=JSON.parse(fs.readFileSync(path.join(__dirname,'dist','Seventh_Board_Novel.json')));
-const KEY='seventh-board-book-v2.5',SCHOOL=['163','164','165'];
+const KEY='seventh-board-book-v2.6',SCHOOL=['163','164','165'];
 class El{
  constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.disabled=false}
  append(...v){this.children.push(...v)}
@@ -82,6 +82,7 @@ for(const partner of ['014','015']){
  });
 }
 /* 3. Random full walks: conditions that depend on who left, who was invited and who won. */
+const TALK=['216','217','219','220','222','223','225','226','228','229'];
 const RANDOM=Number(process.env.NOVEL_WALKS||3000);const hits=new Map(),ALL=[];
 for(const [id,s] of Object.entries(data.scenes))for(const [i,x] of (s.historyInserts||[]).entries())ALL.push(id+'#'+i);
 let left=0,placed={yes:0,no:0,wait:0,absent:0};
@@ -100,6 +101,9 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
     assert.equal(texts.filter(x=>(x.cup.in||x.cup.out)&&![...(x.cup.in||[]),...(x.cup.out||[])].includes('Я')).length,1,'162 list '+h.join(' '));
    }
    if(id==='162')assert.equal(texts.filter(x=>x.cup.draw).length,1,'162 draw '+h.join(' '));
+   if(id==='156')assert.equal(texts.filter(x=>x.cup&&(x.cup.champ||x.cup.share)).length,1,'156 winner '+h.join(' '));
+   if(id==='152')assert.equal(texts.filter(x=>x.cup&&x.cup.mine!==undefined).length,seen.has('142')||seen.has('176')?0:1,'152 stake '+h.join(' '));
+   if(id==='152'){const pair=['036','052','076','096','135'].some(x=>seen.has(x));assert.equal(TALK.filter(x=>seen.has(x)).length,pair?1:0,'transfer talk '+h.join(' '))}
    if(id==='203')assert.equal(texts.length,1);
    if(id==='204')assert.equal(texts.length,1);
    if(id==='055')assert.equal(texts.length,1);

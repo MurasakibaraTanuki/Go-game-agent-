@@ -38,7 +38,7 @@ for sid,items in sport_reactions.items():
     assert len({item['person'] for item in items})==len(items)
     for item in items: assert item['invited'] and item['notInvited'],item
     SCENES[sid]['sportReactions']=items
-# Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (final list of invitations; won/lost in the last round; lot/noLot: whether a draw decided the place).
+# Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (final list of invitations; won/lost in the last round; lot/noLot: whether a draw decided the place; champ: the only winners; share: number of pairs sharing the first place; mine: own points after two rounds).
 NPC={'rin_kei':('Рин','Кэй'),'yuki_rin':('Юки','Рин'),'aya_mori':('Ая','Мори')}
 def when(x):
     out=[]
@@ -52,6 +52,9 @@ def when(x):
     if c.get('won'): out.append('последний тур выиграли: '+', '.join(c['won']))
     if c.get('lost'): out.append('последний тур проиграли: '+', '.join(c['lost']))
     if c.get('draw'): out.append({'none':'жребий не понадобился','one':'три пары тянули жребий на одно место','two':'три пары тянули жребий на два места'}[c['draw']])
+    if 'mine' in c: out.append(f"очков у своей пары после двух туров: {c['mine']}")
+    if c.get('champ'): out.append('кубок выиграли без дележа: '+', '.join(c['champ']))
+    if c.get('share'): out.append(f"первое место разделили пары: {c['share']}")
     if c.get('lot'): out.append('место решал жребий: '+', '.join(c['lot']))
     if c.get('noLot'): out.append('место решили очки: '+', '.join(c['noLot']))
     return '; '.join(out)
@@ -64,7 +67,7 @@ for sid,s in SCENES.items():
     assert places=={None} or not places or places=={'in','out'},(sid,'place options must cover both cases')
     for x in s.get('historyInserts',[]):
         assert item_flags(x)<=SCENES.keys(),(sid,x)
-        assert set(x.get('cup',{}))<={'in','out','won','lost','lot','noLot','draw'},x
+        assert set(x.get('cup',{}))<={'in','out','won','lost','lot','noLot','draw','mine','champ','share'},x
         if x.get('npc'): assert x['npc']['winner'] in NPC[x['npc']['match']],x
         x['when']=when(x)
     for c in s['choices']:
@@ -122,7 +125,7 @@ variants=json.loads((ROOT/'epilogue_variants.json').read_text())
 groups={'rin':['040','118'],'nana':['060','121'],'mio':['080','119'],'aya':['100','120'],'yuki':['139','140'],'go':['112']}
 for group,ids in groups.items():
     for sid in ids: SCENES[sid]['variants']=variants[group]
-data={'title':'Пока не убраны камни','version':'2.5-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.6-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.
