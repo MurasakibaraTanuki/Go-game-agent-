@@ -6,8 +6,6 @@ import java.util.Random;
 final class GameTiming {
     static final int PERIOD_SECONDS = 30;
     static final int PERIODS = 5;
-    /** Just enough for the player's own stone to register before the reply. */
-    static final long QUICK_REPLY = 450;
 
     private GameTiming() {}
 

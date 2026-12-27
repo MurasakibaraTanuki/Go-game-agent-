@@ -107,7 +107,7 @@ public final class MainActivity extends Activity {
         board=newBoard(this::human);
         LinearLayout controls=screens.column();
         rivalSlot=screens.column();
-        rivalSlot.setPadding(dp(14),dp(6),dp(14),0);
+        rivalSlot.setPadding(dp(6),dp(4),dp(6),0);
         controls.addView(rivalSlot);
         balanceBox=screens.column();
         balanceBox.setPadding(dp(16),0,dp(16),dp(7));
@@ -132,8 +132,18 @@ public final class MainActivity extends Activity {
         status=new TextView(this);status.setTextColor(MobileScreens.TEXT); status.setTextSize(16); status.setGravity(Gravity.CENTER);
         screens.pixelFont(status);
         status.setMinHeight(dp(54)); controls.addView(status);
-        BoardFrame frame=new BoardFrame(this,clock,board,BoardFrame.scrolling(controls));
-        frame.onShape(wide->{widePanel=wide;clock.stack(wide);updatePanel();});
+        BoardFrame frame=new BoardFrame(this,clock,board,BoardFrame.scrolling(controls)).slim();
+        frame.onShape(wide->{
+            widePanel=wide;clock.stack(wide);
+            // The strip beside the board has no room for the text and the button in one row.
+            details.setOrientation(wide?LinearLayout.VERTICAL:LinearLayout.HORIZONTAL);
+            balanceLabel.setLayoutParams(new LinearLayout.LayoutParams(wide?-1:0,-2,wide?0:1));
+            hide.setLayoutParams(new LinearLayout.LayoutParams(wide?-1:-2,-2));
+            int side=dp(wide?8:16);
+            balanceBox.setPadding(side,wide?dp(8):0,side,dp(7));
+            status.setTextSize(wide?14:16);
+            updatePanel();
+        });
         gameView.addView(frame,new FrameLayout.LayoutParams(-1,-1));
         TextView more=screens.text("⋮",27,MobileScreens.TEXT,true);
         more.setGravity(Gravity.CENTER);
@@ -360,7 +370,7 @@ public final class MainActivity extends Activity {
 
     private void updateRival() {
         rivalSlot.removeAllViews();
-        rivalSlot.addView(screens.portrait(opponent()),new LinearLayout.LayoutParams(-1,dp(96)));
+        rivalSlot.addView(screens.portrait(opponent()),new LinearLayout.LayoutParams(-1,dp(72)));
         TextView name=screens.text(opponent().name,18,MobileScreens.GOLD,true);
         name.setGravity(Gravity.CENTER);
         rivalSlot.addView(name);
@@ -370,7 +380,9 @@ public final class MainActivity extends Activity {
     }
 
     private void updatePanel() {
-        rivalSlot.setVisibility(widePanel&&!focus?View.VISIBLE:View.GONE);
+        // Without the clock the menu button lies above the first control of the side strip.
+        ((View)rivalSlot.getParent()).setPadding(0,widePanel&&focus?dp(54):0,0,0);
+        rivalSlot.setVisibility(widePanel&&!focus&&balanceBox.getVisibility()!=View.VISIBLE?View.VISIBLE:View.GONE);
     }
 
     private void revealBoard() {
@@ -438,6 +450,8 @@ public final class MainActivity extends Activity {
         private String black="",white="";
         private int active=-1;
         private boolean stacked;
+        /** Height of the menu button above the stacked clock, in dp. */
+        private static final int MENU=54;
         private final Paint sprite=new Paint();
 
         GameClock(Context context) { super(context); }
@@ -445,7 +459,7 @@ public final class MainActivity extends Activity {
         /** One row above an upright board, two rows beside a wide one. */
         void stack(boolean value) {
             stacked=value;
-            setMinHeight(Math.round((value?88:54)*getResources().getDisplayMetrics().density));
+            setMinHeight(Math.round((value?MENU+68:54)*getResources().getDisplayMetrics().density));
         }
 
         void showTime(String blackTime,String whiteTime,int side) {
@@ -472,9 +486,11 @@ public final class MainActivity extends Activity {
         @Override protected void onDraw(Canvas canvas) {
             int unit=unit();
             if(stacked) {
-                int left=Math.round(18*getResources().getDisplayMetrics().density);
-                row(canvas,black,0,left,Math.round(getHeight()*.34f));
-                row(canvas,white,1,left,Math.round(getHeight()*.76f));
+                float density=getResources().getDisplayMetrics().density;
+                int widest=(26+2*Math.max(PixelBoard.timeWidth(black),PixelBoard.timeWidth(white)))*unit;
+                int left=(getWidth()-widest)/2;
+                row(canvas,black,0,left,Math.round((MENU+20)*density));
+                row(canvas,white,1,left,Math.round((MENU+49)*density));
                 return;
             }
             int first=(26+2*PixelBoard.timeWidth(black))*unit,second=(26+2*PixelBoard.timeWidth(white))*unit,gap=22*unit;
@@ -693,8 +709,7 @@ public final class MainActivity extends Activity {
                     post(id,()->{
                         boolean adaptive=prefs.getBoolean("adaptivePace",true);
                         long extraDelay=GameTiming.manualDelay(prefs.getInt("manualPace",0));
-                        releaseAt=base+(prefs.getBoolean("quickReplies",true)?GameTiming.QUICK_REPLY:
-                            GameTiming.response(pace,difficult,ply,budget,base,remaining,adaptive,extraDelay));
+                        releaseAt=base+GameTiming.response(pace,difficult,ply,budget,base,remaining,adaptive,extraDelay);
                         pendingMove=move;
                         updateClock();
                         // Do not wait for the next clock tick.
@@ -844,7 +859,7 @@ public final class MainActivity extends Activity {
 
     private void hideBalance() {
         balanceVersion++;
-        balanceBox.setVisibility(View.GONE);
+        balanceBox.setVisibility(View.GONE);updatePanel();
     }
 
     private void showEvaluation(boolean balance) {
@@ -859,7 +874,7 @@ public final class MainActivity extends Activity {
         int id=epoch,ply=moves.size();
         if(balance) {
             int version=++balanceVersion;
-            balanceBox.setVisibility(View.VISIBLE);
+            balanceBox.setVisibility(View.VISIBLE);updatePanel();
             balanceLabel.setText("Секунду, считаю очки…");
             balanceBar.setVisibility(View.INVISIBLE);
             worker.execute(()->{
@@ -868,8 +883,8 @@ public final class MainActivity extends Activity {
                     ui.post(()->{
                         if(version!=balanceVersion||id!=epoch||ply!=moves.size())return;
                         String lead=Math.abs(e.whiteLead)<.05?"Счёт равный":
-                            String.format(Locale.getDefault(),"%s +%.1f очк.",e.whiteLead>0?"Белые":"Чёрные",Math.abs(e.whiteLead));
-                        balanceLabel.setText(String.format(Locale.getDefault(),"%s\n● %.1f%%      ○ %.1f%%",
+                            String.format(Locale.getDefault(),widePanel?"%s +%.1f":"%s +%.1f очк.",e.whiteLead>0?"Белые":"Чёрные",Math.abs(e.whiteLead));
+                        balanceLabel.setText(String.format(Locale.getDefault(),widePanel?"%s\n● %.1f%%\n○ %.1f%%":"%s\n● %.1f%%      ○ %.1f%%",
                             lead,100*e.blackWin,100*e.whiteWin));
                         balanceBar.setProgress((int)Math.round(1000*e.blackWin));
                         balanceBar.setVisibility(View.VISIBLE);
@@ -1421,31 +1436,17 @@ public final class MainActivity extends Activity {
         appearanceOption(page,"Подписи",BoardAppearance.SIDES_KEY,
             Arrays.asList("Со всех сторон","Снизу и слева"),preview);
         screens.section(page,"Темп игры");
-        Switch quick=new Switch(this);
-        quick.setText("Быстрые ответы");quick.setTextColor(MobileScreens.TEXT);
-        quick.setMinHeight(dp(48));quick.setChecked(prefs.getBoolean("quickReplies",true));
-        screens.add(page,quick,-2,4);
-        screens.detail(page,"Соперник отвечает сразу после расчёта. Выключите, чтобы вернуть паузы на раздумья.");
         Switch adaptive=new Switch(this);
         adaptive.setText("Адаптивный темп");adaptive.setTextColor(MobileScreens.TEXT);
         adaptive.setMinHeight(dp(48));adaptive.setChecked(prefs.getBoolean("adaptivePace",true));
         screens.add(page,adaptive,-2,4);
         NumberPicker manual=screens.selection(page,"Ручной темп",
             Arrays.asList("Обычный","Спокойный (+2 с)","Медленный (+5 с)"),prefs.getInt("manualPace",0));
-        Runnable refresh=()->{
-            boolean paced=!quick.isChecked();
-            adaptive.setEnabled(paced);adaptive.setAlpha(paced?1f:.4f);
-            manual.setEnabled(paced&&!adaptive.isChecked());manual.setAlpha(manual.isEnabled()?1f:.4f);
-        };
-        refresh.run();
-        quick.setOnCheckedChangeListener((button,enabled)->{
-            prefs.edit().putBoolean("quickReplies",enabled).apply();
-            refresh.run();
-        });
+        manual.setEnabled(!adaptive.isChecked());
         manual.setOnValueChangedListener((picker,old,position)->prefs.edit().putInt("manualPace",position).apply());
         adaptive.setOnCheckedChangeListener((button,enabled)->{
             prefs.edit().putBoolean("adaptivePace",enabled).apply();
-            refresh.run();
+            manual.setEnabled(!enabled);
         });
     }
 

@@ -16,6 +16,8 @@ final class BoardFrame extends ViewGroup {
     private final float share;
     private Listener listener;
     private Boolean wide;
+    private int least=264,most=340;
+    private float part=.36f;
 
     BoardFrame(Context context,View header,View board,View controls) {this(context,header,board,controls,0);}
 
@@ -26,6 +28,9 @@ final class BoardFrame extends ViewGroup {
         setBackgroundColor(MobileScreens.BACKGROUND);
         addView(header);addView(board);addView(controls);
     }
+
+    /** A strip just wide enough for the clock, for screens where the board matters most. */
+    BoardFrame slim() {least=112;most=160;part=.15f;return this;}
 
     /** Controls that may outgrow a short landscape window. */
     static ScrollView scrolling(View content) {
@@ -61,7 +66,7 @@ final class BoardFrame extends ViewGroup {
         if(side) {
             float density=getResources().getDisplayMetrics().density;
             int panel=shown(header)||shown(controls)?
-                Math.round(Math.max(264*density,Math.min(340*density,w*.36f))):0;
+                Math.round(Math.max(least*density,Math.min(most*density,w*part))):0;
             panel=Math.min(panel,w/2);
             header.measure(exactly(panel),atMost(h));
             controls.measure(exactly(panel),exactly(h-header.getMeasuredHeight()));
