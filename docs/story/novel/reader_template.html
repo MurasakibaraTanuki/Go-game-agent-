@@ -47,7 +47,7 @@ function cupState(seen){
   const rt=pairsFor(r,seen);
   for(let i=0;i<2;i++){
    const [a,b]=rounds[r-1][i];let win;
-   const wins=[['144','179'],['149','182'],['154']][r-1];
+   const wins=[['144','179'],['149','182'],['154','185']][r-1];
    if(rt[a].includes('Я')||rt[b].includes('Я')){
     const my=rt[a].includes('Я')?a:b,other=my===a?b:a;
     win=wins.some(x=>seen.has(x))?my:other;
