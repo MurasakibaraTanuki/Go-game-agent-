@@ -1,0 +1,196 @@
+{
+  "id": "yuki",
+  "name": "Юки",
+  "canvas": [
+    512,
+    800
+  ],
+  "floor": 780,
+  "source": "source/yuki.png",
+  "headScale": 0.6108374384236454,
+  "bodyScale": 0.992,
+  "heads": {
+    "neutral": {
+      "label": "Спокойствие",
+      "file": "yuki/heads/neutral.png",
+      "size": [
+        143,
+        125
+      ],
+      "anchor": [
+        79,
+        124
+      ]
+    },
+    "happy": {
+      "label": "Радость",
+      "file": "yuki/heads/happy.png",
+      "size": [
+        144,
+        125
+      ],
+      "anchor": [
+        80,
+        124
+      ]
+    },
+    "focused": {
+      "label": "Сосредоточенность",
+      "file": "yuki/heads/focused.png",
+      "size": [
+        143,
+        125
+      ],
+      "anchor": [
+        79,
+        124
+      ]
+    },
+    "annoyed": {
+      "label": "Недовольство",
+      "file": "yuki/heads/annoyed.png",
+      "size": [
+        143,
+        125
+      ],
+      "anchor": [
+        80,
+        124
+      ]
+    },
+    "sad": {
+      "label": "Грусть",
+      "file": "yuki/heads/sad.png",
+      "size": [
+        144,
+        125
+      ],
+      "anchor": [
+        80,
+        124
+      ]
+    },
+    "bashful": {
+      "label": "Смущение",
+      "file": "yuki/heads/bashful.png",
+      "size": [
+        143,
+        125
+      ],
+      "anchor": [
+        80,
+        124
+      ]
+    }
+  },
+  "bodies": {
+    "default-pockets": {
+      "outfit": "default",
+      "pose": "standing",
+      "label": "Бирюзовая рубашка, руки в карманах",
+      "file": "yuki/bodies/default-pockets.png",
+      "size": [
+        214,
+        621
+      ],
+      "position": [
+        141,
+        159
+      ],
+      "headAnchor": [
+        256,
+        169
+      ]
+    },
+    "default-wave": {
+      "outfit": "default",
+      "pose": "gesture",
+      "label": "Бирюзовая рубашка, приветствие",
+      "file": "yuki/bodies/default-wave.png",
+      "size": [
+        211,
+        621
+      ],
+      "position": [
+        138,
+        159
+      ],
+      "headAnchor": [
+        256,
+        169
+      ]
+    },
+    "summer-casual": {
+      "outfit": "summer",
+      "pose": "standing",
+      "label": "Летняя футболка и брюки",
+      "file": "yuki/bodies/summer-casual.png",
+      "size": [
+        186,
+        611
+      ],
+      "position": [
+        160,
+        169
+      ],
+      "headAnchor": [
+        256,
+        177
+      ]
+    },
+    "club-seated": {
+      "outfit": "club",
+      "pose": "seated",
+      "label": "Худи, сидит с кружкой",
+      "file": "yuki/bodies/club-seated.png",
+      "size": [
+        265,
+        562
+      ],
+      "position": [
+        90,
+        218
+      ],
+      "headAnchor": [
+        256,
+        227
+      ]
+    },
+    "autumn-knit": {
+      "outfit": "autumn",
+      "pose": "standing",
+      "label": "Светлый свитер, сумка",
+      "file": "yuki/bodies/autumn-knit.png",
+      "size": [
+        212,
+        615
+      ],
+      "position": [
+        138,
+        165
+      ],
+      "headAnchor": [
+        256,
+        173
+      ]
+    },
+    "winter-thermos": {
+      "outfit": "winter",
+      "pose": "holding",
+      "label": "Зимняя куртка и термос",
+      "file": "yuki/bodies/winter-thermos.png",
+      "size": [
+        261,
+        620
+      ],
+      "position": [
+        119,
+        160
+      ],
+      "headAnchor": [
+        256,
+        171
+      ]
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "aya",
+  "name": "Ая",
+  "canvas": [
+    512,
+    800
+  ],
+  "floor": 780,
+  "source": "source/aya.png",
+  "headScale": 0.5486725663716814,
+  "bodyScale": 0.9171597633136095,
+  "heads": {
+    "neutral": {
+      "label": "Спокойствие",
+      "file": "aya/heads/neutral.png",
+      "size": [
+        118,
+        127
+      ],
+      "anchor": [
+        63,
+        124
+      ]
+    },
+    "happy": {
+      "label": "Радость",
+      "file": "aya/heads/happy.png",
+      "size": [
+        119,
+        127
+      ],
+      "anchor": [
+        65,
+        124
+      ]
+    },
+    "focused": {
+      "label": "Сосредоточенность",
+      "file": "aya/heads/focused.png",
+      "size": [
+        117,
+        127
+      ],
+      "anchor": [
+        64,
+        124
+      ]
+    },
+    "annoyed": {
+      "label": "Недовольство",
+      "file": "aya/heads/annoyed.png",
+      "size": [
+        117,
+        127
+      ],
+      "anchor": [
+        64,
+        124
+      ]
+    },
+    "sad": {
+      "label": "Грусть",
+      "file": "aya/heads/sad.png",
+      "size": [
+        117,
+        127
+      ],
+      "anchor": [
+        65,
+        124
+      ]
+    },
+    "bashful": {
+      "label": "Смущение",
+      "file": "aya/heads/bashful.png",
+      "size": [
+        119,
+        127
+      ],
+      "anchor": [
+        66,
+        124
+      ]
+    }
+  },
+  "bodies": {
+    "default-planner": {
+      "outfit": "default",
+      "pose": "standing",
+      "label": "Белая рубашка, ежедневник",
+      "file": "aya/bodies/default-planner.png",
+      "size": [
+        201,
+        620
+      ],
+      "position": [
+        148,
+        160
+      ],
+      "headAnchor": [
+        256,
+        169
+      ]
+    },
+    "default-gesture": {
+      "outfit": "default",
+      "pose": "gesture",
+      "label": "Белая рубашка, объясняет",
+      "file": "aya/bodies/default-gesture.png",
+      "size": [
+        195,
+        618
+      ],
+      "position": [
+        136,
+        162
+      ],
+      "headAnchor": [
+        256,
+        172
+      ]
+    },
+    "summer-watch": {
+      "outfit": "summer",
+      "pose": "holding",
+      "label": "Летняя блузка, проверяет часы",
+      "file": "aya/bodies/summer-watch.png",
+      "size": [
+        181,
+        619
+      ],
+      "position": [
+        151,
+        161
+      ],
+      "headAnchor": [
+        256,
+        170
+      ]
+    },
+    "club-schedule": {
+      "outfit": "club",
+      "pose": "presenting",
+      "label": "Кардиган, показывает расписание",
+      "file": "aya/bodies/club-schedule.png",
+      "size": [
+        249,
+        626
+      ],
+      "position": [
+        112,
+        154
+      ],
+      "headAnchor": [
+        256,
+        163
+      ]
+    },
+    "autumn-dress": {
+      "outfit": "autumn",
+      "pose": "standing",
+      "label": "Голубое платье и кардиган",
+      "file": "aya/bodies/autumn-dress.png",
+      "size": [
+        208,
+        620
+      ],
+      "position": [
+        142,
+        160
+      ],
+      "headAnchor": [
+        256,
+        169
+      ]
+    },
+    "winter-keys": {
+      "outfit": "winter",
+      "pose": "holding",
+      "label": "Зимнее пальто, ключи",
+      "file": "aya/bodies/winter-keys.png",
+      "size": [
+        217,
+        626
+      ],
+      "position": [
+        139,
+        154
+      ],
+      "headAnchor": [
+        256,
+        164
+      ]
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "mori",
+  "name": "Мори",
+  "canvas": [
+    512,
+    800
+  ],
+  "floor": 780,
+  "source": "source/mori.png",
+  "headScale": 0.6138613861386139,
+  "bodyScale": 0.9825673534072901,
+  "heads": {
+    "neutral": {
+      "label": "Спокойствие",
+      "file": "mori/heads/neutral.png",
+      "size": [
+        112,
+        125
+      ],
+      "anchor": [
+        55,
+        124
+      ]
+    },
+    "happy": {
+      "label": "Радость",
+      "file": "mori/heads/happy.png",
+      "size": [
+        112,
+        125
+      ],
+      "anchor": [
+        55,
+        124
+      ]
+    },
+    "focused": {
+      "label": "Сосредоточенность",
+      "file": "mori/heads/focused.png",
+      "size": [
+        112,
+        125
+      ],
+      "anchor": [
+        55,
+        124
+      ]
+    },
+    "annoyed": {
+      "label": "Недовольство",
+      "file": "mori/heads/annoyed.png",
+      "size": [
+        112,
+        125
+      ],
+      "anchor": [
+        55,
+        124
+      ]
+    },
+    "sad": {
+      "label": "Грусть",
+      "file": "mori/heads/sad.png",
+      "size": [
+        112,
+        125
+      ],
+      "anchor": [
+        55,
+        124
+      ]
+    },
+    "bashful": {
+      "label": "Мягкая улыбка",
+      "file": "mori/heads/bashful.png",
+      "size": [
+        112,
+        125
+      ],
+      "anchor": [
+        55,
+        124
+      ]
+    }
+  },
+  "bodies": {
+    "default-standing": {
+      "outfit": "default",
+      "pose": "standing",
+      "label": "Зелёный кардиган, спокойно стоит",
+      "file": "mori/bodies/default-standing.png",
+      "size": [
+        200,
+        618
+      ],
+      "position": [
+        163,
+        162
+      ],
+      "headAnchor": [
+        256,
+        174
+      ]
+    },
+    "default-gesture": {
+      "outfit": "default",
+      "pose": "gesture",
+      "label": "Зелёный кардиган, объясняет",
+      "file": "mori/bodies/default-gesture.png",
+      "size": [
+        228,
+        620
+      ],
+      "position": [
+        153,
+        160
+      ],
+      "headAnchor": [
+        256,
+        173
+      ]
+    },
+    "summer-gesture": {
+      "outfit": "summer",
+      "pose": "gesture",
+      "label": "Летняя рубашка, объясняет",
+      "file": "mori/bodies/summer-gesture.png",
+      "size": [
+        248,
+        619
+      ],
+      "position": [
+        158,
+        161
+      ],
+      "headAnchor": [
+        256,
+        173
+      ]
+    },
+    "club-scroll": {
+      "outfit": "club",
+      "pose": "holding",
+      "label": "Синий кардиган, свиток",
+      "file": "mori/bodies/club-scroll.png",
+      "size": [
+        211,
+        620
+      ],
+      "position": [
+        159,
+        160
+      ],
+      "headAnchor": [
+        256,
+        173
+      ]
+    },
+    "autumn-folder": {
+      "outfit": "autumn",
+      "pose": "holding",
+      "label": "Коричневый пиджак, папка",
+      "file": "mori/bodies/autumn-folder.png",
+      "size": [
+        209,
+        620
+      ],
+      "position": [
+        150,
+        160
+      ],
+      "headAnchor": [
+        256,
+        173
+      ]
+    },
+    "winter-keys": {
+      "outfit": "winter",
+      "pose": "holding",
+      "label": "Зимнее пальто, ключи",
+      "file": "mori/bodies/winter-keys.png",
+      "size": [
+        221,
+        623
+      ],
+      "position": [
+        175,
+        157
+      ],
+      "headAnchor": [
+        256,
+        168
+      ]
+    }
+  }
+}

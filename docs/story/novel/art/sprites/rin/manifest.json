@@ -1,0 +1,196 @@
+{
+  "id": "rin",
+  "name": "Рин",
+  "canvas": [
+    512,
+    800
+  ],
+  "floor": 780,
+  "source": "source/rin.png",
+  "headScale": 0.5849056603773585,
+  "bodyScale": 1.0490693739424704,
+  "heads": {
+    "neutral": {
+      "label": "Спокойствие",
+      "file": "rin/heads/neutral.png",
+      "size": [
+        119,
+        125
+      ],
+      "anchor": [
+        57,
+        124
+      ]
+    },
+    "happy": {
+      "label": "Радость",
+      "file": "rin/heads/happy.png",
+      "size": [
+        118,
+        125
+      ],
+      "anchor": [
+        57,
+        124
+      ]
+    },
+    "focused": {
+      "label": "Сосредоточенность",
+      "file": "rin/heads/focused.png",
+      "size": [
+        118,
+        125
+      ],
+      "anchor": [
+        57,
+        124
+      ]
+    },
+    "annoyed": {
+      "label": "Недовольство",
+      "file": "rin/heads/annoyed.png",
+      "size": [
+        119,
+        125
+      ],
+      "anchor": [
+        57,
+        124
+      ]
+    },
+    "sad": {
+      "label": "Грусть",
+      "file": "rin/heads/sad.png",
+      "size": [
+        118,
+        125
+      ],
+      "anchor": [
+        57,
+        124
+      ]
+    },
+    "bashful": {
+      "label": "Смущение",
+      "file": "rin/heads/bashful.png",
+      "size": [
+        118,
+        125
+      ],
+      "anchor": [
+        57,
+        124
+      ]
+    }
+  },
+  "bodies": {
+    "default-crossed": {
+      "outfit": "default",
+      "pose": "standing",
+      "label": "Бордовый свитер, скрещённые руки",
+      "file": "rin/bodies/default-crossed.png",
+      "size": [
+        205,
+        620
+      ],
+      "position": [
+        154,
+        160
+      ],
+      "headAnchor": [
+        256,
+        171
+      ]
+    },
+    "default-gesture": {
+      "outfit": "default",
+      "pose": "gesture",
+      "label": "Бордовый свитер, объясняет",
+      "file": "rin/bodies/default-gesture.png",
+      "size": [
+        250,
+        617
+      ],
+      "position": [
+        115,
+        163
+      ],
+      "headAnchor": [
+        256,
+        173
+      ]
+    },
+    "summer-hip": {
+      "outfit": "summer",
+      "pose": "standing",
+      "label": "Летнее поло и шорты",
+      "file": "rin/bodies/summer-hip.png",
+      "size": [
+        229,
+        618
+      ],
+      "position": [
+        141,
+        162
+      ],
+      "headAnchor": [
+        256,
+        172
+      ]
+    },
+    "club-stone": {
+      "outfit": "club",
+      "pose": "holding",
+      "label": "Спортивная куртка, камень го",
+      "file": "rin/bodies/club-stone.png",
+      "size": [
+        215,
+        623
+      ],
+      "position": [
+        148,
+        157
+      ],
+      "headAnchor": [
+        256,
+        167
+      ]
+    },
+    "autumn-clasped": {
+      "outfit": "autumn",
+      "pose": "standing",
+      "label": "Осенняя рубашка и юбка",
+      "file": "rin/bodies/autumn-clasped.png",
+      "size": [
+        222,
+        621
+      ],
+      "position": [
+        130,
+        159
+      ],
+      "headAnchor": [
+        256,
+        169
+      ]
+    },
+    "winter-walk": {
+      "outfit": "winter",
+      "pose": "walking",
+      "label": "Зимнее пальто и шарф",
+      "file": "rin/bodies/winter-walk.png",
+      "size": [
+        279,
+        624
+      ],
+      "position": [
+        126,
+        156
+      ],
+      "headAnchor": [
+        256,
+        165
+      ]
+    }
+  }
+}

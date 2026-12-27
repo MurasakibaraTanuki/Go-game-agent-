@@ -1,0 +1,196 @@
+{
+  "id": "kei",
+  "name": "Кэй",
+  "canvas": [
+    512,
+    800
+  ],
+  "floor": 780,
+  "source": "source/kei.png",
+  "headScale": 0.6108374384236454,
+  "bodyScale": 0.9627329192546584,
+  "heads": {
+    "neutral": {
+      "label": "Спокойствие",
+      "file": "kei/heads/neutral.png",
+      "size": [
+        114,
+        125
+      ],
+      "anchor": [
+        62,
+        124
+      ]
+    },
+    "happy": {
+      "label": "Радость",
+      "file": "kei/heads/happy.png",
+      "size": [
+        114,
+        125
+      ],
+      "anchor": [
+        62,
+        124
+      ]
+    },
+    "focused": {
+      "label": "Сосредоточенность",
+      "file": "kei/heads/focused.png",
+      "size": [
+        113,
+        125
+      ],
+      "anchor": [
+        62,
+        124
+      ]
+    },
+    "annoyed": {
+      "label": "Недовольство",
+      "file": "kei/heads/annoyed.png",
+      "size": [
+        113,
+        125
+      ],
+      "anchor": [
+        61,
+        124
+      ]
+    },
+    "sad": {
+      "label": "Грусть",
+      "file": "kei/heads/sad.png",
+      "size": [
+        114,
+        125
+      ],
+      "anchor": [
+        62,
+        125
+      ]
+    },
+    "bashful": {
+      "label": "Смущение",
+      "file": "kei/heads/bashful.png",
+      "size": [
+        114,
+        125
+      ],
+      "anchor": [
+        61,
+        124
+      ]
+    }
+  },
+  "bodies": {
+    "default-pen": {
+      "outfit": "default",
+      "pose": "standing",
+      "label": "Синий пиджак, розовая ручка",
+      "file": "kei/bodies/default-pen.png",
+      "size": [
+        204,
+        620
+      ],
+      "position": [
+        145,
+        160
+      ],
+      "headAnchor": [
+        256,
+        170
+      ]
+    },
+    "default-gesture": {
+      "outfit": "default",
+      "pose": "gesture",
+      "label": "Синий пиджак, показывает записи",
+      "file": "kei/bodies/default-gesture.png",
+      "size": [
+        246,
+        619
+      ],
+      "position": [
+        97,
+        161
+      ],
+      "headAnchor": [
+        256,
+        171
+      ]
+    },
+    "summer-book": {
+      "outfit": "summer",
+      "pose": "holding",
+      "label": "Летняя рубашка, книга",
+      "file": "kei/bodies/summer-book.png",
+      "size": [
+        204,
+        621
+      ],
+      "position": [
+        130,
+        159
+      ],
+      "headAnchor": [
+        256,
+        168
+      ]
+    },
+    "club-knit": {
+      "outfit": "club",
+      "pose": "standing",
+      "label": "Тёмный свитер и брюки",
+      "file": "kei/bodies/club-knit.png",
+      "size": [
+        196,
+        622
+      ],
+      "position": [
+        149,
+        158
+      ],
+      "headAnchor": [
+        256,
+        168
+      ]
+    },
+    "autumn-notebook": {
+      "outfit": "autumn",
+      "pose": "holding",
+      "label": "Бордовый кардиган и блокнот",
+      "file": "kei/bodies/autumn-notebook.png",
+      "size": [
+        179,
+        619
+      ],
+      "position": [
+        155,
+        161
+      ],
+      "headAnchor": [
+        256,
+        171
+      ]
+    },
+    "winter-notebook": {
+      "outfit": "winter",
+      "pose": "holding",
+      "label": "Зимнее пальто и шарф",
+      "file": "kei/bodies/winter-notebook.png",
+      "size": [
+        260,
+        629
+      ],
+      "position": [
+        108,
+        151
+      ],
+      "headAnchor": [
+        256,
+        161
+      ]
+    }
+  }
+}

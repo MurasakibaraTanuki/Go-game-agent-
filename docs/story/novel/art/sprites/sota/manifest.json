@@ -1,0 +1,196 @@
+{
+  "id": "sota",
+  "name": "Сота",
+  "canvas": [
+    512,
+    800
+  ],
+  "floor": 780,
+  "source": "source/sota.png",
+  "headScale": 0.5299145299145299,
+  "bodyScale": 1.054421768707483,
+  "heads": {
+    "neutral": {
+      "label": "Спокойствие",
+      "file": "sota/heads/neutral.png",
+      "size": [
+        111,
+        125
+      ],
+      "anchor": [
+        67,
+        124
+      ]
+    },
+    "happy": {
+      "label": "Радость",
+      "file": "sota/heads/happy.png",
+      "size": [
+        110,
+        125
+      ],
+      "anchor": [
+        66,
+        124
+      ]
+    },
+    "focused": {
+      "label": "Сосредоточенность",
+      "file": "sota/heads/focused.png",
+      "size": [
+        110,
+        125
+      ],
+      "anchor": [
+        67,
+        124
+      ]
+    },
+    "annoyed": {
+      "label": "Недовольство",
+      "file": "sota/heads/annoyed.png",
+      "size": [
+        110,
+        125
+      ],
+      "anchor": [
+        67,
+        124
+      ]
+    },
+    "sad": {
+      "label": "Грусть",
+      "file": "sota/heads/sad.png",
+      "size": [
+        111,
+        125
+      ],
+      "anchor": [
+        67,
+        124
+      ]
+    },
+    "bashful": {
+      "label": "Смущение",
+      "file": "sota/heads/bashful.png",
+      "size": [
+        111,
+        125
+      ],
+      "anchor": [
+        66,
+        124
+      ]
+    }
+  },
+  "bodies": {
+    "default-pocket": {
+      "outfit": "default",
+      "pose": "standing",
+      "label": "Синяя рубашка, рука в кармане",
+      "file": "sota/bodies/default-pocket.png",
+      "size": [
+        221,
+        620
+      ],
+      "position": [
+        142,
+        160
+      ],
+      "headAnchor": [
+        256,
+        171
+      ]
+    },
+    "default-gesture": {
+      "outfit": "default",
+      "pose": "gesture",
+      "label": "Синяя рубашка, объясняет",
+      "file": "sota/bodies/default-gesture.png",
+      "size": [
+        261,
+        619
+      ],
+      "position": [
+        146,
+        161
+      ],
+      "headAnchor": [
+        256,
+        172
+      ]
+    },
+    "summer-watch": {
+      "outfit": "summer",
+      "pose": "holding",
+      "label": "Летнее поло, часы",
+      "file": "sota/bodies/summer-watch.png",
+      "size": [
+        219,
+        618
+      ],
+      "position": [
+        157,
+        162
+      ],
+      "headAnchor": [
+        256,
+        172
+      ]
+    },
+    "club-seated": {
+      "outfit": "club",
+      "pose": "seated",
+      "label": "Тёмный свитер, читает сидя",
+      "file": "sota/bodies/club-seated.png",
+      "size": [
+        248,
+        467
+      ],
+      "position": [
+        122,
+        313
+      ],
+      "headAnchor": [
+        256,
+        324
+      ]
+    },
+    "autumn-card": {
+      "outfit": "autumn",
+      "pose": "presenting",
+      "label": "Светлая рубашка, карточка партии",
+      "file": "sota/bodies/autumn-card.png",
+      "size": [
+        211,
+        622
+      ],
+      "position": [
+        170,
+        158
+      ],
+      "headAnchor": [
+        256,
+        168
+      ]
+    },
+    "winter-bag": {
+      "outfit": "winter",
+      "pose": "standing",
+      "label": "Зимняя куртка и сумка",
+      "file": "sota/bodies/winter-bag.png",
+      "size": [
+        258,
+        631
+      ],
+      "position": [
+        119,
+        149
+      ],
+      "headAnchor": [
+        256,
+        161
+      ]
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "mio",
+  "name": "Мио",
+  "canvas": [
+    512,
+    800
+  ],
+  "floor": 780,
+  "source": "source/mio.png",
+  "headScale": 0.5876777251184834,
+  "bodyScale": 0.9951845906902087,
+  "heads": {
+    "neutral": {
+      "label": "Спокойствие",
+      "file": "mio/heads/neutral.png",
+      "size": [
+        113,
+        168
+      ],
+      "anchor": [
+        62,
+        123
+      ]
+    },
+    "happy": {
+      "label": "Радость",
+      "file": "mio/heads/happy.png",
+      "size": [
+        112,
+        168
+      ],
+      "anchor": [
+        63,
+        123
+      ]
+    },
+    "focused": {
+      "label": "Сосредоточенность",
+      "file": "mio/heads/focused.png",
+      "size": [
+        113,
+        168
+      ],
+      "anchor": [
+        63,
+        124
+      ]
+    },
+    "annoyed": {
+      "label": "Недовольство",
+      "file": "mio/heads/annoyed.png",
+      "size": [
+        113,
+        168
+      ],
+      "anchor": [
+        62,
+        124
+      ]
+    },
+    "sad": {
+      "label": "Грусть",
+      "file": "mio/heads/sad.png",
+      "size": [
+        112,
+        168
+      ],
+      "anchor": [
+        63,
+        124
+      ]
+    },
+    "bashful": {
+      "label": "Смущение",
+      "file": "mio/heads/bashful.png",
+      "size": [
+        113,
+        169
+      ],
+      "anchor": [
+        63,
+        124
+      ]
+    }
+  },
+  "bodies": {
+    "default-pen": {
+      "outfit": "default",
+      "pose": "holding",
+      "label": "Сиреневый свитер, карандаш и задачник",
+      "file": "mio/bodies/default-pen.png",
+      "size": [
+        218,
+        622
+      ],
+      "position": [
+        133,
+        158
+      ],
+      "headAnchor": [
+        256,
+        170
+      ]
+    },
+    "default-show": {
+      "outfit": "default",
+      "pose": "presenting",
+      "label": "Сиреневый свитер, показывает рисунок",
+      "file": "mio/bodies/default-show.png",
+      "size": [
+        209,
+        620
+      ],
+      "position": [
+        157,
+        160
+      ],
+      "headAnchor": [
+        256,
+        168
+      ]
+    },
+    "summer-notes": {
+      "outfit": "summer",
+      "pose": "holding",
+      "label": "Летняя блузка, записи",
+      "file": "mio/bodies/summer-notes.png",
+      "size": [
+        184,
+        618
+      ],
+      "position": [
+        163,
+        162
+      ],
+      "headAnchor": [
+        256,
+        173
+      ]
+    },
+    "club-seated": {
+      "outfit": "club",
+      "pose": "seated",
+      "label": "Фартук, рисует сидя",
+      "file": "mio/bodies/club-seated.png",
+      "size": [
+        251,
+        537
+      ],
+      "position": [
+        96,
+        243
+      ],
+      "headAnchor": [
+        256,
+        253
+      ]
+    },
+    "autumn-book": {
+      "outfit": "autumn",
+      "pose": "presenting",
+      "label": "Кардиган и платье, задачник",
+      "file": "mio/bodies/autumn-book.png",
+      "size": [
+        215,
+        617
+      ],
+      "position": [
+        146,
+        163
+      ],
+      "headAnchor": [
+        256,
+        173
+      ]
+    },
+    "winter-book": {
+      "outfit": "winter",
+      "pose": "holding",
+      "label": "Зимнее пальто, книга",
+      "file": "mio/bodies/winter-book.png",
+      "size": [
+        223,
+        628
+      ],
+      "position": [
+        142,
+        152
+      ],
+      "headAnchor": [
+        256,
+        167
+      ]
+    }
+  }
+}
