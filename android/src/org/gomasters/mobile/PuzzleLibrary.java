@@ -146,7 +146,7 @@ final class PuzzleLibrary {
         return Long.parseLong(value,8);
     }
 
-    private static void readEntry(Map<String,Puzzle> result,String name,byte[] content,boolean bundled) throws IOException {
+    static void readEntry(Map<String,Puzzle> result,String name,byte[] content,boolean bundled) throws IOException {
         if(!name.toLowerCase(Locale.ROOT).endsWith(".sgf"))return;
         String title=name.substring(name.lastIndexOf('/')+1,name.length()-4);
         boolean fromArchive=bundled||name.startsWith("goproblemsSGF/");
@@ -221,6 +221,13 @@ final class PuzzleLibrary {
         String category=root.first("GE","").trim().toLowerCase(Locale.ROOT);
         return new Puzzle(root.first("N",title),root.first("C","Найдите лучший ход."),rank,category,
             size,side,position,solutions);
+    }
+
+    // Applies only to the APK. Personal imports retain all difficulties.
+    static boolean bundledRank(String rank) {
+        if(rank.isEmpty())return true; // no evidence that an ungraded puzzle is outside the range
+        int order=rankOrder(rank);
+        return order>=-10&&order<=4;
     }
 
     static int rankOrder(String rank) {

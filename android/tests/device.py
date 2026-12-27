@@ -1,5 +1,6 @@
 """Play and review an offline game on an Android emulator or test phone."""
 import argparse
+import zipfile
 import re
 import subprocess
 import time
@@ -107,9 +108,14 @@ def scroll_to_start():
     raise AssertionError("Start button was not reachable in the game setup")
 
 
-def check_puzzles():
+def check_puzzles(apk):
     center(wait_for(lambda n: n.get("content-desc")=="Задачи" and n.get("clickable")=="true"))
-    label("Доступно задач: 12088")
+    with zipfile.ZipFile(apk) as package, package.open("assets/go-problems.bin") as catalog:
+        header = catalog.read(8)
+    count = int.from_bytes(header[4:], "big")
+    if header[:4] != b"GOP1" or not 0 < count <= 16000:
+        raise ValueError("Invalid puzzle catalog")
+    label(f"Доступно задач: {count}  ·")
     center(exact("Решать"))
     board("Координаты показаны.")
     adb("shell", "input", "keyevent", "4")
@@ -143,7 +149,7 @@ def main():
             adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
         assert adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == "1"
         open_home()
-        check_puzzles()
+        check_puzzles(args.apk)
         center(exact("Новая партия"))
         scroll_to_start()
         label("Ваш ход")

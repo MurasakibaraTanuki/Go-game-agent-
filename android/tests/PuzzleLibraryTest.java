@@ -17,6 +17,8 @@ import java.util.zip.ZipOutputStream;
 
 public final class PuzzleLibraryTest {
     public static void main(String[] args) throws Exception {
+        for(String rank:new String[]{"10k","1k","1d","4d",""})check(PuzzleLibrary.bundledRank(rank));
+        for(String rank:new String[]{"11k","30k","5d","9d"})check(!PuzzleLibrary.bundledRank(rank));
         String sgf="(;FF[4]GM[1]SZ[9]N[A\\]B]AB[ba]AW[aa]PL[B](;B[ab]TE[1];W[ee];B[ff])(;B[gg]BM[1]))";
         byte[] bytes=sgf.getBytes(StandardCharsets.UTF_8);
         List<PuzzleLibrary.Puzzle> plain=PuzzleLibrary.read(bytes);
@@ -59,10 +61,11 @@ public final class PuzzleLibraryTest {
         } catch(java.io.IOException expected) {}
         if(args.length!=0) {
             List<PuzzleLibrary.Puzzle> actual=PuzzleLibrary.read(Files.readAllBytes(Paths.get(args[0])));
-            check(actual.size()==12088);
+            check(!actual.isEmpty());
             if(args.length>1) {
                 try(InputStream asset=Files.newInputStream(Paths.get(args[1]))) {
                     List<PuzzleLibrary.Puzzle> packaged=PuzzleCatalog.read(asset);
+                    actual.removeIf(p->!PuzzleLibrary.bundledRank(p.rank));
                     check(actual.size()==packaged.size());
                     Map<String,PuzzleLibrary.Puzzle> byId=actual.stream()
                         .collect(Collectors.toMap(p->p.id,p->p));

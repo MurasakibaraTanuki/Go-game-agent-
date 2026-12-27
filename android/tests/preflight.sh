@@ -13,6 +13,7 @@ javac -encoding UTF-8 --release 8 -d "$work/tests" \
 for test in GameRecordTest ReviewTreeTest CoachTextTest BoardInsightsTest GameTimingTest PuzzleLibraryTest PlayerRatingTest GoEngineTest; do
   java -cp "$work/tests" "org.gomasters.mobile.$test"
 done
+bash android/tools/build-puzzles.sh "$work/go-problems.bin"
 python3 -m py_compile android/prepare_studio.py android/verify_apk.py android/tests/device.py
 bash -n android/build.sh android/native-x86.sh
 sdk=${ANDROID_HOME:?Set ANDROID_HOME}

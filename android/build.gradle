@@ -45,7 +45,32 @@ android {
     }
 }
 
+def puzzleClasses = layout.buildDirectory.dir('puzzle-tools')
+def puzzleFile = layout.buildDirectory.file('generated/puzzles/go-problems.bin')
+def puzzleSource = rootProject.file('goproblemsSGF')
+def compilePuzzleTool = tasks.register('compilePuzzleTool', JavaCompile) {
+    source files('tools/BuildPuzzleCatalog.java',
+        'src/org/gomasters/mobile/GameRecord.java',
+        'src/org/gomasters/mobile/PuzzleLibrary.java',
+        'src/org/gomasters/mobile/PuzzleCatalog.java')
+    classpath = files()
+    destinationDirectory.set(puzzleClasses)
+    options.encoding = 'UTF-8'
+    options.release.set(8)
+}
+def generatePuzzles = tasks.register('generatePuzzles', JavaExec) {
+    dependsOn compilePuzzleTool
+    classpath = files(puzzleClasses)
+    mainClass.set('org.gomasters.mobile.BuildPuzzleCatalog')
+    inputs.dir(puzzleSource)
+    outputs.file(puzzleFile)
+    args puzzleSource.absolutePath, puzzleFile.get().asFile.absolutePath
+    doFirst { puzzleFile.get().asFile.parentFile.mkdirs() }
+}
+
 def prepareOfflineAssets = tasks.register('prepareOfflineAssets', Sync) {
+    dependsOn generatePuzzles
+    from(puzzleFile)
     into generatedAssets
     from(new File(offline, 'assets')) {
         rename(/(.+\.gz)/, '$1.model')
@@ -56,9 +81,6 @@ def prepareOfflineAssets = tasks.register('prepareOfflineAssets', Sync) {
     }
     inputs.files(engines.collect { new File(offline, it) })
     doFirst {
-        if (!file('assets/go-problems.bin').isFile()) {
-            throw new GradleException('Missing assets/go-problems.bin. See android/README.ru.md.')
-        }
         def missing = (models.collect { "assets/$it" } + engines).findAll {
             !new File(offline, it).isFile()
         }

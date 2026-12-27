@@ -14,7 +14,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$out" "$work"/{assets/notices,classes,dex,lib/arm64-v8a}
 cp -r android/assets/. "$work/assets/"
-test -s "$work/assets/go-problems.bin"
+bash android/tools/build-puzzles.sh "$work/assets/go-problems.bin"
 # Fast JVM regression test; no Android runtime or neural models required.
 mkdir -p "$work/tests"
 javac -encoding UTF-8 --release 8 -d "$work/tests" \
