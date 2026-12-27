@@ -165,8 +165,8 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
   const x=data.scenes[end].historyInserts.find(x=>x.gift);r.run('play=emptyPlay();view=null');r.open(['001',id,end]);assert(!shown(r,x.text));
   r.run("play.gifts.push({id:'book',at:2})");r.open(['001',id,end]);assert(shown(r,x.text),end+' forgets the gift');
  }
- for(const [scene,play] of [['207',"{who:'midori',week:5,out:'win',at:1}"],['172',"...Array(6).fill({who:'rin',week:3,out:'win',at:1})"]]){
-  const x=data.scenes[scene].historyInserts.find(x=>x.club);r.run('play=emptyPlay()');r.open(['001',scene]);assert(!shown(r,x.text));r.run('play.games.push('+play+')');r.open(['001',scene]);assert(shown(r,x.text));
+ for(const [scene,play,key] of [['207',"{who:'midori',week:5,out:'win',at:1}",'midori'],['172',"...Array(6).fill({who:'rin',week:3,out:'win',at:1})",'total'],['172',"...Array(2).fill({who:'fujita',week:7,out:'win',at:1})",'fujita']]){
+  const x=data.scenes[scene].historyInserts.find(x=>x.club&&x.club[key]);r.run('play=emptyPlay()');r.open(['001',scene]);assert(!shown(r,x.text));r.run('play.games.push('+play+')');r.open(['001',scene]);assert(shown(r,x.text));
  }
  console.log('Passed '+games+' training games, '+FAIR.length+' visits to the fair, '+data.problems.length+' problems and '+FAIR.length*data.fair.gifts.length+' gifts.');
 }
@@ -280,7 +280,14 @@ const missed=ALL.filter(x=>!hits.has(x));
  for(const seed of [1,2,3,4,5,6,7,8]){r.setSeed(seed*977);r.open([...cup('014',true,'256','258','260'),'174','162','207']);const t=text();assert(t.includes(r.cup().invited.includes('Дзюн')?'сам и спрошу':'отдам листок тому'));assert(t.includes('четыре против'))}
  for(const end of ['112','118','119','120','121','140','172','205'])for(const why of ['188','189','190'])assert(data.scenes[end].historyInserts.filter(x=>(x.requires||[]).includes(why)).some(x=>(r.open(['001',why,'036',end]),shown(r,x.text))),end+' '+why);
  for(const end of ['163','164','165'])assert(opts(['001','142','156',end]).split(',').includes('172'));
- console.log('Passed the routes of review 8.');
+ /* Edition 2.14: Kei on Tuesday, and what he does with it before the vote. */
+ for(const from of [['156'],['110','156','111'],['059','156','206']])assert.equal(opts(['001','014','143','154','260',...from]),'265');
+ for(const [h,part] of [[['015','143'],'на каком ходу он начинает нервничать'],[['014','143'],'счёт всех его партий'],[['122','142'],'десятки его партий'],[['015','143','176'],'десятки его партий']]){
+  r.open(['001',...h,'156','265']);assert.equal(data.scenes['265'].historyInserts.filter(x=>shown(r,x.text)&&r.run('applies('+JSON.stringify(x)+',new Set(history),cupState(new Set(history)))')).length,1);assert(text().includes(part));assert.equal(r.options().map(o=>o.to).join(),'266,267');
+ }
+ has(['001','156','265','266','162','207'],'Я с марта без работы');has(['001','156','265','267','162','207'],'Все успели после работы','!без работы');
+ for(const end of ['163','164','165']){has(['001','156','265','266','162','207',end],'в этом пиджаке');has(['001','156','265','267','162','207',end],'заходи к часу')}
+ console.log('Passed the routes of review 8 and edition 2.14.');
 }
 /* Rereading: nothing is skipped on the first reading, later only unchanged text, and never a decision. */
 {
@@ -300,13 +307,21 @@ const missed=ALL.filter(x=>!hits.has(x));
   const h=r.run('history');assert(!r.run('canSkip()'));walk(first);assert.equal(r.run('memory.old.size'),0);const run1=r.run('history').slice();
   r.els.reset.onclick();assert.equal(r.run('history').length,1);assert(r.run('memory.old.size')>50);assert.equal(r.run('memory.now.size'),0);
   assert(r.run('!!shortOf(book.scenes["001"])'));r.run('full=true;render()');assert(r.els.story.children.some(e=>e.textContent.startsWith('В первый вечер я успел')));r.run('full=false');
-  skipped=brief=0;r.setSeed(5);const read=fast(second);assert(skipped>=5&&brief>=8,skipped+' '+brief);
+  skipped=brief=0;r.setSeed(5);const read=fast(second);assert(skipped>=5&&brief>=8,skipped+' '+brief);assert.equal(r.run('book.scenes["001"].eyes.find(e=>isOld(book.scenes[e.after[0]].text)).who'),first===RIN?'Рин':'Юки');
   console.log('Second playthrough: '+r.run('history').length+' scenes, '+skipped+' skipped, '+brief+' in the short version.');
   r.els.back.onclick();assert.equal(r.run('skipped.length'),0);
  }
+ /* Every other pair of eyes is met once, in the written order, and only after that person's ending. */
+ for(const [id,x] of Object.entries(data.scenes))if(x.eyes){
+  r.run('memory={old:new Set(),now:new Set()};full=false;view=null;memory.old.add(mark(book.scenes['+JSON.stringify(id)+'].text))');r.open(['001',id]);
+  assert.equal(r.run('shortOf(book.scenes[here()]).who'),undefined);
+  for(const e of x.eyes)r.run('memory.old.add(mark(book.scenes['+JSON.stringify(e.after[0])+'].text))');
+  for(const e of x.eyes){r.run('render()');assert.equal(r.run('shortOf(book.scenes[here()]).who'),e.who);assert(shown(r,e.text));assert(r.els.story.children.some(n=>n.textContent==='Глазами '+e.who));assert(!r.run('canSkip()'));r.run('memory.old.add(mark(shortOf(book.scenes[here()]).text))')}
+  assert.equal(r.run('shortOf(book.scenes[here()]).who'),undefined);r.run('full=true;render()');assert(shown(r,x.text));r.run('full=false');
+ }
  /* A new edition of a text is unread again; the memory survives a reload but does not touch the route. */
  const saved=JSON.parse(r.store['seventh-board-read-v1']);assert(saved.old.length>50);
- r.run('memory.old=new Set([...memory.old,...memory.now])');r.open(['001','005']);assert(r.run('!!shortOf(book.scenes["005"])'));r.run('book.scenes["005"].text+=" "');assert(!r.run('!!shortOf(book.scenes["005"])'));assert(!r.run('canSkip()'));
+ r.run('memory.old.add(mark(book.scenes["005"].text))');r.open(['001','005']);assert(r.run('!!shortOf(book.scenes["005"])'));r.run('book.scenes["005"].text+=" "');assert(!r.run('!!shortOf(book.scenes["005"])'));assert(!r.run('canSkip()'));
 }
 /* 7. Simulated games between characters: both winners occur, results survive a reload. */
 const r=reader();const wins={};

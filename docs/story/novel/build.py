@@ -27,7 +27,10 @@ assert set(SCENES)=={f'{i:03d}' for i in range(1,len(SCENES)+1)}
 HERE='[тут]' # a paragraph of its own: inserts with position "here" go in this place
 # Short versions of common scenes for a reader who has read the full text in an earlier playthrough.
 for chunk in re.split(r'^@@ ',(ROOT/'again.txt').read_text(encoding='utf-8'),flags=re.M)[1:]:
-    sid,text=chunk.split('\n',1);SCENES[sid.strip()]['again']=text.strip()
+    head,text=chunk.split('\n',1);sid,*rest=head.strip().split(' | ');text=re.split(r'^# ',text,flags=re.M)[0].strip()
+    if not rest: SCENES[sid]['again']=text;continue
+    who,after=rest;after=after.split();assert set(after)<=SCENES.keys(),head
+    SCENES[sid].setdefault('eyes',[]).append(dict(who=who,after=after,text=text))
 # Context prose is authored, not generated. Every conditional fragment is keyed to the history.
 history_inserts=json.loads((ROOT/'history_inserts.json').read_text())
 sport_reactions=json.loads((ROOT/'sport_reactions.json').read_text())
@@ -144,6 +147,8 @@ def item_flags(x): return set(x.get('requires',[]))|set(x.get('forbids',[]))|set
 def words(s): return len(re.findall(r'\b[\w-]+\b',s['text'].replace(HERE,'')))
 for sid,s in SCENES.items(): assert HERE not in s['text'] or f'\n\n{HERE}\n\n' in '\n\n'+s['text']+'\n\n' and 'again' not in s,sid
 assert all(words({'text':s['again']})<words(s)*.75 for s in SCENES.values() if 'again' in s)
+for sid,s in SCENES.items():
+    for x in s.get('eyes',[]): assert 'again' in s and words(x)<words(s),(sid,x['who'],words(x),words(s))
 GRAPH=set()
 for sid,s in SCENES.items():
     if not s['choices']: assert '[КОНЕЦ' in s['text'],sid
@@ -204,13 +209,13 @@ for sid,s in SCENES.items():
         assert ok,('unreachable prose insert',sid,x['when'],x['text'][:60]);reached_inserts+=1
 inserts=[x for s in SCENES.values() for x in s.get('historyInserts',[])]
 playText=json.dumps([[p['texts'],p['labels']] for p in CLUB['people']+FAIR['people']]+[c['gifts'] for c in FAIR['companions'].values()],ensure_ascii=False)
-stats=dict(scenes=len(SCENES),words=sum(map(words,SCENES.values())),contextWords=sum(words(x) for x in inserts),sportVariantWords=sum(words({'text':x['invited']})+words({'text':x['notInvited']}) for items in sport_reactions.values() for x in items),contextVariants=reached_inserts,shortVersions=sum('again' in s for s in SCENES.values()),playWords=words({'text':playText.replace('\\n',' ')}),opponents=len(CLUB['people'])+len(FAIR['people']),problems=len(PROBLEMS),terminalScenes=sorted(ends),pathCount=paths,minScenes=short,maxScenes=long,minWords=minwords,maxWords=maxwords,states=len(states))
+stats=dict(scenes=len(SCENES),words=sum(map(words,SCENES.values())),contextWords=sum(words(x) for x in inserts),sportVariantWords=sum(words({'text':x['invited']})+words({'text':x['notInvited']}) for items in sport_reactions.values() for x in items),contextVariants=reached_inserts,shortVersions=sum('again' in s for s in SCENES.values()),otherEyes=sum(len(s.get('eyes',[])) for s in SCENES.values()),playWords=words({'text':playText.replace('\\n',' ')}),opponents=len(CLUB['people'])+len(FAIR['people']),problems=len(PROBLEMS),terminalScenes=sorted(ends),pathCount=paths,minScenes=short,maxScenes=long,minWords=minwords,maxWords=maxwords,states=len(states))
 print(json.dumps(stats,ensure_ascii=False,indent=2))
 variants=json.loads((ROOT/'epilogue_variants.json').read_text())
 groups={'rin':['040','118'],'nana':['060','121'],'mio':['080','119'],'aya':['100','120'],'yuki':['139','140'],'go':['112']}
 for group,ids in groups.items():
     for sid in ids: SCENES[sid]['variants']=variants[group]
-data={'title':'Пока не убраны камни','version':'2.13-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.14-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.
@@ -223,6 +228,7 @@ for sid,s in SCENES.items():
     here='\n\n'.join(f"Вставка ({x['when']}): {x['text']}" for x in s.get('historyInserts',[]) if x['position']=='here')
     out.extend([f'\n## {sid}. {s["title"]}\n',plain(s['text'].replace(HERE,here))+'\n'])
     if 'again' in s: out.append('\nКороткая версия для повторного чтения:\n\n'+s['again']+'\n')
+    for x in s.get('eyes',[]): out.append(f"\nГлазами {x['who']} (если раньше прочитана одна из сцен {', '.join(x['after'])}):\n\n{x['text']}\n")
     for condition,variant in s.get('variants',{}).items():
         out.append(f'\nВставка после {condition}: {variant}\n')
     for item in s.get('historyInserts',[]):

@@ -13,6 +13,7 @@ button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid v
 button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:space-between;gap:12px}.nav{display:flex;gap:7px}button.small{font-size:12px;padding:7px 10px}.scores{margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font:13px/1.5 system-ui,sans-serif}.scores h2{margin:0 0 8px;color:var(--accent);font-size:16px}.scores table{border-collapse:collapse;width:100%}.scores th,.scores td{padding:6px;text-align:left;border-bottom:1px solid var(--line)}.scores p{margin:8px 0 0}.hint{font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:20px}
 @media(prefers-color-scheme:dark){:root{--paper:#1d221e;--ink:#ebe5d5;--muted:#b5b6a6;--line:#495047;--accent:#b0cfb9;--panel:#252d27}}
 @media(max-width:450px){main{padding:16px 18px 70px}header{gap:8px;margin-bottom:24px}.brand{font-size:11px;letter-spacing:.5px}.nav{gap:4px}button.small{padding:6px 7px}}
+.eyes{font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.06em;color:var(--accent);margin:0 0 14px}p+.eyes{margin-top:26px}
 .play{font:14px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 12px}
 .glossary{margin-top:30px;font:14px/1.6 system-ui,sans-serif;color:var(--muted)}.glossary summary{cursor:pointer;padding:8px 0;color:var(--accent)}.glossary dt{font-weight:600;color:var(--ink)}.glossary dd{margin:0 0 8px}
 .field{width:100%;font:16px/1.4 system-ui,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}.hint button{margin-top:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:26px 0 0;font:15px/1.5 system-ui,sans-serif}.card h2{margin:0 0 4px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.card label,.card .label{display:block;margin:16px 0 6px;color:var(--muted);font-size:14px}.card .field{background:var(--paper)}.card .given{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -125,13 +126,17 @@ function scoreTable(id,seen,cup){
  if(['141','147','152'].includes(id)){const rr=nextRound;addText(box,'p','Матчи тура: '+rounds[rr-1].map(([a,b])=>pairName(labelTeams[a])+' — '+pairName(labelTeams[b])).join('; ')+'.');}
  addText(box,'p','Результаты других пар рассчитаны автоматически по D12; броски стабильны при возврате к сцене. Исход своей партии выбирает читатель.');el('story').append(box);
 }
-const shortOf=s=>!full&&s.again&&isOld(s.text)?s.again:null;
+/* A scene read in an earlier playthrough comes back short: told by somebody whose story was read to the end, once each. */
+function shortOf(s){
+ if(full||!s.again||!isOld(s.text))return null;
+ return (s.eyes||[]).find(e=>e.after.some(id=>isOld(book.scenes[id].text))&&!isOld(e.text))||{text:s.again};
+}
 /* The authored blocks that the scene shows right now, in order. */
 function blocksOf(id){
  const s=book.scenes[id],seen=new Set(history),cup=cupState(seen),outcome=['163','164','165'].find(x=>seen.has(x)),out=[];
  const inserts=(s.historyInserts||[]).filter(x=>applies(x,seen,cup)),put=pos=>inserts.filter(x=>x.position===pos).forEach(x=>out.push(x.text));
  if(s.variants&&s.variants[outcome])out.push(s.variants[outcome]);
- put('before');out.push(shortOf(s)||s.text);put('here');put('after');
+ put('before');const brief=shortOf(s);out.push(brief?brief.text:s.text);put('here');put('after');
  if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[])out.push(cup.invited.includes(x.person)?x.invited:x.notInvited);
  return out;
 }
@@ -309,8 +314,9 @@ const outcome=['163','164','165'].find(x=>seen.has(x));const context=(s.historyI
 const appendProse=t=>{t=fill(t);for(const paragraph of t.split(/\n\s*\n/)){if(!paragraph)continue;const node=document.createElement('p');node.textContent=paragraph;el('story').append(node)}};
 if(s.variants&&s.variants[outcome])appendProse(s.variants[outcome]);
 for(const x of context.filter(x=>x.position==='before'))appendProse(x.text);
-const brief=shortOf(s),[head,tail]=(brief||s.text).split(HERE);
-appendProse(head);if(tail!==undefined){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text);appendProse(tail)}
+const brief=shortOf(s),[head,tail]=(brief?brief.text:s.text).split(HERE);
+if(brief&&brief.who)make(el('story'),'p','eyes','Глазами '+brief.who);
+appendProse(head);if(brief&&brief.who&&context.some(x=>x.position==='after'))make(el('story'),'p','eyes','И снова я');if(tail!==undefined){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text);appendProse(tail)}
 for(const x of context.filter(x=>x.position==='after'))appendProse(x.text);
 if(id===book.card.scene)cardForm(el('story'));
 scoreTable(id,seen,cup);
@@ -319,7 +325,7 @@ if(!s.choices.length)seasonBox();
 if(!s.choices.length)remember();
 el('choices').replaceChildren();
 if(skipped.length)make(el('choices'),'p','play','Промотано: '+skipped.join(', ')+'. «Назад» возвращает по одной сцене.');
-if(brief){const b=make(el('choices'),'button','small','Эту сцену вы уже читали, здесь короткая версия. Показать целиком');b.type='button';b.onclick=()=>{full=true;render()}}
+if(brief){const b=make(el('choices'),'button','small',brief.who?'Показать, как это было в первый раз':'Эту сцену вы уже читали, здесь короткая версия. Показать целиком');b.type='button';b.onclick=()=>{full=true;render()}}
 if(canSkipFar()){const b=make(el('choices'),'button','','Промотать знакомое до нового места');b.type='button';b.onclick=skipRead}
 if(fair.companions[id])side('На ярмарке есть стенд с задачами, доски 9×9 и прилавок с призами. Подарок можно вручить сразу.','Пройтись по ярмарке',()=>{view={step:'fair',fair:true};render()});if(PLAY.has(id)){const n=document.createElement('p');n.className='play';n.textContent='Сыграйте эту партию на доске и отметьте, чем она закончилась. Если играть не хочется, выберите исход сами. '+strengthNote(storyStrength(id));el('choices').append(n)}const options=currentChoices(s);for(const o of options){let b=document.createElement('button');b.type='button';b.className='choice';let label=document.createElement('span');label.textContent=o.label;let arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(label,arrow);b.onclick=()=>go(o.to);el('choices').append(b)}
 if(!options.length){let b=document.createElement('button');b.textContent='Начать другую историю';b.onclick=()=>restart();el('choices').append(b)}
