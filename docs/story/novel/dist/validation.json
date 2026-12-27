@@ -1,9 +1,9 @@
 {
-  "scenes": 241,
-  "words": 36703,
-  "contextWords": 9057,
+  "scenes": 247,
+  "words": 37323,
+  "contextWords": 9273,
   "sportVariantWords": 105,
-  "contextVariants": 304,
+  "contextVariants": 312,
   "playWords": 4055,
   "opponents": 20,
   "problems": 11,
@@ -22,10 +22,10 @@
     "140",
     "205"
   ],
-  "pathCount": 333222912,
+  "pathCount": 371487744,
   "minScenes": 46,
-  "maxScenes": 68,
+  "maxScenes": 69,
   "minWords": 6847,
-  "maxWords": 9867,
-  "states": 14804
+  "maxWords": 10074,
+  "states": 14900
 }
