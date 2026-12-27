@@ -14,7 +14,7 @@ function reader(){
  const context={console,Math,JSON,Set,window:{scrollTo(){}},confirm:()=>true,document:{createElement:t=>new El(t),getElementById:id=>els[id]??(els[id]=new El(id))},localStorage:{getItem:k=>store[k],setItem:(k,v)=>{store[k]=v}}};
  vm.createContext(context);vm.runInContext(src,context);
  const run=code=>vm.runInContext(code,context);
- assert.equal(run('view&&view.step'),'rank','a new reader is asked for the rank');run('view=null');
+ assert.equal(run('view'),null);
  return {els,store,run,open(h){run('history='+JSON.stringify(h)+';render()')},setSeed(n){run('seed='+n)},go(x){run('go('+JSON.stringify(x)+')')},options:()=>run('currentChoices(book.scenes[history.at(-1)])'),cup:()=>run('cupState(new Set(history))')};
 }
 const paragraphs=t=>t.split(/\n\s*\n/);
@@ -87,7 +87,7 @@ for(const partner of ['014','015']){
 /* 3. Random full walks: conditions that depend on who left, who was invited and who won. */
 const TALK=['216','217','219','220','222','223','225','226','228','229'];
 const RANDOM=Number(process.env.NOVEL_WALKS||3000);const hits=new Map(),ALL=[];
-for(const [id,s] of Object.entries(data.scenes))for(const [i,x] of (s.historyInserts||[]).entries())if(!x.club&&!x.gift)ALL.push(id+'#'+i);
+for(const [id,s] of Object.entries(data.scenes))for(const [i,x] of (s.historyInserts||[]).entries())if(!x.club&&!x.gift&&!x.card)ALL.push(id+'#'+i);
 let left=0,placed={yes:0,no:0,wait:0,absent:0};
 {
  let z=20261227;const rnd=n=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return Math.floor(z/4294967296*n)};
@@ -173,13 +173,35 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
 {
  const r=reader(),codes=[...Array(20)].map((_,i)=>20-i+'k').concat([...Array(9)].map((_,i)=>i+1+'d')),step=c=>r.run('rankStep('+JSON.stringify(c)+')'),people=[...data.club.people,...data.fair.people];let clipped=0;
  for(const code of codes){
-  r.run('level='+JSON.stringify(code));
+  r.run('card.rank='+JSON.stringify(code));
   for(const p of people){const e=r.run('engineRank('+JSON.stringify(p.kata)+')'),want=step(p.kata)-step(data.club.hero)+step(code);assert(codes.includes(e));if(want<-19||want>9){clipped++;assert.equal(step(e),want<0?-19:9)}else assert.equal(step(e),want)}
  }
- r.run("level='2k'");for(const p of people)assert.equal(r.run('engineRank('+JSON.stringify(p.kata)+')'),p.kata);
- r.run("level='10k'");assert.equal(r.run("engineRank('3d')"),'6k');
+ r.run("card.rank='2k'");for(const p of people)assert.equal(r.run('engineRank('+JSON.stringify(p.kata)+')'),p.kata);
+ r.run("card.rank='10k'");assert.equal(r.run("engineRank('3d')"),'6k');
  for(const [h,text] of [[['001','014','143'],'напарник Сота 11 кю, соперники Рин 6 кю и Нана 10 кю'],[['001','015','148'],'напарник Кэй 7 кю, соперники Сота 11 кю и Нана 10 кю'],[['001','014','153'],'напарник Сота 11 кю, соперники Мио 11 кю и Дзюн 10 кю'],[['001','030'],'Кэй 7 кю'],[['001','131'],'Юки 7 кю']]){r.open(h);assert.equal(r.run('storyStrength('+JSON.stringify(h.at(-1))+')'),text)}
  console.log('Passed '+codes.length*people.length+' shifted ranks, '+clipped+' of them at the edge of the range.');
+}
+/* The form of scene 236: one answer to every field, the name only where it was given, no trust in old saves. */
+{
+ const r=reader(),text=()=>r.els.story.children.filter(e=>e.tag==='p').map(e=>e.textContent).join('\n'),hit=new Set();let forms=0;
+ const all=x=>x.children.flatMap(c=>[c,...(c.children?all(c):[])]);
+ for(const name of ['','  ','Саша','$& <b>'])for(const rank of ['','20k','10k','9k','2k','1k','9d'])for(const [style] of data.card.styles){
+  r.run('card='+JSON.stringify({name,rank,style,bird:'scarf'}));
+  for(const [id,n] of [['237',3],['172',1]]){
+   r.open(['001','189','002','003','236','237',...(id==='172'?['172']:[])]);
+   const on=data.scenes[id].historyInserts.filter((x,i)=>x.card&&r.run('applies(book.scenes['+JSON.stringify(id)+'].historyInserts['+i+'],new Set(history),cupState(new Set(history)))'));
+   assert.equal(on.length,n,id+' '+[name,rank,style]);on.forEach(x=>hit.add(x));assert(!/[{}]|\[\[|\|/.test(text()),text());
+   if(id==='172'){const known=!!name.trim();assert.equal(text().includes('Кто-то позвал меня по имени.'),!known);if(known)assert(text().includes('«'+name.trim()+'!»'))}
+  }
+  forms++;
+ }
+ for(const id of ['237','172'])for(const x of data.scenes[id].historyInserts.filter(x=>x.card))assert(hit.has(x),'never shown: '+x.text);
+ r.run('card=emptyCard()');r.open(['001','189','002','003','236']);const nodes=all(r.els.story);
+ const byId=id=>nodes.find(n=>n.id===id);byId('card-name').value='Лев';byId('card-name').oninput();byId('card-rank').value='7k';byId('card-rank').onchange();
+ assert.deepEqual(JSON.parse(r.store[KEY]).card,{name:'Лев',rank:'7k',style:'none',bird:''});assert(nodes.some(n=>n.textContent===data.card.reasons['189']));
+ r.run("readCard({name:5,rank:'99k',style:'x',bird:'<i>'})");assert.equal(r.run('JSON.stringify(card)'),JSON.stringify({name:'',rank:'',style:'none',bird:''}));
+ r.run("readCard({rank:'10k'})");assert.equal(r.run('card.rank'),'10k','the rank from edition 2.8 is kept');
+ console.log('Passed '+forms+' filled forms.');
 }
 const missed=ALL.filter(x=>!hits.has(x));
 /* 5. Exact tables from review 7: who drew lots, what Kei says, and both answers to the invitation in 112. */

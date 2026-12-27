@@ -1,5 +1,5 @@
 """A5-ish print manuscript with clickable scene links. Run build.py first."""
-import json, os
+import json, os, re
 from pathlib import Path
 from xml.sax.saxutils import escape
 from reportlab.pdfgen import canvas
@@ -10,6 +10,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT=Path(__file__).parent
+def plain(t):return re.sub(r'\[\[(.*?)\|(.*?)\]\]',r'\1',t).replace('{name}','(имя)').replace('{rank}','(сила)')
 OUT=ROOT/'dist'
 data=json.loads((OUT/'Seventh_Board_Novel.json').read_text())
 fontroot=Path(os.environ.get('NOVEL_FONT_DIR','/usr/share/fonts/truetype/artifacts'))
@@ -43,7 +44,7 @@ for x,y,col in [(222,500,INK),(252,470,INK),(282,500,HexColor('#fffffc')),(252,5
 c.setFillColor(PAPER);c.rect(34,210,410,152,fill=1,stroke=0)
 c.setFont('LoraBold',33);c.setFillColor(GREEN);c.drawString(42,304,'Пока не убраны камни')
 c.setFont('Lora',15);c.setFillColor(INK);c.drawString(44,266,'Двенадцать четвергов в школе го')
-c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.8, ЧЕРНОВИК')
+c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.9, ЧЕРНОВИК')
 c.showPage()
 y=page_start('КАК ЧИТАТЬ');y=paragraph('История, в которой ваш выбор имеет значение.',title,42,y,W-84)-18
 for t in ['Начните со сцены 001. В конце каждой сцены выберите один переход. В PDF нажмите на ссылку или найдите номер сцены. Собственные записи о пройденных сценах нужны только при чтении PDF: автономный HTML делает это автоматически.','Три тура кубка: в книге выберите исход по результату собственной партии или условно представьте его. В приложении результат передаст движок. Отношения не требуют победы.','Когда указано «только после», переход доступен, если соответствующая сцена пройдена. «Не после» означает, что переход закрыт при её наличии. Для варианта «иначе» выберите соответствующий номер.','События происходят в учебном зале, турнирном зале и кафе школы Кая, а одна суббота проходит на ярмарке го. Все основные персонажи взрослые. Ни одной действительной покупки, облачного режима или генерации текста.','Вы читаете многоветвевую книгу. Один проход короче всей рукописи; чтобы увидеть другие судьбы, начните заново.']:
@@ -72,7 +73,7 @@ for sid,s in data['scenes'].items():
     for item in s.get('sportReactions',[]):
         sport_text+=f"\n\nКогда определены первые четыре приглашения: {item['person']} в списке: {item['invited']}\n\n{item['person']} вне списка: {item['notInvited']}"
     manuscript=variant_text+context_prose('before')+s['text']+'\n\n'+context_prose('after')+sport_text
-    for text in manuscript.split('\n\n'):
+    for text in plain(manuscript).split('\n\n'):
         if not text.strip(): continue
         p=Paragraph(escape(text).replace('\n','<br/>'),style)
         queue=[p]

@@ -99,6 +99,14 @@ PROBLEMS=[]
 for p in json.loads((ROOT/'problems/problems.json').read_text(encoding='utf-8')):
     board,good,bad=solver.check(p)
     PROBLEMS.append(dict(id=p['id'],place=p['place'],task=p['task'],solved=p['solved'],board=board,answer=good,replies={str(a):q for a,q in bad.items()},marks=list(solver.parse(p['rows'])[2]) if p.get('mark') else []))
+# The membership form of scene 236: the reader's name, rank, style and a bird instead of a photo.
+CARD=json.loads((ROOT/'card.json').read_text(encoding='utf-8'))
+assert CARD['scene'] in SCENES and set(CARD['reasons'])<=SCENES.keys()
+CARD['birds']=[dict(id=k,name=n,art=(ROOT/'art'/f'bird_{k}.svg').read_text(encoding='utf-8').strip()) for k,n in CARD['birds']]
+BANDS={'none':'сила не указана','weak':'20–10 кю','middle':'9–2 кю','strong':'1 кю и сильнее'}
+def plain(t):
+    """Print version of [[text without a name|text with the name]] and of the placeholders."""
+    return re.sub(r'\[\[(.*?)\|(.*?)\]\]',r'\1',t).replace('{name}','(имя)').replace('{rank}','(сила)')
 # Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (final list of invitations; won/lost in the last round; lot/noLot: whether a draw decided the place; champ: the only winners; share: number of pairs sharing the first place; mine: own points after two rounds).
 NPC={'rin_kei':('Рин','Кэй'),'yuki_rin':('Юки','Рин'),'aya_mori':('Ая','Мори')}
 def when(x):
@@ -120,6 +128,10 @@ def when(x):
     if c.get('noLot'): out.append('место решили очки: '+', '.join(c['noLot']))
     k=x.get('club',{})
     for who,n in k.items(): out.append((f"сыграно тренировочных партий: {n} или больше" if who=='total' else 'есть тренировочная партия с соперником «'+next(p for p in CLUB['people'] if p['id']==who)['labels'][0]+'»'))
+    k=x.get('card',{})
+    if 'name' in k: out.append('если в анкете '+('указано' if k['name'] else 'не указано')+' имя')
+    if 'band' in k: out.append('если в анкете '+BANDS[k['band']])
+    if 'style' in k: out.append('если стиль в анкете: '+dict(CARD['styles'])[k['style']].lower())
     if x.get('gift'): out.append('если на ярмарке вы сделали подарок')
     return '; '.join(out)
 def item_flags(x): return set(x.get('requires',[]))|set(x.get('forbids',[]))|set(x.get('any',[]))
@@ -190,7 +202,7 @@ variants=json.loads((ROOT/'epilogue_variants.json').read_text())
 groups={'rin':['040','118'],'nana':['060','121'],'mio':['080','119'],'aya':['100','120'],'yuki':['139','140'],'go':['112']}
 for group,ids in groups.items():
     for sid in ids: SCENES[sid]['variants']=variants[group]
-data={'title':'Пока не убраны камни','version':'2.8-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.9-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.
@@ -200,11 +212,11 @@ payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<
 # Manuscript as markdown with visible conditions for review.
 out=['# Пока не убраны камни\n','Полная интерактивная рукопись. Для прохождения откройте автономный HTML.\n']
 for sid,s in SCENES.items():
-    out.extend([f'\n## {sid}. {s["title"]}\n',s['text']+'\n'])
+    out.extend([f'\n## {sid}. {s["title"]}\n',plain(s['text'])+'\n'])
     for condition,variant in s.get('variants',{}).items():
         out.append(f'\nВставка после {condition}: {variant}\n')
     for item in s.get('historyInserts',[]):
-        out.append(f"\nВставка ({item['position']}; {item['when']}): {item['text']}\n")
+        out.append(f"\nВставка ({item['position']}; {item['when']}): {plain(item['text'])}\n")
     for item in s.get('sportReactions',[]):
         out.append(f"\nРеакция ({item['person']} в списке четырёх первых приглашений): {item['invited']}\n")
         out.append(f"\nРеакция ({item['person']} вне первого списка): {item['notInvited']}\n")
