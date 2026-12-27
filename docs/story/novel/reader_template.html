@@ -13,9 +13,11 @@ button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid v
 button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:space-between;gap:12px}.nav{display:flex;gap:7px}button.small{font-size:12px;padding:7px 10px}.scores{margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font:13px/1.5 system-ui,sans-serif}.scores h2{margin:0 0 8px;color:var(--accent);font-size:16px}.scores table{border-collapse:collapse;width:100%}.scores th,.scores td{padding:6px;text-align:left;border-bottom:1px solid var(--line)}.scores p{margin:8px 0 0}.hint{font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:20px}
 @media(prefers-color-scheme:dark){:root{--paper:#1d221e;--ink:#ebe5d5;--muted:#b5b6a6;--line:#495047;--accent:#b0cfb9;--panel:#252d27}}
 @media(max-width:450px){main{padding:16px 18px 70px}header{gap:8px;margin-bottom:24px}.brand{font-size:11px;letter-spacing:.5px}.nav{gap:4px}button.small{padding:6px 7px}}
+.glossary{margin-top:30px;font:14px/1.6 system-ui,sans-serif;color:var(--muted)}.glossary summary{cursor:pointer;padding:8px 0;color:var(--accent)}.glossary dt{font-weight:600;color:var(--ink)}.glossary dd{margin:0 0 8px}
 </style></head><body><main>
 <header><span class="brand"><span class="stones" aria-hidden="true"><i></i><i></i></span>Пока не убраны камни</span><div class="nav"><button id="back" class="small">Назад</button><button id="reset" class="small">Сначала</button></div></header>
 <div class="scene" id="scene"></div><h1 id="title"></h1><article id="story"></article><div class="choices" id="choices"></div>
+<details class="glossary"><summary>Слова го</summary><dl id="glossary"></dl></details>
 <div class="hint">Автономная книга. Выборы сохраняются на этом устройстве. Результат партии при чтении выбирайте сами; в приложении он будет приходить из игрового движка.</div>
 </main>
 <script>
@@ -25,6 +27,7 @@ const KEY='seventh-board-book-v2.3';
 let history=['001'],seed=Math.floor(Math.random()*4294967295)>>>0;
 try{const h=JSON.parse(localStorage.getItem(KEY));if(h&&Array.isArray(h.history)&&h.history.length&&h.history[0]==='001'&&h.history.every(x=>book.scenes[x])){history=h.history;seed=h.seed>>>0}}catch(e){}
 const el=id=>document.getElementById(id);
+for(const [term,meaning] of book.glossary||[]){const g=el('glossary'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=term;b.textContent=meaning;g.append(a,b)}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({history,seed}))}catch(e){}}
 function currentChoices(s){const seen=new Set(history),cup=cupState(seen),mine=cup.invited.includes('Я');return s.choices.filter(c=>c.requires.every(x=>seen.has(x))&&!c.forbids.some(x=>seen.has(x))&&(!c.place||(c.place==='in')===mine)).map(c=>({label:c.label,to:c.ifVisited&&!seen.has(c.ifVisited)?c.otherwise:c.to}));}
 /* Single games between characters: D12 plus the rank code, ties are rolled again. Mori plays Aya with a handicap, so his code is 3. */

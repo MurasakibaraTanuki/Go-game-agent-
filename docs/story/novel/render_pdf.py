@@ -103,5 +103,9 @@ for sid,s in data['scenes'].items():
                 old=y;p.drawOn(c,42,y-h);y-=h+8
                 c.linkRect('', 's'+dest,(42,y+4,W-42,old+2),relative=0,thickness=0)
     c.showPage()
+y=page_start('СЛОВАРИК');y=paragraph('Слова го',title,42,y,W-84)-14
+for term,meaning in data['glossary']:
+    y=paragraph(term+': '+meaning,style,42,y,W-84)-7
+c.showPage()
 c.save()
 print('PDF pages',page)
