@@ -168,13 +168,24 @@ def available(sid,seen):
     for c in SCENES[sid]['choices']:
         if all(x in seen for x in c['requires']) and not any(x in seen for x in c['forbids']):
             yield c['otherwise'] if c['ifVisited'] and c['ifVisited'] not in seen else c['to']
-def explore(flags):
-    """All reachable (scene, relevant history) states. Small flag sets keep this exhaustive."""
-    flags=frozenset(flags)
-    start=('001',frozenset({'001'})&flags);stack=[start];states={start};edges={}
+NEXT={sid:{d for c in s['choices'] for d in (c['to'],c['otherwise']) if d} for sid,s in SCENES.items()}
+def reach(sid):
+    out={sid};stack=[sid]
+    while stack:
+        for d in NEXT[stack.pop()]-out: out.add(d);stack.append(d)
+    return out
+REACH={sid:reach(sid) for sid in SCENES}
+USED={sid:{f for c in s['choices'] for f in [c['ifVisited'],*c['requires'],*c['forbids']] if f} for sid,s in SCENES.items()}
+LIVE={sid:frozenset(f for d in REACH[sid] for f in USED[sid if d==sid else d]) for sid in SCENES}
+def explore(keep=(),targets=None):
+    """All reachable (scene, relevant history) states. A visited scene is remembered only while a later choice
+    can ask for it; the scenes in keep are remembered up to the targets (to the very end without targets)."""
+    keep=frozenset(keep)
+    live={sid:LIVE[sid]|(keep if targets is None or REACH[sid]&targets else frozenset()) for sid in SCENES}
+    start=('001',frozenset({'001'})&live['001']);stack=[start];states={start};edges={}
     while stack:
         state=stack.pop();sid,seen=state
-        nxt=[(d,seen|({d}&flags)) for d in available(sid,seen)]
+        nxt=[(d,(seen|{d})&live[d]) for d in available(sid,seen)]
         assert len({d for d,_ in nxt})==len(nxt) or any(c['place'] for c in SCENES[sid]['choices']),(sid,'duplicate destination')
         if not nxt: assert not SCENES[sid]['choices'],f'deadend {sid}'
         edges[state]=nxt
@@ -182,7 +193,7 @@ def explore(flags):
             if n not in states: states.add(n);stack.append(n)
     return states,edges,start
 SCHOOL={'163','164','165'}
-states,edges,start=explore(GRAPH|SCHOOL)
+states,edges,start=explore(SCHOOL)
 reached={s for s,_ in states};assert reached==SCENES.keys(),sorted(SCENES.keys()-reached)
 ends=set();memo={}
 import sys;sys.setrecursionlimit(10000)
@@ -200,12 +211,14 @@ def walk(state):
     return r
 paths,short,long,minwords,maxwords=walk(start)
 reached_inserts=0
-cache={}
+by_key={}
 for sid,s in SCENES.items():
-    for x in s.get('historyInserts',[]):
-        key=frozenset(item_flags(x))
-        if key not in cache: cache[key]=explore(GRAPH|key)[0]
-        ok=any(q==sid and all(f in seen or f==sid for f in x.get('requires',[])) and not any(f in seen for f in x.get('forbids',[])) and (not x.get('any') or any(f in seen for f in x['any'])) for q,seen in cache[key])
+    for x in s.get('historyInserts',[]): by_key.setdefault(frozenset(item_flags(x)),[]).append((sid,x))
+for key,items in by_key.items():
+    found={}
+    for q,seen in explore(key,{sid for sid,_ in items})[0]: found.setdefault(q,set()).add(seen&key)
+    for sid,x in items:
+        ok=any(all(f in seen or f==sid for f in x.get('requires',[])) and not any(f in seen for f in x.get('forbids',[])) and (not x.get('any') or any(f in seen for f in x['any'])) for seen in found.get(sid,()))
         assert ok,('unreachable prose insert',sid,x['when'],x['text'][:60]);reached_inserts+=1
 inserts=[x for s in SCENES.values() for x in s.get('historyInserts',[])]
 playText=json.dumps([[p['texts'],p['labels']] for p in CLUB['people']+FAIR['people']]+[c['gifts'] for c in FAIR['companions'].values()],ensure_ascii=False)
@@ -215,7 +228,7 @@ variants=json.loads((ROOT/'epilogue_variants.json').read_text())
 groups={'rin':['040','118'],'nana':['060','121'],'mio':['080','119'],'aya':['100','120'],'yuki':['139','140'],'go':['112']}
 for group,ids in groups.items():
     for sid in ids: SCENES[sid]['variants']=variants[group]
-data={'title':'Пока не убраны камни','version':'2.14-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.15-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.

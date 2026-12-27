@@ -41,7 +41,9 @@ function route(end,closure,h,banned,dead=new Set()){
  }
  dead.add(state);return null;
 }
-for(const end of data.stats.terminalScenes)for(const closure of SCHOOL)for(let seed=1;seed<=3;seed++){
+const FINALES=Object.keys(data.scenes).filter(id=>data.scenes[id].choices.some(c=>c.to==='284')).sort();assert.equal(FINALES.length,14);
+const WHY=['188','189','190'];
+for(const end of FINALES)for(const closure of SCHOOL)for(let seed=1;seed<=3;seed++){
  const r=reader();r.setSeed(seed*977);
  let h=route(end,closure,['001'],'in');assert(h,closure+' '+end);
  for(let i=1;i<h.length;i++){
@@ -51,10 +53,17 @@ for(const end of data.stats.terminalScenes)for(const closure of SCHOOL)for(let s
   if(h[i]==='162'){assert(r.els.story.children.some(x=>x.className==='scores'));assert.equal(new Set(r.cup().invited).size,4)}
   if(h[i]==='164')for(const x of data.scenes['164'].sportReactions)assert(shown(r,r.cup().invited.includes(x.person)?x.invited:x.notInvited));
  }
- assert.equal(r.els.scene.textContent.split(' ')[1],end);
- assert.equal(r.options().length,0);
- assert.equal(JSON.parse(r.store[KEY]).history.at(-1),end);
- r.els.back.onclick();assert.notEqual(r.run('history.at(-1)'),end);
+ assert.equal(r.els.scene.textContent.split(' ')[1],end);assert.equal(r.options().map(o=>o.to).join(),'284');
+ /* The hero's own answer after every ending: he stays, he goes on his own terms, or he lets the boss decide. */
+ for(const [answer,last] of [['288','292'],['289','293'],['290','294']]){
+  r.open([...h,'284']);const met=(id,list)=>data.scenes[id].historyInserts.filter(x=>[...(x.requires||[]),...(x.any||[])].some(f=>list.includes(f))&&shown(r,x.text)).length;
+  assert.equal(met('284',['286','287']),1);assert.equal(r.options().map(o=>o.to).join(),'288,289,290');
+  r.go(answer);assert.equal(met(answer,WHY),1,answer);
+  if(answer!=='290'){r.go('291');checkScene(r,'291');assert.equal(data.scenes['291'].historyInserts.filter(x=>(x.requires||[]).join()===closure&&!x.cup&&!(x.text.startsWith('Нана'))&&shown(r,x.text)).length,closure==='164'&&h.includes('203')?0:1,closure)}
+  assert.equal(r.options().map(o=>o.to).join(),last);r.go(last);assert.equal(met(last,FINALES),1,end+' '+last);
+  assert.equal(r.options().length,0);assert.equal(JSON.parse(r.store[KEY]).history.at(-1),last);
+  r.els.back.onclick();assert.notEqual(r.run('history.at(-1)'),last);
+ }
  total++;
 }
 /* 2. Every cup result with both partners: one partner reaction, the right point, a later echo. */
@@ -86,7 +95,7 @@ for(const partner of ['014','015']){
  });
 }
 /* 3. Random full walks: conditions that depend on who left, who was invited and who won. */
-const TALK=['216','217','219','220','222','223','225','226','228','229'];
+const TALK=['216','217','219','220','222','223','225','226','228','229','281','283'];
 const RANDOM=Number(process.env.NOVEL_WALKS||3000);const hits=new Map(),ALL=[];
 for(const [id,s] of Object.entries(data.scenes))for(const [i,x] of (s.historyInserts||[]).entries())if(!x.club&&!x.gift&&!x.card)ALL.push(id+'#'+i);
 let left=0,placed={yes:0,no:0,wait:0,absent:0};
@@ -107,7 +116,7 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
    if(id==='162')assert.equal(texts.filter(x=>x.cup.draw).length,1,'162 draw '+h.join(' '));
    if(id==='156')assert.equal(texts.filter(x=>x.cup&&(x.cup.champ||x.cup.share)).length,1,'156 winner '+h.join(' '));
    if(id==='152')assert.equal(texts.filter(x=>x.cup&&x.cup.mine!==undefined).length,seen.has('142')||seen.has('176')?0:1,'152 stake '+h.join(' '));
-   if(id==='152'){const pair=['036','052','076','096','135'].some(x=>seen.has(x));assert.equal(TALK.filter(x=>seen.has(x)).length,pair?1:0,'transfer talk '+h.join(' '))}
+   if(id==='152'){const pair=['036','052','076','096','135'].some(x=>seen.has(x));assert.equal(TALK.filter(x=>seen.has(x)).length,pair&&!seen.has('282')?1:0,'transfer talk '+h.join(' '))}
    if(id==='203')assert.equal(texts.length,1);
    if(id==='204')assert.equal(texts.length,1);
    if(id==='055')assert.equal(texts.length,1);
@@ -246,7 +255,7 @@ const missed=ALL.filter(x=>!hits.has(x));
  const has=(h,...parts)=>{r.open(h);const t=text();for(const p of parts)assert(p[0]==='!'?!t.includes(p.slice(1)):t.includes(p),h.at(-1)+': '+p+'\n'+t)};
  const opts=h=>{r.open(h);return r.options().map(o=>o.to).join()};
  /* Mio: the reader rubs the caption out, or she does it herself. */
- assert.equal(opts(['001','071','072','238','239','076','078']),'248,249');assert.equal(opts(['001','078','248']),'241');assert.equal(opts(['001','078','249']),'250');
+ assert.equal(opts(['001','071','072','238','239','076','078']),'248,249');assert.equal(opts(['001','078','248']),'241,282');assert.equal(opts(['001','078','249']),'250');
  has(['001','072','078','249','250','080'],'ластиком в клюве','!под зонтиком');has(['001','072','078','248','241','080'],'под зонтиком','!ластиком в клюве');
  /* Nana: a promise from 243 or 244 can be kept or not. */
  assert.equal(opts(['001','048','052','243','218']),'251,252');assert.equal(opts(['001','047','052','244','218']),'251,252');
@@ -258,7 +267,7 @@ const missed=ALL.filter(x=>!hits.has(x));
   const h=['001','014','096','098','224',ask,'233','245',ans,'152',...seat];
   has(h.slice(0,8),ask==='225'?'с начальником поговоришь сам':'просто побыть рядом','Там внизу был его адрес');
   has(['001','014',...(seat[0]==='142'?seat:[]),'096','245',ans,'152'],...(seat[0]==='142'?['!ошибка в дате']:[ans==='246'?'Про бланк можно':'Исправлять я не буду']));
-  has([...h,'156','172','253'],ans==='246'?'три кабинета':'что об этом думает Ая');assert.equal(r.options().map(o=>o.to).join(),'254,255');
+  has([...h,'156','172','253'],ans==='246'?'три кабинета':'что об этом думает Ая');assert.equal(r.options().map(o=>o.to).join(),'254,255,280');
   has([...h,'253','254','100'],'Можно подсказать?');has([...h,'253','255','100'],'Я всё ещё немного сержусь');
  }
  /* The game that Kei promised. */
@@ -281,13 +290,24 @@ const missed=ALL.filter(x=>!hits.has(x));
  for(const end of ['112','118','119','120','121','140','172','205'])for(const why of ['188','189','190'])assert(data.scenes[end].historyInserts.filter(x=>(x.requires||[]).includes(why)).some(x=>(r.open(['001',why,'036',end]),shown(r,x.text))),end+' '+why);
  for(const end of ['163','164','165'])assert(opts(['001','142','156',end]).split(',').includes('172'));
  /* Edition 2.14: Kei on Tuesday, and what he does with it before the vote. */
- for(const from of [['156'],['110','156','111'],['059','156','206']])assert.equal(opts(['001','014','143','154','260',...from]),'265');
+ for(const from of [['276'],['110','278'],['059','279'],['110','276','111'],['059','278','206']])assert.equal(opts(['001','014','143','154','260','156',...from]),{'110':'111','059':'206'}[from[0]]&&from.length===2?{'110':'111','059':'206'}[from[0]]:'265');
+ /* Aya's letter: three ways to deal with it, and Mori's apology can still be stopped. */
+ assert.equal(opts(['001','175','268']),'269,270,271');assert.equal(['269','270','271'].map(x=>opts(['001',x,'156'])).join(),'272,273,274');assert.equal(opts(['001','271','274']),'275,276');
+ for(const x of ['272','273','275'])assert.equal(opts(['001',x]),'277');assert.equal(opts(['001','277']),'278,279');
+ has(['001','275','277','278'],'На тебя я тоже сержусь');has(['001','272','277','278'],'!На тебя я тоже сержусь');has(['001','159','277','278'],'Подпись я не заберу');
+ has(['001','277','207'],'ходили в администрацию','!извинился за потерянное');has(['001','276','207'],'извинился за потерянное','!ходили в администрацию');
+ has(['001','277','172'],'прозрачную плёнку');has(['001','276','172'],'Под обложкой? Надо же');has(['001','276','288','291'],'потерял важное письмо');has(['001','277','288','291'],'Сота занял Ае место');
+ for(const [x,part] of [['269','Четыре дня продержалась'],['270','пойти не к кому'],['271','решила, что так можно']])has(['001','096',x,'225','245'],part);
+ /* The hero is free not to forgive, and the couple is not mentioned after a break. */
+ assert.equal(opts(['001','052','243','252']),'219,220,283');assert.equal(opts(['001','135','227']),'228,229,281');
+ assert.equal(opts(['001','078','059','052','283','172']),'121,119'.split(',').slice(0,1).concat('080').join());assert.equal(opts(['001','076','078','282','172']),'119');assert.equal(opts(['001','135','137','281','172']),'140');
+ assert.equal(opts(['001','076','282','269']),'235,152');has(['001','253','271','280'],'И ещё конверт');has(['001','253','269','280'],'!И ещё конверт');
  for(const [h,part] of [[['015','143'],'на каком ходу он начинает нервничать'],[['014','143'],'счёт всех его партий'],[['122','142'],'десятки его партий'],[['015','143','176'],'десятки его партий']]){
   r.open(['001',...h,'156','265']);assert.equal(data.scenes['265'].historyInserts.filter(x=>shown(r,x.text)&&r.run('applies('+JSON.stringify(x)+',new Set(history),cupState(new Set(history)))')).length,1);assert(text().includes(part));assert.equal(r.options().map(o=>o.to).join(),'266,267');
  }
  has(['001','156','265','266','162','207'],'Я с марта без работы');has(['001','156','265','267','162','207'],'Все успели после работы','!без работы');
  for(const end of ['163','164','165']){has(['001','156','265','266','162','207',end],'в этом пиджаке');has(['001','156','265','267','162','207',end],'заходи к часу')}
- console.log('Passed the routes of review 8 and edition 2.14.');
+ console.log('Passed the routes of review 8 and editions 2.14 and 2.15.');
 }
 /* Rereading: nothing is skipped on the first reading, later only unchanged text, and never a decision. */
 {

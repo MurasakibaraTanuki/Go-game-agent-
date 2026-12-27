@@ -152,7 +152,9 @@ function go(to){remember();view=null;full=false;skipped=[];history.push(to);pers
 const club=book.club,fair=book.fair,problemById=id=>book.problems.find(p=>p.id===id);
 const personById=id=>club.people.concat(fair.people).find(p=>p.id===id);
 const here=()=>history[history.length-1];
-function eveningOf(id){return club.evenings.find(e=>e.end?!book.scenes[id].choices.length:e.scenes.includes(id));}
+/* The last page of the season itself; the hero's decision and January come after it. */
+const seasonEnds=id=>book.scenes[id].choices.length>0&&book.scenes[id].text.includes('[КОНЕЦ');
+function eveningOf(id){return club.evenings.find(e=>e.end?seasonEnds(id):e.scenes.includes(id));}
 function weeksBefore(who,week){return new Set(play.games.filter(g=>g.who===who&&g.week&&g.week!==week).map(g=>g.week)).size;}
 /* Regulars come on fixed evenings; two visitors are chosen by the seed, and one of them is somebody you have met once. */
 function opponentsFor(week){
@@ -321,7 +323,7 @@ for(const x of context.filter(x=>x.position==='after'))appendProse(x.text);
 if(id===book.card.scene)cardForm(el('story'));
 scoreTable(id,seen,cup);
 if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[])appendProse(cup.invited.includes(x.person)?x.invited:x.notInvited);
-if(!s.choices.length)seasonBox();
+if(seasonEnds(id))seasonBox();
 if(!s.choices.length)remember();
 el('choices').replaceChildren();
 if(skipped.length)make(el('choices'),'p','play','Промотано: '+skipped.join(', ')+'. «Назад» возвращает по одной сцене.');
