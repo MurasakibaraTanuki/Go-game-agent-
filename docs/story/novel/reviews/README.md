@@ -1,5 +1,11 @@
 # Отзывы и редакторская работа
 
+## Проверка кандидата 2.3 · [PR №6](https://github.com/MurasakibaraTanuki/Go-game-agent-/pull/6)
+
+[Заключение редактора, круг 6](round06-editor.md) · [Заметки о жанре](round06-genre.md) · [Го](round06-go.md) · [Романтика](round06-romance.md) · [Проза](round06-literary.md)
+
+Проверена авторская ветка на `1acd0ef`. Принято 11 из 19 пунктов. [Отметки в плане автора](https://github.com/MurasakibaraTanuki/Go-game-agent-/blob/d7cbf42133c63837bd6c63e97baacfc195418df1/docs/story/novel/reviews/critic_round5.md#план-правок). В рабочей ветке ниже сохранён исходный статус редакции 2.2.
+
 [Обязанности автора](../../../../CLAUDE.md) · [Регламент и шкала 1–12](../../../../EDITORIAL_POLICY.md) · [Шаблон заключения редактора](EDITOR_TEMPLATE.md)
 
 ## Открыто · редакция 2.2
