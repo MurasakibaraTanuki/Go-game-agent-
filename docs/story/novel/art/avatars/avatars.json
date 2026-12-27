@@ -1,42 +1,42 @@
 [
   {
-    "id": "hoodie",
-    "name": "В толстовке",
+    "id": "jacket",
+    "name": "В пиджаке",
     "slot": 0
-  },
-  {
-    "id": "glasses",
-    "name": "В очках",
-    "slot": 1
   },
   {
     "id": "headphones",
     "name": "С наушниками",
+    "slot": 1
+  },
+  {
+    "id": "hoodie",
+    "name": "В худи",
     "slot": 2
   },
   {
-    "id": "ponytail",
-    "name": "С хвостом",
+    "id": "vest",
+    "name": "В жилете",
     "slot": 3
   },
   {
-    "id": "curls",
-    "name": "Кудрявый",
+    "id": "scarf",
+    "name": "В шарфе",
     "slot": 4
   },
   {
-    "id": "tie",
-    "name": "После работы",
+    "id": "track",
+    "name": "В олимпийке",
     "slot": 5
   },
   {
-    "id": "buzz",
-    "name": "Коротко стриженный",
+    "id": "long",
+    "name": "С длинной чёлкой",
     "slot": 6
   },
   {
-    "id": "beanie",
-    "name": "В шапке",
+    "id": "blazer",
+    "name": "В круглых очках",
     "slot": 7
   }
 ]
