@@ -13,6 +13,8 @@
 
 ## Обсуждать и редактировать
 
+[Claude · автор и сценарист](CLAUDE.md) · [Codex · главный редактор](AGENTS.md) · [Критерии оценки и порядок работы](EDITORIAL_POLICY.md)
+
 - [Отзывы, критика и открытые задачи](docs/story/novel/reviews/README.md) · [Рецензия пятого круга](docs/story/novel/reviews/critic_round5.md)
 - [Персонажи](docs/story/CHARACTER_BIBLE.ru.md) · [Композиция и развязки](docs/story/novel/EDITORIAL.ru.md) · [Вычитка](docs/story/novel/PROOFREAD.ru.md)
 - [Рукопись и сборка](docs/story/novel/README.ru.md) · [Исходные файлы](docs/story/novel/)
