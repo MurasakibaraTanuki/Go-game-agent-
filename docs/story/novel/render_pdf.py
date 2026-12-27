@@ -18,7 +18,7 @@ for name,path in [('Lora','lora/Lora_400Regular.ttf'),('LoraBold','lora/Lora_700
 W,H=540,760
 PAPER=HexColor('#fbf7ec'); INK=HexColor('#292822'); GREEN=HexColor('#28594a'); MUTED=HexColor('#77705f'); LINE=HexColor('#d7cbb2')
 c=canvas.Canvas(str(OUT/'Seventh_Board_Novel.pdf'),pagesize=(W,H),pageCompression=1)
-c.setTitle('Седьмая доска. Интерактивная новелла');c.setAuthor('Go Masters')
+c.setTitle('Пока не убраны камни. Интерактивная новелла');c.setAuthor('Go Masters')
 page=0
 style=ParagraphStyle('body',fontName='Lora',fontSize=11.7,leading=15.8,textColor=INK,spaceAfter=0)
 choice=ParagraphStyle('choice',fontName='Inter',fontSize=10,leading=14,textColor=GREEN)
@@ -29,7 +29,7 @@ def paragraph(t,st,x,y,width):
 def page_start(label):
     global page
     page+=1;c.setFillColor(PAPER);c.rect(0,0,W,H,fill=1,stroke=0)
-    c.setFillColor(GREEN);c.setFont('Inter',8);c.drawString(42,H-28,'СЕДЬМАЯ ДОСКА  •  '+label)
+    c.setFillColor(GREEN);c.setFont('Inter',8);c.drawString(42,H-28,'ПОКА НЕ УБРАНЫ КАМНИ  •  '+label)
     c.setStrokeColor(LINE);c.line(42,H-36,W-42,H-36);c.line(42,39,W-42,39)
     c.setFillColor(MUTED);c.setFont('Inter',9);c.drawRightString(W-42,24,str(page))
     return H-56
@@ -41,7 +41,7 @@ for i in range(14):
 for x,y,col in [(222,500,INK),(252,470,INK),(282,500,HexColor('#fffffc')),(252,530,HexColor('#fffffc')),(312,440,INK)]:
     c.setFillColor(col);c.setStrokeColor(MUTED);c.circle(x,y,13,fill=1,stroke=1)
 c.setFillColor(PAPER);c.rect(34,210,410,152,fill=1,stroke=0)
-c.setFont('LoraBold',37);c.setFillColor(GREEN);c.drawString(42,304,'Седьмая доска')
+c.setFont('LoraBold',33);c.setFillColor(GREEN);c.drawString(42,304,'Пока не убраны камни')
 c.setFont('Lora',15);c.setFillColor(INK);c.drawString(44,266,'Двенадцать четвергов в школе го')
 c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.2')
 c.showPage()
