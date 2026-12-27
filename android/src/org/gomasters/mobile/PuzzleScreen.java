@@ -327,6 +327,7 @@ final class PuzzleScreen {
             turn.setGravity(Gravity.CENTER);
             ui.add(top,turn,-2,6);
             board=new Goban(activity,puzzle.size,this::tryMove);
+            board.setPlayer(puzzle.color=='X');
             board.precision=false;
             appearance.accept(board);
             LinearLayout controls=new LinearLayout(activity);

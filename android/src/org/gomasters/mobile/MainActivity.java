@@ -51,6 +51,8 @@ public final class MainActivity extends Activity {
     private PlayerStats playerStats;
     private boolean focus, foreground, botWhite, inGame, started, sessionStarted, engineReady, homeShown;
     private boolean widePanel;
+    /** Side of the player in the game that is played or reviewed. */
+    private boolean playerBlack=true;
     private char[] previousPosition;
     private int ticking = -1;
     private long since;
@@ -387,6 +389,7 @@ public final class MainActivity extends Activity {
         save();
         if(homeShown&&keep)showHome();
         try {
+            playerBlack=botWhite;
             GameRecord record=new GameRecord(moves,komi);
             showTimeline(record,gameResult(),record.size(),false,
                 turn->review(record,gameResult(),true,gameId,turn),rival);
@@ -396,6 +399,9 @@ public final class MainActivity extends Activity {
     }
 
     private void reviewEntry(GameArchive.Entry entry) {
+        // An archived game keeps the outcome for the player and the winner, but not the player's colour.
+        boolean lost=entry.label.startsWith("Поражение"),won=entry.label.startsWith("Победа");
+        playerBlack=entry.id.equals(gameId)?botWhite:!(won||lost)||entry.result==null||entry.result.startsWith("B+")==won;
         try {review(new GameRecord(entry.moves,entry.komi),entry.result,true,entry.id,entry.moves.size());}
         catch(IllegalArgumentException ex) {
             Toast.makeText(this,"Не удалось открыть запись партии",Toast.LENGTH_LONG).show();
@@ -414,6 +420,8 @@ public final class MainActivity extends Activity {
     }
 
     private void updateSeats() {
+        playerBlack=botWhite;
+        board.setPlayer(playerBlack);
         rivalSeat.show(screens.portrait(opponent()),opponent().name+" · "+rank);
         ownSeat.show(screens.avatar(member.avatar(),member.name()),member.title());
     }
@@ -960,6 +968,7 @@ public final class MainActivity extends Activity {
         });
     }
     private void review() {
+        playerBlack=botWhite;
         final GameRecord record;
         try { record=new GameRecord(moves,komi); }
         catch(IllegalArgumentException ex) {
@@ -1545,6 +1554,7 @@ public final class MainActivity extends Activity {
 
     private Goban newBoard(java.util.function.IntConsumer action) {
         Goban result=new Goban(this,action);
+        result.setPlayer(playerBlack);
         applyAppearance(result);
         return result;
     }

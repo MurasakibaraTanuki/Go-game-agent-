@@ -30,6 +30,7 @@ final class Goban extends View {
     private boolean coordinates;
     private boolean allSides=true;
     private boolean perspective;
+    private boolean nearBlack=true;
     private final Matrix projection=new Matrix(),unproject=new Matrix();
     private final float[] touch=new float[2];
 
@@ -87,6 +88,12 @@ final class Goban extends View {
     private String vertex(int point) {
         if(point==size*size)return "pass";
         return GoEngine.COLS.charAt(point%size)+Integer.toString(size-point/size);
+    }
+
+    /** The bowl on the viewer's side holds the stones they play with. */
+    void setPlayer(boolean black) {
+        if(nearBlack==black)return;
+        nearBlack=black;scene=null;invalidate();
     }
 
     void setCoordinates(boolean visible) {
@@ -343,9 +350,9 @@ final class Goban extends View {
         // A bowl may leave the frame a little, but never hides behind the board.
         if(room>(wide?bw:bh)*.62f) {
             int inset=Math.round(Math.min(room-(wide?bw:bh),(room-(wide?bw:bh))/2));
-            int whiteX=wide?inset:w/12,whiteY=wide?h/12:inset;
-            bowl(c,false,whiteX,whiteY,plain);
-            bowl(c,true,w-whiteX-bw,h-whiteY-bh,plain);
+            int farX=wide?inset:w/12,farY=wide?h/12:inset;
+            bowl(c,!nearBlack,farX,farY,plain);
+            bowl(c,nearBlack,w-farX-bw,h-farY-bh,plain);
         }
         // Stepped contact shadow, away from the light.
         Matrix shrink=new Matrix();
