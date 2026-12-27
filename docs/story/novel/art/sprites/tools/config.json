@@ -1,0 +1,393 @@
+{
+  "rin": {
+    "name": "Рин",
+    "bodies": [
+      {
+        "id": "default-crossed",
+        "outfit": "default",
+        "pose": "standing",
+        "label": "Бордовый свитер, скрещённые руки"
+      },
+      {
+        "id": "default-gesture",
+        "outfit": "default",
+        "pose": "gesture",
+        "label": "Бордовый свитер, объясняет"
+      },
+      {
+        "id": "summer-hip",
+        "outfit": "summer",
+        "pose": "standing",
+        "label": "Летнее поло и шорты"
+      },
+      {
+        "id": "club-stone",
+        "outfit": "club",
+        "pose": "holding",
+        "label": "Спортивная куртка, камень го"
+      },
+      {
+        "id": "autumn-clasped",
+        "outfit": "autumn",
+        "pose": "standing",
+        "label": "Осенняя рубашка и юбка"
+      },
+      {
+        "id": "winter-walk",
+        "outfit": "winter",
+        "pose": "walking",
+        "label": "Зимнее пальто и шарф"
+      }
+    ],
+    "headAnchors": [
+      [
+        97,
+        212
+      ],
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "nana": {
+    "name": "Нана",
+    "bodies": [
+      {
+        "id": "default-hip",
+        "outfit": "default",
+        "pose": "standing",
+        "label": "Зелёный кардиган, повседневная"
+      },
+      {
+        "id": "default-gesture",
+        "outfit": "default",
+        "pose": "gesture",
+        "label": "Зелёный кардиган, рассказывает"
+      },
+      {
+        "id": "summer-dress",
+        "outfit": "summer",
+        "pose": "standing",
+        "label": "Охристое летнее платье"
+      },
+      {
+        "id": "club-seated",
+        "outfit": "club",
+        "pose": "seated",
+        "label": "Джинсовая куртка, сидит"
+      },
+      {
+        "id": "autumn-skirt",
+        "outfit": "autumn",
+        "pose": "standing",
+        "label": "Блузка и цветочная юбка"
+      },
+      {
+        "id": "winter-mug",
+        "outfit": "winter",
+        "pose": "holding",
+        "label": "Зимнее пальто, кружка"
+      }
+    ]
+  },
+  "mio": {
+    "name": "Мио",
+    "bodies": [
+      {
+        "id": "default-pen",
+        "outfit": "default",
+        "pose": "holding",
+        "label": "Сиреневый свитер, карандаш и задачник"
+      },
+      {
+        "id": "default-show",
+        "outfit": "default",
+        "pose": "presenting",
+        "label": "Сиреневый свитер, показывает рисунок"
+      },
+      {
+        "id": "summer-notes",
+        "outfit": "summer",
+        "pose": "holding",
+        "label": "Летняя блузка, записи"
+      },
+      {
+        "id": "club-seated",
+        "outfit": "club",
+        "pose": "seated",
+        "label": "Фартук, рисует сидя"
+      },
+      {
+        "id": "autumn-book",
+        "outfit": "autumn",
+        "pose": "presenting",
+        "label": "Кардиган и платье, задачник"
+      },
+      {
+        "id": "winter-book",
+        "outfit": "winter",
+        "pose": "holding",
+        "label": "Зимнее пальто, книга"
+      }
+    ],
+    "bodyAnchors": [
+      [
+        124,
+        4
+      ],
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "aya": {
+    "name": "Ая",
+    "bodies": [
+      {
+        "id": "default-planner",
+        "outfit": "default",
+        "pose": "standing",
+        "label": "Белая рубашка, ежедневник"
+      },
+      {
+        "id": "default-gesture",
+        "outfit": "default",
+        "pose": "gesture",
+        "label": "Белая рубашка, объясняет"
+      },
+      {
+        "id": "summer-watch",
+        "outfit": "summer",
+        "pose": "holding",
+        "label": "Летняя блузка, проверяет часы"
+      },
+      {
+        "id": "club-schedule",
+        "outfit": "club",
+        "pose": "presenting",
+        "label": "Кардиган, показывает расписание"
+      },
+      {
+        "id": "autumn-dress",
+        "outfit": "autumn",
+        "pose": "standing",
+        "label": "Голубое платье и кардиган"
+      },
+      {
+        "id": "winter-keys",
+        "outfit": "winter",
+        "pose": "holding",
+        "label": "Зимнее пальто, ключи"
+      }
+    ]
+  },
+  "yuki": {
+    "name": "Юки",
+    "bodies": [
+      {
+        "id": "default-pockets",
+        "outfit": "default",
+        "pose": "standing",
+        "label": "Бирюзовая рубашка, руки в карманах"
+      },
+      {
+        "id": "default-wave",
+        "outfit": "default",
+        "pose": "gesture",
+        "label": "Бирюзовая рубашка, приветствие"
+      },
+      {
+        "id": "summer-casual",
+        "outfit": "summer",
+        "pose": "standing",
+        "label": "Летняя футболка и брюки"
+      },
+      {
+        "id": "club-seated",
+        "outfit": "club",
+        "pose": "seated",
+        "label": "Худи, сидит с кружкой"
+      },
+      {
+        "id": "autumn-knit",
+        "outfit": "autumn",
+        "pose": "standing",
+        "label": "Светлый свитер, сумка"
+      },
+      {
+        "id": "winter-thermos",
+        "outfit": "winter",
+        "pose": "holding",
+        "label": "Зимняя куртка и термос"
+      }
+    ]
+  },
+  "kei": {
+    "name": "Кэй",
+    "bodies": [
+      {
+        "id": "default-pen",
+        "outfit": "default",
+        "pose": "standing",
+        "label": "Синий пиджак, розовая ручка"
+      },
+      {
+        "id": "default-gesture",
+        "outfit": "default",
+        "pose": "gesture",
+        "label": "Синий пиджак, показывает записи"
+      },
+      {
+        "id": "summer-book",
+        "outfit": "summer",
+        "pose": "holding",
+        "label": "Летняя рубашка, книга"
+      },
+      {
+        "id": "club-knit",
+        "outfit": "club",
+        "pose": "standing",
+        "label": "Тёмный свитер и брюки"
+      },
+      {
+        "id": "autumn-notebook",
+        "outfit": "autumn",
+        "pose": "holding",
+        "label": "Бордовый кардиган и блокнот"
+      },
+      {
+        "id": "winter-notebook",
+        "outfit": "winter",
+        "pose": "holding",
+        "label": "Зимнее пальто и шарф"
+      }
+    ]
+  },
+  "sota": {
+    "name": "Сота",
+    "bodies": [
+      {
+        "id": "default-pocket",
+        "outfit": "default",
+        "pose": "standing",
+        "label": "Синяя рубашка, рука в кармане"
+      },
+      {
+        "id": "default-gesture",
+        "outfit": "default",
+        "pose": "gesture",
+        "label": "Синяя рубашка, объясняет"
+      },
+      {
+        "id": "summer-watch",
+        "outfit": "summer",
+        "pose": "holding",
+        "label": "Летнее поло, часы"
+      },
+      {
+        "id": "club-seated",
+        "outfit": "club",
+        "pose": "seated",
+        "label": "Тёмный свитер, читает сидя"
+      },
+      {
+        "id": "autumn-card",
+        "outfit": "autumn",
+        "pose": "presenting",
+        "label": "Светлая рубашка, карточка партии"
+      },
+      {
+        "id": "winter-bag",
+        "outfit": "winter",
+        "pose": "standing",
+        "label": "Зимняя куртка и сумка"
+      }
+    ]
+  },
+  "jun": {
+    "name": "Дзюн",
+    "bodies": [
+      {
+        "id": "default-book",
+        "outfit": "default",
+        "pose": "standing",
+        "label": "Рыжая рубашка, блокнот"
+      },
+      {
+        "id": "default-gesture",
+        "outfit": "default",
+        "pose": "gesture",
+        "label": "Рыжая рубашка, оживлённый жест"
+      },
+      {
+        "id": "summer-sketch",
+        "outfit": "summer",
+        "pose": "presenting",
+        "label": "Летняя рубашка, показывает рисунок"
+      },
+      {
+        "id": "club-seated",
+        "outfit": "club",
+        "pose": "seated",
+        "label": "Зелёный свитер, сидит с задачником"
+      },
+      {
+        "id": "autumn-thumb",
+        "outfit": "autumn",
+        "pose": "gesture",
+        "label": "Пиджак, большой палец вверх"
+      },
+      {
+        "id": "winter-book",
+        "outfit": "winter",
+        "pose": "holding",
+        "label": "Зимняя парка и шарф"
+      }
+    ]
+  },
+  "mori": {
+    "name": "Мори",
+    "bodies": [
+      {
+        "id": "default-standing",
+        "outfit": "default",
+        "pose": "standing",
+        "label": "Зелёный кардиган, спокойно стоит"
+      },
+      {
+        "id": "default-gesture",
+        "outfit": "default",
+        "pose": "gesture",
+        "label": "Зелёный кардиган, объясняет"
+      },
+      {
+        "id": "summer-gesture",
+        "outfit": "summer",
+        "pose": "gesture",
+        "label": "Летняя рубашка, объясняет"
+      },
+      {
+        "id": "club-scroll",
+        "outfit": "club",
+        "pose": "holding",
+        "label": "Синий кардиган, свиток"
+      },
+      {
+        "id": "autumn-folder",
+        "outfit": "autumn",
+        "pose": "holding",
+        "label": "Коричневый пиджак, папка"
+      },
+      {
+        "id": "winter-keys",
+        "outfit": "winter",
+        "pose": "holding",
+        "label": "Зимнее пальто, ключи"
+      }
+    ]
+  }
+}

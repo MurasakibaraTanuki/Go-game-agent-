@@ -1,0 +1,19 @@
+{
+  "characters": 9,
+  "transparentLayers": 108,
+  "combinations": 324,
+  "checks": [
+    "file existence",
+    "size",
+    "binary alpha",
+    "canvas bounds",
+    "shared floor",
+    "head/body mask overlap",
+    "unsupported outfit/pose rejected"
+  ],
+  "minHeadBodyOverlapPixels": 175,
+  "maxHeadBodyOverlapPixels": 1521,
+  "assembledTransparentPNGs": 99,
+  "previewControlCombinations": 324,
+  "previewTest": "DOM harness, browser layout not verified"
+}
