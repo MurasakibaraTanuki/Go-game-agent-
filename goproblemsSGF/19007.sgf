@@ -1,0 +1,17 @@
+(;GE[life and death]DI[5k]DP[35]SO[vougalar]CO[0]AW[ab]AW[bb]AW[cc]AW[db]AW[eb]AW[fb]AB[bc]AB[bd]AB[ce]AB[dd]AB[dc]AB[fc]AB[gc]AB[gb]AB[ib]AP[goproblems]
+(;B[fa];W[ea];B[ca];W[cb];B[ba]C[RIGHT])
+(;B[ca];W[cb]
+(;B[ba];W[fa];B[da]C[Seki only])
+(;B[fa];W[ba]))
+(;B[cb];W[ca]
+(;B[fa];W[ea]C[];B[cd];W[cb])
+(;B[cd];W[cb]C[]))
+(;B[ba];W[ca];B[cd];W[cb];B[fa];W[ea]C[])
+(;B[cd];W[cb]
+(;B[ba];W[fa]C[])
+(;B[fa];W[ea]C[]))
+(;B[da];W[ca]
+(;B[ba];W[cb])
+(;B[ea];W[fa])
+(;B[cd];W[cb])
+(;B[fa];W[ea];B[cd];W[cb])))

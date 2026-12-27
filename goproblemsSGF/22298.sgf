@@ -1,0 +1,11 @@
+(;GE[endgame]DI[30k]DP[98]SO[Irregular go]CO[0]SZ[7]AB[af]AB[bf]AB[cf]AB[ef]AB[ff]AB[gf]AW[de]AW[ce]AW[be]AW[ae]AW[ee]AW[fe]AW[ge]AW[cc]AW[bc]AW[ac]AW[ec]AW[fc]AW[gc]AW[dc]AB[cb]AB[bb]AB[ab]AB[eb]AB[fb]AB[gb]AB[ca]AB[ea]AB[cg]AB[eg]AB[ba]AB[fa]AB[bg]AB[fg]AW[ad]AW[gd]AW[cd]AW[dd]AW[ed]C[Black to play.]AP[goproblems]
+(;B[db];W[df];B[dg]C[RIGHT])
+(;B[df];W[db];B[da]C[RIGHT])
+(;B[da];W[df])
+(;B[dg];W[db])
+(;B[aa];W[db])
+(;B[ga];W[db])
+(;B[ag];W[df])
+(;B[gg];W[df])
+(;B[bd])
+(;B[fd]))

@@ -1,0 +1,20 @@
+(;GE[best move]DI[1d]DP[16]SO[Adagio]CO[0]AW[bq]AW[cp]AW[co]AW[cs]AW[fr]AW[gr]AW[hr]AW[hs]AB[dq]AB[eq]AB[fq]AB[gq]AB[hq]AB[iq]AB[ir]AB[is]AB[gs]AP[goproblems]
+(;W[er];B[cr]
+(;W[dr];B[bs]
+(;W[cq];B[ds]
+(;W[fs]C[RIGHT])
+(;W[br];B[es]))
+(;W[ds];B[fs])
+(;W[fs];B[cq]C[not best])
+(;W[br];B[ds];W[cq];B[es]))
+(;W[br];B[ds];W[dr];B[bs];W[cq];B[es])
+(;W[ds];B[br]C[not best])
+(;W[bs];B[br]
+(;W[ar];B[ds];W[dr];B[as])
+(;W[dr];B[cq]
+(;W[ar];B[bp])
+(;W[ds];B[fs];W[ar];B[bp]))))
+(;W[es];B[er];W[fs];B[cr]
+(;W[br];B[ds])
+(;W[bs];B[ds]))
+(;W[fs];B[cr];W[ds];B[br]))

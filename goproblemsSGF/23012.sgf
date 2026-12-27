@@ -1,0 +1,26 @@
+(;GE[elementary]DI[30k]DP[80]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gp][gq][gr][gs][ho][io][ip][jp][jq][jr][js]AW[fp][fq][fr][fs][gn][go][hn][hr][in][ir][jn][jo][kp][kq][kr][ks]
+C[B to move]
+(;B[hq]
+C[Right! B has two eyes! RIGHT])
+(;B[iq]
+;W[hq]
+(;B[hs]
+C[Seki! Neither one can approach!])
+(;B[hp]
+C[Dead shape!])
+(;B[is]
+C[Dead shape!]))
+(;B[hs]
+;W[hq]
+(;B[iq]
+C[Seki! Neither one can approach!])
+(;B[hp]
+C[Dead shape!])
+(;B[is]
+C[Dead shape!]))
+(;B[is]
+;W[hq]
+C[Dead shape!])
+(;B[hp]
+C[Dead shape!]))

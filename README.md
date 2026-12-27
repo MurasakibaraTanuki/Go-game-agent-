@@ -1,8 +1,32 @@
-# Go Masters AI
+# Yuki Go 0.2
 
-Offline-first Go training and play. Android is the primary play platform. The Android preview bundles KataGo and both neural networks for offline 19×19 games. First tap to zoom, then confirm the selected intersection. Desktop remains a reference client for engine and profile development.
+Автономное приложение для игры и тренировок в го на Android. Можно сыграть с локальным KataGo, решить задачу, вернуться к сохранённой партии и разобрать варианты на доске. В архиве хранятся партии, для обмена записями используется SGF.
 
-[Android instructions (RU)](android/README.ru.md) · [Android APK builds](https://github.com/MurasakibaraTanuki/Go-game-agent-/actions/workflows/android.yml)
+**Ветка `main`** содержит приложение и инструменты для его разработки. [Новелла «Пока не убраны камни»](https://github.com/MurasakibaraTanuki/Go-game-agent-/tree/work/seventh-board-novel) развивается отдельно. Сборка APK не использует её тексты, сценарий или читатель.
+
+## С чего начать
+
+- [Установка, Android Studio и проверки](android/README.ru.md) · [Сборки APK](https://github.com/MurasakibaraTanuki/Go-game-agent-/actions/workflows/android.yml)
+- [Написать отзыв или сообщить об ошибке](feedback/README.md)
+- [Планы разработки](docs/PLAN.ru.md) · [Архитектура](docs/ARCHITECTURE.md) · [Проверка моделей](docs/VALIDATION.md)
+
+## Устройство репозитория
+
+| Каталог | Назначение |
+|---|---|
+| [android](android/) | Android-клиент, ресурсы, сборка и тесты |
+| [goproblemsSGF](goproblemsSGF/) | 12 937 исходных файлов задач в формате SGF |
+| [configs](configs/) и [models](models/) | Конфигурации и сведения о моделях |
+| [src](src/), [tests](tests/) и [scripts](scripts/) | Эталонный клиент Python, тестирование и подготовка данных |
+| [docs](docs/) | Технические материалы |
+| [feedback](feedback/) | Замечания по приложению и проверка исправлений |
+
+Для изменений приложения создавайте ветку от `main` и направляйте PR обратно в `main`. Не сливайте сюда ветку книги. Отдельный эксперимент со школьным клубом остался в [черновике №4](https://github.com/MurasakibaraTanuki/Go-game-agent-/pull/4).
+
+<details>
+<summary>Desktop reference, Python tests and SGF data</summary>
+
+
 
 ## Play on desktop
 
@@ -21,9 +45,7 @@ python scripts/play.py --color W --rank 3k --delay 0
 
 Click an intersection to play. Pass with **Пас**. Press **F11** for the board and clocks alone. Click a clock or press **Esc** to return. New game starts a fresh position and cancels any pending reply. Clocks display time used by each side. Two passes end the game with KataGo's score estimate.
 
-![Desktop game in progress](docs/desktop-preview.png)
 
-[Отчёт первой игровой сборки](docs/FIRST_PLAY.ru.md) · [План](docs/PLAN.ru.md) · [Architecture](docs/ARCHITECTURE.md) · [Sources](docs/SOURCES.md) · [Validation](docs/VALIDATION.md)
 
 ## Quick start (Python 3.10+)
 
@@ -51,12 +73,6 @@ python scripts/fetch_sources.py --clone katago katrain katadroid sabaki kaya igo
 
 Read the source register first. Downloads are cached under external/ (ignored by Git); upstream repositories retain their history and licenses. The script records SHA-256 for archives and exact Git commit hashes for clones. It does not automatically execute third-party code or extract archives. PAGE and model weights require manual selection/download from their official pages. Check each source's terms before redistributing. Never add restricted data or multi-GB weights to normal Git history.
 
-## Repository
-
-https://github.com/MurasakibaraTanuki/Go-game-agent-
-
-Clone this repository for local development. The repository is public; do not commit private game histories or materials without redistribution permission.
-
 ## SGF corpus
 
 ```sh
@@ -65,4 +81,6 @@ python scripts/fetch_sources.py --get cwi-sgf --acknowledge-terms
 python scripts/index_sgf.py external/cwi-sgf.tgz external/cwi.sqlite
 ```
 
-The index streams archive members, reads main lines, excludes handicap/setup and non-19×19 games, and rebuilds a local SQLite file atomically. Its report lists duplicates and skipped records. See the session report for the observed counts and limits of deduplication.
+The index streams archive members, reads main lines, excludes handicap/setup and non-19×19 games, and rebuilds a local SQLite file atomically. Its report lists duplicates and skipped records.
+
+</details>

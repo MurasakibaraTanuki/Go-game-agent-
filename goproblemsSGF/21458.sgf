@@ -1,0 +1,5 @@
+(;GE[endgame]DI[30k]DP[81]SO[KTX-CRH]CO[0]TR[bq]TR[bp]TR[ap]TR[cq]TR[cr]TR[dr]TR[ds]AB[as]AW[br]C[The triangles are edges of the board. And if you hate irregular boards, then close them. I know it's too bad even if you don't flag down or vote down.FORCE]AP[goproblems]
+(;B[ar]TR[cr]TR[cq]TR[bq]TR[bp]TR[ap]TR[dr]TR[ds]C[Then even if White plays B1, Black captures 2 stones, And White recaptures C1. Even if White plays how many times, Black wins by 1 point. So this game is won for Black. RIGHT])
+(;B[bs]TR[cr]TR[cq]TR[bp]TR[bq]TR[ap]TR[dr]TR[ds]C[Then even if White plays A2, Black captures 2 stones, And White recaptures A3. Even if White plays how many times, Black wins by 1 point. So this game is won for Black. RIGHT])
+(;B[aq]TR[ds]TR[dr]TR[cr]TR[cq]TR[bq]TR[bp]TR[ap]LB[ar:a]LB[bs:b]C[])
+(;B[cs]TR[ds]TR[dr]TR[cr]TR[cq]TR[bq]TR[bp]TR[ap]LB[ar:a]LB[bs:b]C[]))

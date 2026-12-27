@@ -1,0 +1,13 @@
+(;GE[best move]DI[10k]DP[50]SO[SoDesuNe]CO[0]GM[1]FF[4]CA[UTF-8]AP[CGoban:3]ST[2]
+RU[Japanese]SZ[19]KM[0.50]
+PW[SoDesuNe]PB[Opponent]AW[pa][cb][nb][ob][rb][cc][dc][kc][pc][qc][rc][fd][jd][rd][le][oe][cf][jf][qf][dh][ih][jh][fi][gi][hi][ii][ki][dj][oj][pk][dl][fl][ol][cm][fm][mm][gn][mn][pn][qn][oo][qo][ro][bp][cp][dp][mp][np][op][pp][rp][dq][hq][er][es]AB[db][eb][kb][mb][pb][fc][ic][jc][mc][nc][oc][hd][pd][qd][sd][me][qe][re][hf][gh][hh][kh][lh][ph][qh][ji][oi][qi][gj][jj][nj][pj][ek][fk][kk][qk][gl][lm][qm][rm][ln][rn][co][qp][bq][cq][eq][jq][lq][mq][oq][pq][qq][rq][br][dr][fr][cs]LB[eq:3][fr:1][es:2]C[Black thinks, White 2 is a mistake. Is it, now?]
+;W[fq]
+;B[ep]
+;W[eo]
+;B[fp]
+;W[gp]
+;B[gq]
+;W[fo]
+;B[fq]
+(;W[gr]C[RIGHT])
+(;W[fs]C[RIGHT]))

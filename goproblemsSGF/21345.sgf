@@ -1,0 +1,12 @@
+(;GE[tesuji]DI[4k]DP[30]SO[mountain root]CO[0]AW[jj]AW[ij]AB[hj]AW[hi]AW[lh]AW[lg]AW[gg]AB[gi]AB[gj]AB[kj]AB[lj]AW[ki]AB[li]AB[jk]AB[ik]AW[hk]AW[hl]AW[kk]AW[kl]AB[jm]AB[jl]AW[km]AW[kn]AW[in]TR[ij]TR[jj]C[Capture the marked stones.]AP[goproblems]
+(;B[jh];W[ih]
+(;B[hh]C[RIGHT])
+(;B[ig];W[hh])
+(;B[kh];W[ii])
+(;B[ji];W[ii])
+(;B[ii];W[ji]))
+(;B[hh];W[ji])
+(;B[ih];W[ji])
+(;B[kh];W[ii])
+(;B[ii];W[ji])
+(;B[ji];W[ii]))

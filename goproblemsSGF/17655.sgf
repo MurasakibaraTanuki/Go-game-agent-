@@ -1,0 +1,20 @@
+(;GE[life and death]DI[4k]DP[28]SO[mountain root]CO[0]AB[pa]AB[pb]AB[pc]AB[pd]AB[qd]AB[rd]AB[rc]AB[sc]AW[oa]AW[ob]AW[oc]AW[od]AW[pe]AW[oe]AW[qe]AW[re]AW[se]AW[sd]AW[rb]AW[qb]LB[nf:T]C[T=Tenuki]AP[goproblems]
+(;B[qa]LB[nf:T]
+(;W[ra]LB[nf:T]
+(;B[sb]C[Seki.CHOICERIGHT]LB[nf:T])
+(;B[sa]LB[nf:T];W[nf])
+(;B[qc]LB[nf:T];W[nf])
+(;B[nf];W[sb]))
+(;W[nf]C[RIGHT]))
+(;B[ra]LB[nf:T];W[qa]LB[nf:T]
+(;B[sb]LB[nf:T];W[sa]C[Ko.]LB[nf:T])
+(;B[sa]LB[nf:T];W[nf])
+(;B[qc]LB[nf:T];W[sb]LB[nf:T]))
+(;B[sa]LB[nf:T];W[nf])
+(;B[sb]LB[nf:T];W[qa]LB[nf:T]
+(;B[ra]LB[nf:T];W[sa]C[Ko.]LB[nf:T])
+(;B[sa]LB[nf:T];W[nf])
+(;B[qc]LB[nf:T];W[sa]LB[nf:T])
+(;B[nf];W[ra]C[]))
+(;B[qc]LB[nf:T];W[nf])
+(;B[nf];W[sb]))

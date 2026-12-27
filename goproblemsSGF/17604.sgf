@@ -1,0 +1,27 @@
+(;GE[tesuji]DI[5k]DP[32]SO[adum]CO[0]AB[sq]AB[sr]AB[ss]AB[rr]AW[rs]AW[qs]AW[qr]AB[qq]AW[pq]AW[oq]AW[or]AW[np]AW[mp]AB[os]AB[op]AB[pp]AB[mo]AB[no]AB[lp]AW[lq]AW[lr]AW[kr]AB[kq]AB[kp]AW[jq]AW[ir]AB[qp]AB[lo]AB[rp]LB[os:1]C[Black played 1. Save everything.]AP[goproblems]
+(;W[ns]
+(;B[nr]
+(;W[nq]
+(;B[ms]
+(;W[pr]C[RIGHT])
+(;W[mr];B[pr])
+(;W[mq];B[pr]))
+(;B[pr];W[ps]))
+(;W[ps];B[ms]
+(;W[nq];B[os];W[pr];B[mq])
+(;W[os];B[nq])
+(;W[mr];B[os];W[pr];B[nq]))
+(;W[ms];B[nq])
+(;W[mr];B[ms]
+(;W[nq])
+(;W[pr];B[nq]))
+(;W[pr];B[nq])
+(;W[mq];B[ms]))
+(;B[nq];W[mq]))
+(;W[nq];B[pr])
+(;W[ps];B[pr])
+(;W[nr];B[pr])
+(;W[mr];B[pr])
+(;W[mq];B[pr])
+(;W[ms];B[pr])
+(;W[pr];B[nq];W[mq];B[nr]))

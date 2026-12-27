@@ -1,0 +1,35 @@
+(;GE[tesuji]DI[1d]DP[17]SO[nr42]CO[0]AB[qb]AB[qc]AB[rc]AB[rd]AB[pd]AB[od]AB[oc]AB[ob]AB[md]AB[ld]AB[kc]AW[kb]AW[jb]AW[jc]AW[mc]AW[nb]AW[oa]AW[pb]AW[pa]AW[pc]AW[qd]AW[qf]AW[qe]AB[of]AB[lb]LB[lb:1]C[Black just played 1, can white save his 4 stones? If not, play T to tenuki]LB[kf:T]TR[oa]TR[pa]TR[pb]TR[pc]AP[goproblems]
+(;W[na];B[ma]
+(;W[mb]
+(;B[lc];W[la]C[RIGHT])
+(;B[la];W[lc];B[nc];W[ka]C[RIGHT])
+(;B[ka];W[lc];B[nc];W[la]C[RIGHT]))
+(;W[lc];B[nc])
+(;W[ka];B[lc]))
+(;W[lc];B[nc]
+(;W[mb];B[qa])
+(;W[la];B[mb]
+(;W[na];B[ma])
+(;W[ma];B[qa]))
+(;W[ma];B[mb];W[la];B[qa])
+(;W[na];B[mb]))
+(;W[mb];B[lc]
+(;W[la];B[qa])
+(;W[na];B[la])
+(;W[ma];B[la]))
+(;W[ma];B[qa]
+(;W[na];B[la]
+(;W[lc];B[nc])
+(;W[mb];B[lc])
+(;W[ka];B[lc]))
+(;W[la];B[na]))
+(;W[la];B[ma]
+(;W[na];B[ka];W[lc];B[nc])
+(;W[mb];B[ka]
+(;W[na];B[nc];W[la];B[lc];W[ja];B[qa])
+(;W[lc];B[qa]
+(;W[la];B[na])
+(;W[na];B[nc]))))
+(;W[nc];B[lc])
+(;W[qa]C[NOTTHIS])
+(;W[kf]C[There's a way]))

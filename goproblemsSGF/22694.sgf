@@ -1,0 +1,27 @@
+(;GE[endgame]DI[15k]DP[64]SO[Irregular go]CO[0]SZ[14]AB[mm]AB[lm]AW[km]AW[jm]AW[im]AW[il]AW[ik]AW[jk]AW[kl]AB[hm]AB[hl]AB[hk]AB[fm]AB[ij]AB[jj]AB[kj]AB[kk]AB[lk]AB[ll]AW[ln]AB[jn]AB[jh]AB[hh]AB[ih]AB[gh]AB[fh]AB[eh]AB[dh]AB[dn]AB[dl]AB[dm]AB[dk]AB[dj]AB[di]AB[kh]AB[lh]AB[mh]AB[nh]AW[ab]AW[bb]AW[ca]AW[ea]AW[da]AW[eb]AW[ec]AW[dc]AW[cc]AB[ba]AB[cb]AB[ac]AB[bc]AB[bd]AB[cd]AB[dd]AB[ed]AB[fd]AB[fc]AB[fb]AB[fa]AB[af]AB[bf]AB[cf]AB[ef]AB[df]AB[gf]AB[ff]AB[hf]AB[if]AB[jf]AB[kf]AB[lf]AB[mf]AB[nf]AB[bg]AB[bh]AB[bi]AB[bj]AB[bk]AB[bl]AB[bm]AB[bn]AW[ga]AW[ha]AW[ia]AW[ja]AW[ka]AW[la]AW[ma]AW[na]AW[nb]AW[mc]AW[nc]AW[lc]AW[kc]AW[jc]AW[ic]AW[hc]AW[gc]AB[gb]AB[ib]AB[hb]AB[jb]AB[kb]AB[lb]AB[gd]AB[hd]AB[id]AB[jd]AB[kd]AB[ld]AB[md]AB[nd]AB[be]AB[fe]AP[goproblems]
+(;B[in]
+(;W[db];B[cb]C[RIGHT])
+(;W[aa];B[ba]C[RIGHT]))
+(;B[hn];W[in];B[mn];W[kn])
+(;B[kn];W[in]
+(;B[kn]
+(;W[db];B[cb]C[RIGHT])
+(;W[aa];B[ba]C[RIGHT]))
+(;B[jn];W[kn]))
+(;B[mn]
+(;W[in];B[kn];W[ln]
+(;B[kn]
+(;W[db];B[cb]C[RIGHT])
+(;W[aa];B[ba]C[RIGHT]))
+(;B[jn];W[kn]))
+(;W[kn]
+(;B[in];W[hn]
+(;B[in]
+(;W[db];B[cb]C[RIGHT])
+(;W[aa];B[ba]C[RIGHT]))
+(;B[jn];W[in]))
+(;B[hn];W[in])))
+(;B[nn];W[in];B[mn];W[kn])
+(;B[mb];W[hn]
+(;B[gn];W[in];B[mn];W[kn])
+(;B[mn];W[kn];B[gn];W[in])))

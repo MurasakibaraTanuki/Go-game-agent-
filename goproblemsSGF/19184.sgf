@@ -1,0 +1,19 @@
+(;GE[best move]DI[6k]DP[38]SO[vougalar]CO[0]SZ[13]AB[cd]AB[dd]AB[ed]AB[fe]AB[ff]AB[ef]AB[df]AB[eg]AB[eh]AB[ei]AB[hf]AB[hd]AW[ce]AW[bd]AW[de]AW[ee]AW[cf]AW[dg]AW[dh]AW[di]AW[fd]AW[fc]AB[bc]TR[bc]C[How answer to marked stone?]AP[goproblems]
+(;W[be]C[CHOICE])
+(;W[ae]C[CHOICE])
+(;W[ad]C[CHOICE])
+(;W[ac]C[CHOICE])
+(;W[cc];B[be]
+(;W[ad];B[ae]
+(;W[dc];B[ac];W[bd];B[ad];W[ec];B[bd];W[bf];B[cb]
+(;W[da]C[RIGHT])
+(;W[db]C[RIGHT]))
+(;W[ec];B[ac];W[bd];B[ad];W[dc];B[bd];W[bf];B[cb]
+(;W[da]C[RIGHT])
+(;W[db]C[RIGHT])))
+(;W[dc];B[ad];W[ec];B[cb];W[bd];B[cd]
+(;W[bf];B[ab]C[CHOICE])
+(;W[dd];B[bd];W[bf];B[ab]C[CHOICE]))
+(;W[ec];B[ad];W[dc];B[cb];W[bd];B[cd]
+(;W[bf];B[ab]C[CHOICE])
+(;W[dd];B[bd];W[bf];B[ab]C[CHOICE]))))

@@ -1,0 +1,20 @@
+(;GE[life and death]DI[18k]DP[67]SO[Irregular go]CO[0]AW[ar]AW[br]AW[cr]AW[dr]AW[ds]AB[aq]AB[bq]AB[cq]AB[dq]AB[eq]AB[er]AB[es]AW[an]AW[bn]AW[cn]AW[dn]AW[dp]AW[cp]AW[bp]AW[ap]AB[am]AB[bm]AB[cm]AB[dm]AB[em]AB[en]AB[eo]AB[ep]C[Black to kill.FORCE]AP[goproblems]
+(;B[bs]C[FORCE]
+(;W[do]C[FORCE]
+(;B[bo]C[RIGHT])
+(;B[ao]C[FORCE];W[bo])
+(;B[co]C[FORCE];W[bo])
+(;B[as]C[FORCE];W[bo])
+(;B[cs]C[FORCE];W[bo]))
+(;W[bo]C[FORCE]
+(;B[do]C[RIGHT])
+(;B[co]C[FORCE];W[do])
+(;B[as]C[FORCE];W[do])
+(;B[cs]C[FORCE];W[do])
+(;B[ao])))
+(;B[as]C[FORCE];W[bs])
+(;B[cs]C[FORCE];W[bs])
+(;B[ao]C[FORCE];W[bs])
+(;B[bo]C[FORCE];W[bs])
+(;B[co]C[FORCE];W[bs])
+(;B[do]C[FORCE];W[bs]))

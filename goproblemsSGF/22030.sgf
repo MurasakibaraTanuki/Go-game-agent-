@@ -1,0 +1,42 @@
+(;GE[best move]DI[1k]DP[18]SO[Sampi]CO[0]AB[qd]AB[pq]AB[nc]AW[cc]AW[dp]AW[po]AB[qm]AW[qq]AB[qp]AW[pp]AB[qo]AW[qn]AB[rn]AW[pn]AB[oq]AW[rm]AB[ro]AW[ql]AB[rq]AW[ok]AB[cq]AW[cp]AB[dq]AW[ep]AB[fr]AW[qe]AB[pe]AW[qf]AB[pd]AW[pf]AB[cj]AW[fq]AB[eq]AW[bq]AB[br]AW[cr]AB[dr]AW[ar]AB[bs]AW[fp]AB[hq]AW[ch]AB[cm]AW[em]AB[ej]AW[dk]AB[ck]AW[id]AB[cf]AW[df]AB[de]AW[ce]AB[cd]AW[be]AB[ee]AW[bd]AB[dg]AW[ef]TR[df]TR[ef]C[This was a game from the 2018 KPMC.Which ladder-maker did Blackie (Kim Seungjun 9p) suggest for black here?]AB[ff]AW[eg]TR[eg]AP[goproblems]
+(;B[pm]C[];W[om]C[]
+(;B[ff];W[eg];B[eh]C[RIGHT];W[fg];B[gg];W[fh];B[fi];W[gh];B[hh];W[gi];B[gj];W[hi];B[ii];W[hj];B[hk];W[ij];B[jj];W[ik];B[il];W[jk];B[kk];W[jl];B[jm];W[kl];B[ll];W[km];B[kn];W[lm];B[mm];W[ln];B[lo];W[mn];B[nn];W[mo];B[mp];W[no];B[oo];W[np]
+(;B[nq]C[So coolRIGHT])
+(;B[op];W[nq]C[CHOICE]
+(;B[on];W[im])
+(;B[nr];W[mq];B[on];W[im])))
+(;B[eh];W[fg];B[gg];W[fh];B[fi];W[gh];B[hh];W[gi];B[gj];W[hi];B[ii];W[hj];B[hk];W[ij];B[jj];W[ik];B[il];W[jk];B[kk];W[jl];B[jm];W[kl];B[ll];W[km];B[kn];W[lm];B[mm];W[ln];B[lo];W[mn];B[nn];W[mo];B[mp];W[no];B[oo];W[np]
+(;B[nq]C[So coolRIGHT])
+(;B[op];W[nq]C[CHOICE]
+(;B[on];W[im])
+(;B[nr];W[mq];B[on];W[im])))
+(;B[pl];W[pk];B[eh];W[fg];B[gg];W[fh];B[fi];W[gh];B[hh];W[gi];B[gj];W[hi];B[ii];W[hj];B[hk];W[ij];B[jj];W[ik];B[il];W[jk];B[kk];W[jl];B[jm];W[kl];B[ll];W[km];B[kn];W[lm];B[mm];W[ln];B[lo];W[mn];B[nn];W[mo];B[mp];W[no];B[oo];W[np];B[nq]C[RIGHT]))
+(;B[nl];W[ol]C[CHOICE])
+(;B[mk];W[fg])
+(;B[no];W[fg])
+(;B[ol];W[pm]C[CHOICE])
+(;B[om];W[pm]C[CHOICE];B[eh];W[fg]C[CHOICE];B[gg];W[fh];B[fi];W[gh];B[hh];W[gi];B[gj];W[hi];B[ii];W[hj];B[hk];W[ij];B[jj];W[ik];B[il];W[jk];B[kk];W[jl];B[jm];W[kl];B[ll];W[km];B[kn];W[lm];B[mm];W[ln];B[lo];W[mn];B[nn];W[mo];B[mp];W[no];B[oo];W[np]
+(;B[op];W[nq]
+(;B[mq];W[nr]C[CHOICE])
+(;B[nr];W[mq]C[CHOICE]))
+(;B[nq];W[op]C[CHOICE]))
+(;B[nn];W[fg]C[CHOICE])
+(;B[nk];W[fg]C[CHOICE])
+(;B[nm];W[fg]C[CHOICE])
+(;B[op];W[fg]C[CHOICE])
+(;B[on];W[pm]C[CHOICE]
+(;B[ff];W[eg];B[eh];W[fg];B[gg];W[fh];B[fi];W[gh];B[hh];W[gi];B[gj];W[hi];B[ii];W[hj];B[hk];W[ij];B[jj];W[ik];B[il];W[jk];B[kk];W[jl];B[jm];W[kl];B[ll];W[km];B[kn];W[lm];B[mm];W[ln];B[lo];W[mn];B[nn];W[mo];B[mp];W[no];B[oo];W[np];B[op];W[nq]C[CHOICE])
+(;B[eh];W[fg];B[gg];W[fh];B[fi];W[gh];B[hh];W[gi];B[gj];W[hi];B[ii];W[hj];B[hk];W[ij];B[jj];W[ik];B[il];W[jk];B[kk];W[jl];B[jm];W[kl];B[ll];W[km];B[kn];W[lm];B[mm];W[ln];B[lo];W[mn];B[nn];W[mo];B[mp];W[no];B[oo];W[np];B[op];W[nq]C[CHOICE]))
+(;B[eh];W[fg]C[Playing this atari is a bad exchange...]
+(;B[gg];W[fh];B[fi];W[gh];B[hh];W[gi];B[gj];W[hi];B[ii];W[hj];B[hk];W[ij];B[jj];W[ik];B[il];W[jk];B[kk];W[jl];B[jm];W[kl];B[ll];W[km];B[kn];W[lm];B[mm];W[ln];B[lo];W[mn];B[nn];W[mo];B[mp];W[no]C[CHOICE])
+(;B[pm]C[RIGHT];W[om]C[RIGHT];B[gg];W[fh];B[fi];W[gh];B[hh];W[gi];B[gj];W[hi];B[ii];W[hj];B[hk];W[ij];B[jj];W[ik];B[il];W[jk];B[kk];W[jl];B[jm];W[kl];B[ll];W[km];B[kn];W[lm];B[mm];W[ln];B[lo];W[mn];B[nn];W[mo];B[mp];W[no];B[oo];W[np]
+(;B[nq]C[So coolRIGHT])
+(;B[op];W[nq]C[CHOICE]
+(;B[on];W[im])
+(;B[nr];W[mq];B[on];W[im])))
+(;B[om];W[pm]C[CHOICE];B[gg];W[fh];B[fi];W[gh];B[hh];W[gi];B[gj];W[hi];B[ii];W[hj];B[hk];W[ij];B[jj];W[ik];B[il];W[jk];B[kk];W[jl];B[jm];W[kl];B[ll];W[km];B[kn];W[lm];B[mm];W[ln];B[lo];W[mn];B[nn];W[mo];B[mp];W[no];B[oo];W[np]
+(;B[op];W[nq]
+(;B[mq];W[nr]C[CHOICE])
+(;B[nr];W[mq]C[CHOICE]))
+(;B[nq];W[op]C[CHOICE]))
+(;B[ol];W[pm]C[CHOICE])))

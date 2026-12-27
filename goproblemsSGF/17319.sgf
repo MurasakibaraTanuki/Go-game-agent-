@@ -1,0 +1,22 @@
+(;GE[endgame]DI[4k]DP[28]SO[MeleeNewb]CO[0]AW[hr]AW[hq]AW[fq]AW[fp]AW[fo]AB[eo]AB[en]AB[fn]AB[go]AB[gp]AB[hp]AB[iq]AB[ir]AB[ip]AB[gn]AW[dq]AW[cp]AW[bp]AW[ap]AB[co]AB[bo]AB[ao]AB[cm]AB[kr]AW[bq]AP[goproblems]
+(;B[fs]
+(;W[gr]C[CHOICE]
+(;B[hs]
+(;W[fr];B[gs];W[es];B[is];W[eq]C[Correct!CHOICERIGHT])
+(;W[gs];B[fr];W[gq];B[eq]C[Poor white.RIGHT]))
+(;B[gs])
+(;B[fr];W[er];B[hs];W[es]C[You could do better]))
+(;W[fr];B[hs];W[es];B[gs];W[gr]))
+(;B[gr];W[gq];B[hs];W[fr];B[gs];W[fs];B[is]C[You could do better])
+(;B[hs];W[fs]
+(;B[gr];W[gq];B[gs];W[fr])
+(;B[er];W[fr]C[You could do better])
+(;B[gq];W[gr];B[er];W[fr]C[You could do better])
+(;B[fr];W[er];B[gr];W[gq]C[You could do better]))
+(;B[gs];W[gr]
+(;B[fs];W[hs]C[You could do better])
+(;B[hs];W[fs];B[is];W[gq]C[You could do better]))
+(;B[gq];W[gr];B[hs];W[fr]C[You could do better])
+(;B[er];W[fr]C[You could do better])
+(;B[fr];W[er];B[hs];W[gr]C[You could do better])
+(;B[aq]C[Congratulations, you found the secret 'very bad move!' You still get the problem wrong, though.]))

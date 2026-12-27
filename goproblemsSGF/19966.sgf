@@ -1,0 +1,21 @@
+(;GE[life and death]DI[3k]DP[26]SO[vougalar]CO[0]AB[cr]AB[dq]AB[dp]AB[eq]AB[eo]AB[do]AB[go]AB[hq]AB[iq]AB[jp]AB[jr]AW[ir]AW[hr]AW[gq]AW[fq]AW[ep]AW[er]AW[dr]AP[goproblems]
+(;W[br]
+(;B[cq];W[cs];B[is]
+(;W[gs];B[fr];W[ds]C[RIGHT])
+(;W[gr]C[RIGHT]))
+(;B[cs];W[cq];B[bq];W[ds];B[cp];W[fs]C[RIGHT]))
+(;W[gs]
+(;B[fr]C[CHOICE];W[fs];B[ds]
+(;W[es];B[is])
+(;W[gr];B[is])
+(;W[is];B[es])
+(;W[hs];B[es]))
+(;B[fs];W[is]
+(;B[fr];W[gr];B[ds];W[es]C[])
+(;B[ds]
+(;W[fr];B[cs];W[es]C[])
+(;W[es];B[fr]))))
+(;W[fs]
+(;B[gr]C[CHOICE];W[gs];B[is];W[hs];B[ds])
+(;B[gs];W[gr]))
+(;W[cs];B[br];W[gs];B[fr]))

@@ -1,0 +1,9 @@
+(;GE[elementary]DI[8k]DP[47]SO[KTX-CRH]CO[0]TR[bs]TR[cs]TR[cq]TR[eq]TR[er]TR[es]TR[bq]TR[bp]TR[ap]TR[cp]TR[dp]TR[ep]C[The triangles are edges of the board. There is no stone but this is asking about 'A game'. Good luck!FORCE]AP[goproblems]
+(;B[ar]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[es]TR[er]C[FORCE];W[dr]TR[bs]TR[cs]TR[bp]TR[ap]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[Tie is the best in this case.RIGHT])
+(;B[dr]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cp]TR[cq]TR[dp]TR[ep]TR[er]TR[eq]TR[es]C[FORCE];W[ar]TR[cs]TR[bs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[Tie is the best in this case.RIGHT])
+(;B[br]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[FORCE];W[ar]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[Even if black does his best here, white can win by the capturable stone.])
+(;B[cr]TR[cs]TR[bs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[FORCE];W[dr]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[Even if black does his best here, white can win by the capturable stone.])
+(;B[aq]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[FORCE];W[dr]TR[bs]TR[cs]TR[bp]TR[ap]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[Black has no point.])
+(;B[dq]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[FORCE];W[ar]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[Black has no point.])
+(;B[ds]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[FORCE];W[ar]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[Black has no point.])
+(;B[as]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[FORCE];W[dr]TR[bs]TR[cs]TR[ap]TR[bp]TR[bq]TR[cq]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]C[Black has no point.]))

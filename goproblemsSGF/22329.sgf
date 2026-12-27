@@ -1,0 +1,18 @@
+(
+
+;GE[endgame]DI[2k]DP[22]SO[:go]CO[0] SZ[9]
+AB[bc][ca][cb][cc][dc][ec][fc][gc][gd][ge][gf][gh]
+AW[ab][ad][ba][bb][bd][cd][dd][ed][fd][fe][ff][fg][fh]
+
+
+(; B[ac]; W[gg] C[Oops.])
+
+(; B[fi]; W[gg] C[Oops.])
+
+(; B[gi]; W[gg]; B[hg]; W[fi] (; B[hh]; W[ac] C[White wins.])(; B[hi]; W[ac] C[White wins.])(; B[ih]; W[ac] C[White wins.])(; B[ac]; W[hh] C[Oops.]))
+
+(; B[hh]; W[gg]; B[hg]; W[ac] (; B[gi]; W[fi] C[White wins.])(; B[fi]; W[ei]; B[gi]; W[eh] C[Jigo; you could have won.]))
+
+(; B[gg]; W[gi] (; B[ac]; W[hh]; B[hg]; W[ih] (; B[ig]; W[hi] C[Jigo; you could have won.])(; B[hi]; W[ii] (; B[ig] C[RIGHT][You win! White J2 was a costly mistake, but J1 would have led to a victory for black, too.])(; B[fi]; W[ei]; B[ig] C[RIGHT][You win!White J2 was a costly mistake, but J1 would have led to a victory for black, too.])))(; B[hi]; W[fi] (; B[hh]; W[ac] C[White wins.])(; B[ac]; W[hh]; B[hg] C[RIGHT][You win!])))
+
+)

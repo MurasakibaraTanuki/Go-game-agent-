@@ -1,0 +1,28 @@
+(;GE[tesuji]DI[1d]DP[15]SO[mountain root]CO[0]AW[ce]AB[dc]AB[ed]AW[fc]AW[fd]AB[ee]AB[dh]AB[bh]AW[cj]AW[cb]AB[cc]AW[db]AB[bb]AW[ec]AB[cd]AW[cn]AB[cl]AB[bk]AW[ck]AB[bm]AW[dl]AB[cm]AW[dm]AW[bi]AB[cg]AW[bn]AB[al]AB[bj]AB[ai]AW[ci]AW[an]AB[am]AW[aj]AB[ah]AW[ch]AB[bg]AW[dg]AW[df]AB[eh]AB[eg]AB[ef]AW[bf]AW[dk]AW[jc]AB[ca]AW[eb]AW[dn]AP[goproblems]
+(;B[ae];W[af]
+(;B[de];W[cf];B[ak];W[bd];B[bc];W[ad]C[Sente seki.RIGHT])
+(;B[ak];W[cf];B[de];W[bd];B[bc];W[ad]C[Sente seki.RIGHT])
+(;B[be];W[cf];B[ak];W[bd])
+(;B[cf];W[ag])
+(;B[bd];W[cf]))
+(;B[bd];W[cf])
+(;B[be];W[cf];B[ak];W[bd]
+(;B[bc];W[af])
+(;B[ae];W[af])
+(;B[de];W[ae]
+(;B[bc];W[af])
+(;B[af];W[ag]C[Ko.]))
+(;B[af];W[ae]LB[ag:Ko.]))
+(;B[de];W[cf];B[ak];W[ae]
+(;B[bd];W[ag]C[Ko.]TR[af])
+(;B[ad];W[bd];B[ac];W[ag]C[Ko.]TR[af])
+(;B[af];W[ag]C[Ko.]))
+(;B[ad];W[af])
+(;B[cf];W[ag])
+(;B[af];W[cf];B[ak];W[ae]TR[ag]C[Ko.])
+(;B[ak];W[ae]
+(;B[bd];W[cf])
+(;B[de];W[cf]
+(;B[bd];W[ag]TR[af]C[Ko.])
+(;B[ad];W[bd];B[ac];W[ag]TR[af]C[Ko.])
+(;B[af];W[ag]C[Ko.]))))

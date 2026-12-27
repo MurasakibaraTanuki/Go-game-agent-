@@ -1,0 +1,20 @@
+(;GE[best move]DI[25k]DP[79]SO[Irregular go]CO[0]SZ[7]AB[ec]AB[ce]AB[ee]AB[cc]AW[cd]AB[dd]LB[cd:1]LB[dd:2]AW[bd]LB[bd:3]AB[cf]LB[cf:4]AW[be]LB[be:5]AB[bf]LB[bf:6]AW[ae]LB[ae:7]AB[cb]LB[cb:8]AW[bc]LB[bc:9]AB[ca]LB[ca:10]AW[bb]LB[bb:11]AP[goproblems]
+(;B[ba]C[RIGHT])
+(;B[aa];W[ba])
+(;B[ab]
+(;W[ba]
+(;B[ac]C[RIGHT])
+(;B[ad];W[ac])
+(;B[aa];W[ac]))
+(;W[ac]
+(;B[ba]C[RIGHT])
+(;B[aa];W[ba])))
+(;B[ac]
+(;W[ba]
+(;B[ab]C[RIGHT])
+(;B[aa];W[ab])
+(;B[ad];W[ab]))
+(;W[ab]
+(;B[ba]C[RIGHT])
+(;B[aa];W[ba])))
+(;B[ad];W[ba]))

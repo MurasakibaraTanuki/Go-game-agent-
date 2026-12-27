@@ -1,0 +1,78 @@
+(;GE[life and death]DI[4k]DP[28]SO[KarenB]CO[0]
+AW [ae][bc][bh][bl][cb][cc][cg][ch][cl][dc][di][dm][ec][eg][eh][ei][em][fc][fg][gd][gf][gh][he][hf]
+AB [bd][bf][bm][ce][cf][cm][co][dd][df][dg][dh][dn][ed][ef][eo][fd][fe][ff][ge]
+SZ[19]
+C[black to live.]
+
+   (;B[ad] ;W[af]
+      (;B[bg] ;W[ag]
+         (;B[ci] ;W[bi]
+            (;B[ah] ;W[ai]
+               (;B[be] ;W[ah] ;B[cj] ;W[ak] C[black dies.])
+               (;B[cj] ;W[ak] ;B[bk] ;W[aj] C[black dies.])
+            )
+            (;B[be] ;W[ah] ;B[cj] ;W[bj] C[black dies.])
+            (;B[cj] ;W[bj] ;B[ah] ;W[ai] ;B[be] ;W[dj]
+               (;B[ah] ;W[ag] ;B[af] C[RIGHT correct.])
+               (;B[be] ;W[ah] C[black dies.])
+            )
+         )
+         (;B[be] ;W[ah] ;B[ci] ;W[bi] ;B[cj] ;W[bj] C[black dies.])
+      )
+      (;B[ci] ;W[bi]
+         (;B[bg] ;W[ag]
+            (;B[cj] ;W[bj]
+               (;B[ah] ;W[ai] ;B[be] ;W[dj] ;B[ah] ;W[ag] ;B[af] C[RIGHT correct.])
+               (;B[be] ;W[ah] C[black dies.])
+            )
+            (;B[ah] ;W[ai]
+               (;B[be] ;W[ah] ;B[cj] ;W[ak] C[black dies.])
+               (;B[cj] ;W[ak] C[black dies.])
+            )
+         )
+         (;B[cj] ;W[bj]
+            (;B[ag] ;W[bg] C[black dies.])
+            (;B[bg] ;W[ag]
+               (;B[ah] ;W[ai] ;B[be] ;W[dj] ;B[ah] ;W[ag] ;B[af] C[RIGHT correct.])
+               (;B[be] ;W[ah] C[black dies.])
+            )
+         )
+      )
+      (;B[ag] ;W[bg]
+         (;B[ci] ;W[bi] ;B[cj] ;W[bj] C[black dies.])
+         (;B[be] ;W[af] ;B[ci] ;W[bi] ;B[cj] ;W[bj] C[black dies.])
+      )
+      (;B[be] ;W[ag] C[black dies.])
+   )
+   (;B[ci]
+      (;W[ad] C[CHOICE] ;B[bi] ;W[af]
+         (;B[ag] ;W[ah]
+            (;B[bg] C[RIGHT correct.])
+            (;B[ai] C[RIGHT correct.])
+         )
+         (;B[ah] C[RIGHT correct.])
+      )
+      (;W[bi] C[CHOICE]
+         (;B[cj] ;W[bj] ;B[ad] ;W[af]
+            (;B[bg] ;W[ag]
+               (;B[ah] ;W[ai] ;B[be] ;W[dj] ;B[ah] ;W[ag] ;B[af] C[RIGHT correct.])
+               (;B[be] ;W[ah] C[black dies.])
+            )
+            (;B[ag] ;W[bg] ;B[be] ;W[af] C[black dies.])
+         )
+      )
+         (;B[ad] ;W[af]
+            (;B[ag] ;W[bg] ;B[be] ;W[af] ;B[cj] ;W[bj] C[black dies.])
+            (;B[bg] ;W[ag]
+               (;B[be] ;W[ah] ;B[cj] ;W[bj] C[black dies.])
+               (;B[cj] ;W[bj] ;B[ah] ;W[ai] ;B[be] ;W[dj] ;B[ah] ;W[ag] ;B[af] C[RIGHT correct.])
+               (;B[ah] ;W[ai]
+                  (;B[be] ;W[ah] ;B[cj] ;W[ak] C[black dies.])
+                  (;B[cj] ;W[ak] C[black dies.])
+               )
+            )
+         )
+   )
+   (;B[af] ;W[ad] ;B[ci] ;W[bi] ;B[cj] ;W[bj] C[black dies.])
+   (;B[bi] ;W[ci] ;B[ad] ;W[af] ;B[bg] ;W[ag] C[black dies.])
+)

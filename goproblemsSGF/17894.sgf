@@ -1,0 +1,78 @@
+(;GE[life and death]DI[7k]DP[41]SO[manslay]CO[0]AW[rb]AW[rc]AW[pc]AW[qc]AW[od]AW[nd]AW[md]AW[ld]AW[kd]AB[qb]AB[pb]AB[ob]AB[oc]AB[nc]AB[mc]AB[lc]AB[lb]AW[nb]AW[oa]AW[kc]AW[kb]C[Black to make life.]AP[goproblems]
+(;B[ma];W[na]
+(;B[qa];W[ka]
+(;B[la]C[Good. This is a seki.RIGHT])
+(;B[mb]C[White can tenuki - Black is already dead there.])
+(;B[pa]C[White can tenuki - Black is already dead there.])
+(;B[ra];W[la]))
+(;B[pa]C[White can tenuki - Black is already dead there.])
+(;B[mb]C[White can tenuki - Black is already dead there.])
+(;B[ka];W[ja]
+(;B[la];W[ib]
+(;B[qa]C[Good. This is a seki.RIGHT])
+(;B[pa]C[White can tenuki - Black is already dead there.])
+(;B[mb]C[White can tenuki - Black is already dead there.])
+(;B[ra];W[qa];B[pa]C[White can tenuki - Black is already dead there.]))
+(;B[mb];W[ib]
+(;B[pa];W[na])
+(;B[qa]C[White can tenuki - Black is already dead there.])
+(;B[la]C[White can tenuki - Black is already dead there.])
+(;B[ra];W[qa];B[pa];W[na]))
+(;B[qa];W[la];B[mb]C[White can tenuki - Black is already dead there.])
+(;B[pa]C[White can tenuki - Black is already dead there.]))
+(;B[la];W[qa]
+(;B[ka];W[ib])
+(;B[pa];W[ka]
+(;B[ra]C[White can tenuki - Black is already dead there.])
+(;B[mb];W[na]))
+(;B[ra];W[ka]))
+(;B[ra];W[qa]
+(;B[pa];W[ka]
+(;B[la])
+(;B[mb];W[na]))
+(;B[mb];W[ka];B[pa];W[na])))
+(;B[la];W[ma]
+(;B[mb];W[na];B[pa];W[na])
+(;B[pa];W[na];B[mb];W[na]))
+(;B[mb];W[na]
+(;B[qa];W[la])
+(;B[la];W[qa]))
+(;B[na];W[ma]
+(;B[mb];W[na]
+(;B[la];W[ka];B[pa];W[na])
+(;B[pa];W[ka];B[la];W[na]))
+(;B[pa];W[na]
+(;B[la];W[ka];B[mb];W[na])
+(;B[mb];W[ka];B[la];W[na]))
+(;B[la];W[ka]
+(;B[mb];W[na];B[pa];W[na])
+(;B[pa];W[na];B[mb])))
+(;B[pa];W[na]
+(;B[la];W[ma];B[mb])
+(;B[ma])
+(;B[mb];W[ma];B[la];W[na]))
+(;B[qa];W[ma]
+(;B[mb];W[na];B[la];W[ka];B[pa];W[na])
+(;B[pa];W[na]
+(;B[mb];W[ka];B[la];W[na])
+(;B[la];W[ka];B[mb];W[na]))
+(;B[la];W[na]
+(;B[mb];W[ka];B[pa];W[na])
+(;B[ka];W[ib])))
+(;B[ka];W[ib]
+(;B[la];W[ma]
+(;B[mb];W[na];B[pa];W[na])
+(;B[qa];W[na]))
+(;B[ma];W[na]
+(;B[qa];W[ja];B[la]C[Good. This is a seki.RIGHT])
+(;B[la];W[qa])
+(;B[pa];W[ja])
+(;B[mb];W[qa];B[pa];W[na]))
+(;B[na];W[ma])
+(;B[mb];W[na]
+(;B[la];W[qa])
+(;B[qa];W[ma]))
+(;B[pa];W[na]
+(;B[ma];W[ja])
+(;B[la];W[ma];B[mb];W[na]))
+(;B[qa];W[ma];B[mb];W[na])))

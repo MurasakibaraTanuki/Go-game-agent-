@@ -1,0 +1,24 @@
+(;GE[life and death]DI[4k]DP[30]SO[vlkplk]CO[8]SZ[19]AW[bb]AW[bc]AW[bd]AW[cd]AW[de]AW[ee]AW[fe]AW[gd]AW[gc]AW[fc]AW[ib]AW[ic]AW[id]AB[cc]AB[cb]AB[db]AB[ec]AB[ed]AB[fd]AB[fb]AB[gb]AB[hb]GM[1]VW[]
+(;W[ea];B[fa]
+(;W[eb];B[da]
+(;W[eb];B[ha]
+(;W[dc]C[RIGHT])
+(;W[dd];B[dc]))
+(;W[ha];B[dd])
+(;W[dd];B[ha]
+(;W[dc];B[eb])
+(;W[eb];B[dc])))
+(;W[ha];B[dd];W[ca];B[da]))
+(;W[dd];B[ea]
+(;W[dc];B[ca])
+(;W[ha];B[ga]
+(;W[dc];B[ca])
+(;W[ca];B[dc])))
+(;W[ha];B[ea]
+(;W[dd];B[ga]
+(;W[dc];B[ca])
+(;W[ca];B[dc]))
+(;W[ga];B[dd])
+(;W[ca];B[dd]))
+(;W[ca];B[ea])
+(;W[da];B[ea]))

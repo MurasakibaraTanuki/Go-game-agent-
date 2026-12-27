@@ -1,0 +1,113 @@
+(;GE[best move]DI[4k]DP[31]SO[mountain root]CO[0]SZ[9]AB[gg]AB[ff]AB[cc]AB[cd]AB[dc]AB[fc]AB[gd]AB[ge]AB[gc]AB[ef]AB[eg]AB[eh]AB[cg]AB[cf]AW[dg]AW[cb]AW[db]AW[fb]AW[hb]AW[hc]AW[hd]AW[hf]AW[he]AW[gf]AW[fg]AW[fh]AW[gh]AW[ec]AB[ed]AW[eb]AB[gb]AW[ga]AW[fa]C[komi 6.5 japanese rule.]AB[ea]AP[goproblems]
+(;B[hh];W[hg]
+(;B[gi];W[fi]
+(;B[ei];W[hi];B[bb];W[ba]
+(;B[ab]C[Black win 0.5RIGHT])
+(;B[ac];W[ab]TR[fe])
+(;B[bc];W[ab]))
+(;B[bb];W[ei]))
+(;B[ei];W[bc])
+(;B[fi];W[gi]
+(;B[ei];W[bc])
+(;B[bb];W[ei]))
+(;B[bb];W[ei];B[di];W[fi]
+(;B[dh];W[ba]
+(;B[ab]C[White win 1.5])
+(;B[gi]C[NOTTHIS]))
+(;B[gi]C[NOTTHIS])))
+(;B[bb];W[ei]
+(;B[ba];W[dh])
+(;B[ca];W[dh])
+(;B[di];W[fi]
+(;B[ba];W[dh])
+(;B[ca];W[dh])
+(;B[dh];W[ba]
+(;B[ab]C[White win 1.5])
+(;B[hg]C[NOTTHIS])
+(;B[hh]C[NOTTHIS])
+(;B[gi]C[NOTTHIS]))
+(;B[hg]C[NOTTHIS])
+(;B[hh]C[NOTTHIS])
+(;B[gi]C[NOTTHIS])))
+(;B[ei];W[bc]
+(;B[bd];W[bb]
+(;B[ac];W[fi]
+(;B[ab];W[ba]C[White win 3.5])
+(;B[hg]C[NOTTHIS])
+(;B[hh]C[NOTTHIS])
+(;B[gi]C[NOTTHIS]))
+(;B[hh];W[hg]
+(;B[ac];W[fi]
+(;B[ab];W[ba]C[White win 3.5])
+(;B[gi]C[NOTTHIS]))
+(;B[fi];W[gi]
+(;B[ac];W[ab]
+(;B[ad]C[White win 2.5])
+(;B[hi]C[NOTTHIS]))
+(;B[hi]C[NOTTHIS]))
+(;B[gi];W[ad]
+(;B[ae];W[ac]
+(;B[be];W[ih];B[hi]C[White win 0.5])
+(;B[fi]C[NOTTHIS]))
+(;B[fi]C[NOTTHIS])))
+(;B[ad];W[fi]
+(;B[ac];W[ab])
+(;B[hg]C[NOTTHIS])
+(;B[hh]C[NOTTHIS])
+(;B[gi]C[NOTTHIS]))
+(;B[fi];W[gi]
+(;B[ac];W[ab]
+(;B[ad]C[White win 4.5])
+(;B[hg]C[NOTTHIS])
+(;B[hh]C[NOTTHIS])
+(;B[hi]C[NOTTHIS])
+(;B[ig]C[NOTTHIS])
+(;B[ih]C[NOTTHIS]))
+(;B[hg]C[NOTTHIS])
+(;B[hh]C[NOTTHIS])
+(;B[hi]C[NOTTHIS])
+(;B[ig]C[NOTTHIS])
+(;B[ih]C[NOTTHIS]))
+(;B[gi];W[hh]
+(;B[ac];W[ab];B[ad];W[fi]C[White win 5.5])
+(;B[fi];W[ad];B[ae];W[ac]
+(;B[be];W[hi]C[White win 5.5])
+(;B[ce]C[NOTTHIS])
+(;B[af]C[NOTTHIS])
+(;B[bf]C[NOTTHIS])
+(;B[ag]C[NOTTHIS])
+(;B[bg]C[NOTTHIS])
+(;B[ah]C[NOTTHIS])
+(;B[bh]C[NOTTHIS]))))
+(;B[hh];W[hg]
+(;B[bd];W[bb]
+(;B[ac])
+(;B[fi])
+(;B[gi]))
+(;B[gi];W[bd];B[be];W[ih]
+(;B[ad];W[ab]
+(;B[hi]C[White win 0.5])
+(;B[bb]C[NOTTHIS]))
+(;B[bb]C[NOTTHIS])
+(;B[hi];W[ad]
+(;B[ae];W[bb]C[White win 1.5])
+(;B[bb]C[NOTTHIS])
+(;B[fi]C[NOTTHIS]))))
+(;B[fi];W[gi]
+(;B[bd];W[ac]
+(;B[ad];W[bb]C[White win 5.5])
+(;B[bb]C[NOTTHIS])
+(;B[hg]C[NOTTHIS])
+(;B[hh]C[NOTTHIS])
+(;B[hi]C[NOTTHIS])
+(;B[ig]C[NOTTHIS])
+(;B[ih]C[NOTTHIS]))
+(;B[hg]C[NOTTHIS])
+(;B[hh]C[NOTTHIS])
+(;B[hi]C[NOTTHIS])
+(;B[ig]C[NOTTHIS])
+(;B[ih]C[NOTTHIS])))
+(;B[fi];W[gi]
+(;B[ei];W[bc])
+(;B[bb];W[ei]))
+(;B[gi];W[hh]))

@@ -1,0 +1,20 @@
+(;GE[life and death]DI[5k]DP[33]SO[mountain root]CO[0]AB[ra]AB[rb]AB[rc]AB[qc]AB[se]AB[re]AB[qe]AB[pe]AB[nd]AB[nc]AB[od]AB[mb]AB[lc]AW[nb]AW[ob]AW[oc]AW[pc]AW[qb]AW[qa]AW[pa]AW[pd]AW[qd]AW[rd]LB[le:T]C[T is tenuki.]AP[goproblems]
+(;B[na];W[sc]
+(;B[sd];W[sb]
+(;B[sa];W[sc]
+(;B[sb];W[sc]
+(;B[rc]C[RIGHT])
+(;B[ra];W[rc])
+(;B[sa];W[rc])
+(;B[rb];W[rc])
+(;B[sb];W[rc]))
+(;B[ma];W[oa])
+(;B[oa];W[ma]))
+(;B[ma];W[sa])
+(;B[oa];W[ma]))
+(;B[ma];W[sb])
+(;B[oa];W[ma])
+(;B[sb];W[sa]))
+(;B[oa];W[na])
+(;B[sd];W[na])
+(;B[le];W[sd]))

@@ -1,0 +1,37 @@
+(;GE[life and death]DI[6k]DP[36]SO[Lootero4eg]CO[0]SZ[19]AW[ka]AW[kb]AW[nb]AW[ob]AW[pb]AW[kc]AW[mc]AW[nc]AW[ld]AW[md]AB[jb]AB[lb]AB[mb]AB[rb]AB[jc]AB[oc]AB[qc]AB[jd]AB[kd]AB[nd]AB[od]AB[qd]AB[le]AB[me]LB[la:C]LB[ma:B]LB[pa:A]C[Kill White. Choose between A, B and C.]GM[1]FF[4]CA[UTF-8]AP[CGoban:3]ST[2]RU[Japanese]KM[0.00]
+(;B[pa];W[ma];B[oa];W[qb];B[qa];W[ra];B[sa];W[na];B[ra];W[rc]C[White is alive!])
+(;B[ma];W[pa]
+(;B[na];W[la]
+(;B[lc];W[oa]
+(;B[ma];W[mb]C[White alive!])
+(;B[lb];W[mb];B[ja];W[lc]C[White alive!])
+(;B[mb];W[ma];B[lb];W[lc]C[White alive!]))
+(;B[oa];W[lc]C[White alive!])
+(;B[ja];W[lc];B[pc];W[oa]
+(;B[ma];W[mb]C[White alive!])
+(;B[mb];W[ma]C[White alive!])))
+(;B[lc];W[na];B[ja];W[la]C[White alive!])
+(;B[oa];W[na]C[White alive!]))
+(;B[la]
+(;W[pa]
+(;B[na];W[lc];B[ma]C[Car form, Exelent!RIGHT])
+(;B[lc];W[ma]C[White alive!])
+(;B[ma];W[na];B[ja];W[lc]C[White alive!]))
+(;W[lc]C[CHOICE]
+(;B[pa];W[ma]
+(;B[oa];W[lb]C[White alive!])
+(;B[lb];W[oa]C[White alive!]))
+(;B[na];W[ma];B[lb];W[oa]C[White alive!])
+(;B[oa];W[ma];B[pa];W[lb]C[White alive!])
+(;B[ma]
+(;W[na];B[pa]
+(;W[mb];B[la]C[Good job.RIGHT])
+(;W[qb];B[qa]C[Good job.RIGHT]))
+(;W[qb]C[CHOICE]
+(;B[na];W[oa]
+(;B[qa];W[ma]C[White is alive!])
+(;B[ma];W[qa]C[White is alive!]))
+(;B[qa];W[pa]
+(;B[na]C[Good job.RIGHT])
+(;B[pc];W[na]C[White is alive!])))
+(;W[pa];B[na]C[Well doneRIGHT])))))

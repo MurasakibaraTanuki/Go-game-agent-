@@ -1,0 +1,19 @@
+(;GE[endgame]DI[30k]DP[82]SO[Irregular go]CO[0]SZ[10]AW[ij]AW[ii]AW[hi]AW[gi]AW[gj]AB[gh]AB[hh]AB[jh]AB[ih]AB[ji]AB[jj]AW[cg]AW[bg]AW[bf]AW[be]AW[ce]AW[de]AW[df]AW[bd]AW[bc]AW[dc]AW[dd]AW[cc]AB[bb]AB[ab]AB[cb]AB[db]AB[eb]AB[gb]AB[fb]AB[gc]AB[gd]AB[ge]AB[gf]AB[gg]AB[fg]AB[eg]AB[dg]AB[ef]AB[ee]AB[ed]AB[ec]AB[fc]AB[fd]AB[fe]AB[ff]AB[hb]AB[hc]AB[hd]AB[he]AB[hf]AB[hg]AB[ib]AB[ic]AB[ie]AB[id]AB[if]AB[ig]AB[jf]AB[jd]AB[jb]AB[ia]AB[ga]AB[ea]AB[ca]AB[aa]AW[ei]AW[fi]AW[di]AW[dj]AW[ej]AW[fj]AB[fh]AB[eh]AB[ci]AB[ch]AB[dh]AW[bh]AW[ah]AW[cj]AW[ac]AW[ad]AW[ae]AW[ag]AW[af]AB[ba]AB[da]AB[fa]AB[ha]AB[jg]C[Black to play.]AP[goproblems]
+(;B[bi]
+(;W[ai]
+(;B[bj];W[aj]C[RIGHT])
+(;B[aj];W[bj]))
+(;W[bj]
+(;B[ai]C[RIGHT])
+(;B[aj];W[ai])))
+(;B[bj];W[bi];B[hj]C[RIGHT])
+(;B[ai];W[bi])
+(;B[aj]
+(;W[bi])
+(;W[bj];B[bi];W[ai]))
+(;B[ja];W[bi])
+(;B[jc];W[bi])
+(;B[je];W[bi])
+(;B[cd])
+(;B[cf])
+(;B[hj]))

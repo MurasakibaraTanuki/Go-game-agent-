@@ -1,0 +1,24 @@
+(;GE[life and death]DI[30k]DP[85]SO[KTX-CRH]CO[0]AB[bs]AB[br]AB[ar]AB[bq]AB[cr]AB[dr]AB[dq]AW[cs]AW[ds]AW[es]AW[er]AW[ep]AW[eq]AW[eo]AW[do]AW[co]AW[bo]AW[ao]C[FORCE]AP[goproblems]
+(;B[ap]C[FORCE];W[bp])
+(;B[aq]C[FORCE]
+(;W[bp])
+(;W[cp])
+(;W[dp]))
+(;B[bp]C[FORCE]
+(;W[ap]C[FORCE]
+(;B[cp]C[RIGHT])
+(;B[dp]C[FORCE];W[cp])
+(;B[cq]))
+(;W[cp]C[FORCE]
+(;B[ap]C[RIGHT])
+(;B[aq])))
+(;B[cp]C[FORCE]
+(;W[bp]C[FORCE]
+(;B[cq])
+(;B[dp]C[RIGHT]))
+(;W[dp]C[FORCE]
+(;B[ap]C[FORCE];W[bp])
+(;B[bp]C[FORCE];W[ap]C[RIGHT])
+(;B[aq]C[FORCE];W[bp])))
+(;B[dp]C[FORCE];W[cp])
+(;B[cq]))

@@ -1,0 +1,26 @@
+(;GE[life and death]DI[4k]DP[29]SO[MeleeNewb]CO[0]AW[kc]AW[kd]AW[kb]AW[jd]AW[id]AB[ld]AB[lb]AB[lc]AW[le]AW[md]AW[mc]AW[me]AB[ke]AB[je]AB[ie]AB[hd]AB[gd]AW[gc]AB[fc]AW[fd]AW[fe]AB[hf]AW[ff]AW[gg]AW[ih]AW[lh]AW[kh]AB[ec]AW[dc]AB[ed]AB[dd]AB[df]AW[cd]AW[bc]AW[be]AB[ef]AB[dh]AW[hh]AB[fh]AW[eb]AW[db]AW[fa]AW[ma]AP[goproblems]
+(;B[gb];W[hc]
+(;B[ic];W[hb]
+(;B[jb]
+(;W[ib]
+(;B[ka]C[RIGHT])
+(;B[ha];W[jc])
+(;B[ia];W[jc]))
+(;W[mb]
+(;B[ha]C[RIGHT])
+(;B[ib];W[ha])))
+(;B[ib];W[ha])
+(;B[ha];W[ib];B[jb];W[jc])
+(;B[ka];W[la]
+(;B[ha];W[ib];B[jb]C[RIGHT])
+(;B[jb];W[ja];B[ha]C[RIGHT])
+(;B[ja];W[fb])
+(;B[ib];W[ha])))
+(;B[hb];W[ic])
+(;B[fb];W[hb])
+(;B[jb];W[ic]))
+(;B[hc];W[gb])
+(;B[ic];W[gb])
+(;B[hb];W[gb])
+(;B[fb];W[gb])
+(;B[jb];W[gb]))

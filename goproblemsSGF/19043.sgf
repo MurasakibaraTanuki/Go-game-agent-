@@ -1,0 +1,45 @@
+(;GE[tesuji]DI[6k]DP[39]SO[vougalar]CO[0]AB[cc]AB[ec]AB[ed]AB[ee]AB[ff]AB[gf]AB[hf]AB[ie]AB[id]AB[hc]AW[fc]AW[gc]AW[if]AW[ig]AW[ef]AW[eg]AW[fe]AW[ge]AW[he]TR[ff]TR[gf]TR[hf]AB[li]C[Black to save marked stones! Hint: look above for shortage of liberties.]AP[goproblems]
+(;B[gd];W[fd];B[hd];W[eb]
+(;B[fa];W[hb];B[ga]C[http://senseis.xmp.net/?PattingTheRaccoonsBelly:v6  Patting the Raccoon's Belly is an alias and a translation for the Japanese go term: Tanuki no hara tsuzumi ('The raccoon-dog drums his belly')RIGHT])
+(;B[db];W[hb]
+(;B[ib];W[gg];B[gb];W[fb];B[ha];W[fg]C[])
+(;B[ga]
+(;W[gb];B[ib]
+(;W[gg];B[ha];W[fb];B[fa])
+(;W[fa];B[ha];W[ia]
+(;B[ja];W[gg];B[ha];W[hg];B[ga];W[ia]C[])
+(;B[ha];W[gg];B[ea];W[hg];B[fb];W[fg]C[])))
+(;W[ib];B[gb];W[fb];B[fa]))))
+(;B[hd];W[eb]
+(;B[fa]C[];W[hb];B[ga]C[RIGHT])
+(;B[gd];W[fd];B[fa];W[hb];B[ga]C[RIGHT])
+(;B[fd];W[gd];B[ga];W[hb];B[fa];W[ha];B[ib]C[RIGHT])
+(;B[db];W[hb];B[ib];W[gg];B[gb];W[fb];B[ha];W[fg]C[]))
+(;B[fd];W[gd]
+(;B[hd];W[eb]
+(;B[fa]
+(;W[hb];B[ga]C[Here B5 is the tesuji. Critically, the marked black stones have three liberties. Any fewer and the tesuji would not work. After B7, a and b are miai as are c and d. White can even capture the two stones on the edge, but will never get more than two liberties.]LB[fd:1]LB[gd:2]LB[hd:3]LB[eb:4]LB[fa:5]LB[hb:6]LB[ga:7]LB[fb:A]LB[db:B]LB[gb:C]LB[ib:D]TR[ff]TR[gf]TR[hf];W[gb]LB[fd:1]LB[gd:2]LB[hd:3]LB[eb:4]LB[fa:5]LB[hb:6]LB[ga:7]TR[ff]TR[gf]TR[hf]LB[fb:A]LB[db:B]LB[gb:C]LB[ib:D]C[Here B5 is the tesuji. Critically, the marked black stones have three liberties. Any fewer and the tesuji would not work. After B7, a and b are miai as are c and d. White can even capture the two stones on the edge, but will never get more than two liberties.];B[ib];W[fb];B[db]C[Here B5 is the tesuji. Critically, the marked black stones have three liberties. Any fewer and the tesuji would not work. After B7, a and b are miai as are c and d. White can even capture the two stones on the edge, but will never get more than two liberties.RIGHT]LB[fd:1]LB[gd:2]LB[hd:3]LB[eb:4]LB[fa:5]LB[hb:6]LB[ga:7]TR[ff]TR[gf]TR[hf]LB[fb:A]LB[db:B]LB[gb:C]LB[ib:D])
+(;W[ea]
+(;B[db]C[RIGHT])
+(;B[gb];W[fb];B[db];W[hb];B[ib]C[RIGHT])))
+(;B[db];W[hb]
+(;B[ib];W[gg];B[fb];W[gb];B[ea];W[hg]C[])
+(;B[fa];W[gb];B[ib];W[gg]
+(;B[ha];W[hg];B[fb];W[fg]C[])
+(;B[fb];W[fg];B[ga];W[hg]C[])))
+(;B[gb];W[fb];B[hb];W[db]C[]))
+(;B[fb];W[gb]
+(;B[hb];W[eb];B[ga];W[fa];B[ha];W[db];B[hd];W[fb];B[dc];W[gg]C[])
+(;B[eb];W[gg]C[]))
+(;B[gb];W[fb];B[hb];W[gg]C[])
+(;B[hb];W[gg]C[])
+(;B[eb];W[gg]C[]))
+(;B[gg];W[gh]
+(;B[hg];W[hh]C[])
+(;B[fg];W[fh]C[])
+(;B[fh];W[fg];B[hg];W[hh]C[]))
+(;B[gh];W[gg]
+(;B[hg];W[hh];B[fg];W[fh]C[])
+(;B[fg];W[fh];B[hg];W[hh]C[]))
+(;B[fb];W[gg]C[])
+(;B[gb];W[gg]C[]))

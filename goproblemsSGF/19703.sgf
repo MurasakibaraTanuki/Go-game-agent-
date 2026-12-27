@@ -1,0 +1,30 @@
+(;GE[tesuji]DI[7k]DP[44]SO[KTX-CRH]CO[0]TR[ap]TR[bp]TR[cp]TR[dp]TR[ep]TR[eq]TR[er]TR[es]AB[as]AB[bs]AB[bq]AB[aq]C[Japanese rules. Do the best for white.FORCE]AP[goproblems]
+(;W[cr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE];B[br]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE]
+(;W[cq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE];B[cs]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE]
+(;W[dr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[Tie is the best in this case.RIGHT])
+(;W[dq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap])
+(;W[ds]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]AB[es]AB[er]C[FORCE];B[dr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]))
+(;W[dr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE]
+(;B[cq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE]
+(;W[cs]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[ap]TR[bp]C[Tie is the best in this case.RIGHT])
+(;W[dq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap])
+(;W[ds]TR[es]TR[er]TR[eq]TR[ep]TR[cp]TR[dp]TR[bp]TR[ap]))
+(;B[cs]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE]
+(;W[cq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[Tie is the best in this case.RIGHT])
+(;W[dq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap])
+(;W[ds]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[bp]TR[cp]TR[ap])))
+(;W[cs]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE];B[cq]TR[er]TR[es]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE]
+(;W[dr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[Tie is the best in this case.RIGHT])
+(;W[dq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]AB[dp]AB[ep]AB[eq]C[FORCE];B[dr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap])
+(;W[ds]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[bp]TR[cp]TR[ap]))
+(;W[dq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE]
+(;B[cq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap])
+(;B[dr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[Even if white captures, black can win by C1 or C3.])
+(;B[cs]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]))
+(;W[ds]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE]
+(;B[cq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap])
+(;B[dr]TR[es]TR[er]TR[ep]TR[eq]TR[dp]TR[cp]TR[bp]TR[ap]C[Even if white captures, black can win by C1 or C3.])
+(;B[cs]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap])))
+(;W[br]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE];B[cr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap])
+(;W[cq]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE];B[cr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[bp]TR[cp]TR[ap])
+(;W[cs]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]C[FORCE];B[cr]TR[es]TR[er]TR[eq]TR[ep]TR[dp]TR[cp]TR[bp]TR[ap]))

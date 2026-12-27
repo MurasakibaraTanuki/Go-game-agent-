@@ -1,0 +1,11 @@
+(;GE[endgame]DI[30k]DP[81]SO[Irregular go]CO[0]SZ[9]AB[gc]AB[cg]AB[gg]AB[cc]AB[ge]AB[ce]AB[ee]AB[ec]AB[eg]AW[bd]AB[cd]AW[bf]AB[cf]AW[bh]AB[ch]AW[bb]AB[cb]AW[ci]AB[di]AW[bi]AB[dh]AW[ca]AB[da]AW[ba]AB[db]AW[bg]AB[be]AW[af]AB[ae]AW[bc]LB[bd:1]LB[cd:2]LB[bf:3]LB[cf:4]LB[bb:5]LB[cb:6]LB[bh:7]LB[ch:8]LB[ca:9]LB[da:10]LB[ba:11]LB[db:12]LB[ci:13]LB[di:14]LB[bi:15]LB[dh:16]LB[bg:17]LB[be:18]LB[bc:19]LB[ae:20]LB[af:21]AP[goproblems]
+(;B[ah]C[FORCE]
+(;W[ad]
+(;B[ab]C[RIGHT])
+(;B[aa]C[FORCE];W[ab])
+(;B[ac]C[FORCE];W[ab]))
+(;W[ab]
+(;B[ad]C[RIGHT])
+(;B[ac]C[FORCE];W[ad])))
+(;B[ag]C[FORCE];W[ah])
+(;B[ai]C[FORCE];W[ah]))

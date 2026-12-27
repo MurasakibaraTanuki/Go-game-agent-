@@ -1,0 +1,31 @@
+(;GE[endgame]DI[5d]DP[6]SO[lo824]CO[0]FF[4]
+AB[jg]AB[ph]AW[cm]AW[le]AW[ob]AW[iq]AW[rb]AW[no]AB[qf]AW[ol]AW[lj]AB[gl]AB[hh]AW[fb]AB[qe]AB[fl]AB[oo]AB[ji]AW[pl]AB[me]AB[sp]AB[rg]AB[ed]AB[kj]AW[je]AW[hd]AB[pe]AB[bb]AB[op]AW[kf]AB[kg]AW[jr]AW[rm]AB[db]AB[nk]AW[qm]AW[do]AB[hg]AB[re]AW[od]AB[ja]AW[co]AB[ge]AB[gg]AB[qo]AB[mj]AW[bg]AB[ok]AB[ii]AW[kk]AW[ke]AB[jb]AB[pk]AW[mm]AW[qg]AW[oq]AB[ap]AW[dn]AB[qi]AW[el]AW[kn]AW[ab]AW[qn]AB[nl]AB[gd]AB[fd]AB[cr]AW[af]AB[rf]AB[pj]AW[lo]AB[ps]AW[hl]AW[km]AW[bn]AW[ec]AW[hf]AW[ro]AB[md]AW[hc]AW[on]AW[lm]AW[em]AW[cl]AB[fo]AW[ib]AB[or]AB[lp]AB[bo]AB[qj]AB[ic]AB[lf]AB[ij]AW[ia]AB[pq]AW[so]AB[ff]AW[be]AW[fh]AB[cp]AB[na]AB[rj]AW[nq]AB[cq]AB[kc]AB[qh]AB[gm]AB[fc]AW[jj]AW[oe]AW[ql]AB[mb]AW[ad]AB[dc]AW[pc]AW[oa]AW[fk]AW[hi]AW[fn]AB[jo]AB[po]AW[dd]AB[rq]AB[cd]AW[hj]AW[ik]AB[dl]AB[rr]AB[mn]AW[qc]AW[jd]AW[dp]AW[nr]AB[gf]AB[nn]AW[jq]AB[jc]AB[nc]AB[rp]AW[de]AW[cf]AB[mk]AW[rd]AW[eo]AB[oh]AW[fa]AW[br]AB[dq]AB[pp]AB[ni]AB[io]AB[pn]AB[bd]AB[pm]AW[mq]AW[rc]AB[hq]AB[oc]AW[sn]AB[ki]AB[jf]AW[pb]AW[jl]AB[ep]AW[hk]AB[nm]AW[gc]AB[ag]AW[ml]AW[mo]AW[om]AB[go]AB[ln]AW[pf]AB[lk]AW[da]AW[cc]AB[eq]AB[ll]AW[se]AW[fg]AB[bq]AB[qs]AW[rk]AB[pd]AW[nb]AW[gh]AW[ck]AW[gb]AB[ma]AW[qk]AW[ha]AB[ir]AW[he]AB[hr]AB[gn]AW[sc]AB[qd]AB[cb]AW[ko]AW[ef]AW[eb]C[The focus is on the middle bottom. What is the correct way for black in territory fight?]
+(;B[ls]
+  (;W[ks]
+    (;B[kp]
+      (;W[lr];B[jp]C[RIGHT CHOICE])
+      (;W[jp];B[kr]
+        (;W[kq];B[js]C[RIGHT CHOICE])
+        (;W[js];B[lr]C[RIGHT CHOICE])))
+    (;B[kr];W[js]
+      (;B[ns];W[lr])
+      (;B[kp];W[kq]))
+    (;B[ns];W[ms]))
+  (;W[lr]
+    (;B[js];W[ms];B[ks]C[RIGHT CHOICE])
+    (;B[ns];W[ms])
+    (;B[ms];W[js];B[ns]C[RIGHT CHOICE])))
+(;B[kp];W[jp]
+  (;B[kr];W[js]
+    (;B[kq];W[ks])
+    (;B[lr];W[mr]))
+  (;B[lr];W[kr];B[lq];W[mr])
+  (;B[js];W[ks]
+    (;B[kr];W[is]
+      (;B[ls];W[lr];B[ks];W[kq])
+      (;B[lr];W[ls]))
+    (;B[lr];W[kr])))
+(;B[kr];W[js];B[kp];W[jp];B[lr];W[mr])
+(;B[js];W[ks];B[is];W[lr])
+(;B[lr];W[kr])
+)

@@ -1,0 +1,121 @@
+(;GE[life and death]DI[3d]DP[10]SO[cae]CO[0]GM[1]FF[3]
+RU[Japanese]SZ[7]HA[0]KM[5.5]
+PW[White]
+PB[Black]
+GN[White (W) vs. Black (B)]
+DT[2021-05-14]
+SY[Cgoban 1.9.14]TM[30:00(5x1:00)]TR[ac][bc][cc][dc][ec][fc][gc]PL[W]
+C[White to live on the 7x4 board.
+]AW[ed][fd][de][df][ff][eg]
+AB[ad][bd][cd][dd][ce][af][bf][cf][gf][cg][dg][fg]
+(;W[gg];B[ge]TR[ac][bc][cc][dc][ec][fc][gc]
+(;W[gd];B[ee]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc]SQ[fe][ef])
+
+(;W[fg];B[fe]TR[ac][cc][bc][dc][ec][fc][gc]
+(;W[ee];B[ef]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[ef];B[ee]C[WRONG
+]TR[ac][cc][bc][dc][ec][fc][gc])
+
+(;W[gd];B[ef]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+)
+
+(;W[fe];B[ef]TR[ac][bc][cc][dc][ec][fc][gc]
+(;W[gd];B[ee]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[fg];B[ee]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[ee];B[fg]
+C[WRONG White cannot protect at E2 and there are no ko threats
+]
+TR[ac][bc][cc][dc][ec][fc][gc])
+)
+
+(;W[ef];B[fe]TR[ac][bc][cc][dc][ec][fc][gc]
+(;W[ee];B[fg]C[WRONG White has no ko threats
+]
+TR[bc][ac][cc][dc][ec][fc][gc])
+
+(;W[gd];B[fg]C[WRONG White has no ko threats
+]
+TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[fg];B[ee]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+)
+
+(;W[ee];B[fg]TR[bc][ac][cc][ec][dc][fc][gc]
+(;W[gd];B[ef]C[WRONG White has no ko threats
+]
+TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[fe];B[ef]C[WRONG White has no ko threats
+]
+TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[ef];B[gg]C[RIGHT Seki
+]TR[ac][bc][cc][dc][ec][fc][gc])
+)
+)
+(;W[ge];B[ee]TR[ac][bc][cc][dc][ec][fc][gc]
+(;W[gd];B[ef]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[fe];B[ef]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[ef];B[fe]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[gg];B[ef]TR[ac][bc][cc][dc][ec][fc][gc]
+(;W[fe];B[fg]C[WRONG White has no ko threats
+]
+TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[fg];B[fe]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+)
+)
+
+(;W[gd];B[ef]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[fe];B[ef]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[ef];B[fe]TR[ac][bc][cc][dc][ec][fc][gc]
+(;W[gg];B[ge]TR[ac][bc][cc][dc][ec][fc][gc]
+(;W[gd];B[fg]C[WRONG White has no ko threats
+]
+TR[ac][bc][cc][ec][dc][fc][gc])
+
+(;W[ee];B[fg]C[WRONG White has no ko threats
+]
+TR[ac][bc][cc][dc][ec][fc][gc])
+)
+
+(;W[gd];B[ee]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[ge];B[ee]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+)
+
+(;W[ee];B[ef]TR[ac][bc][cc][dc][ec][fc][gc]
+(;W[fe];B[eg]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+
+(;W[ge];B[fe]C[WRONG White has no ko threats
+]
+TR[ac][bc][dc][cc][ec][fc][gc])
+
+(;W[gd];B[fe]C[WRONG
+]TR[ac][bc][cc][dc][ec][fc][gc])
+)
+
+)

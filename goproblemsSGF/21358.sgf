@@ -1,0 +1,48 @@
+(;GE[endgame]DI[3k]DP[24]SO[nimbim]CO[0]AB[qr]AB[rq]AB[pq]AB[pp]AB[qo]AB[ro]AB[sr]AB[rs]AW[qp]AW[po]AW[pn]AW[qn]AW[rn]AW[pr]AW[or]AW[nr]AB[nq]AB[np]AB[mr]AW[ms]AB[mq]AB[mp]AB[mo]AB[mn]AW[no]AW[nn]AW[nm]AW[mm]AB[lm]AB[km]AW[ln]AW[so]AW[lr]AB[jr]AB[jq]AW[js]AW[kr]AW[ir]AW[iq]AW[lo]AB[jn]AB[hn]AB[go]AB[gp]AB[gr]AW[im]AW[ll]AB[io]AW[jo]AB[ko]AW[ls]C[Black to get the best result.]AW[sq]AP[goproblems]
+(;B[qq];W[rp]C[Good job.RIGHT])
+(;B[rp];W[jp]
+(;B[kp];W[kq]C[White came back from the dead.])
+(;B[ip];W[kq]C[White came back from the dead.])
+(;B[kq];W[lq]
+(;B[kp];W[lp]
+(;B[ip];W[op]C[White came back from the dead.])
+(;B[kn];W[op]C[White came back from the dead.]))
+(;B[lp];W[kp]C[White came back from the dead.]))
+(;B[lp];W[kq]C[White came back from the dead.])
+(;B[lq];W[kq]C[White came back from the dead.]))
+(;B[jp];W[rp]C[This capture is sente. Play at T to see why.FORCE]LB[ql:T]
+(;B[ql];W[qq]TR[sp]C[Follow the triangles from here.FORCE];B[sp];W[ps]TR[qs]C[];B[qs];W[op]C[Thanks, BartTM.]TR[lp]
+(;B[oq];W[lp])
+(;B[lp]
+(;W[oq]TR[sq]C[CHOICE];B[sq])
+(;W[sq]TR[oq];B[oq];W[rr])))
+(;B[qq]C[Gote for Black and one lost point at K4.]))
+(;B[kp];W[rp]C[This capture is sente. Play at T to see why.FORCE]LB[ql:T]
+(;B[qq]C[Gote for Black and one lost point at L4.])
+(;B[ql];W[qq]TR[sp]C[Follow the triangles from here.FORCE];B[sp];W[op]TR[lp]
+(;B[lp];W[oq]TR[sq];B[sq])
+(;B[oq];W[lp])))
+(;B[lp]C[];W[rp]C[This capture is sente. Play at T to see why.FORCE]LB[ql:T]
+(;B[qq]C[Gote for Black and one lost point at M4.])
+(;B[ql];W[qq]TR[sp]C[Follow the triangles from here.FORCE];B[sp];W[ps]TR[qs];B[qs];W[sq]C[]))
+(;B[kq];W[rp]C[This capture is sente. Play at T to see why.FORCE]LB[ql:T]
+(;B[qq]C[Gote for Black and one lost point at L3.])
+(;B[ql];W[qq]TR[sp]C[Follow the triangles from here.FORCE];B[sp];W[op]TR[lp]
+(;B[lp];W[oq]TR[sq];B[sq])
+(;B[oq];W[lq])))
+(;B[lq];W[rp]C[This capture is sente, see variation starting at K4.])
+(;B[sp];W[jp];B[kq];W[lq];B[kp];W[lp]
+(;B[ip];W[op]C[White came back from the dead.])
+(;B[kn];W[op]C[White came back from the dead.]))
+(;B[op];W[rp]C[This capture is sente, see variation starting at K4.])
+(;B[oq];W[rp]C[This capture is sente, see variation starting at K4.])
+(;B[ns]C[];W[rp]MA[ns]MA[ps]C[White would always need 2 moves to make an eye there. This capture is now sente, play at T to see why.FORCE]LB[ql:T]
+(;B[qq]C[Gote for Black and one lost point at O1.])
+(;B[ql];W[qq]C[Follow the triangles from here.FORCE]TR[sp];B[sp];W[op]TR[lp]
+(;B[lp];W[oq])
+(;B[oq];W[lp])))
+(;B[oo];W[rp]C[This capture is sente. Play at T to see why.FORCE]LB[ql:T]
+(;B[qq]C[Gote for Black.])
+(;B[ql];W[qq]TR[sp]C[Follow the triangles from here.FORCE];B[sp];W[op]TR[lp]
+(;B[oq];W[lp])
+(;B[lp];W[oq]TR[sq];B[sq]))))

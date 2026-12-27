@@ -1,0 +1,18 @@
+(;GE[life and death]DI[3k]DP[25]SO[Archimede]CO[0]AB[bb]AW[aa]AW[ca]AW[cb]AW[bc]AW[ac]AW[db]AB[cc]AB[dc]AB[eb]AB[gb]AB[fb]AB[hb]AB[ec]AB[bd]AW[cd]AW[dd]AW[ed]AW[gc]AW[fc]AW[hc]AW[ic]AW[ib]AW[kb]AB[la]AB[lb]AB[kc]AB[kd]AW[ld]AB[mc]AB[nb]AW[fd]AW[he]AW[ge]AW[ff]AB[be]AB[ce]AB[de]AB[cg]AB[bh]AW[ad]AW[ae]AW[af]AW[bf]AB[fg]AB[gg]AB[gf]AB[eg]AB[ie]AB[if]AB[kf]AB[lg]LB[cf:1]LB[bg:2]LB[ag:3]AB[ah]AW[jd]AW[id]AP[goproblems]
+(;B[ea];W[ba]
+(;B[ha];W[ia];B[cf];W[ab];B[bg];W[fa];B[ag]C[RIGHT]TR[ff]TR[ge]TR[ed]TR[fd]TR[fc]TR[dd]TR[cd]TR[gc]TR[hc]TR[ic]TR[id]TR[jd]TR[he]TR[ib]TR[ia]TR[kb])
+(;B[cf];W[ha];B[ga];W[ab]
+(;B[bg];W[ia];B[ag]C[RIGHT]TR[fc]TR[gc]TR[hc]TR[ic]TR[ib]TR[ia]TR[ha]TR[id]TR[jd]TR[kb]TR[he]TR[ge]TR[fd]TR[dd]TR[ed]TR[cd]TR[ff])
+(;B[ia];W[ja]
+(;B[ha];W[da])
+(;B[bg]C[RIGHT];W[ha];B[ag]C[RIGHT]TR[cd]TR[dd]TR[ed]TR[fd]TR[fc]TR[gc]TR[hc]TR[ic]TR[ib]TR[ha]TR[ja]TR[kb]TR[id]TR[jd]TR[he]TR[ge]TR[ff])))
+(;B[ga];W[ia];B[cf];W[ab];B[bg];W[ha];B[ag]C[RIGHT]TR[cd]TR[dd]TR[ed]TR[fd]TR[fc]TR[gc]TR[hc]TR[ic]TR[ib]TR[ia]TR[ha]TR[kb]TR[jd]TR[id]TR[he]TR[ge]TR[ff]))
+(;B[fa];W[ha];B[da];W[ea])
+(;B[ga];W[ea];B[ia];W[ja])
+(;B[ha];W[ea]
+(;B[fa];W[ba];B[da];W[ab];B[cf];W[ia];B[bg];W[ea])
+(;B[ia];W[ja]))
+(;B[ia];W[ja]
+(;B[ea];W[ba];B[ha];W[fa];B[cf];W[ab];B[bg];W[da])
+(;B[ha];W[ea]))
+(;B[cf];W[ea];B[fa];W[ba];B[ha];W[ia];B[da];W[ab];B[bg];W[ea]))

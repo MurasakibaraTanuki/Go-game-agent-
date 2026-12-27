@@ -1,0 +1,27 @@
+(;GE[endgame]DI[4k]DP[30]SO[1234boys]CO[0]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AB[as]C[2x4 board.FORCE]AP[goproblems]
+(;W[ar]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AB[aq]C[FORCE];B[br]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])
+(;W[br]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[cs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE]
+(;W[ar]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])
+(;W[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])
+(;W[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE]
+(;W[ar]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AB[cq]AB[bq]AB[aq]C[FORCE];B[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])
+(;W[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[tie is not the best.])
+(;W[ds]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AW[dq]AW[er]AB[es]C[FORCE];B[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])))
+(;W[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[cs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE]
+(;W[ar]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AB[aq]C[FORCE];B[br]TR[es]TR[er]TR[dq]TR[eq]TR[cq]TR[bq]TR[aq])
+(;W[br]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];W[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[tie is not the best.])
+(;W[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[br]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])
+(;W[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[br]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])
+(;W[ds]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]LB[br:a]C[FORCE];W[br]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AB[es]C[FORCE];B[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]))
+(;W[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]LB[bs:a]C[FORCE];W[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[cs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]LB[ar:a]C[FORCE];W[ar]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AB[dq]AB[er]C[FORCE];B[ds]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[black wins by jigo.])
+(;W[ds]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[br]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]LB[cr:a]C[FORCE];W[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[black wins by jigo.])
+(;W[cs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[br]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE]
+(;W[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[RIGHT])
+(;W[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE]
+(;B[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[white wins by jigo.FORCERIGHT])
+(;B[ds]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[white wins by jigo.FORCERIGHT]))
+(;W[dr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])
+(;W[ds]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE]
+(;B[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])
+(;B[cr]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])))
+(;W[bs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[FORCE];B[cs]TR[es]TR[er]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]))

@@ -1,0 +1,49 @@
+(;GE[elementary]DI[10k]DP[53]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[ff][fg][fh][fi][fj][ge][gj][gk][he][hl][ie][il][jf][jl][kf][kg][kh][ki][kj][kk]AW[gf][gg][gh][gi][hf][if][ig][jg][jh][ji][jj]
+C[W to live]
+(;W[hh]
+(;B[ii]
+(;W[ij]
+(;B[hj]
+;W[hi]
+C[good! RIGHT])
+(;B[hi]
+;W[hj]
+C[RIGHT]))
+(;W[hj]
+(;B[ij]
+;W[ik]
+(;B[hk])
+(;B[jk]))
+(;B[ik]
+;W[ij]
+C[RIGHT])))
+(;B[ij]
+;W[ii]
+C[RIGHT])
+(;B[hj]
+(;W[ii]
+C[RIGHT])
+(;W[ij]
+;B[hi]
+;W[ii]
+C[RIGHT])
+(;W[hi]
+;B[ij]
+;W[ii]
+C[RIGHT])))
+(;W[hj]
+;B[hh]
+(;W[ik]
+;B[jk]TR[ih][ij]LB[hi:1][hk:2]
+C[This is interesting enough for a sep. elementary problem.])
+(;W[ii]
+;B[ik]))
+(;W[ii]
+;B[hh]TR[hj][ik])
+(;W[hi]
+;B[ij]TR[hh][ii])
+(;W[ij]
+;B[hh]SQ[hg][hh][hi][ih][ii])
+(;W[ik]
+;B[hj]TR[hi][ij]))

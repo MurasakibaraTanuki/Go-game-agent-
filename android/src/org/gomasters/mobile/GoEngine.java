@@ -25,17 +25,28 @@ final class GoEngine implements AutoCloseable {
         output = new BufferedWriter(new OutputStreamWriter(process.getOutputStream(), StandardCharsets.US_ASCII));
     }
 
-    void initialize(String rank) throws IOException {
+    void awaitReady() throws IOException {
+        command("protocol_version");
+    }
+
+    void initialize(String rank,double komi) throws IOException {
         if (!rank.matches("([1-9]|1[0-9]|20)k|[1-9]d")) throw new IOException("Недопустимый ранг");
         command("boardsize 19");
+        command("clear_board");
+        cachedPolicy=null;
         command("kata-set-rules chinese");
-        command("komi 7.5");
+        command("komi " + komi);
         command("kata-set-param humanSLProfile rank_" + rank);
     }
 
     private String command(String cmd) throws IOException {
         int id = ++serial;
-        ScheduledFuture<?> timeout = timer.schedule(process::destroyForcibly, 90, TimeUnit.SECONDS);
+        ScheduledFuture<?> timeout;
+        try {
+            timeout = timer.schedule(process::destroyForcibly, 90, TimeUnit.SECONDS);
+        } catch (RejectedExecutionException ex) {
+            throw new IOException("Сеанс Юки закрыт", ex);
+        }
         try {
             output.write(id + " " + cmd + "\n");
             output.flush();
@@ -48,12 +59,12 @@ final class GoEngine implements AutoCloseable {
                     if (msg.equals(prefix)) return "";
                     if (msg.startsWith(prefix + " ") || msg.startsWith(prefix + "\n"))
                         return msg.substring(prefix.length()).trim();
-                    throw new IOException("KataGo: " + msg.substring(0, Math.min(140, msg.length())));
+                    throw new IOException("Юки: " + msg.substring(0, Math.min(140, msg.length())));
                 }
-                if (reply.length() + line.length() > 131072) throw new IOException("Слишком большой ответ KataGo");
+                if (reply.length() + line.length() > 131072) throw new IOException("Слишком большой ответ Юки");
                 reply.append(line).append('\n');
             }
-            throw new IOException("KataGo остановился");
+            throw new IOException("Связь с Юки прервалась");
         } finally {
             timeout.cancel(false);
         }
@@ -97,6 +108,19 @@ final class GoEngine implements AutoCloseable {
         return last;
     }
 
+    boolean difficultPosition(int ply, char[] position) throws IOException {
+        for (boolean liberty : BoardInsights.atari(position).liberties) if (liberty) return true;
+        if (ply < 18) return false;
+        double total = 0, first = 0, second = 0;
+        for (double weight : policy()) {
+            if (weight <= 0) continue;
+            total += weight;
+            if (weight > first) { second = first; first = weight; }
+            else if (weight > second) second = weight;
+        }
+        return total > 0 && first / total < .45 && second >= first * .6;
+    }
+
     boolean legal(int point) throws IOException { return point == PASS || policy()[point] >= 0; }
 
     void play(int ply, int point) throws IOException {
@@ -122,6 +146,30 @@ final class GoEngine implements AutoCloseable {
     }
 
     String score() throws IOException { return command("final_score"); }
+
+    Evaluation evaluate() throws IOException {return Evaluation.parse(command("kata-raw-nn 0"));}
+
+    static final class Evaluation {
+        final double whiteLead,whiteWin,blackWin;
+        Evaluation(double whiteLead,double whiteWin,double blackWin) {
+            this.whiteLead=whiteLead;this.whiteWin=whiteWin;this.blackWin=blackWin;
+        }
+        static Evaluation parse(String response) throws IOException {
+            List<String> fields=Arrays.asList(response.split("\\s+"));
+            double win=value(fields,"whiteWin"),loss=value(fields,"whiteLoss");
+            if(win<0||win>1||loss<0||loss>1||win+loss>1.00001)throw new IOException("Некорректный баланс Юки");
+            return new Evaluation(value(fields,"whiteLead"),win,loss);
+        }
+        private static double value(List<String> fields,String name) throws IOException {
+            int index=fields.indexOf(name);
+            if(index<0||index+1>=fields.size())throw new IOException("Неполная оценка Юки");
+            try {
+                double parsed=Double.parseDouble(fields.get(index+1));
+                if(Double.isFinite(parsed))return parsed;
+            } catch(NumberFormatException ignored) {}
+            throw new IOException("Некорректная оценка Юки");
+        }
+    }
 
     public void close() {
         process.destroyForcibly();

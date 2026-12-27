@@ -1,0 +1,46 @@
+(;GE[endgame]DI[30k]DP[84]SO[Irregular go]CO[0]SZ[5]AB[ae]AB[be]AB[ce]AB[de]AB[ee]AB[ac]AB[bc]AB[cb]AB[dc]AB[cc]AB[eb]AB[db]AB[ec]AB[bb]AB[ab]AB[aa]AB[ba]AB[ca]AB[da]AB[ea]C[WARNING: I specified this is a handicapped real game. Your first move is White and after doing it, do the best of Black.]AP[goproblems]
+(;B[ad]AW[ad]C[FORCE];W[dd]AW[bd]AW[cd]C[Black passed 3 times.];B[ed]C[FORCE]
+(;W[bd]
+(;B[cd]C[RIGHT])
+(;B[ad]C[FORCE];W[cd])
+(;B[dd]))
+(;W[cd]
+(;B[bd]C[RIGHT])
+(;B[ad])
+(;B[dd]C[FORCE];W[bd])))
+(;B[bd]AW[bd]C[FORCE];W[dd]AW[ad]AW[cd]C[Black passed 3 times.];B[ed]C[FORCE]
+(;W[bd]
+(;B[cd]C[RIGHT])
+(;B[ad]C[FORCE];W[cd])
+(;B[dd]))
+(;W[cd]
+(;B[bd]C[RIGHT])
+(;B[ad])
+(;B[dd]C[FORCE];W[bd])))
+(;B[cd]AW[cd]C[FORCE];W[dd]AW[ad]AW[bd]C[Black passed 3 times.];B[ed]C[FORCE]
+(;W[bd]
+(;B[cd]C[RIGHT])
+(;B[ad]C[FORCE];W[cd])
+(;B[dd]))
+(;W[cd]
+(;B[bd]C[RIGHT])
+(;B[ad])
+(;B[dd]C[FORCE];W[bd])))
+(;B[dd]AW[dd]C[FORCE];W[ad]AW[bd]AW[cd]C[Black passed 3 times.];B[ed]C[FORCE]
+(;W[bd]
+(;B[cd]C[RIGHT])
+(;B[ad]C[FORCE];W[cd])
+(;B[dd]))
+(;W[cd]
+(;B[bd]C[RIGHT])
+(;B[ad])
+(;B[dd]C[FORCE];W[bd])))
+(;B[ed]AW[ed]C[FORCE];W[bd]AW[cd]AW[dd]C[Black passed 3 times.];B[ad]C[FORCE]
+(;W[cd]
+(;B[dd]C[RIGHT])
+(;B[bd]C[FORCE];W[dd])
+(;B[ed]))
+(;W[dd]
+(;B[cd]C[RIGHT])
+(;B[bd])
+(;B[ed]C[FORCE];W[cd]))))

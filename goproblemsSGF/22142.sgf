@@ -1,0 +1,16 @@
+(;GE[endgame]DI[20k]DP[72]SO[Irregular go]CO[0]AB[kg]AB[jg]AB[ig]AB[hg]AB[lg]AW[jm]AW[im]AW[hm]AW[km]AW[lm]AW[ll]AB[jh]AB[ih]AB[hh]AB[kh]AB[lh]AW[kl]AW[jl]AW[il]AW[hl]AW[ik]AW[hk]AB[hi]AB[ii]AB[ki]AB[li]AW[kk]AW[lk]AB[fi]AB[di]AB[bi]AB[ni]AB[pi]AB[ri]AW[bk]AW[dk]AW[fk]AW[nk]AW[pk]AW[rk]AW[dp]AW[cp]AW[bp]AW[ap]AW[dq]AW[dr]AW[ds]AW[pp]AW[pq]AW[ps]AW[pr]AW[qp]AW[rp]AW[sp]AB[dd]AB[cd]AB[bd]AB[ad]AB[dc]AB[db]AB[da]AB[pd]AB[pc]AB[pb]AB[pa]AB[qd]AB[rd]AB[sd]AB[jd]AB[id]AB[hd]AB[gd]AB[fd]AB[ed]AB[kd]AB[ld]AB[md]AB[nd]AB[od]AW[ep]AW[gp]AW[fp]AW[hp]AW[ip]AW[jp]AW[kp]AW[lp]AW[mp]AW[np]AW[op]AB[ec]AB[gc]AB[ic]AB[kc]AB[mc]AB[fc]AB[hc]AB[jc]AB[lc]AB[nc]AB[oc]AW[eq]AW[fq]AW[gq]AW[hq]AW[jq]AW[iq]AW[kq]AW[lq]AW[mq]AW[nq]AW[oq]AB[gg]AB[fg]AB[eg]AB[dg]AB[cg]AB[bg]AB[ag]AB[mg]AB[ng]AB[pg]AB[og]AB[qg]AB[rg]AB[sg]AW[gm]AW[fm]AW[em]AW[dm]AW[cm]AW[bm]AW[am]AW[mm]AW[nm]AW[om]AW[pm]AW[rm]AW[qm]AW[sm]AB[ci]AB[ai]AW[ck]AW[ak]AB[si]AB[qi]AW[qk]AW[sk]AB[ei]AW[ek]AB[oi]AW[ok]AB[gi]AW[gk]AB[mi]AW[mk]AB[aj]AB[bj]AB[cj]AB[dj]AB[ej]AB[fj]AW[sj]AW[rj]AW[qj]AW[pj]AW[oj]AW[nj]AB[gj]AW[mj]AB[hj]AW[lj]C[No komi. Japanese rules. Black to win. Good luck!]AP[goproblems]
+(;B[jj]
+(;W[ij]
+(;B[kj];W[jk]C[RIGHT])
+(;B[jk];W[kj];B[ji]))
+(;W[kj]
+(;B[ij];W[jk]C[RIGHT])
+(;B[jk];W[ij];B[ji])))
+(;B[ij];W[jj];B[kj];W[jk];B[ji])
+(;B[ji];W[jj]
+(;B[ij];W[kj])
+(;B[kj];W[ij]))
+(;B[kj];W[jj];B[ij];W[jk];B[ji])
+(;B[jk];W[jj]
+(;B[ij];W[kj];B[ji])
+(;B[kj];W[ij];B[ji])))

@@ -1,0 +1,18 @@
+(;GE[endgame]DI[25k]DP[76]SO[KTX-CRH]CO[0]AW[bq]AW[cq]AW[cr]AW[dq]AW[eq]AW[ep]AW[do]AB[dp]AB[dr]AB[er]AB[fr]AB[fq]AB[fp]AB[fo]AB[eo]AB[en]AB[em]AB[dl]AB[cl]AB[bl]AB[al]AW[cs]AB[ds]AW[co]AB[dn]AB[cn]AB[bn]AB[an]AW[aq]C[Black can't kill White but has the best move.FORCE]AP[goproblems]
+(;B[ao]C[FORCE]
+(;W[ap]C[FORCE]
+(;B[bo]C[FORCE];W[cp]C[RIGHT])
+(;B[bp]C[FORCE];W[cp]C[FORCE];B[bo]C[RIGHT])
+(;B[cp]C[FORCE];W[bp]))
+(;W[bo]C[FORCE]
+(;B[ap]C[FORCE];W[bp]C[RIGHT])
+(;B[bp]C[FORCE];W[cp]C[FORCE];B[ap]C[RIGHT])
+(;B[cp]C[FORCE];W[bp])))
+(;B[bo]C[FORCE];W[cp]C[RIGHT])
+(;B[ap]C[FORCE];W[bp]C[FORCE];B[ao]C[FORCE];W[bo])
+(;B[bp]C[FORCE]
+(;W[bo]C[FORCE]
+(;B[ao]C[FORCE];W[cp]C[FORCE];B[ap]C[RIGHT])
+(;B[ap]C[FORCE];W[cp]C[FORCE];B[ao]C[RIGHT]))
+(;W[cp]C[RIGHT]))
+(;B[cp]C[FORCE];W[bo]))

@@ -1,0 +1,17 @@
+(;GE[endgame]DI[30k]DP[86]SO[KTX-CRH]CO[0]AB[ds]AB[dr]AB[er]AB[fr]AB[gr]AB[hr]AW[es]AW[fs]AW[gs]AW[hs]AW[is]AW[ir]AB[ks]AB[kr]AB[lr]AB[mr]AB[ms]AB[nr]AB[or]AB[os]AW[ps]AW[pr]AW[qr]AW[rr]AW[sr]AW[rs]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]C[FORCE]AP[goproblems]
+(;B[jr]TR[aq]TR[bq]TR[dq]TR[cq]TR[eq]TR[gq]TR[hq]TR[fq]TR[iq]TR[jq]TR[lq]TR[kq]TR[nq]TR[mq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]C[RIGHT])
+(;B[js]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[pq]TR[oq]TR[qq]TR[rq]TR[sq]C[RIGHT])
+(;B[cr]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[iq]TR[hq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]C[FORCE];W[br]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[kq]TR[jq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq])
+(;B[cs]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]C[FORCE];W[bs]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[iq]TR[hq]TR[jq]TR[lq]TR[kq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq])
+(;B[br]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[jq]TR[kq]TR[mq]TR[nq]TR[lq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]C[FORCE];W[cs]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[jq]TR[kq]TR[lq]TR[nq]TR[mq]TR[oq]TR[qq]TR[pq]TR[rq]TR[sq]LB[bs:a]LB[cr:b]C[FORCE]
+(;B[bs]TR[aq]TR[bq]TR[dq]TR[cq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[kq]TR[jq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]AW[cq]AW[dq]AW[eq]AW[fq]AW[gq]AW[hq]AW[iq]C[FORCE];W[cr]TR[aq]TR[bq]TR[cq]TR[dq]TR[fq]TR[eq]TR[gq]TR[hq]TR[iq]TR[jq]TR[lq]TR[kq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq])
+(;B[cr]TR[aq]TR[bq]TR[dq]TR[cq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[qq]TR[pq]TR[rq]TR[sq]C[RIGHT]))
+(;B[bs]TR[bq]TR[aq]TR[cq]TR[eq]TR[dq]TR[fq]TR[hq]TR[gq]TR[iq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[rq]TR[qq]TR[sq]C[FORCE];W[cr]TR[aq]TR[cq]TR[bq]TR[dq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[jq]TR[lq]TR[kq]TR[nq]TR[mq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]LB[br:a]LB[cs:b]C[FORCE]
+(;B[br]TR[aq]TR[bq]TR[cq]TR[eq]TR[dq]TR[fq]TR[gq]TR[iq]TR[hq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[qq]TR[pq]TR[rq]TR[sq]AW[cq]AW[dq]AB[er]AW[eq]AW[fq]AW[gq]AW[hq]AW[iq]C[FORCE];W[cs]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[hq]TR[gq]TR[iq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq])
+(;B[cs]TR[aq]TR[bq]TR[cq]TR[eq]TR[dq]TR[fq]TR[gq]TR[iq]TR[hq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]C[RIGHT]))
+(;B[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]C[FORCE]
+(;W[cr]TR[aq]TR[bq]TR[cq]TR[dq]TR[fq]TR[eq]TR[gq]TR[iq]TR[hq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq])
+(;W[cs]TR[aq]TR[bq]TR[dq]TR[cq]TR[eq]TR[gq]TR[fq]TR[hq]TR[iq]TR[jq]TR[kq]TR[mq]TR[lq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]))
+(;B[as]TR[aq]TR[bq]TR[cq]TR[dq]TR[fq]TR[gq]TR[eq]TR[hq]TR[jq]TR[iq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq]C[FORCE]
+(;W[cr]TR[aq]TR[bq]TR[cq]TR[dq]TR[fq]TR[eq]TR[gq]TR[hq]TR[jq]TR[iq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq])
+(;W[cs]TR[aq]TR[bq]TR[cq]TR[dq]TR[eq]TR[fq]TR[gq]TR[hq]TR[iq]TR[jq]TR[kq]TR[lq]TR[mq]TR[nq]TR[oq]TR[pq]TR[qq]TR[rq]TR[sq])))

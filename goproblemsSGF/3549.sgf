@@ -1,0 +1,16 @@
+(;GE[tesuji]DI[20k]DP[70]SO[kochi]CO[7]AB[jc]AB[jb]AB[gc]AB[fc]AB[ec]AW[ed]AW[fd]AW[hd]AW[gd]AW[ib]AW[jd]AW[ld]AW[md]AW[kc]AW[ie]AB[cc]AB[bb]AB[ca]AB[db]AW[bc]AW[ac]AW[bd]AW[cd]AW[ae]C[How to connect?]AP[goproblems]
+(;B[hb];W[ic]
+(;B[ia];W[kb]C[You connected, but you lost territory and White seals off the side in sente.])
+(;B[hc];W[ia])
+(;B[ha];W[ia])
+(;B[ja];W[ia]))
+(;B[hc];W[ic]
+(;B[hb];W[ia])
+(;B[ia];W[hb]C[White happily reduces your corner while you add stones to a dead chain.]))
+(;B[ic];W[hc];B[hb]C[That's all there is to it.RIGHT])
+(;B[kb];W[hb])
+(;B[gb];W[hb])
+(;B[ha];W[hb]
+(;B[gb];W[ia])
+(;B[hc];W[ic])
+(;B[ia];W[gb]C[White happily reduces your corner while you add stones to a dead chain.])))

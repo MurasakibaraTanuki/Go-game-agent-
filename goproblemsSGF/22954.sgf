@@ -1,0 +1,45 @@
+(;GE[elementary]DI[8k]DP[49]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gi][gj][gk][gl][hh][hm][ih][im][jh][ji][jj][jk][jl][jm]AW[fi][fj][fk][fl][gg][gh][gm][gn][hg][hk][hl][hn][ig][in][jg][jn][kh][ki][kj][kk][kl][km]
+C[B to move]
+(;B[ij]
+;W[hj]
+;B[hi]
+C[Right! RIGHT])
+(;B[hj]
+;W[ij]
+(;B[hi]
+;W[ik]TR[il]
+C[B cannot approach but W can make a bulky 5!])
+(;B[ik]
+;W[hi]))
+(;B[hi]
+;W[ij]
+(;B[ik]
+;W[hj]
+C[Seki!])
+(;B[hj]
+;W[ik]TR[il]
+C[B cannot approach but W can make a bulky 5!])
+(;B[ii]
+(;W[hj]TR[ik]
+C[B cannot approach but W can make a bulky 5!])
+(;W[ik]
+C[B cannot approach but W can make a bulky 5!])
+(;W[il]
+C[B cannot approach but W can make a bulky 5!]))
+(;B[il]
+;W[hj]TR[ik]
+C[B cannot approach but W can make a bulky 5!]))
+(;B[ik]
+;W[hi]LB[hj:1][ij:2])
+(;B[ii]
+;W[hj]
+;B[hi]
+(;W[ij]TR[ik]
+C[B cannot approach but W can make a bulky 5!])
+(;W[ik]
+C[B cannot approach but W can make a bulky 5!])
+(;W[il]TR[ik]
+C[B cannot approach but W can make a bulky 5!]))
+(;B[il]
+;W[hi]LB[hj:1][ij:2]))

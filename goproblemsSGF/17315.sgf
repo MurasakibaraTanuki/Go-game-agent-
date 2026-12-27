@@ -1,0 +1,20 @@
+(;GE[elementary]DI[8k]DP[49]SO[aditsu]CO[0]GM[1]FF[4]CA[UTF-8]AP[CGoban:3]ST[2]
+RU[Japanese]SZ[19]KM[0.00]
+AW[ea][eb][ec][ed][ae][be][ce][de][ee]AB[ba][bb][bc][cc][dc][bd]C[White to kill]PL[W]
+(;W[db]
+;B[ad]
+;W[ab]C[RIGHT])
+(;W[da]
+;B[ad]
+;W[ab]
+;B[db]
+;W[ca]C[RIGHT])
+(;W[ca]
+;B[ad]
+;W[ab]C[C19 a bit strange, but worksRIGHT])
+(;W[ad]
+;B[db]LB[aa:1][cb:2]C[Black has 2 eyes])
+(;W[ab]
+;B[db]LB[ab:1][cb:2]C[Black has 2 eyes])
+(;W[ac]
+;B[db]LB[aa:1][cb:2]C[Black has 2 eyes]))

@@ -1,0 +1,14 @@
+(;GE[best move]DI[6k]DP[39]SO[mountain root]CO[0]AB[qd]AW[od]AB[mc]AW[qc]AB[pc]AW[pd]AB[oc]AW[nc]AB[nd]AW[nb]AB[qb]AW[rc]AB[ob]AW[mb]AB[md]AW[oa]AB[pb]AW[rb]AB[pp]AB[dc]AW[cl]AW[eq]AW[cf]AB[cd]AW[ef]AB[gd]AP[goproblems]
+(;B[pe];W[oe]
+(;B[of];W[ne]
+(;B[nf];W[me]
+(;B[le];W[mf]
+(;B[mg]C[RIGHT])
+(;B[lf];W[mg]))
+(;B[mf];W[le]))
+(;B[me];W[nf])
+(;B[mf];W[qe]))
+(;B[ne];W[of]))
+(;B[lb];W[qa])
+(;B[oe];W[pe])
+(;B[qe];W[oe]))

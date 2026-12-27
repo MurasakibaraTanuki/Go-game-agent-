@@ -1,0 +1,15 @@
+(;GE[endgame]DI[6k]DP[39]SO[mountain root]CO[0]SZ[9]AW[fa]AW[fb]AW[gb]AW[gc]AW[gd]AW[ge]AW[he]AW[id]AB[ea]AB[eb]AB[ec]AB[fc]AB[fd]AB[fe]AB[ff]AB[gf]AB[hf]AB[ie]AB[if]AW[da]AW[db]AW[dc]AW[cd]AW[ce]AW[ed]AB[de]AB[df]AB[cg]AW[bg]AB[ch]AW[bh]AB[ci]AW[bi]AB[ef]AW[bc]AB[gh]C[Comi:0.5, Japanese rule.]AB[dg]AW[bf]AP[goproblems]
+(;B[ic];W[ib]
+(;B[hd];W[hc]
+(;B[id];W[ha];B[dd]C[Black win 0.5RIGHT])
+(;B[ha];W[id]))
+(;B[hc];W[hb])
+(;B[ha];W[hc])
+(;B[hb];W[hc]))
+(;B[ib];W[hb]
+(;B[ic];W[hd];B[ha];W[dd]C[White win 0.5])
+(;B[ha];W[ic]))
+(;B[ha];W[ib])
+(;B[hb];W[hc])
+(;B[hc];W[hb])
+(;B[dd];W[ib]C[White win 3.5]))

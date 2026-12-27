@@ -1,0 +1,14 @@
+(;GE[tesuji]DI[7k]DP[43]SO[jaan]CO[0]AB[ce]AB[dd]AB[dc]AB[be]AB[ee]AB[ff]AB[fg]AW[gf]AB[hf]AB[hg]AB[he]AB[gg]AB[fh]AB[eh]AB[dh]AW[ef]AW[df]AW[de]AW[cf]AW[bf]AB[gd]AB[gc]AB[hc]AW[hd]AW[id]AW[ic]AW[jc]AW[if]AW[ie]AW[je]AW[ke]AB[jd]AW[ig]AW[jg]AW[ih]AW[hh]AW[gh]AW[fi]AW[gj]AW[ei]AW[di]AW[ci]AW[ch]AW[ej]AW[ek]AB[fk]AB[gk]AB[hk]AB[hj]AB[hl]AB[el]AB[dk]AB[cl]AW[bl]AW[bk]AW[cm]AW[cn]AW[dn]AW[en]AW[fo]AW[ep]AB[co]AB[do]AB[dp]AB[eq]AB[er]AB[dr]AB[cq]AW[fq]AW[fr]AW[fs]AW[es]AW[gq]AW[hp]AW[ho]AW[hn]AW[hm]AW[in]AB[hq]AB[gr]AB[gs]AB[ir]AB[is]AB[ip]AB[io]AB[jp]AB[jq]AB[kq]AB[kr]AB[lr]AB[mr]AW[lq]AW[mq]AW[lp]AW[kp]AW[jo]AW[kn]AW[ko]AW[lo]AB[mo]AB[mp]AW[np]AW[nr]AB[no]AB[nn]AW[mn]AW[lm]AW[nm]AW[ml]AB[on]AB[pn]AB[pm]AW[om]AW[ol]AW[pl]AW[nk]AW[nj]AW[oj]AW[pk]AB[qm]AB[ql]AB[qk]AB[rk]AB[rm]AB[sn]AB[sj]AW[rj]AW[qj]AW[qi]AW[qh]AW[qg]AW[qf]AW[qe]AB[qd]AB[qc]AB[rc]AB[rb]AB[pb]AB[pa]AW[ob]AW[oa]AW[pc]AW[pd]AW[od]AB[pe]AB[oe]AB[of]AB[nf]AB[mf]AW[og]AW[oh]AW[pf]AW[pi]AB[oi]AB[ni]AB[nh]AB[ng]AB[mj]AB[mk]AB[lj]AB[lh]AB[jf]AB[kf]AB[kg]AB[jh]AB[ji]AB[ii]AB[jn]AB[km]AB[ll]AB[kl]AB[jm]AB[im]AB[il]AB[jl]AW[lk]AW[kk]AW[jk]AW[kj]AW[ij]AW[ms]AW[nd]AW[md]AW[me]AB[nc]AW[lc]AW[qn]AW[rn]AW[ro]AW[sp]AW[po]AW[oo]AW[oq]AW[pp]AW[pq]AW[qq]AW[rq]AW[rd]AB[re]AB[rf]AB[rg]AB[rh]AB[ri]AB[gm]AB[fm]AB[bo]AW[bn]AW[ki]AB[ls]C[Find a tesuji and win the game]AB[bd]AW[fn]AP[goproblems]
+(;W[kh];B[hi]
+(;W[lg];B[lf];W[mi];B[jj];W[li];B[ik]TR[jf]TR[kf]TR[kg]TR[lf]TR[mf]TR[nf]TR[ng]TR[nh]TR[ni]TR[oi]TR[lh]TR[of]TR[oe]TR[pe]C[Good work, game over and you win :)RIGHT])
+(;W[mi];B[li];W[lg];B[jj]
+(;W[mh];B[ik]C[Good workRIGHT])
+(;W[lf];B[ik]
+(;W[kg]C[Good workRIGHT])
+(;W[mh]C[RIGHT]))))
+(;W[li];B[mi]
+(;W[kh];B[ik]C[CHOICE])
+(;W[lg];B[lf];W[kh];B[hi];W[mh];B[ik];W[ne];B[jj]C[CHOICE]))
+(;W[hi];B[kh]C[CHOICE])
+(;W[lf];B[lg]C[CHOICE];W[kh];B[hi];W[li];B[mi];W[mh];B[mg];W[ne];B[le];W[ld];B[ik]C[CHOICE])
+(;W[mi];B[li];W[kh];B[ik]C[CHOICE]))

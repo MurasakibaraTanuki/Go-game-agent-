@@ -1,0 +1,26 @@
+(;GE[life and death]DI[5d]DP[5]SO[system]CO[6]SZ[19]AB[sb]AB[rc]AB[rd]AB[pd]AB[pc]AB[ob]AB[nb]AB[qf]AB[pf]AW[ra]AW[rb]AW[na]AW[mb]AW[nc]AW[lc]AW[nd]AW[nf]AW[re]AW[rf]AW[qg]AW[pg]FF[1]GM[1]AP[Jago:Version 4.53]GN[p006]
+(;W[pb]
+(;B[pa];W[qb];B[oc]
+(;W[qa];B[oa]
+(;W[sd];B[qe]
+(;W[oe];B[pe];W[qc]C[RIGHT])
+(;W[qc];B[oe]))
+(;W[qc];B[sd]))
+(;W[sd]
+(;B[qe]
+(;W[oe];B[pe]
+(;W[qa];B[oa];W[qc]C[RIGHT])
+(;W[qc]C[RIGHT])
+(;W[ma];B[oa];W[qc];B[qa]))
+(;W[qc];B[qd]
+(;W[qa];B[sa]
+(;W[qb];B[oe])
+(;W[oe];B[qb]))
+(;W[oe];B[oa];W[qa]C[RIGHT]))
+(;W[qa];B[qc]
+(;W[oe];B[sa]MA[pe]MA[qb])
+(;W[oa];B[oe])))
+(;B[qc];W[qe];B[oa];W[qa]C[RIGHT]))
+(;W[qc];B[qd];W[sd];B[oa];W[qa]C[RIGHT]))
+(;B[qb];W[pa]C[RIGHT]))
+(;W[qb];B[oa]))

@@ -1,0 +1,30 @@
+(;GE[life and death]DI[3k]DP[26]SO[nimbim]CO[0]AB[cb]AB[db]AB[cc]AB[dd]AB[ec]AB[de]AB[ce]AW[bb]AW[bc]AW[bd]AW[cd]AW[be]AW[ba]AW[ae]AB[ef]AB[ff]AB[gf]AB[hf]AB[if]AW[fd]AW[gd]AW[hd]AW[id]AW[jc]AW[jb]AW[ib]AW[gb]AB[jd]AB[je]AB[kc]AB[kb]AW[ka]AB[mb]C[Can Black kill here or should you resign?FORCE]LB[le:Resign]AP[goproblems]
+(;B[le];W[me]C[You've lost the game, but solved the problem.RIGHT])
+(;B[hc];W[hb]
+(;B[ja];W[fb]
+(;B[fa];W[eb];B[ea];W[ia];B[ga];W[da];B[ca];W[ha];B[da];W[dc])
+(;B[ia];W[eb];B[ea];W[ha]
+(;B[ja];W[fa])
+(;B[fa];W[ja]))
+(;B[eb];W[ia]))
+(;B[fb];W[ga])
+(;B[ga];W[fb];B[fa];W[eb];B[ea];W[da];B[ca];W[ha])
+(;B[fc];W[gc];B[ja];W[fb];B[fa];W[ia];B[ga];W[eb];B[ea];W[da];B[ca];W[ha])
+(;B[gc];W[fc]))
+(;B[ja];W[ia]
+(;B[fb];W[hc])
+(;B[hc];W[hb];B[ga];W[fb];B[fa];W[eb];B[ea];W[da];B[ca];W[ha];B[da];W[dc]))
+(;B[fb];W[hc])
+(;B[ha];W[hb];B[ga];W[fb];B[fa];W[ea])
+(;B[fc];W[hc])
+(;B[fa];W[hc];B[ga];W[ha]
+(;B[fc];W[ja])
+(;B[ja];W[fc]))
+(;B[hb];W[hc])
+(;B[ic];W[hc])
+(;B[gc];W[fc])
+(;B[ga];W[fb])
+(;B[ia];W[ha])
+(;B[ea];W[hc])
+(;B[eb];W[hc])
+(;B[la];W[hc]))

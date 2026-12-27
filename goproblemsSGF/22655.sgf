@@ -1,0 +1,22 @@
+(;GE[endgame]DI[30k]DP[100]SO[Irregular go]CO[0]SZ[4]AB[ad]AB[ac]AB[ab]AB[aa]AB[ba]AB[ca]AB[da]AB[db]AB[dc]AW[bc]LB[bc:1]AB[cc]C[These Black stones are new handicaps I created. If you don't want to think this is a problem, then please think this is a game. No passing of Black is allowed here.FORCE]AP[goproblems]
+(;B[bb]C[RIGHT])
+(;B[cb]AW[bb]AW[bd]C[FORCE];W[cd]C[Black passed some times.FORCE];B[dd]C[FORCE]
+(;W[bc]C[FORCE]
+(;B[bd]C[RIGHT])
+(;B[bb]C[FORCE];W[bd])
+(;B[cd]))
+(;W[bd]C[FORCE]
+(;B[bc]C[RIGHT])
+(;B[bb])
+(;B[cd]C[FORCE];W[bc])))
+(;B[bd]C[RIGHT])
+(;B[cd]C[RIGHT])
+(;B[dd]C[FORCE]
+(;W[bb]C[FORCE]
+(;B[bd]C[RIGHT])
+(;B[cb]C[FORCE];W[bd])
+(;B[cd]))
+(;W[bd]C[FORCE]
+(;B[bb]C[RIGHT])
+(;B[cb])
+(;B[cd]C[FORCE];W[bb]))))

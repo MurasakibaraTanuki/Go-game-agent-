@@ -1,0 +1,22 @@
+(;GE[elementary]DI[15k]DP[63]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gi][gj][gk][gl][hm][hn][ii][ij][in][jk][jl][jm][jn]AW[fi][fj][fk][fl][gh][gm][gn][hh][hl][ho][ih][io][ji][jj][jo][kk][kl][km][kn]
+C[B to move]
+(;B[il]
+C[Right! RIGHT])
+(;B[hk]
+(;W[hi]
+;B[il]
+C[Right! RIGHT])
+(;W[il]
+;B[hi]
+C[RIGHT]))
+(;B[ik]
+;W[il]
+(;B[hi]
+;W[hk]
+C[Seki! You could live with points, though...])
+(;B[hk]
+;W[hi]))
+(;B[hi]
+;W[ik]LB[hk:A][il:A]
+C[B approach at A is self atari!]))

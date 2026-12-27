@@ -1,0 +1,12 @@
+(;GE[best move]DI[5k]DP[33]SO[mountain root]CO[0]SZ[9]AW[ih]AW[hh]AW[gh]AW[fh]AW[gi]AW[ei]AB[ig]AB[gg]AB[hg]AB[fg]AB[eh]AB[dh]AB[di]AB[gf]AB[ge]AB[hd]AB[ie]AB[if]AB[gc]AB[gb]AW[ga]AW[fb]AW[hb]AW[ic]AW[ha]AW[fc]AW[fd]AW[gd]AW[fe]AW[ff]AW[he]AW[eg]AW[ef]AW[de]AB[hi]AB[dg]AB[df]AB[ce]AB[bd]AB[cd]AW[dd]AW[cc]AW[bc]AB[ad]AW[cf]AB[cg]AW[bf]AB[bg]AB[af]AW[ac]AW[dc]AB[ed]AB[ee]AB[bi]C[no komi, P=pass, Japanese rule.]LB[bh:P]AP[goproblems]
+(;B[fi];W[be]
+(;B[ae];W[ei]
+(;B[ib];W[hc];B[fi];W[id];B[ii]C[JigoRIGHT])
+(;B[id];W[hc])
+(;B[hc];W[id])
+(;B[hf];W[id]))
+(;B[ii];W[ae]
+(;B[id];W[hc];B[ag])
+(;B[ag];W[id];B[hf];W[hc];B[he])))
+(;B[bh];W[id];B[fi];W[hf];B[ei])
+(;B[id];W[hc]))

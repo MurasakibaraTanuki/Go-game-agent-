@@ -1,0 +1,20 @@
+(;GE[life and death]DI[4k]DP[29]SO[mountain root]CO[0]AW[qa]AW[rb]AW[qc]AW[rd]AW[se]AW[rf]AW[rg]AW[rh]AW[sh]AB[sg]AB[qi]AB[rj]AB[qh]AB[qg]AB[qf]AB[qe]AB[re]AB[qd]AB[pd]AB[qb]AB[pb]AB[ob]AP[goproblems]
+(;B[ra];W[sa]
+(;B[sc]
+(;W[rc]C[CHOICE]
+(;B[sd];W[sb];B[sd]C[RIGHT])
+(;B[sb];W[sd]))
+(;W[sd]C[CHOICE]
+(;B[rc];W[sb];B[rc]C[RIGHT])
+(;B[sb];W[rc])))
+(;B[sb];W[sc])
+(;B[rc];W[sc])
+(;B[sd];W[sc]))
+(;B[sa];W[ra])
+(;B[sb];W[ra])
+(;B[rc];W[sc])
+(;B[sc];W[sd]
+(;B[ra];W[rc])
+(;B[sb];W[rc])
+(;B[rc];W[sb]))
+(;B[sd];W[sc]))

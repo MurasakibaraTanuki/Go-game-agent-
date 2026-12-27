@@ -1,0 +1,17 @@
+(;GE[endgame]DI[30k]DP[88]SO[Irregular go]CO[0]SZ[2]C[Irregular rules: Black can play twice.]
+(;B[ba]AB[ba];W[ba]AB[ba]
+(;B[ab]C[RIGHT])
+(;B[aa])
+(;B[bb]))
+(;B[ab]AB[ab];W[ab]AB[ab]
+(;B[ba]C[RIGHT])
+(;B[aa])
+(;B[bb]))
+(;B[bb]AB[bb];W[bb]AB[bb]
+(;B[aa]C[RIGHT])
+(;B[ba])
+(;B[ab]))
+(;B[aa]AB[aa];W[aa]AB[aa]
+(;B[bb]C[RIGHT])
+(;B[ba])
+(;B[ab])))

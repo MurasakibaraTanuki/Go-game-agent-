@@ -1,0 +1,9 @@
+(;GE[tesuji]DI[7k]DP[40]SO[vougalar]CO[0]AB[dp]AB[cp]AW[cn]AW[en]AW[io]AW[ho]AW[go]AW[fq]AB[gq]AB[hp]AB[iq]AB[jq]AB[jp]AW[ip]AP[goproblems]
+(;B[eq]
+(;W[fp];B[fr]C[RIGHT])
+(;W[fr];B[fp];W[gp];B[hq]C[RIGHT]))
+(;B[fr];W[eq])
+(;B[fp];W[gp]
+(;B[eq];W[hq];B[fr];W[hr])
+(;B[hq];W[ep]))
+(;B[gp];W[fp];B[fr];W[gr];B[hq];W[er]))

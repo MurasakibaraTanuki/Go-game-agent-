@@ -1,0 +1,22 @@
+(;GE[endgame]DI[20k]DP[74]SO[Irregular go]CO[0]AW[ar]AW[aq]AW[ap]AW[an]AW[ao]AW[am]AW[ak]AW[al]AW[aj]AW[ai]AW[ah]AW[ag]AW[af]AW[ae]AW[ad]AW[ac]AW[ab]AW[aa]AW[ba]AW[ca]AW[da]AW[fa]AW[ea]AW[ga]AW[ha]AW[ja]AW[ia]AW[ka]AW[la]AW[ma]AW[pa]AW[oa]AW[na]AW[qa]AW[ra]AW[sa]AW[br]AW[cq]AW[cp]AW[co]AW[do]AW[dn]AW[fn]AW[en]AW[fo]AW[fq]AW[fp]AW[eq]AW[dq]AW[cr]AB[bq]AB[bp]AB[bo]AB[bn]AB[cn]AB[cm]AB[dm]AB[em]AB[fm]AB[gm]AB[gn]AB[go]AB[gp]AB[gq]AW[dr]AW[as]AW[bs]AW[cs]AW[ds]AW[es]AW[er]AW[fr]AW[fs]AW[gr]AW[gs]AW[hr]AW[is]AW[hs]AW[ir]AW[jr]AW[js]AW[kr]AW[ks]AW[mr]AW[ls]AW[lr]AW[ms]AB[hq]AB[iq]AB[kq]AB[lq]AB[mq]AB[nq]AW[nr]AB[oq]AB[pq]AB[pr]AB[ps]AB[rb]AB[rc]AW[sd]AW[rd]AW[qd]AW[qe]AW[qf]AW[rf]AW[sf]AW[pd]AW[od]AW[nd]AW[ne]AW[nf]AW[of]AW[pf]AW[jq]AW[jp]AW[jo]AW[jn]AW[jm]AW[jl]AW[jk]AW[jj]AW[ij]AW[ii]AW[hi]AW[hh]AW[gh]AW[gg]AW[gf]AW[ff]AW[fe]AW[ee]AW[ed]AW[dd]AB[ip]AB[io]AB[in]AB[im]AB[il]AB[ik]AB[hk]AB[hj]AB[gj]AB[gi]AB[fi]AB[fh]AB[fg]AB[eg]AB[ef]AB[df]AB[de]AB[ce]AB[cd]AB[bd]AB[bc]AW[dc]AW[cc]AB[bb]AB[cb]AB[db]AB[eb]AB[ec]AB[fc]AB[fd]AB[ge]AB[gd]AB[he]AB[hg]AB[hf]AB[ig]AB[ih]AB[jh]AB[ji]AB[ki]AB[kj]AB[kk]AB[kl]AB[km]AB[kn]AB[ko]AB[kp]AW[fb]AW[gb]AW[gc]AW[hc]AW[hd]AW[id]AW[if]AW[ie]AW[jf]AW[jg]AW[kg]AW[kh]AW[lh]AW[li]AW[lj]AW[lk]AW[ll]AW[ln]AW[lm]AW[lo]AW[lp]AB[qb]AB[qc]AB[pb]AB[pc]AB[ob]AB[oc]AB[nb]AB[nc]AB[mb]AB[mc]AB[kb]AB[ib]AB[hb]AB[jb]AB[lb]AB[ic]AB[jd]AB[kc]AB[ld]AB[md]AB[me]AB[ke]AB[lf]AB[mg]AB[mf]AB[lg]AB[mh]AB[mi]AB[mj]AB[mk]AB[ml]AB[mm]AB[mn]AB[mo]AB[mp]AB[ng]AB[og]AB[pg]AB[qg]AB[rg]AB[sg]AW[sh]AW[rh]AW[ri]AW[rj]AW[rk]AW[rl]AW[rm]AW[rn]AW[ro]AW[rp]AW[rq]AW[rr]AW[rs]AB[qs]AB[qr]AB[qq]AB[qp]AB[qo]AB[qm]AB[qn]AB[ql]AB[qk]AB[qj]AB[qi]AB[qh]AB[sj]AB[sk]AB[sl]AB[sm]AB[sn]AB[so]AB[sp]AB[sq]AB[sr]AB[be]AB[bf]AB[bg]AB[bh]AB[bi]AB[bj]AB[bk]AB[bm]AB[bl]AB[cg]AB[dh]AB[ei]AB[ci]AB[dj]AB[ck]AB[dl]AB[ek]AB[fj]AB[fl]AB[gk]AB[hl]AB[hn]AB[hp]AB[ni]AB[oh]AB[pi]AB[oj]AB[nk]AB[pk]AB[ol]AB[nm]AB[pm]AB[on]AB[no]AB[po]AB[op]AP[goproblems]
+(;B[ep]
+(;W[or]
+(;B[os]
+(;W[sb];B[sc]C[RIGHT])
+(;W[sc];B[sb]C[RIGHT]))
+(;B[ns];W[os]))
+(;W[os];B[or]
+(;W[sb];B[sc]C[RIGHT])
+(;W[sc];B[sb]C[RIGHT]))
+(;W[sb];B[sc]
+(;W[or]
+(;B[os]C[RIGHT])
+(;B[ns];W[os]))
+(;W[os];B[or]C[RIGHT]))
+(;W[sc];B[sb]
+(;W[or]
+(;B[os]C[RIGHT])
+(;B[ns];W[os]))
+(;W[os];B[or]C[RIGHT])))
+(;B[dp];W[ep])
+(;B[eo];W[ep]))

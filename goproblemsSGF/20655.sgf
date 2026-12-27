@@ -1,0 +1,14 @@
+(;GE[endgame]DI[30k]DP[82]SO[KTX-CRH]CO[0]C[This is a columnar board. Each same alphabets are on each one point.FORCE]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]AB[bq]AW[bs]AP[goproblems]
+(;B[aq]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]AB[cq]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]C[FORCE]
+(;W[ar]TR[ds]TR[dq]TR[dr]TR[dp]TR[cp]TR[bp]TR[ap]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]AW[cr])
+(;W[cr]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]AW[ar]))
+(;B[cq]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]AB[aq]C[FORCE]
+(;W[ar]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]AW[cr])
+(;W[cr]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]AW[ar]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]))
+(;B[ar]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]AB[cr]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]C[RIGHT])
+(;B[cr]TR[ds]TR[dr]TR[dq]TR[dp]TR[bp]TR[cp]TR[ap]AB[ar]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]C[RIGHT])
+(;B[as]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]AB[cs]LB[ar:A]LB[br:ta]LB[cr:ri])
+(;B[cs]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]AB[as]LB[ar:A]LB[br:ta]LB[cr:ri])
+(;B[br]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[ap]TR[bp]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]C[FORCE]
+(;W[ar]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]AW[cr]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]AB[as]C[FORCE];B[cs]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]C[RIGHT])
+(;W[cr]TR[ds]TR[dr]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]AW[ar]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]AB[as]C[FORCE];B[cs]TR[dr]TR[ds]TR[dq]TR[dp]TR[cp]TR[bp]TR[ap]LB[aq:a]LB[ar:b]LB[as:c]LB[cq:a]LB[cr:b]LB[cs:c]C[RIGHT])))

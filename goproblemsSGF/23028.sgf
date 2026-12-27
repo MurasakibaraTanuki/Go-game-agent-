@@ -1,0 +1,46 @@
+(;GE[elementary]DI[6k]DP[36]SO[santa c]CO[0]FF[4]GM[1]CA[UTF-8]AP[besogo:0.0.2-alpha]SZ[19]ST[0]
+AB[gp][gq][gr][gs][ho][io][ip][jq][jr][js]AW[fo][fp][fq][fr][fs][gn][hn][in][iq][ir][jn][jo][kp][kq][kr][ks]
+C[B to move]
+(;B[jp]
+(;W[is]
+(;B[go]
+;W[hq]
+C[Sente seki, right! RIGHT])
+(;B[hr]
+;W[go]
+;B[hp]
+C[You could do better than gote seki! RIGHT])
+(;B[hp]
+;W[hr])
+(;B[hq]
+;W[go])
+(;B[hs]
+;W[go]))
+(;W[hq]
+(;B[hr]
+(;W[is]
+;B[hp]
+C[RIGHT])
+(;W[go]
+;B[is]
+C[RIGHT]))
+(;B[is]
+;W[hr]
+C[(Would die)])
+(;B[go]
+C[(Would revert to seki)]))
+(;W[go]
+;B[is]TR[hq][hr]
+C[RIGHT]))
+(;B[go]
+;W[jp])
+(;B[hq]
+;W[jp])
+(;B[hr]
+;W[jp])
+(;B[hs]
+;W[jp]TR[hq][is])
+(;B[is]
+;W[jp]TR[hq][hs])
+(;B[hp]LB[hr:B][is:C][jp:A]
+C[Gote. If White at A, Black B would kill, avoiding the seki. Otherwise B and C miai.]))

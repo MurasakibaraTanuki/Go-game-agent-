@@ -1,0 +1,15 @@
+(;GE[endgame]DI[20k]DP[74]SO[Irregular go]CO[0]SZ[3]AB[bc]AB[cc]AB[ac]AB[ba]AB[ca]C[WARNING: I specified this is a handicapped real game. Your first move is White and after doing it, do the best of Black.FORCE]AP[goproblems]
+(;B[ab]AW[ab]C[FORCE];W[ab]C[FORCE]
+(;B[bb]C[RIGHT])
+(;B[aa]C[FORCE];W[bb])
+(;B[cb]))
+(;B[bb]AW[bb]C[FORCE];W[bb]C[FORCE]
+(;B[ab]C[RIGHT])
+(;B[cb]C[FORCE];W[ab])
+(;B[aa]))
+(;B[aa]AW[aa]C[FORCE];W[bb]C[Black passed once.FORCE]
+(;B[ab]C[RIGHT])
+(;B[cb]C[FORCE];W[ab]))
+(;B[cb]AW[cb]C[FORCE];W[ab]C[Black passed once.FORCE]
+(;B[bb]C[RIGHT])
+(;B[aa]C[FORCE];W[bb])))
