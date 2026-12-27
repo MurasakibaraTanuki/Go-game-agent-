@@ -24,15 +24,20 @@ for f in sorted(ROOT.glob('[0-9]*.txt')):
             else: body.append(line)
         SCENES[sid]={'title':title,'text':'\n'.join(body).strip(),'choices':choices,'source':f.name}
 assert set(SCENES)=={f'{i:03d}' for i in range(1,len(SCENES)+1)}
+HERE='[тут]' # a paragraph of its own: inserts with position "here" go in this place
+# Short versions of common scenes for a reader who has read the full text in an earlier playthrough.
+for chunk in re.split(r'^@@ ',(ROOT/'again.txt').read_text(encoding='utf-8'),flags=re.M)[1:]:
+    sid,text=chunk.split('\n',1);SCENES[sid.strip()]['again']=text.strip()
 # Context prose is authored, not generated. Every conditional fragment is keyed to the history.
 history_inserts=json.loads((ROOT/'history_inserts.json').read_text())
 sport_reactions=json.loads((ROOT/'sport_reactions.json').read_text())
 for sid,items in history_inserts.items():
     assert sid in SCENES,sid
     for item in items:
-        assert item['position'] in ('before','after'),item
+        assert item['position'] in ('before','after','here'),item
         assert item['text'].strip(),item
     SCENES[sid]['historyInserts']=items
+    assert SCENES[sid]['text'].count(HERE)==(1 if any(x['position']=='here' for x in items) else 0),(sid,'the marker and the inserts for it')
 for sid,items in sport_reactions.items():
     assert sid in SCENES,sid
     assert len({item['person'] for item in items})==len(items)
@@ -60,7 +65,7 @@ def person(head,body):
         else: e,_,f=part.partition('!');p['where'].append({'evening':int(e),'forbids':f.split() if f else []})
     for chunk in re.split(r'^\[',rest and '['+rest,flags=re.M)[1:]:
         tag,text=chunk.split(']',1);p['texts'].setdefault(tag,[]).append(text.strip())
-    keys=['win+','win','loss','loss+','stop'] if kind=='member' else ['win','loss','stop']
+    keys=['win+','win','loss','loss+','resign','stop'] if kind=='member' else ['win','loss','stop']
     for k in keys: assert len(p['texts'][k])==1,(pid,k)
     assert re.fullmatch(r'\d+[kd]',code),pid
     return p
@@ -107,7 +112,7 @@ BANDS={'none':'сила не указана','weak':'20–10 кю','middle':'9�
 def plain(t):
     """Print version of [[text without a name|text with the name]] and of the placeholders."""
     return re.sub(r'\[\[(.*?)\|(.*?)\]\]',r'\1',t).replace('{name}','(имя)').replace('{rank}','(сила)')
-# Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (final list of invitations; won/lost in the last round; lot/noLot: whether a draw decided the place; champ: the only winners; share: number of pairs sharing the first place; mine: own points after two rounds).
+# Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (final list of invitations; won/lost in the last round; lot/noLot: whether a draw decided the place; champ: the only winners; share: number of pairs sharing the first place; mine: own points after two rounds; total: own points after three rounds).
 NPC={'rin_kei':('Рин','Кэй'),'yuki_rin':('Юки','Рин'),'aya_mori':('Ая','Мори')}
 def when(x):
     out=[]
@@ -122,6 +127,7 @@ def when(x):
     if c.get('lost'): out.append('последний тур проиграли: '+', '.join(c['lost']))
     if c.get('draw'): out.append({'none':'жребий не понадобился','one':'три пары тянули жребий на одно место','two':'три пары тянули жребий на два места'}[c['draw']])
     if 'mine' in c: out.append(f"очков у своей пары после двух туров: {c['mine']}")
+    if 'total' in c: out.append('очков у своей пары после трёх туров: '+' или '.join(map(str,c['total'])))
     if c.get('champ'): out.append('кубок выиграли без дележа: '+', '.join(c['champ']))
     if c.get('share'): out.append(f"первое место разделили пары: {c['share']}")
     if c.get('lot'): out.append('место решал жребий: '+', '.join(c['lot']))
@@ -135,7 +141,9 @@ def when(x):
     if x.get('gift'): out.append('если на ярмарке вы сделали подарок')
     return '; '.join(out)
 def item_flags(x): return set(x.get('requires',[]))|set(x.get('forbids',[]))|set(x.get('any',[]))
-def words(s): return len(re.findall(r'\b[\w-]+\b',s['text']))
+def words(s): return len(re.findall(r'\b[\w-]+\b',s['text'].replace(HERE,'')))
+for sid,s in SCENES.items(): assert HERE not in s['text'] or f'\n\n{HERE}\n\n' in '\n\n'+s['text']+'\n\n' and 'again' not in s,sid
+assert all(words({'text':s['again']})<words(s)*.75 for s in SCENES.values() if 'again' in s)
 GRAPH=set()
 for sid,s in SCENES.items():
     if not s['choices']: assert '[КОНЕЦ' in s['text'],sid
@@ -143,7 +151,7 @@ for sid,s in SCENES.items():
     assert places=={None} or not places or places=={'in','out'},(sid,'place options must cover both cases')
     for x in s.get('historyInserts',[]):
         assert item_flags(x)<=SCENES.keys(),(sid,x)
-        assert set(x.get('cup',{}))<={'in','out','won','lost','lot','noLot','draw','mine','champ','share'},x
+        assert set(x.get('cup',{}))<={'in','out','won','lost','lot','noLot','draw','mine','total','champ','share'},x
         if x.get('npc'): assert x['npc']['winner'] in NPC[x['npc']['match']],x
         x['when']=when(x)
     for c in s['choices']:
@@ -196,13 +204,13 @@ for sid,s in SCENES.items():
         assert ok,('unreachable prose insert',sid,x['when'],x['text'][:60]);reached_inserts+=1
 inserts=[x for s in SCENES.values() for x in s.get('historyInserts',[])]
 playText=json.dumps([[p['texts'],p['labels']] for p in CLUB['people']+FAIR['people']]+[c['gifts'] for c in FAIR['companions'].values()],ensure_ascii=False)
-stats=dict(scenes=len(SCENES),words=sum(map(words,SCENES.values())),contextWords=sum(words(x) for x in inserts),sportVariantWords=sum(words({'text':x['invited']})+words({'text':x['notInvited']}) for items in sport_reactions.values() for x in items),contextVariants=reached_inserts,playWords=words({'text':playText.replace('\\n',' ')}),opponents=len(CLUB['people'])+len(FAIR['people']),problems=len(PROBLEMS),terminalScenes=sorted(ends),pathCount=paths,minScenes=short,maxScenes=long,minWords=minwords,maxWords=maxwords,states=len(states))
+stats=dict(scenes=len(SCENES),words=sum(map(words,SCENES.values())),contextWords=sum(words(x) for x in inserts),sportVariantWords=sum(words({'text':x['invited']})+words({'text':x['notInvited']}) for items in sport_reactions.values() for x in items),contextVariants=reached_inserts,shortVersions=sum('again' in s for s in SCENES.values()),playWords=words({'text':playText.replace('\\n',' ')}),opponents=len(CLUB['people'])+len(FAIR['people']),problems=len(PROBLEMS),terminalScenes=sorted(ends),pathCount=paths,minScenes=short,maxScenes=long,minWords=minwords,maxWords=maxwords,states=len(states))
 print(json.dumps(stats,ensure_ascii=False,indent=2))
 variants=json.loads((ROOT/'epilogue_variants.json').read_text())
 groups={'rin':['040','118'],'nana':['060','121'],'mio':['080','119'],'aya':['100','120'],'yuki':['139','140'],'go':['112']}
 for group,ids in groups.items():
     for sid in ids: SCENES[sid]['variants']=variants[group]
-data={'title':'Пока не убраны камни','version':'2.12-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.13-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.
@@ -212,11 +220,13 @@ payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<
 # Manuscript as markdown with visible conditions for review.
 out=['# Пока не убраны камни\n','Полная интерактивная рукопись. Для прохождения откройте автономный HTML.\n']
 for sid,s in SCENES.items():
-    out.extend([f'\n## {sid}. {s["title"]}\n',plain(s['text'])+'\n'])
+    here='\n\n'.join(f"Вставка ({x['when']}): {x['text']}" for x in s.get('historyInserts',[]) if x['position']=='here')
+    out.extend([f'\n## {sid}. {s["title"]}\n',plain(s['text'].replace(HERE,here))+'\n'])
+    if 'again' in s: out.append('\nКороткая версия для повторного чтения:\n\n'+s['again']+'\n')
     for condition,variant in s.get('variants',{}).items():
         out.append(f'\nВставка после {condition}: {variant}\n')
     for item in s.get('historyInserts',[]):
-        out.append(f"\nВставка ({item['position']}; {item['when']}): {plain(item['text'])}\n")
+        if item['position']!='here': out.append(f"\nВставка ({item['position']}; {item['when']}): {plain(item['text'])}\n")
     for item in s.get('sportReactions',[]):
         out.append(f"\nРеакция ({item['person']} в списке четырёх первых приглашений): {item['invited']}\n")
         out.append(f"\nРеакция ({item['person']} вне первого списка): {item['notInvited']}\n")
@@ -227,7 +237,7 @@ for sid,s in SCENES.items():
         if c['forbids']: trail+='; исключить после '+', '.join(c['forbids'])
         if c['place']: trail+='; если вы в списке четырёх' if c['place']=='in' else '; если вас нет в списке'
         out.append(f'- {c["label"]}{trail}')
-TAGS={'before':'Перед партией','win+':'Победа с запасом','win':'Победа','loss':'Поражение','loss+':'Поражение с большим отставанием','stop':'Партия не доиграна','talk':'Разговор после партии'}
+TAGS={'before':'Перед партией','win+':'Победа с запасом','win':'Победа','loss':'Поражение','loss+':'Поражение с большим отставанием','resign':'Сдача или просрочка','stop':'Партия прервана','talk':'Разговор после партии'}
 def opponent(p):
     where='; '.join(f"визит {i+1}: четверги {a}–{b}" for i,(a,b) in enumerate(p['where'])) if p['kind']=='guest' else ', '.join(str(w['evening'])+(' (не после '+', '.join(w['forbids'])+')' if w['forbids'] else '') for w in p['where'])
     out.append(f"\n### {' → '.join(p['labels'])} · {p['rank']}\n")

@@ -18,7 +18,7 @@ function reader(){
  return {els,store,run,open(h){run('history='+JSON.stringify(h)+';render()')},setSeed(n){run('seed='+n)},go(x){run('go('+JSON.stringify(x)+')')},options:()=>run('currentChoices(book.scenes[history.at(-1)])'),cup:()=>run('cupState(new Set(history))')};
 }
 const paragraphs=t=>t.split(/\n\s*\n/);
-const shown=(r,t)=>paragraphs(t).every(p=>r.els.story.children.some(e=>e.textContent===p));
+const shown=(r,t)=>paragraphs(r.run('fill('+JSON.stringify(t)+')')).every(p=>r.els.story.children.some(e=>e.textContent===p));
 function checkScene(r,id){
  const seen=r.run('history');
  for(const x of data.scenes[id].historyInserts||[]){
@@ -59,9 +59,9 @@ for(const end of data.stats.terminalScenes)for(const closure of SCHOOL)for(let s
 }
 /* 2. Every cup result with both partners: one partner reaction, the right point, a later echo. */
 const ROUNDS=[
- {before:'143',win:['179','144'],loss:['145','180','181'],why:['209','210'],next:'146',echo:'147',opponents:{'014':'Рин Нана','015':'Рин Ая'}},
- {before:'148',win:['182','149'],loss:['150','183','184'],why:['211','212'],next:'151',echo:'152',opponents:{'014':'Кэй Ая','015':'Сота Нана'}},
- ...(data.scenes['187']?[{before:'153',win:['185','154'],loss:['155','186','187'],why:['213','214'],next:'156',echo:null,opponents:{'014':'Мио Дзюн','015':'Мио Дзюн'}}]:[])];
+ {before:'143',win:['179','144'],loss:['145','180','181'],why:['209','210'],choice:['256','257'],next:'146',echo:'147',opponents:{'014':'Рин Нана','015':'Рин Ая'}},
+ {before:'148',win:['182','149'],loss:['150','183','184'],why:['211','212'],choice:['258','259'],next:'151',echo:'152',opponents:{'014':'Кэй Ая','015':'Сота Нана'}},
+ ...(data.scenes['187']?[{before:'153',win:['185','154'],loss:['155','186','187'],why:['213','214'],choice:['260','261'],next:'156',echo:null,opponents:{'014':'Мио Дзюн','015':'Мио Дзюн'}}]:[])];
 let cupChecks=0;
 for(const partner of ['014','015']){
  let prefix=['001',partner,'141'];
@@ -71,9 +71,10 @@ for(const partner of ['014','015']){
   for(const steps of [...round.win,...round.loss.slice(0,2)].map(x=>[x]).concat(round.why.map(x=>[uncounted,x]))){
    const out=steps.at(-1),r=reader();r.open(before);const had=r.cup().points[0];
    if(steps.length===2){r.open([...before,uncounted]);checkScene(r,uncounted);assert.equal(r.options().map(o=>o.to).join(),round.why.join())}
-   r.open([...before,...steps]);checkScene(r,out);assert.equal(r.options().map(o=>o.to).join(),round.next);
+   r.open([...before,...steps]);checkScene(r,out);assert.equal(r.options().map(o=>o.to).join(),round.choice.join());
    const reactions=(data.scenes[out].historyInserts||[]).filter(x=>shown(r,x.text));
    assert(reactions.length>=1,out+' has no reaction for '+partner);
+   for(const c of round.choice){r.open([...before,...steps,c]);checkScene(r,c);assert.equal(r.options().map(o=>o.to).join(),round.next)}
    r.open([...before,...steps,round.next]);
    const cup=r.cup();assert.equal(cup.points[0]-had,round.win.includes(out)?1:0,out+' point');
    const match=cup.rounds[n].find(m=>m.includes(0));
@@ -133,7 +134,7 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
    const o=JSON.parse(r.run('JSON.stringify((()=>{const o=opponentsFor('+e.week+');return [...o.members,...o.guests].map(p=>p.id)})())'));
    assert(o.length>=2,'nobody to play in week '+e.week);assert.equal(new Set(o).size,o.length);
    for(const who of o){
-    met.add(who);const p=data.club.people.find(x=>x.id===who),outs=p.kind==='member'?['win+','win','loss','loss+','stop']:['win','loss','stop'];
+    met.add(who);const p=data.club.people.find(x=>x.id===who),outs=p.kind==='member'?['win+','win','loss','loss+','resign','stop']:['win','loss','stop'];
     for(let n=0;n<2;n++){
      r.run('startGame('+JSON.stringify(who)+','+e.week+')');assert(text().join('').length>5);
      r.run('endGame('+JSON.stringify(outs[(seed+n+i)%outs.length])+')');assert(text().length>=2);games++;
@@ -232,7 +233,82 @@ const missed=ALL.filter(x=>!hits.has(x));
  }
  console.log('Passed exact draw tables and both invitation answers.');
 }
-/* 6. Simulated games between characters: both winners occur, results survive a reload. */
+/* 6. Editor round 8: legality, resignation, choices with later echoes, the sports arc and rereading. */
+{
+ const r=reader(),text=()=>r.els.story.children.filter(e=>e.tag==='p').map(e=>e.textContent).join('\n');
+ r.open(['001','232']);r.run("openTask('belly',true)");r.run('tryPoint(0)');
+ assert.equal(r.run('view.state'),'open');assert.equal(r.run('view.tries'),0);assert.equal(r.run('view.board'),undefined);assert(/дыхания/.test(text()));
+ assert.equal(r.run("place('.W.......W'+'.'.repeat(71),0,'B')"),null);
+ assert.equal(r.run("place('.WB......WB.......B'+'.'.repeat(62),0,'B')").slice(0,3),'B.B','a capture is legal');
+ for(const p of data.problems)for(const q of [p.answer,...Object.keys(p.replies).map(Number)])assert.notEqual(r.run('place('+JSON.stringify(p.board)+','+q+",'B')"),null,p.id+' '+q);
+ r.open(['001','014','011']);for(const [out,want] of [['resign','0,1,0'],['stop','0,1,1'],['win','1,1,1']]){r.run("startGame('rin',3)");r.run("endGame("+JSON.stringify(out)+')');assert.equal(r.run("tally('rin')").join(),want)}
+ assert.equal(r.cup().points.join(),'0,0,0,0');assert.equal(JSON.parse(r.store[KEY]).play.games.map(g=>g.out).join(),'resign,stop,win');r.run('play=emptyPlay();view=null');
+ const has=(h,...parts)=>{r.open(h);const t=text();for(const p of parts)assert(p[0]==='!'?!t.includes(p.slice(1)):t.includes(p),h.at(-1)+': '+p+'\n'+t)};
+ const opts=h=>{r.open(h);return r.options().map(o=>o.to).join()};
+ /* Mio: the reader rubs the caption out, or she does it herself. */
+ assert.equal(opts(['001','071','072','238','239','076','078']),'248,249');assert.equal(opts(['001','078','248']),'241');assert.equal(opts(['001','078','249']),'250');
+ has(['001','072','078','249','250','080'],'ластиком в клюве','!под зонтиком');has(['001','072','078','248','241','080'],'под зонтиком','!ластиком в клюве');
+ /* Nana: a promise from 243 or 244 can be kept or not. */
+ assert.equal(opts(['001','048','052','243','218']),'251,252');assert.equal(opts(['001','047','052','244','218']),'251,252');
+ has(['001','047','052','244','218','251'],'Это про меня','я тебе не поверила');has(['001','048','052','243','218','251'],'Я поднял карточку','дотерпел до конца');
+ has(['001','047','052','244','218','251','220','231','206'],'я не умерла');has(['001','047','052','244','218','252','220','231','206'],'из вежливости','!не сразу поверила');
+ for(const end of ['123','124'])for(const c of ['251','252'])assert.equal(data.scenes[end].historyInserts.filter(x=>(r.open(['001','052','218',c,end]),shown(r,x.text))).length,1);
+ /* Aya: both requests, both answers, in the last round or not. */
+ for(const ask of ['225','226'])for(const ans of ['246','247'])for(const seat of [[],['177'],['142']]){
+  const h=['001','014','096','098','224',ask,'233','245',ans,'152',...seat];
+  has(h.slice(0,8),ask==='225'?'с начальником поговоришь сам':'просто побыть рядом','Там внизу был его адрес');
+  has(['001','014',...(seat[0]==='142'?seat:[]),'096','245',ans,'152'],...(seat[0]==='142'?['!ошибка в дате']:[ans==='246'?'Про бланк можно':'Исправлять я не буду']));
+  has([...h,'156','172','253'],ans==='246'?'три кабинета':'что об этом думает Ая');assert.equal(r.options().map(o=>o.to).join(),'254,255');
+  has([...h,'253','254','100'],'Можно подсказать?');has([...h,'253','255','100'],'Я всё ещё немного сержусь');
+ }
+ /* The game that Kei promised. */
+ assert.equal(opts(['001','103','107','109']),'262,110');assert.equal(opts(['001','104','107','109']),'110');
+ has(['001','103','262','263','111','112'],'против его хода');has(['001','103','262','264','111','112'],'странный ход');has(['001','103','111','112'],'обещанную после второго тура');
+ r.open(['001','103','262']);assert.equal(r.run("storyStrength('262')"),'Кэй 2 дан');
+ /* The same school, three cups: the hero's own arc differs. */
+ const cup=(partner,w,c1,c2,c3)=>['001','189',partner,'141','143',w?'144':'145',c1,'146','147','148',w?'149':'150',c2,'151','152','153',w?'154':'155',c3,'156'],arcs=new Set();
+ for(const partner of ['014','015'])for(const w of [true,false])for(const [a,b,c] of [['256','258','260'],['257','259','261']]){
+  const h=cup(partner,w,a,b,c),i=h.indexOf('156');let arc='';
+  for(const n of [h.indexOf('148'),h.indexOf('153'),i]){r.open(h.slice(0,n+1));arc+=text()}
+  has(h,w?'Во всех трёх стояла победа':'Ни одной победы');r.open([...h,'162','207','163','172']);arc+=text();arcs.add(arc);
+  assert.equal(data.scenes['172'].historyInserts.filter(x=>(x.requires||[]).includes(a)&&shown(r,x.text)).length,1);
+ }
+ assert.equal(arcs.size,8);has(['001','189','122','141','142','146','147','151','152','156'],'болею за белых');has(['001','189','014','141','143','145','256','146','147','176','151','152','156'],'Я там только посидела');
+ for(const who of ['036','052','076','096','135'])assert.equal(new Set([cup('014',true,'256','258','260'),cup('014',false,'256','258','260'),['001','122','141','142','146','147','151','152','156']].map(h=>{r.open([...h.slice(0,-1),who,'156']);const on=data.scenes['156'].historyInserts.filter(x=>(x.requires||[]).includes(who)&&shown(r,x.text));assert.equal(on.length,1);return on[0].text})).size,3);
+ /* Why Dzun votes the way he does, and the hero's first answer in every kind of ending. */
+ has(['001','173','152'],'Третья сошлась');has(['001','174','152'],'опять сломал');has(['001','173','207'],'Без стола'.toLowerCase(),'пять против');
+ for(const seed of [1,2,3,4,5,6,7,8]){r.setSeed(seed*977);r.open([...cup('014',true,'256','258','260'),'174','162','207']);const t=text();assert(t.includes(r.cup().invited.includes('Дзюн')?'сам и спрошу':'отдам листок тому'));assert(t.includes('четыре против'))}
+ for(const end of ['112','118','119','120','121','140','172','205'])for(const why of ['188','189','190'])assert(data.scenes[end].historyInserts.filter(x=>(x.requires||[]).includes(why)).some(x=>(r.open(['001',why,'036',end]),shown(r,x.text))),end+' '+why);
+ for(const end of ['163','164','165'])assert(opts(['001','142','156',end]).split(',').includes('172'));
+ console.log('Passed the routes of review 8.');
+}
+/* Rereading: nothing is skipped on the first reading, later only unchanged text, and never a decision. */
+{
+ const r=reader(),walk=(want,n=400)=>{const seen=[];while(n--){const o=r.options();if(!o.length)break;seen.push(r.run('history.at(-1)'));r.go((o.find(x=>want.includes(x.to))||o[0]).to)}return seen};
+ const RIN=['189','003','014','021','036'],YUKI=['189','003','014','125','135'];let skipped=0,brief=0;
+ const fast=(want)=>{let n=500;const read=[];while(n--){
+   if(r.run('canSkip()')){
+    const from=r.run('history.length');const h=r.run('history').slice();r.run('skipRead()');const to=r.run('history').slice();assert(to.length>from);
+    for(let i=from-1;i<to.length-1;i++){const id=to[i];assert(!['030','131','143','148','153','262','146','151','156','162','236'].includes(id));r.run('history='+JSON.stringify(to.slice(0,i+1)));assert.equal(r.options().length,1);assert(r.run('blocksOf(here()).every(isOld)'),'unread text was skipped in '+id);skipped++}
+    r.run('history='+JSON.stringify(to));
+    assert(r.els.choices.children.some(e=>String(e.textContent).startsWith('Промотано')));
+   }
+   const id=r.run('history.at(-1)');read.push(id);if(r.run('!!shortOf(book.scenes[here()])'))brief++;
+   const o=r.options();if(!o.length)break;r.go((o.find(x=>want.includes(x.to))||o[0]).to)}return read};
+ for(const [first,second] of [[RIN,YUKI],[YUKI,RIN]]){
+  r.run('memory={old:new Set(),now:new Set()}');r.setSeed(977);r.run("history=['001'];render()");
+  const h=r.run('history');assert(!r.run('canSkip()'));walk(first);assert.equal(r.run('memory.old.size'),0);const run1=r.run('history').slice();
+  r.els.reset.onclick();assert.equal(r.run('history').length,1);assert(r.run('memory.old.size')>50);assert.equal(r.run('memory.now.size'),0);
+  assert(r.run('!!shortOf(book.scenes["001"])'));r.run('full=true;render()');assert(r.els.story.children.some(e=>e.textContent.startsWith('В первый вечер я успел')));r.run('full=false');
+  skipped=brief=0;r.setSeed(5);const read=fast(second);assert(skipped>=5&&brief>=8,skipped+' '+brief);
+  console.log('Second playthrough: '+r.run('history').length+' scenes, '+skipped+' skipped, '+brief+' in the short version.');
+  r.els.back.onclick();assert.equal(r.run('skipped.length'),0);
+ }
+ /* A new edition of a text is unread again; the memory survives a reload but does not touch the route. */
+ const saved=JSON.parse(r.store['seventh-board-read-v1']);assert(saved.old.length>50);
+ r.run('memory.old=new Set([...memory.old,...memory.now])');r.open(['001','005']);assert(r.run('!!shortOf(book.scenes["005"])'));r.run('book.scenes["005"].text+=" "');assert(!r.run('!!shortOf(book.scenes["005"])'));assert(!r.run('canSkip()'));
+}
+/* 7. Simulated games between characters: both winners occur, results survive a reload. */
 const r=reader();const wins={};
 for(const m of ['rin_kei','yuki_rin','aya_mori']){wins[m]={};for(let s=1;s<=4000;s++){r.setSeed(Math.imul(s,2654435761)>>>0);const w=r.run('npcWinner("'+m+'")');wins[m][w]=(wins[m][w]||0)+1;assert.equal(w,r.run('npcWinner("'+m+'")'))}assert.equal(Object.keys(wins[m]).length,2)}
 console.log('Passed '+total+' personal-ending × school-outcome × seed routes.');
