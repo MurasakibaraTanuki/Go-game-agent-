@@ -26,6 +26,9 @@ java -cp "$work/tests" org.gomasters.mobile.CoachTextTest
 javac -encoding UTF-8 --release 8 -d "$work/tests" \
   android/src/org/gomasters/mobile/BoardInsights.java android/tests/BoardInsightsTest.java
 java -cp "$work/tests" org.gomasters.mobile.BoardInsightsTest
+javac -encoding UTF-8 --release 8 -d "$work/tests" \
+  android/src/org/gomasters/mobile/SchoolDay.java android/tests/SchoolDayTest.java
+java -cp "$work/tests" org.gomasters.mobile.SchoolDayTest
 cp external/native/katago-android/arm64-v8a/libkatago.so "$work/lib/arm64-v8a/"
 verify_args=()
 if [[ -f external/native/katago-android/x86_64/libkatago.so ]]; then

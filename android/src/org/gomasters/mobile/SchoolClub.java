@@ -1,0 +1,170 @@
+package org.gomasters.mobile;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.SharedPreferences;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.*;
+import java.util.function.Consumer;
+import org.gomasters.mobile.SchoolStory.Person;
+import org.gomasters.mobile.SchoolStory.Stage;
+
+/** All relationship data lives in the active player's local profile. */
+final class SchoolClub {
+    private final Activity host;
+    private final MobileScreens ui;
+    private final SharedPreferences prefs;
+    private final Consumer<Person> challenge;
+
+    SchoolClub(Activity host,MobileScreens ui,SharedPreferences prefs,Consumer<Person> challenge) {
+        this.host=host;this.ui=ui;this.prefs=prefs;this.challenge=challenge;
+    }
+
+    SchoolStory read(Person person) {
+        String key=person.name()+".";
+        SchoolStory story=new SchoolStory();
+        try {story.stage=Stage.valueOf(prefs.getString(key+"stage","INTRO"));}
+        catch(IllegalArgumentException ignored) {}
+        story.games=prefs.getInt(key+"games",0);
+        story.wins=prefs.getInt(key+"wins",0);
+        story.visits=prefs.getInt(key+"visits",0);
+        story.points=prefs.getInt(key+"points",-1);
+        story.warmth=prefs.getInt(key+"warmth",0);
+        story.lastId=prefs.getString(key+"last","");
+        return story;
+    }
+
+    private void save(Person person,SchoolStory story) {
+        String key=person.name()+".";
+        prefs.edit().putString(key+"stage",story.stage.name()).putString(key+"last",story.lastId)
+            .putInt(key+"warmth",story.warmth).putInt(key+"games",story.games)
+            .putInt(key+"wins",story.wins).putInt(key+"points",story.points)
+            .putInt(key+"visits",story.visits).apply();
+    }
+
+    void record(Person person,String gameId,int points) {
+        if(person==null)return;
+        SchoolStory story=read(person);
+        if(story.finish(gameId,points))save(person,story);
+    }
+
+    private int dp(int size){return ui.dp(size);}
+
+    private LinearLayout card(Person person,SchoolStory story,boolean compact) {
+        LinearLayout row=new LinearLayout(host);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(12),dp(12),dp(12),dp(14));
+        if(compact)row.setBackground(ui.surface(false));
+        int side=dp(compact?74:86);
+        row.addView(ui.portrait(person),new LinearLayout.LayoutParams(side,side));
+        LinearLayout labels=ui.column();
+        labels.setPadding(dp(12),0,0,0);
+        labels.addView(ui.text(person.title(),18,MobileScreens.GOLD,true));
+        labels.addView(ui.text(compact?person.bio:story.status(),15,MobileScreens.TEXT,false));
+        String progress=compact?story.status():"Партий "+story.games+"   ·   Побед "+story.wins;
+        labels.addView(ui.text(progress,14,0xff9cdfc6,false));
+        if(!compact||story.stage!=Stage.INTRO)
+            labels.addView(ui.text("Симпатия  "+story.warmth+" / 10",14,0xffffacb3,false));
+        row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
+        if(compact)row.addView(ui.text("›",24,MobileScreens.GOLD,false));
+        return row;
+    }
+
+    void show(Person selected) {
+        Dialog dialog=new Dialog(host,android.R.style.Theme_Material_NoActionBar);
+        dialog.setOnKeyListener((d,key,event)->{
+            if(key!=android.view.KeyEvent.KEYCODE_BACK||dialog.findViewById(android.R.id.list)!=null)return false;
+            if(event.getAction()==android.view.KeyEvent.ACTION_UP)roster(dialog);
+            return true;
+        });
+        if(selected==null)roster(dialog);else scene(dialog,selected);
+        dialog.show();
+    }
+
+    private LinearLayout page(Dialog dialog,boolean festival) {
+        FrameLayout stage=new FrameLayout(host);
+        stage.addView(new SchoolScene(host,ui,festival,true));
+        ScrollView scroll=new ScrollView(host);
+        scroll.setFillViewport(true);
+        LinearLayout body=ui.column();
+        body.setGravity(Gravity.BOTTOM);
+        body.setPadding(dp(14),dp(14),dp(14),dp(18));
+        scroll.addView(body);
+        stage.addView(scroll);
+        dialog.setContentView(stage);
+        return body;
+    }
+
+    private void roster(Dialog dialog) {
+        LinearLayout body=page(dialog,false);
+        body.setId(android.R.id.list);
+        LinearLayout heading=new LinearLayout(host);
+        heading.setGravity(Gravity.CENTER_VERTICAL);
+        heading.addView(ui.button("‹  В сад",false,dialog::dismiss));
+        TextView title=ui.text("Школьный клуб",23,MobileScreens.TEXT,true);
+        title.setGravity(Gravity.END);
+        title.setShadowLayer(dp(4),0,dp(2),0xff111a26);
+        heading.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+        body.addView(heading);
+        body.addView(new View(host),new LinearLayout.LayoutParams(-1,dp(60),1));
+        for(Person p:Person.values()) {
+            LinearLayout row=card(p,read(p),true);
+            row.setFocusable(true);
+            row.setOnClickListener(v->scene(dialog,p));
+            ui.add(body,row,-2,5);
+        }
+    }
+
+    private void scene(Dialog dialog,Person p) {
+        SchoolStory story=read(p);
+        Stage stage=story.stage;
+        boolean evening=stage==Stage.DATE||stage==Stage.COUPLE||stage==Stage.CONFESSION||stage==Stage.WALK;
+        LinearLayout body=page(dialog,evening);
+        LinearLayout conversation=ui.column();
+        conversation.setBackground(ui.surface(false));
+        conversation.addView(card(p,story,false));
+        TextView line=ui.text(story.line(p),17,MobileScreens.TEXT,false);
+        line.setPadding(dp(16),0,dp(16),dp(18));
+        conversation.addView(line);
+        body.addView(conversation);
+        Runnable play=()->{dialog.dismiss();challenge.accept(p);};
+        Consumer<Boolean> choose=personal->{
+            if(read(p).stage!=stage)return;
+            story.choose(personal);
+            save(p,story);
+            scene(dialog,p);
+        };
+        switch(stage) {
+            case INTRO:options(body,p.first,p.second,choose);break;
+            case PRACTICE:case FINAL:
+                ui.action(body,stage==Stage.FINAL?"Сыграть финал":"Сыграть партию",true,play);
+                break;
+            case REPLY:options(body,p.kind,p.study,choose);break;
+            case WALK:options(body,"Взять чай и поговорить","Разобрать угол вместе",choose);break;
+            case INVITE:options(body,"Пойти на свидание","Останемся друзьями",choose);break;
+            case DATE:options(body,p.close,p.curious,choose);break;
+            case CONFESSION:options(body,"Я тоже хочу быть с тобой","Давай останемся друзьями",choose);break;
+            case FRIENDS:
+                ui.action(body,"Дружеская партия",true,play);
+                ui.action(body,"Предложить свидание",false,()->choose.accept(true));
+                break;
+            case COUPLE:
+                ui.action(body,"Провести вечер вместе",true,()->{
+                    story.choose(true);save(p,story);
+                    line.setText(story.evening(p));
+                });
+                ui.action(body,"Сыграть вдвоём",false,play);
+                ui.action(body,"Вернуться к дружбе",false,()->new android.app.AlertDialog.Builder(host)
+                    .setMessage("Закончить романтические отношения и остаться друзьями?")
+                    .setPositiveButton("Да",(d,w)->choose.accept(false)).setNegativeButton("Нет",null).show());
+                break;
+        }
+        ui.action(body,"‹  В клуб",false,()->roster(dialog));
+    }
+
+    private void options(LinearLayout body,String first,String second,Consumer<Boolean> choose) {
+        ui.action(body,first,true,()->choose.accept(true));
+        ui.action(body,second,false,()->choose.accept(false));
+    }
+}

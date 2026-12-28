@@ -265,7 +265,7 @@ final class PuzzleScreen {
         leaveExercise();
         library=false;
         exercise=new Exercise(tasks,index);
-        activity.setContentView(exercise.build());
+        activity.setContentView(ui.classroom(exercise.build()));
     }
 
     boolean backToFilters() {
@@ -300,7 +300,7 @@ final class PuzzleScreen {
 
         LinearLayout build() {
             root=ui.column();
-            root.setBackgroundColor(MobileScreens.BACKGROUND);
+            root.setBackgroundColor(0x99131b26);
             LinearLayout content=ui.column();
             content.setPadding(ui.dp(14),ui.dp(7),ui.dp(14),ui.dp(8));
             root.addView(content,new LinearLayout.LayoutParams(-1,0,1));
