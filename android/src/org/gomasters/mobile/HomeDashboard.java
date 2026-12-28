@@ -53,13 +53,13 @@ final class HomeDashboard {
         school.setShadowLayer(d(3),0,d(2),INK);
         brand.addView(school);
         header.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
-        Button weather=ui.button(garden.weatherName(),false,garden::nextWeather);
+        Button weather=ui.button(garden.seasonName(),false,()->{});
         weather.setTextSize(14);
-        weather.setOnClickListener(v->{
-            garden.nextWeather();
-            weather.setText(garden.weatherName());
-            weather.announceForAccessibility(garden.weatherName());
-        });
+        weather.setContentDescription("Погода и время, "+garden.seasonName());
+        weather.setOnClickListener(v->garden.choose(host,()->{
+            weather.setText(garden.seasonName());
+            weather.setContentDescription("Погода и время, "+garden.seasonName());
+        }));
         header.addView(weather);
         ui.add(body,header,-2,0);
         // Let the garden breathe on taller screens. Keep the controls scrollable on small ones.

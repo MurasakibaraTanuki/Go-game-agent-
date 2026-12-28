@@ -12,9 +12,7 @@ final class PixelBoard {
     static final int GLYPH=7;
     private static final int[] BLACK={0xff0c0f16,0xff171d28,0xff252d3b,0xff3b4759,0xffa9bccb};
     private static final int[] WHITE={0xffb3a48f,0xffd3c5ae,0xffe9ddc6,0xfff8f0df,0xffffffff};
-    private static final int[] WOOD={0xff2a1a17,0xff412821,0xff5a372a,0xff774a32,0xff96623d,0xffb67f4d,0xffd6a266};
     private static final HashMap<Integer,Bitmap> STONES=new HashMap<>(),GLYPHS=new HashMap<>();
-    static final int BOWL_WIDTH=116,BOWL_HEIGHT=96;
 
     private PixelBoard() {}
 
@@ -75,59 +73,87 @@ final class PixelBoard {
         return x*x+y*y<=1.0;
     }
 
-    /** Wooden bowl with stones, lit from the upper left like everything else on the floor. */
-    static Bitmap bowl(boolean black) {
-        int w=BOWL_WIDTH,h=BOWL_HEIGHT;
-        float middle=w/2f,mouth=27;
+    /**
+     * Turned wooden bowl with stones, seen by the camera of the board and lit by the same light.
+     * "radius" is the half width of the picture. The mouth lies "rise" pixels above the foot.
+     */
+    static Bitmap bowl(boolean black,int radius,int stone,float sin,float cos,BoardAppearance.Surface surface,BoardAppearance.Stones finish) {
+        // The body is an ellipsoid of radius 1, cut at the floor and at the mouth.
+        float middle=.50f,half=.74f,top=.98f;
+        float mouth=(float)Math.sqrt(1-(top-middle)*(top-middle)/(half*half)),hole=mouth-.13f;
+        int w=2*radius,h=bowlHeight(radius,sin,cos),foot=h-Math.round(radius*(cos*.98f+.02f))-1;
         int[] pixels=new int[w*h];
-        for(int y=0;y<h;y++)for(int x=0;x<w;x++) {
-            if(!bowlShape(x,y))continue;
-            float dx=x+.5f-middle,dy=y+.5f-mouth;
-            float rim=dx*dx/(52f*52)+dy*dy/(25f*25),hole=dx*dx/(45f*45)+dy*dy/(19f*19);
-            int color;
-            if(!bowlShape(x-1,y)||!bowlShape(x+1,y)||!bowlShape(x,y-1)||!bowlShape(x,y+1))color=0xff140d10;
-            else if(hole<1)color=dy<-9+dx*.06f?0xff2a1a17:0xff1a1114;
-            else if(rim<1) {
-                float light=.62f-dx/110-dy/90;
-                color=WOOD[Math.max(2,Math.min(6,(int)(light*7)+(noise(x/3,y)%7==0?-1:0)))];
-            } else {
-                float t=(y-mouth)/(h-mouth),nx=dx/half(y);
-                float light=.34f-.40f*nx+.42f*(float)Math.sqrt(Math.max(0,1-nx*nx))-.42f*t;
-                // Turned wood: rings follow the round side.
-                int ring=noise(Math.round(y+6*nx*nx),5)%6;
-                light+=ring==0?-.10f:ring==1?.05f:0;
-                // An ordered dither softens the steps between tones.
-                light+=((x+y)%2==0?.022f:-.022f);
-                color=WOOD[Math.max(0,Math.min(5,(int)(light*7)))];
-                if(rim<1.13f)color=WOOD[1];
+        int[] wood=new int[8];
+        int dark=mix(surface.dark,0xff2a120c,.72f),body=mix(surface.dark,0xff7a3b20,.5f),bright=mix(surface.light,0xffd08a4c,.35f);
+        for(int i=0;i<8;i++)wood[i]=i<4?mix(dark,body,i/4f):mix(body,bright,(i-4)/3f);
+        for(int j=0;j<h;j++)for(int i=0;i<w;i++) {
+            float x=(i+.5f-radius)/radius,s=(j+.5f-foot)/radius;
+            // Points on the ray of this pixel: (x, s*cos+t*sin, t*cos-s*sin).
+            float t=(top+s*sin)/cos,y=s*cos+t*sin,far=(float)Math.hypot(x,y),light;
+            if(far<hole) {
+                // Shaded wall behind the stones.
+                pixels[j*w+i]=mix(0xff160c0c,wood[1],Math.max(0,Math.min(1,.4f-y*.6f)));
+                continue;
             }
-            pixels[y*w+x]=color;
+            if(far<mouth) {
+                // The lip is rounded: its outer half faces out, its inner half faces the stones.
+                float side=(far-(mouth+hole)/2)/(mouth-hole)*1.5f;
+                light=(-.42f*x-.52f*y)/far*side+.80f;
+                light+=noise((int)(Math.atan2(y,x)*24)+200,7)%5==0?-.09f:0;
+            } else {
+                float a=x*x,qy=sin,qz=cos/half,y0=s*cos,z0=(-s*sin-middle)/half;
+                float A=qy*qy+qz*qz,B=y0*qy+z0*qz,D=B*B-A*(a+y0*y0+z0*z0-1);
+                if(D<0)continue;
+                t=(-B+(float)Math.sqrt(D))/A;
+                y=y0+t*qy;
+                float n=z0+t*qz,z=n*half+middle;
+                if(z<0)continue;
+                n/=half;
+                float length=(float)Math.sqrt(a+y*y+n*n);
+                light=(-.42f*x-.52f*y+.74f*n)/length*.52f+.42f;
+                // Rings from the lathe follow the round body, a groove runs below the lip.
+                int ring=noise(Math.round(z*radius*.8f),5)%7;
+                light+=ring==0?-.08f:ring<3?.03f:0;
+                if(z>top-.13f&&z<top-.08f)light-=.16f;
+                light-=Math.max(0,.3f-z)*.5f;
+            }
+            light+=((i+j)&1)==0?.018f:-.018f;
+            pixels[j*w+i]=wood[Math.max(0,Math.min(7,(int)(light*8)))];
         }
+        int[] edge=pixels.clone();
+        for(int j=0;j<h;j++)for(int i=0;i<w;i++)
+            if(pixels[j*w+i]!=0&&(i==0||j==0||i==w-1||j==h-1||pixels[j*w+i-1]==0||pixels[j*w+i+1]==0||pixels[(j-1)*w+i]==0||pixels[(j+1)*w+i]==0))
+                edge[j*w+i]=0xff1b120d;
         Bitmap image=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
-        image.setPixels(pixels,0,w,0,0,w,h);
+        image.setPixels(edge,0,w,0,0,w,h);
         Canvas c=new Canvas(image);
         Paint paint=new Paint();
+        float centre=foot-top*sin*radius;
         Path inside=new Path();
-        inside.addOval(middle-44,mouth-18,middle+44,mouth+18,Path.Direction.CW);
+        inside.addOval(radius-hole*radius,centre-hole*radius*cos,radius+hole*radius,centre+hole*radius*cos,Path.Direction.CW);
         c.clipPath(inside);
-        int[] places={30,17, 52,14, 74,16, 20,25, 42,23, 64,22, 88,24, 31,33, 54,32, 77,32, 43,41, 66,41};
-        for(int i=0;i<places.length;i+=2)
-            c.drawBitmap(stone(26,17,black,BoardAppearance.Stones.GLOSS,i),places[i]-9,places[i+1]-7,paint);
+        // The same stones as on the board, in two loose layers.
+        int tall=Math.max(2,Math.round(stone*(float)Math.sqrt(cos*cos+.22f*sin*sin)));
+        for(int layer=0;layer<2;layer++) {
+            float reach=(layer==0?hole-.04f:hole*.66f)*radius,step=stone*(layer==0?.86f:1.02f);
+            int rows=(int)(reach/(step*.8f))+1;
+            for(int row=-rows;row<=rows;row++)for(int column=-rows-1;column<=rows;column++) {
+                int random=noise(row*31+column+500,layer*13+9);
+                float x=(column+((row&1)==0?0:.5f))*step+random%5-2,y=row*step*.8f+random/7%5-2;
+                if(x*x+y*y>reach*reach)continue;
+                float drop=layer==0?.12f*radius:.02f*radius;
+                int px=Math.round(radius+x-stone/2f),py=Math.round(centre+y*cos+drop*sin-tall/2f);
+                paint.setColor(0x70170c08);
+                c.drawOval(px+1,py+2,px+stone+1,py+tall+2,paint);
+                paint.setColor(Color.WHITE);
+                c.drawBitmap(stone(stone,tall,black,finish,random),px,py,paint);
+            }
+        }
         return image;
     }
 
-    /** Half the width of the bowl at the given height. */
-    private static float half(int y) {
-        float t=(y+.5f-27)/(BOWL_HEIGHT-27);
-        float bulge=(t-.3f)/.94f;
-        return 56*(float)Math.sqrt(Math.max(0,1-bulge*bulge));
-    }
-
-    private static boolean bowlShape(int x,int y) {
-        if(x<0||y<0||x>=BOWL_WIDTH||y>=BOWL_HEIGHT)return false;
-        float dx=x+.5f-BOWL_WIDTH/2f,dy=y+.5f-27;
-        if(dx*dx/(53f*53)+dy*dy/(26f*26)<1)return true;
-        return dy>0&&Math.abs(dx)<half(y)&&y<BOWL_HEIGHT-1-9*(dx/40)*(dx/40);
+    static int bowlHeight(int radius,float sin,float cos) {
+        return 2*radius-Math.round(radius*(1-cos)*.9f)+Math.round(radius*.42f*sin)+2;
     }
 
     static void column(Canvas c,int column,int x,int y,int scale,Paint paint) {

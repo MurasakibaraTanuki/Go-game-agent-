@@ -18,7 +18,9 @@ final class PixelFlow {
     private static final int[] SWELL={34,30,22,12,0,-10,-20,-28,-34,-36,-34,-30,-24,-16,-8,0,0,0,0,0,0,0,0,0,0,4,8,14,20,26,30,33};
     /** Rows per tick for the far, middle and near drops. */
     private static final int[] SPEED={10,15,21},DROP={78,125,185};
-    private static final int[] LEAVES={0xffffdb74,0xffff7547,0xfff59943};
+    private static final int[] LEAVES={0xffffdb74,0xffff7547,0xfff59943},PETALS={0xffffd3e2,0xfff7a9c4,0xfffff0f5},GREENS={0xffb9dd5c,0xff7fbf4a,0xffd9ee8a};
+    /** Brightness of a firefly along its cycle. */
+    private static final int[] GLOW={0,0,0,0,0,0,40,110,190,235,235,190,120,60,20,0};
 
     /** The current picture: transparent where the art shows through. */
     final int[] pixels=new int[WIDTH*HEIGHT];
@@ -57,16 +59,51 @@ final class PixelFlow {
 
     int waterCells() {return cells.length;}
 
-    /** Paints one tick. "rain" goes from 0 to 1, leaves fall when it is dry. */
-    void paint(int tick,float rain,int drops,int leaves) {
+    /**
+     * Paints one tick. "rain" goes from 0 to 1. In dry weather petals, leaves or fireflies fill the air.
+     * In winter it snows, and rain turns into a heavy snowfall.
+     */
+    void paint(int tick,float rain,int drops,int leaves,Season season,boolean dark) {
         Arrays.fill(pixels,0);
         for(int i=0;i<cells.length;i++) {
             int[] colours=palette[i]==0?FALL:palette[i]==1?GLINT:SWELL;
             int value=colours[Math.floorMod(tick-place[i],colours.length)];
             if(value!=0)pixels[cells[i]]=value>0?value<<24|LIGHT:-value<<24|DARK;
         }
-        for(int i=0;i<leaves*(1-rain);i++)leaf(i,tick);
+        if(season==Season.WINTER) {
+            int flakes=(int)(drops*(.45f+.9f*rain));
+            for(int i=0;i<flakes;i++)flake(i,tick);
+            return;
+        }
+        float dry=1-rain;
+        if(season==Season.SUMMER&&dark)for(int i=0;i<leaves*1.4f*dry;i++)firefly(i,tick);
+        else {
+            int[] colours=season==Season.SPRING?PETALS:season==Season.SUMMER?GREENS:LEAVES;
+            float share=season==Season.SPRING?1.7f:season==Season.SUMMER?.3f:1;
+            for(int i=0;i<leaves*share*dry;i++)leaf(i,tick,colours[i%colours.length],season!=Season.SPRING||i%3==0);
+        }
         for(int i=0;i<drops*rain;i++)drop(i,tick);
+    }
+
+    private void flake(int i,int tick) {
+        // Near flakes are larger and faster.
+        boolean near=i%4==0;
+        int height=bottom-top,life=(int)(height/(near?2.6f:i%2==0?1.7f:1.1f)*(1+.25f*random(i,8)));
+        int run=tick+noise(i,9)%life,cycle=Math.floorDiv(run,life),age=Math.floorMod(run,life);
+        int x=left+(int)(random(i+7000,cycle)*(right-left+20)-10+(near?5:3)*Math.sin(age*.07+i)),y=top+age*height/life;
+        int alpha=near?245:i%2==0?190:130;
+        for(int k=0;k<(near?4:1);k++)light(x+k%2,y+k/2,alpha);
+    }
+
+    private void firefly(int i,int tick) {
+        int height=bottom-top,cycle=Math.floorDiv(tick+noise(i,10)%300,300);
+        // They wander over the bushes and the water, below the roof.
+        int x=left+(int)(random(i+3000,cycle)*(right-left)+10*Math.sin(tick*.021+i*2)+4*Math.sin(tick*.05+i));
+        int y=top+(int)(height*(.42f+.5f*random(i+4000,cycle))+6*Math.sin(tick*.027+i*3));
+        int glow=GLOW[Math.floorMod(tick/2+i*5,GLOW.length)];
+        if(glow==0)return;
+        for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++)
+            if(inside(x+dx,y+dy)&&dx*dy==0)pixels[(y+dy)*WIDTH+x+dx]=(dx==0&&dy==0?glow:glow/3)<<24|0xe9ff7a;
     }
 
     private void drop(int i,int tick) {
@@ -102,17 +139,17 @@ final class PixelFlow {
         }
     }
 
-    private void leaf(int i,int tick) {
+    private void leaf(int i,int tick,int color,boolean large) {
         int height=bottom-top,life=(int)((right-left>150?210:110)*(1+.5f*random(i,5)));
         int run=tick+noise(i,6)%life,cycle=Math.floorDiv(run,life),age=Math.floorMod(run,life);
         // Slower at the end of each swing, faster in between.
         double swing=age*(.075+.03*random(i,7))+i;
         int x=left+(int)(random(i+9000,cycle)*(right-left)*1.1f-age*(right-left)*.12f/life+9*Math.sin(swing));
         int y=top+(int)(age*(float)height/life-2*Math.cos(2*swing));
-        int turn=(int)Math.round(Math.cos(swing)),color=LEAVES[i%LEAVES.length];
+        int turn=(int)Math.round(Math.cos(swing));
         for(int k=0;k<2;k++) {
             if(inside(x+k,y))pixels[y*WIDTH+x+k]=color;
-            if(inside(x+k+turn,y+1))pixels[(y+1)*WIDTH+x+k+turn]=color;
+            if(large&&inside(x+k+turn,y+1))pixels[(y+1)*WIDTH+x+k+turn]=color;
         }
     }
 

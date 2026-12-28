@@ -445,6 +445,7 @@ final class PuzzleScreen {
         private void apply(PuzzleLibrary.Move move) {
             if(move.point<board.stones.length) GameRecord.applyStone(board.stones,puzzle.size,move.point,move.color);
             board.last=move.point;board.moveCount=++ply;
+            board.drop(move.point);
             board.describe();board.invalidate();
         }
 

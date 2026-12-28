@@ -91,7 +91,7 @@ def open_home():
 
 
 def check_drawing(area):
-    """The board must look like wood and reach the screen through the graphics processor."""
+    """The board must really reach the screen: look for the colour of wood."""
     adb("shell", "dumpsys", "gfxinfo", PACKAGE, "reset")
     time.sleep(5)
     report = adb("shell", "dumpsys", "gfxinfo", PACKAGE)

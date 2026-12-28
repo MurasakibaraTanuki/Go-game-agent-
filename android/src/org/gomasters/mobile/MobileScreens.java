@@ -61,6 +61,31 @@ final class MobileScreens {
             }));
     }
 
+    private String seasonKey="";
+    private CompletableFuture<Bitmap> seasonal;
+
+    /** The picture in the colours of the season. Autumn is the painted original. */
+    void season(Artwork kind,Season season,Bitmap image,Consumer<Bitmap> display) {
+        if(season==Season.AUTUMN||kind==Artwork.FESTIVAL) {display.accept(image);return;}
+        String key=kind+" "+season;
+        if(!key.equals(seasonKey)) {
+            seasonKey=key;
+            seasonal=CompletableFuture.supplyAsync(()->{
+                int w=image.getWidth(),h=image.getHeight();
+                Bitmap result=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
+                int[] row=new int[w];
+                for(int y=0;y<h;y++) {
+                    image.getPixels(row,0,w,0,y,w,1);
+                    season.repaint(row,w,(y+.5f)/h,kind==Artwork.ROOM);
+                    result.setPixels(row,0,w,0,y,w,1);
+                }
+                result.setHasAlpha(false);
+                return result;
+            });
+        }
+        seasonal.thenAccept(result->activity.runOnUiThread(()->{if(!activity.isDestroyed())display.accept(result);}));
+    }
+
     /** Built once for each picture. Only one scene is on the screen at a time. */
     private final java.util.Map<Artwork,PixelFlow> flows=new java.util.EnumMap<>(Artwork.class);
 

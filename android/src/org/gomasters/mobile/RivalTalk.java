@@ -9,11 +9,11 @@ import org.gomasters.mobile.SchoolStory.Person;
  */
 final class RivalTalk {
     enum Moment {
-        START, GOOD_MOVE, JOSEKI, BLUNDER, CAPTURE, LOST, PASS, HURRY, WIN, LOSE;
+        START, GOOD_MOVE, JOSEKI, BLUNDER, SLIP, CAPTURE, LOST, PASS, HURRY, WIN, LOSE;
         /** Said at once, however recently the opponent has spoken. */
         boolean urgent() {return this==START||this==PASS||this==WIN||this==LOSE;}
         /** Needs the win rate before and after a move. */
-        boolean judged() {return this==GOOD_MOVE||this==JOSEKI||this==BLUNDER;}
+        boolean judged() {return this==GOOD_MOVE||this==JOSEKI||this==BLUNDER||this==SLIP;}
     }
 
     /** Lines by speaker and moment. The speaker ALL covers everyone without lines of their own. */
@@ -111,6 +111,7 @@ final class RivalTalk {
         // The first stone of a corner needs no estimate: the engine may still have been loading.
         if(corner>=0&&(measured?Math.abs(change)<=FAIR:count(moves,corner)==1))fair[corner]++;
         if(measured&&playerMoved&&change<=-BAD)return Moment.BLUNDER;
+        if(measured&&!playerMoved&&change>=BAD)return Moment.SLIP;
         // A joseki ends when somebody plays elsewhere.
         int previous=ply>1?corner(moves.get(ply-2)):-1;
         if(previous>=0&&previous!=corner&&ply<=OPENING&&!praised[previous]) {

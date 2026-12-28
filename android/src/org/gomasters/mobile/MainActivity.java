@@ -77,7 +77,7 @@ public final class MainActivity extends Activity {
     private final LinkedHashMap<String,Timeline> timelines=new LinkedHashMap<>(8,.75f,true);
     private LinearLayout balanceBox;
     private TextView balanceLabel;
-    private ProgressBar balanceBar;
+    private BalanceBar balanceBar;
     private int balanceVersion;
     private final Map<String,List<ReviewBranch>> reviewBranches=new HashMap<>();
     private PuzzleScreen puzzles;
@@ -97,6 +97,12 @@ public final class MainActivity extends Activity {
         pendingSgf=state==null?null:state.getString("pendingSgf");
         gameView=new FrameLayout(this);
         gameView.setBackgroundColor(MobileScreens.BACKGROUND);
+        // Controls keep clear of the camera. In a wide window the floor continues below it on the left.
+        if(Build.VERSION.SDK_INT>=28)gameView.setOnApplyWindowInsetsListener((view,insets)->{
+            android.view.DisplayCutout cutout=insets.getDisplayCutout();
+            view.setPadding(0,cutout==null?0:cutout.getSafeInsetTop(),cutout==null?0:cutout.getSafeInsetRight(),cutout==null?0:cutout.getSafeInsetBottom());
+            return insets;
+        });
         screens=new MobileScreens(this);
         dashboard=new HomeDashboard(this,screens);
         script=RivalTalk.Script.parse(readLines());
@@ -139,12 +145,8 @@ public final class MainActivity extends Activity {
         hide.setTextSize(13);hide.setMinWidth(0);hide.setMinimumWidth(0);
         details.addView(hide);
         balanceBox.addView(details);
-        balanceBar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
-        balanceBar.setMax(1000);
-        balanceBar.setProgressTintList(android.content.res.ColorStateList.valueOf(0xff090909));
-        balanceBar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0xfff9e7ca));
-        balanceBar.setScaleY(2.5f);
-        screens.add(balanceBox,balanceBar,18,0);
+        balanceBar=new BalanceBar(this);
+        screens.add(balanceBox,balanceBar,14,2);
         controls.addView(balanceBox);
         balanceBox.setVisibility(View.GONE);
         status=new TextView(this);status.setTextColor(MobileScreens.TEXT); status.setTextSize(16); status.setGravity(Gravity.CENTER);
@@ -422,6 +424,8 @@ public final class MainActivity extends Activity {
     private void updateSeats() {
         playerBlack=botWhite;
         board.setPlayer(playerBlack);
+        // The time of day can also be chosen on the home screen.
+        board.setLight(appearanceIndex(Atmosphere.KEY,Atmosphere.CHOICES.size()));
         rivalSeat.show(screens.portrait(opponent()),opponent().name+" · "+rank);
         ownSeat.show(screens.avatar(member.avatar(),member.name()),member.title());
     }
@@ -511,11 +515,33 @@ public final class MainActivity extends Activity {
         }
     }
 
+    /** The lead and the winning chances beside stones of the same colour. */
+    private CharSequence chances(String lead,double black,double white) {
+        android.text.SpannableStringBuilder text=new android.text.SpannableStringBuilder(lead).append('\n');
+        for(int side=0;side<2;side++) {
+            if(side==1)text.append(widePanel?"\n":"      ");
+            android.graphics.drawable.BitmapDrawable stone=new android.graphics.drawable.BitmapDrawable(getResources(),
+                PixelBoard.stone(15,15,side==0,BoardAppearance.Stones.GLOSS,0));
+            stone.setFilterBitmap(false);stone.setBounds(0,0,dp(15),dp(15));
+            int at=text.length();
+            text.append(side==0?"Чёрные":"Белые");
+            text.setSpan(new android.text.style.ImageSpan(stone,android.text.style.ImageSpan.ALIGN_BASELINE),at,text.length(),0);
+            text.append(String.format(Locale.getDefault()," %.1f%%",100*(side==0?black:white)));
+        }
+        return text;
+    }
+
     private void setFocus() {
         board.setMenuClearance(focus?dp(54):0);
         updatePanel();
         int flags=View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
-        getWindow().getDecorView().setSystemUiVisibility(inGame&&focus?flags:0);
+        // Nothing but the game stays on the screen. A swipe from the edge shows the system bars for a moment.
+        getWindow().getDecorView().setSystemUiVisibility(inGame?flags:0);
+        if(Build.VERSION.SDK_INT>=28) {
+            WindowManager.LayoutParams window=getWindow().getAttributes();
+            int mode=inGame?WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES:WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+            if(window.layoutInDisplayCutoutMode!=mode) {window.layoutInDisplayCutoutMode=mode;getWindow().setAttributes(window);}
+        }
     }
     @Override public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus); if(hasFocus && status!=null) setFocus();
@@ -813,6 +839,7 @@ public final class MainActivity extends Activity {
             periodLength(),elapsed[ply&1]-turnBase);
         previousPosition=board.stones;
         board.stones=next; board.last=point;
+        board.drop(point);
         moves.add(point); board.moveCount=moves.size();
         if(human) board.committed(); else board.invalidate();
         board.describe();
@@ -955,9 +982,8 @@ public final class MainActivity extends Activity {
                         if(version!=balanceVersion||id!=epoch||ply!=moves.size())return;
                         String lead=Math.abs(e.whiteLead)<.05?"Счёт равный":
                             String.format(Locale.getDefault(),widePanel?"%s +%.1f":"%s +%.1f очк.",e.whiteLead>0?"Белые":"Чёрные",Math.abs(e.whiteLead));
-                        balanceLabel.setText(String.format(Locale.getDefault(),widePanel?"%s\n● %.1f%%\n○ %.1f%%":"%s\n● %.1f%%      ○ %.1f%%",
-                            lead,100*e.blackWin,100*e.whiteWin));
-                        balanceBar.setProgress((int)Math.round(1000*e.blackWin));
+                        balanceLabel.setText(chances(lead,e.blackWin,e.whiteWin));
+                        balanceBar.show((float)e.blackWin);
                         balanceBar.setVisibility(View.VISIBLE);
                     });
                 } catch(IOException ex) {
@@ -1502,7 +1528,7 @@ public final class MainActivity extends Activity {
         List<String> surfaces=new ArrayList<>(),stones=new ArrayList<>();
         for(BoardAppearance.Surface item:BoardAppearance.Surface.values())surfaces.add(item.label);
         for(BoardAppearance.Stones item:BoardAppearance.Stones.values())stones.add(item.label);
-        appearanceOption(page,"Наклон 3D","cameraTilt",Arrays.asList("Лёгкий · 16°","Средний · 29°","Сильный · 42°"),preview);
+        appearanceOption(page,"Наклон 3D","cameraTilt",Arrays.asList("Лёгкий · 13°","Средний · 26°","Сильный · 39°"),preview);
         appearanceOption(page,"Свет",Atmosphere.KEY,Atmosphere.CHOICES,preview);
         appearanceOption(page,"Доска",BoardAppearance.SURFACE_KEY,surfaces,preview);
         appearanceOption(page,"Камни",BoardAppearance.STONES_KEY,stones,preview);
@@ -1543,7 +1569,7 @@ public final class MainActivity extends Activity {
         target.setAppearance(surfaces[appearanceIndex(BoardAppearance.SURFACE_KEY,surfaces.length)],
             stones[appearanceIndex(BoardAppearance.STONES_KEY,stones.length)],
             appearanceIndex(BoardAppearance.SIDES_KEY,2)==0);
-        target.setTilt(new float[]{16,29,42}[appearanceIndex("cameraTilt",3)]);
+        target.setTilt(new float[]{13,26,39}[appearanceIndex("cameraTilt",3)]);
         target.setPerspective(is3D());
         target.setLight(appearanceIndex(Atmosphere.KEY,Atmosphere.CHOICES.size()));
     }

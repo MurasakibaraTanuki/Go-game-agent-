@@ -7,7 +7,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/tests" "$work/classes"
 javac -encoding UTF-8 --release 8 -d "$work/tests" \
-  "$src/SchoolStory.java" "$src/RivalTalk.java" "$src/PixelFlow.java" "$src/SchoolDay.java" "$src/GameRecord.java" "$src/ReviewTree.java" "$src/CoachText.java" "$src/BoardInsights.java" \
+  "$src/SchoolStory.java" "$src/RivalTalk.java" "$src/PixelFlow.java" "$src/Season.java" "$src/SchoolDay.java" "$src/GameRecord.java" "$src/ReviewTree.java" "$src/CoachText.java" "$src/BoardInsights.java" \
   "$src/GameTiming.java" "$src/PuzzleLibrary.java" "$src/PuzzleCatalog.java" "$src/PlayerRating.java" "$src/GoEngine.java" \
   android/tests/{RivalTalk,PixelFlow,SchoolDay,SchoolStory,GameRecord,ReviewTree,CoachText,BoardInsights,GameTiming,PuzzleLibrary,PlayerRating,GoEngine}Test.java
 for test in RivalTalkTest PixelFlowTest SchoolDayTest SchoolStoryTest GameRecordTest ReviewTreeTest CoachTextTest BoardInsightsTest GameTimingTest PuzzleLibraryTest PlayerRatingTest GoEngineTest; do

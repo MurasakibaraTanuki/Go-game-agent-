@@ -19,7 +19,10 @@ final class SchoolScene extends View {
     /** Strength of the lantern flame along its cycle. */
     private static final int[] FLAME={205,212,224,236,242,238,226,214,206,200,196,200,210,222,218,208};
     private final int pixel;
+    private final MobileScreens ui;
     private int weather;
+    private Season season;
+    private Bitmap art;
     private Bitmap scene;
     // Water, rain and leaves on the grid of the picture. Its colours change a few times per second.
     private PixelFlow flow;
@@ -36,7 +39,7 @@ final class SchoolScene extends View {
     private final Runnable clock=new Runnable() {
         @Override public void run() {
             if(!visible)return;
-            SchoolDay next=SchoolDay.at(Calendar.getInstance().get(Calendar.HOUR_OF_DAY));
+            SchoolDay next=now();
             if(next!=light) {
                 light=next;
                 if(greeting!=null)greeting.accept(next);
@@ -52,6 +55,7 @@ final class SchoolScene extends View {
 
     SchoolScene(Activity host,MobileScreens ui,boolean garden,boolean conversation) {
         super(host);
+        this.ui=ui;
         this.conversation=conversation;
         this.garden=garden;
         festival=garden&&conversation;
@@ -63,24 +67,54 @@ final class SchoolScene extends View {
         setBackgroundColor(MobileScreens.BACKGROUND);
         MobileScreens.Artwork kind=festival?MobileScreens.Artwork.FESTIVAL:garden?MobileScreens.Artwork.GARDEN:MobileScreens.Artwork.ROOM;
         ui.load(kind,image->{
-            scene=image;flow=ui.flow(kind,image);
+            art=image;flow=ui.flow(kind,image);
             overlay=Bitmap.createBitmap(PixelFlow.WIDTH,PixelFlow.HEIGHT,Bitmap.Config.ARGB_8888);
-            invalidate();
+            repaint();
         });
     }
 
     void onLight(Consumer<SchoolDay> update) {
         greeting=update;
-        update.accept(SchoolDay.at(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)));
+        update.accept(now());
     }
 
-    void nextWeather() {
-        weather=(weather+1)%4;
-        prefs.edit().putInt("weather",weather).apply();
-        invalidate();
+    /** The time of day of the board also rules here. */
+    private SchoolDay now() {
+        int hour=Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+        SchoolDay chosen=Atmosphere.day(game.getInt(Atmosphere.KEY,0),hour);
+        return chosen==null?SchoolDay.at(hour):chosen;
     }
 
-    String weatherName(){return weather==0?"Листопад":weather==1?"Дождь":weather==2?"Штиль":"Автопогода";}
+    private void repaint() {
+        Season wanted=Season.of(prefs.getInt("season",0),Calendar.getInstance().get(Calendar.MONTH));
+        if(art==null)return;
+        season=wanted;
+        ui.season(festival?MobileScreens.Artwork.FESTIVAL:garden?MobileScreens.Artwork.GARDEN:MobileScreens.Artwork.ROOM,wanted,art,image->{
+            if(season==wanted) {scene=image;invalidate();}
+        });
+    }
+
+    /** Weather, season and time of day. Every change is visible at once. */
+    void choose(Activity host,Runnable changed) {
+        android.widget.LinearLayout page=ui.column();
+        page.setPadding(ui.dp(18),ui.dp(8),ui.dp(18),0);
+        ui.selection(page,"Погода",java.util.Arrays.asList("По сезону","Дождь","Штиль","Меняется сама"),weather)
+            .setOnValueChangedListener((picker,old,value)->{weather=value;prefs.edit().putInt("weather",value).apply();invalidate();changed.run();});
+        ui.selection(page,"Время года",java.util.Arrays.asList("По календарю","Весна","Лето","Осень","Зима"),prefs.getInt("season",0))
+            .setOnValueChangedListener((picker,old,value)->{prefs.edit().putInt("season",value).apply();repaint();changed.run();});
+        ui.selection(page,"Время суток",Atmosphere.CHOICES,game.getInt(Atmosphere.KEY,0))
+            .setOnValueChangedListener((picker,old,value)->{
+                game.edit().putInt(Atmosphere.KEY,value).apply();
+                removeCallbacks(clock);clock.run();changed.run();
+            });
+        android.widget.ScrollView scroll=new android.widget.ScrollView(host);
+        scroll.addView(page);
+        new android.app.AlertDialog.Builder(host).setTitle("Погода и время").setView(scroll).setPositiveButton("Готово",null).show();
+    }
+
+    String seasonName() {
+        return Season.of(prefs.getInt("season",0),Calendar.getInstance().get(Calendar.MONTH)).label;
+    }
 
     @Override public void onVisibilityAggregated(boolean shown) {
         super.onVisibilityAggregated(shown);
@@ -116,7 +150,7 @@ final class SchoolScene extends View {
     }
 
     @Override protected void onDraw(Canvas canvas) {
-        if(scene==null||light==null||fade==null)return;
+        if(scene==null||season==null||light==null||fade==null)return;
         paint.setColor(Color.WHITE);
         paint.setFilterBitmap(false);
         paint.setColorFilter(festival?null:garden?Atmosphere.outdoors(light):Atmosphere.indoors(light));
@@ -145,7 +179,7 @@ final class SchoolScene extends View {
         int tick=moving?(int)(now/PixelFlow.TICK_MS&0x3fffffff):0;
         float rain=weather==3?SchoolDay.rain(System.currentTimeMillis()):weather==1?1:0;
         if(rain<1)sunlight(canvas,1-rain);
-        if(rain>0&&garden)canvas.drawARGB(Math.round(30*rain),40,62,92);
+        if(rain>0&&garden&&season!=Season.WINTER)canvas.drawARGB(Math.round(30*rain),40,62,92);
         if(!festival&&(light==SchoolDay.NIGHT||light==SchoolDay.DUSK)) {
             if(garden) {
                 lantern(canvas,.302f,.28f,tick);
@@ -155,7 +189,7 @@ final class SchoolScene extends View {
         if(moving) {
             if(tick!=painted) {
                 painted=tick;
-                flow.paint(tick,rain,garden?170:60,garden?26:8);
+                flow.paint(tick,rain,garden?170:60,garden?26:8,festival?Season.AUTUMN:season,light==SchoolDay.NIGHT||light==SchoolDay.DUSK);
                 overlay.setPixels(flow.pixels,0,PixelFlow.WIDTH,0,0,PixelFlow.WIDTH,PixelFlow.HEIGHT);
             }
             paint.setColor(Color.WHITE);

@@ -32,7 +32,7 @@ public final class RivalTalkTest {
         talk=new RivalTalk(new Random(1),script);
         check(talk.judge(moves,false,.50)==null,"empty board");
         check(add(talk,moves,60,.50)==null,"steady");
-        check(add(talk,moves,300,.70)==null,"the opponent's own mistake is not the player's merit");
+        check(add(talk,moves,300,.70)==Moment.SLIP,"the opponent's own mistake is not the player's merit");
         check(add(talk,moves,72,.55)==Moment.BLUNDER,"the move lost the game");
         check(add(talk,moves,288,.55)==null,"steady again");
         check(add(talk,moves,200,.62)==Moment.GOOD_MOVE,"the move improved the game");

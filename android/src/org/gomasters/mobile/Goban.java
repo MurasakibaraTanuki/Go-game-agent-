@@ -68,6 +68,11 @@ final class Goban extends View {
     float zoom = 1, panX, panY, downX, downY, prevX, prevY;
     boolean dragging;
     ValueAnimator animation;
+    // A new stone comes down on the board. "lift" goes from 1 to 0.
+    private ValueAnimator landing;
+    private int landingPoint=-1;
+    private float lift;
+    private static final int CAMERA_MS=380,LANDING_MS=260;
 
     Goban(Context context, IntConsumer submit) {
         this(context,19,submit);
@@ -81,6 +86,17 @@ final class Goban extends View {
         Arrays.fill(stones, '.');
         describe();
         setClickable(true);
+    }
+
+    /** Shows the stone a little above its point and sets it down. */
+    void drop(int point) {
+        if(landing!=null)landing.cancel();
+        if(point<0||point>=stones.length)return;
+        landingPoint=point;lift=1;
+        landing=ValueAnimator.ofFloat(1,0);
+        landing.setDuration(LANDING_MS);
+        landing.addUpdateListener(a->{lift=(float)a.getAnimatedValue();invalidate();});
+        landing.start();
     }
 
     void setMenuClearance(int pixels) {
@@ -322,9 +338,11 @@ final class Goban extends View {
             if(cx<-2*rx||cy<-2*rx||cx>frame.getWidth()+2*rx||cy>frame.getHeight()+2*rx)continue;
             float ry=perspective?rx*(float)Math.sqrt(cos*cos+.22f*sin*sin):rx;
             int w=Math.max(2,Math.round(2*rx)),h=Math.max(2,Math.round(2*ry));
-            int x=Math.round(cx-w/2f),y=Math.round(cy-h/2f);
+            float high=p==landingPoint?lift:0;
+            // The stone rises towards the light, its shadow moves away from it.
+            int x=Math.round(cx-w/2f-(pass==1?high*rx*.10f:0)),y=Math.round(cy-h/2f-(pass==1?high*rx*.75f:0));
             if(pass==0) {
-                int drop=Math.max(1,Math.round(rx*.2f));
+                int drop=Math.max(1,Math.round(rx*(.2f+.3f*high)));
                 pen.setColor(0x70170c08);
                 c.drawOval(x+drop,y+drop,x+w+drop,y+h+drop,pen);
                 continue;
@@ -420,15 +438,10 @@ final class Goban extends View {
         Canvas c=new Canvas(image);
         Paint plain=new Paint();
         boolean wide=getWidth()-(rightEdge-leftEdge)>getHeight()-(bottomEdge-topEdge);
-        int bw=PixelBoard.BOWL_WIDTH,bh=PixelBoard.BOWL_HEIGHT;
-        float room=(wide?leftEdge:topEdge)/unit;
-        // A bowl may leave the frame a little, but never hides behind the board.
-        if(room>(wide?bw:bh)*.62f) {
-            int inset=Math.round(Math.min(room-(wide?bw:bh),(room-(wide?bw:bh))/2));
-            int farX=wide?inset:w/12,farY=wide?h/12:inset;
-            bowl(c,!nearBlack,farX,farY,plain);
-            bowl(c,nearBlack,w-farX-bw,h-farY-bh,plain);
-        }
+        // Bowls stand on the floor beside the board, seen by the same camera. They never hide behind it.
+        float farRoom=(wide?leftEdgeAt(-.32f):topEdge)/unit,nearRoom=wide?(getWidth()-rightEdge)/unit:h-bottomEdge/unit;
+        bowl(image,!nearBlack,true,wide,farRoom,Math.min(farRoom,nearRoom),-.34f,unit,plain);
+        bowl(image,nearBlack,false,wide,nearRoom,Math.min(farRoom,nearRoom),.36f,unit,plain);
         // Stepped contact shadow, away from the light.
         Matrix shrink=new Matrix();
         shrink.setScale(1f/unit,1f/unit);
@@ -470,12 +483,34 @@ final class Goban extends View {
         return image;
     }
 
-    private static void bowl(Canvas c,boolean black,int x,int y,Paint paint) {
-        int w=PixelBoard.BOWL_WIDTH,h=PixelBoard.BOWL_HEIGHT;
-        paint.setColor(0x660b1018);
-        c.drawOval(x+10,y+h*.45f,x+w+16,y+h+6,paint);
+    /** Left side of the board at the given depth, in screen pixels. */
+    private float leftEdgeAt(float y) {return perspective?px(-.5f,y,0):left();}
+
+    private void bowl(Bitmap image,boolean black,boolean far,boolean wide,float room,float least,float depth,int unit,Paint paint) {
+        int w=image.getWidth(),h=image.getHeight();
+        float sine=perspective?sin:0,cosine=perspective?cos:1;
+        float board=side()/unit,near=perspective?mag(depth,0)/mag(.36f,0):1;
+        if(perspective)board=mag(.36f,0)/unit;
+        // A real bowl is a third as wide as the board. Beside a large board it may be smaller.
+        int radius=Math.round(near*Math.min(board*.158f,least*(wide?.45f:.40f)));
+        if(radius<board*.085f||radius<14)return;
+        int stone=Math.max(4,Math.round(.97f*step()/side()*board*near*Math.min(1,radius/(board*near*.135f))));
+        int bh=PixelBoard.bowlHeight(radius,sine,cosine),x,y;
+        if(wide) {
+            x=Math.round((room-2*radius)/2);x=far?x:w-x-2*radius;
+            y=far?h/10:h-h/10-bh;
+        } else {
+            x=far?w/10:w-w/10-2*radius;
+            y=Math.round((room-bh)/2);y=far?y:h-y-bh;
+        }
+        Bitmap bowl=PixelBoard.bowl(black,radius,stone,sine,cosine,surface,finish);
+        Canvas c=new Canvas(image);
+        // The same stepped shadow as below the board.
+        Bitmap shape=bowl.extractAlpha();
+        paint.setColor(0x3c0b1018);
+        for(int i=1;i<=4;i++)c.drawBitmap(shape,x+i*2,y+i*2,paint);
         paint.setColor(Color.WHITE);
-        c.drawBitmap(PixelBoard.bowl(black),x,y,paint);
+        c.drawBitmap(bowl,x,y,paint);
     }
 
     /** Board point below a position in the view, or -1. */
@@ -515,10 +550,12 @@ final class Goban extends View {
         if (animation!=null) animation.cancel();
         float from=zoom, ox=panX, oy=panY;
         animation=ValueAnimator.ofFloat(0,1);
-        animation.setDuration(200);
+        animation.setDuration(CAMERA_MS);
         animation.addUpdateListener(a->{
             float f=(float)a.getAnimatedValue();
-            zoom=from+(scale-from)*f;
+            // Equal steps of magnification look like an even approach. The offset follows, so the target stays in place.
+            zoom=from*(float)Math.pow(scale/from,f);
+            if(Math.abs(scale-from)>.01f)f=(zoom-from)/(scale-from);
             panX=clamp(ox+(tx-ox)*f,zoom,getWidth()); panY=clamp(oy+(ty-oy)*f,zoom,getHeight()); invalidate();
         });
         animation.start();
@@ -546,11 +583,11 @@ final class Goban extends View {
 
     private void startAiming(){
         if(!active||dragging||precision||!autoZoom||pointAt(downX,downY)<0)return;
-        aiming=true;zoom=CLOSE;
-        panX=clamp(downX*(1-zoom),zoom,getWidth());panY=clamp(downY*(1-zoom),zoom,getHeight());
-        selected=pointAt(downX,downY);invalidate();
+        aiming=true;
+        selected=pointAt(downX,downY);
+        animateTo(CLOSE,clamp(downX*(1-CLOSE),CLOSE,getWidth()),clamp(downY*(1-CLOSE),CLOSE,getHeight()));
     }
-    @Override protected void onDetachedFromWindow(){removeCallbacks(hold);removeCallbacks(dust);scene=frame=air=shade=null;super.onDetachedFromWindow();}
+    @Override protected void onDetachedFromWindow(){removeCallbacks(hold);removeCallbacks(dust);if(landing!=null)landing.cancel();lift=0;scene=frame=air=shade=null;super.onDetachedFromWindow();}
 
     @Override public boolean onTouchEvent(MotionEvent e) {
         if(!isEnabled()||!isClickable())return false;
@@ -561,7 +598,7 @@ final class Goban extends View {
                 if(active&&!precision&&autoZoom&&zoom==1)postDelayed(hold,310);
                 return true;
             case MotionEvent.ACTION_CANCEL:
-                removeCallbacks(hold);if(aiming)resetCamera();return true;
+                removeCallbacks(hold);if(aiming)cancelSelection();return true;
             case MotionEvent.ACTION_MOVE:
                 if(aiming){selected=pointAt(x,y);invalidate();return true;}
                 if(Math.hypot(x-downX,y-downY)>ViewConfiguration.get(getContext()).getScaledTouchSlop()) dragging=true;
@@ -574,15 +611,16 @@ final class Goban extends View {
                 removeCallbacks(hold);
                 if(aiming){
                     int target=pointAt(x,y);aiming=false;selected=-1;
-                    if(active&&target>=0&&stones[target]=='.')submit.accept(target);else resetCamera();
+                    if(active&&target>=0&&stones[target]=='.')submit.accept(target);else cancelSelection();
                     return true;
                 }
-                if(dragging || !active || (animation!=null && animation.isRunning())) return true;
+                if(dragging || !active) return true;
                 performClick();
                 int p=pointAt(x,y);
                 // Near an edge the camera slides away from the finger. A quick second tap still means the same point.
                 if(precision&&selected>=0&&e.getEventTime()-selectedAt<REPEAT_TAP_MS&&
                     Math.hypot(x-selectedX,y-selectedY)<ViewConfiguration.get(getContext()).getScaledTouchSlop()*2)p=selected;
+                else if(animation!=null&&animation.isRunning())return true;
                 if(p<0 || stones[p]!='.') return true;
                 if(!precision || p==selected) { submit.accept(p); return true; }
                 selected=p; describe();
