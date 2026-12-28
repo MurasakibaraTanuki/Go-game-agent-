@@ -14,7 +14,7 @@ Use case: stylized-concept. Portrait 2:3 original Japanese Go school clubroom, b
 
 Use case: illustration-story. Single square edge-to-edge retro Japanese 16-bit pixel RPG dialogue portrait sprite of Yuki, a warm 30-year-old Japanese woman professional Go teacher. Shoulder-length dark navy-black hair pinned up in a loose bun with a red maple hairpin and flowing side locks, warm chestnut eyes, gentle encouraging smile, teal traditional kimono with a pale cream inner collar and subtle flower details. Slightly turned to viewer's right. Close-up head and shoulders, face large, fill the square, no cropped head. Solid deep desaturated teal background with a few tiny gold pixel sparkles. Beautiful old-school anime character sprite made from CHUNKY crisp individual square pixels, as if drawn on a 72x72 grid then nearest neighbour scaled up. Hand-placed clusters with dark ink outlines, limited palette, high contrast, no antialiasing, no gradients. No text, no frame, no UI.
 
-Pixelify Sans is bundled under the SIL Open Font License. The character map is corrected here: the original draws К and Ќ in each other's place. See assets/PixelifySans-OFL.txt and https://github.com/google/fonts/tree/main/ofl/pixelifysans.
+Handjet (weight 600, Latin and Cyrillic only) is bundled under the SIL Open Font License. It is enlarged by a smaller em, and the zero has no slash here. See assets/Handjet-OFL.txt and https://github.com/google/fonts/tree/main/ofl/handjet.
 
 ## Refinement for both backgrounds
 

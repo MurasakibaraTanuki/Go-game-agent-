@@ -115,7 +115,7 @@ final class SchoolClub {
         LinearLayout heading=new LinearLayout(host);
         heading.setGravity(Gravity.CENTER_VERTICAL);
         heading.addView(ui.button("‹  В сад",false,dialog::dismiss));
-        TextView title=ui.text("Школьный клуб",23,MobileScreens.TEXT,true);
+        TextView title=ui.text("Школа го «Кая»",23,MobileScreens.TEXT,true);
         title.setGravity(Gravity.END);
         title.setShadowLayer(dp(4),0,dp(2),0xff111a26);
         heading.addView(title,new LinearLayout.LayoutParams(0,-2,1));
@@ -131,7 +131,7 @@ final class SchoolClub {
         TextView me=ui.text(member.title(),17,MobileScreens.TEXT,false);
         me.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         labels.addView(me);
-        labels.addView(ui.text(member.joined()?"Ваша анкета":"Заполнить анкету клуба",14,0xff9cdfc6,false));
+        labels.addView(ui.text(member.joined()?"Ваша анкета":"Заполнить анкету школы",14,0xff9cdfc6,false));
         own.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
         own.addView(ui.text("›",24,MobileScreens.GOLD,false));
         own.setFocusable(true);
@@ -160,7 +160,7 @@ final class SchoolClub {
         Runnable play=()->{dialog.dismiss();challenge.accept(p);};
         if(!STORY) {
             ui.action(body,"Сыграть партию",true,play);
-            ui.action(body,"‹  В клуб",false,()->roster(dialog));
+            ui.action(body,"‹  В школу",false,()->roster(dialog));
             return;
         }
         Consumer<Boolean> choose=personal->{
@@ -194,7 +194,7 @@ final class SchoolClub {
                     .button("Нет",false,null).button("Да",true,()->choose.accept(false)).show());
                 break;
         }
-        ui.action(body,"‹  В клуб",false,()->roster(dialog));
+        ui.action(body,"‹  В школу",false,()->roster(dialog));
     }
 
     private void options(LinearLayout body,String first,String second,Consumer<Boolean> choose) {

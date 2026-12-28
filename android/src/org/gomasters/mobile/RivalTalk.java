@@ -9,7 +9,7 @@ import org.gomasters.mobile.SchoolStory.Person;
  */
 final class RivalTalk {
     enum Moment {
-        START, GOOD_MOVE, JOSEKI, BLUNDER, SLIP, CAPTURE, LOST, PASS, HURRY, WIN, LOSE;
+        START, GOOD_MOVE, JOSEKI, BLUNDER, SLIP, CAPTURE, LOST, PASS, HURRY, IDLE, WIN, LOSE;
         /** Said at once, however recently the opponent has spoken. */
         boolean urgent() {return this==START||this==PASS||this==WIN||this==LOSE;}
         /** Needs the win rate before and after a move. */
@@ -75,6 +75,7 @@ final class RivalTalk {
     private double known;
     private String lastLine="";
     private boolean hurried;
+    private final Set<String> told=new HashSet<>();
 
     RivalTalk(Random random,Script script) {this.random=random;this.script=script;}
 
@@ -95,6 +96,19 @@ final class RivalTalk {
         if(moment==Moment.HURRY)hurried=true;
         lastPly=ply;lastLine=lines.get(pick);
         return lastLine;
+    }
+
+    /** Something to pass the time while the player thinks. Every line is told once in a game. */
+    String chat(Person person) {
+        List<String> fresh=new ArrayList<>(script.lines(person,Moment.IDLE));
+        List<String> common=script.lines.get(ALL+"."+Moment.IDLE);
+        // Own stories come first, then what everybody knows.
+        fresh.removeAll(told);
+        if(fresh.isEmpty()&&common!=null) {fresh.addAll(common);fresh.removeAll(told);}
+        if(fresh.isEmpty())return null;
+        String line=fresh.get(random.nextInt(fresh.size()));
+        told.add(line);
+        return line;
     }
 
     /**

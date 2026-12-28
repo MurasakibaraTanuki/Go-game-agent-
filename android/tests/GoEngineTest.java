@@ -14,6 +14,9 @@ public final class GoEngineTest {
         } catch(IOException expected) {}
         if(GoEngine.threads(1)!=1||GoEngine.threads(4)!=2||GoEngine.threads(8)!=4||GoEngine.threads(12)!=4)
             throw new AssertionError("Unexpected thread count");
+        if(GoEngine.tolerance("1d")!=8||GoEngine.tolerance("5k")!=12||GoEngine.tolerance("10k")!=18||
+            GoEngine.tolerance("15k")!=30||!Double.isInfinite(GoEngine.tolerance("16k")))
+            throw new AssertionError("Unexpected tolerance");
         System.out.println("GoEngine evaluation tests passed");
     }
 }

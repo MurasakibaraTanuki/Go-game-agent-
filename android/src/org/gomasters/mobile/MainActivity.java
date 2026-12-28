@@ -25,6 +25,10 @@ public final class MainActivity extends Activity {
     private final long[] elapsed = new long[2];
     private final int[] periods = {GameTiming.PERIODS, GameTiming.PERIODS};
     private final Random pace = new Random();
+    /** Thinking time before the first story of the opponent, and the pause before the next one. */
+    private static final long CHAT_MS=45_000,CHAT_PAUSE_MS=90_000;
+    private int bored=-1;
+    private long chatAt=CHAT_MS;
     private volatile int epoch;
     // Written by the worker and the UI, read by queued worker tasks.
     private volatile GoEngine engine;
@@ -291,7 +295,7 @@ public final class MainActivity extends Activity {
         card.setBackground(screens.surface(false));
         card.setPadding(dp(18),dp(18),dp(18),dp(20));
         screens.add(card,screens.text("Скоро",26,MobileScreens.GOLD,true),-2,0);
-        screens.add(card,screens.text("Здесь появится визуальная новелла о школе го. Мы над ней уже работаем.",17,MobileScreens.TEXT,false),-2,8);
+        screens.add(card,screens.text("Здесь появится визуальная новелла о школе го «Кая». Мы над ней уже работаем.",17,MobileScreens.TEXT,false),-2,8);
         screens.add(page,card,-2,16);
     }
 
@@ -307,7 +311,7 @@ public final class MainActivity extends Activity {
         title.setPadding(dp(14),0,0,0);
         card.addView(title,new LinearLayout.LayoutParams(0,-2,1));
         screens.add(page,card,-2,8);
-        screens.action(page,member.joined()?"Изменить анкету":"Заполнить анкету клуба",!member.joined(),this::showApplication);
+        screens.action(page,member.joined()?"Изменить анкету":"Заполнить анкету школы",!member.joined(),this::showApplication);
         screens.detail(page,login.isEmpty()?"Локальный профиль на этом устройстве":"Логин: "+login);
         screens.action(page,login.isEmpty()?"Войти по логину":"Сменить логин",false,this::loginDialog);
         PlayerStats.Snapshot summary=playerStats.snapshot();
@@ -594,7 +598,22 @@ public final class MainActivity extends Activity {
             int move=pendingMove;
             pendingMove=-1;
             play(move,false);
-        }
+        } else if(humanTurn())pastime();
+    }
+
+    /** The opponent gets bored while the player thinks for long, but keeps quiet when the time is short. */
+    private void pastime() {
+        if(bored!=moves.size()) {bored=moves.size();chatAt=CHAT_MS;}
+        long thinking=used(ticking)-turnBase;
+        if(thinking<chatAt||available(ticking)<60_000)return;
+        if(focus||!hasWindowFocus()||speech.getVisibility()!=View.INVISIBLE)return;
+        chatAt=thinking+CHAT_PAUSE_MS;
+        String words=talk.chat(opponent());
+        if(words==null)return;
+        ui.removeCallbacks(hush);
+        showWords(words);
+        speech.setVisibility(View.VISIBLE);
+        ui.postDelayed(hush,14_000);
     }
 
     private static String format(long ms) {
@@ -798,7 +817,7 @@ public final class MainActivity extends Activity {
                 GoEngine g=engine;
                 if(g==null||id!=epoch)return;
                 try {
-                    int move=g.choose();
+                    int move=g.choose(ply);
                     boolean difficult=g.difficultPosition(ply,snapshot);
                     post(id,()->{
                         boolean adaptive=prefs.getBoolean("adaptivePace",true);
@@ -1015,7 +1034,8 @@ public final class MainActivity extends Activity {
         next.setContentDescription("Следующий ход"); last.setContentDescription("Последний ход");
         root.addView(nav);
         LinearLayout actions=new LinearLayout(this);
-        Button coach=reviewButton(actions,"Спросить тренера"), graph=reviewButton(actions,"Графики");
+        Button coach=reviewButton(actions,"Тренер"), graph=reviewButton(actions,"Винрейт");
+        coach.setContentDescription("Спросить тренера");
         Button branches=reviewButton(actions,"Ветки");
         coach.setEnabled(canAnalyze);
         graph.setEnabled(canAnalyze);branches.setEnabled(canAnalyze);
@@ -1151,26 +1171,27 @@ public final class MainActivity extends Activity {
         LinearLayout body=screens.column();scroll.addView(body);
         root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         body.setBackground(screens.surface(false));body.setPadding(dp(12),dp(10),dp(12),dp(12));
-        body.addView(screens.text("19 × 19   ·   Коми "+record.komi+"   ·   Китайские правила",13,MobileScreens.TEXT,false));
+        if(!showCharts)body.addView(screens.text("19 × 19   ·   Коми "+record.komi+"   ·   Китайские правила",13,MobileScreens.TEXT,false));
         TextView progress=screens.text("",15,MobileScreens.GOLD,false);
         screens.add(body,progress,-2,6);
         LinearLayout stats=screens.column();
-        body.addView(stats);
+        if(!showCharts)body.addView(stats);
         Timeline graph=timeline(record);
         GameChart winrate=new GameChart(this,graph,false,slider::setProgress);
         GameChart score=new GameChart(this,graph,true,slider::setProgress);
-        screens.add(body,screens.text("Вероятность победы чёрных",16,MobileScreens.TEXT,true),-2,10);
-        screens.add(body,winrate,126,4);
-        body.addView(screens.text("Очки   ·   + у чёрных, − у белых",15,MobileScreens.TEXT,true));
-        screens.add(body,score,126,4);
+        if(showCharts) {
+            screens.add(body,screens.text("Винрейт чёрных",16,MobileScreens.TEXT,true),-2,0);
+            screens.add(body,winrate,112,2);
+            body.addView(screens.text("Очки   ·   + у чёрных, − у белых",15,MobileScreens.TEXT,true));
+            screens.add(body,score,112,2);
+        }
         LinearLayout actions=new LinearLayout(this);
-        Button jump=reviewButton(actions,"К позиции"),charts=reviewButton(actions,"Графики"),close=reviewButton(actions,"Закрыть");
+        Button jump=reviewButton(actions,"К позиции"),other=reviewButton(actions,showCharts?"Сводка":"Винрейт"),close=reviewButton(actions,"Закрыть");
         root.addView(actions);
-        charts.setOnClickListener(v->{
-            if(scroll.getScrollY()>dp(30))scroll.smoothScrollTo(0,0);
-            else scroll.smoothScrollTo(0,winrate.getTop()-dp(29));
+        // The summary and the charts are two windows. The next one opens at the same move.
+        other.setOnClickListener(v->{
+            showTimeline(record,result,slider.getProgress(),!showCharts,open,storyRival);dialog.dismiss();
         });
-        scroll.setOnScrollChangeListener((v,x,y,ox,oy)->charts.setText(y>dp(30)?"Сводка":"Графики"));
         ReviewSummary[] summary={null};
         java.util.function.IntConsumer select=turn->{
             winrate.highlight(turn);score.highlight(turn);
@@ -1195,6 +1216,7 @@ public final class MainActivity extends Activity {
             if(graph.ready()&&summary[0]==null) {
                 ReviewSummary info=summary[0]=new ReviewSummary(record,graph.points);
                 progress.setText(info.key.isEmpty()?"Сводка партии":"Ключевые моменты");
+                if(showCharts)progress.setVisibility(View.GONE);
                 LinearLayout moments=new LinearLayout(this);
                 for(int ply:info.key) {
                     Button moment=reviewButton(moments,"Ход "+ply);
@@ -1212,7 +1234,6 @@ public final class MainActivity extends Activity {
                     .message("Это средняя оценка ходов каждого цвета. Лучший ход по расчёту движка получает 100%. Для остальных каждый потерянный процентный пункт шанса на победу умножает оценку на 0,905. Категория также учитывает потерю очков. Ключевые моменты — самые большие изменения шансов.")
                     .button("Понятно",true,null).show());
                 stats.addView(method);
-                if(showCharts)scroll.post(()->scroll.scrollTo(0,winrate.getTop()-dp(29)));
             } else if(!graph.ready())progress.setText(graph.failed?"Не удалось закончить разбор. Открой его ещё раз.":
                 "Давай посмотрим, как менялась игра…  "+graph.count+" / "+graph.points.length);
             select.accept(slider.getProgress());
@@ -1261,7 +1282,11 @@ public final class MainActivity extends Activity {
     }
 
     private void editBranch(ReviewBranch branch) {
-        Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
+        Goban[] field=new Goban[1];
+        Dialog dialog=new Dialog(this,android.R.style.Theme_Material_NoActionBar) {
+            // As in a game: the first step back leaves the chosen point.
+            @Override public void onBackPressed() {if(!field[0].cancelSelection())super.onBackPressed();}
+        };
         LinearLayout root=screens.column();
         TextView heading=screens.text("",17,MobileScreens.TEXT,true);
         heading.setPadding(dp(12),dp(12),dp(12),dp(6));
@@ -1272,15 +1297,20 @@ public final class MainActivity extends Activity {
             try {
                 branch.play(point);
                 render[0].run();
+                field[0].drop(point);field[0].committed();
             } catch(IllegalArgumentException ex) {
+                field[0].cancelSelection();
                 Toast.makeText(this,"Недопустимый ход в варианте",Toast.LENGTH_SHORT).show();
             }
         };
-        Goban board=newBoard(play);
-        board.active=true;board.precision=false;
+        Goban board=field[0]=newBoard(play);
+        // Trial moves are chosen, enlarged and confirmed as in a game.
+        board.active=true;
+        board.precision=this.board.precision;board.autoZoom=this.board.autoZoom;board.autoOut=this.board.autoOut;
         root.addView(movesRow);
         LinearLayout actions=new LinearLayout(this);
-        Button coach=reviewButton(actions,"Спросить тренера"),close=reviewButton(actions,"К партии");
+        Button coach=reviewButton(actions,"Тренер"),close=reviewButton(actions,"К партии");
+        coach.setContentDescription("Спросить тренера");
         root.addView(actions);
         render[0]=()->{
             GameRecord record=branch.current;
@@ -1291,7 +1321,7 @@ public final class MainActivity extends Activity {
                 "\nХод "+((turn&1)==0?"чёрных":"белых"));
             undo.setEnabled(added>0);
         };
-        undo.setOnClickListener(v->{branch.undo();render[0].run();});
+        undo.setOnClickListener(v->{board.cancelSelection();branch.undo();render[0].run();});
         pass.setOnClickListener(v->play.accept(GameRecord.PASS));
         coach.setOnClickListener(v->coach(branch.current,branch.current.size()));
         close.setOnClickListener(v->dialog.dismiss());
@@ -1401,9 +1431,9 @@ public final class MainActivity extends Activity {
     private Button reviewButton(LinearLayout row,String label) {
         Button button=screens.button(label,false,()->{});
         button.setMinWidth(0);button.setMinimumWidth(0);
-        // The text shrinks to its place, so the buttons of a row stay equal. Only two long words take two lines.
-        button.setMaxLines(label.length()>12?2:1);
-        button.setAutoSizeTextTypeUniformWithConfiguration(10,14,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        // One line that shrinks to its place keeps the buttons of a row equal.
+        button.setMaxLines(1);
+        button.setAutoSizeTextTypeUniformWithConfiguration(10,16,1,android.util.TypedValue.COMPLEX_UNIT_SP);
         button.setPadding(dp(5),dp(5),dp(5),dp(5));
         row.setBaselineAligned(false);
         button.setTextColor(new android.content.res.ColorStateList(

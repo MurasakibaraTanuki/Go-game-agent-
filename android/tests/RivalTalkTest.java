@@ -28,6 +28,10 @@ public final class RivalTalkTest {
         String first=talk.say(Person.HANA,Moment.BLUNDER,70);
         check(!first.equals(talk.say(Person.HANA,Moment.BLUNDER,80)),"no immediate repeat");
 
+        talk=new RivalTalk(new Random(1),Script.parse("IDLE=x|y\n[REN]\nIDLE=z"));
+        check("z".equals(talk.chat(Person.REN)),"own stories come first");
+        check(!talk.chat(Person.REN).equals(talk.chat(Person.REN))&&talk.chat(Person.REN)==null,"every story once");
+
         List<Integer> moves=new ArrayList<>();
         talk=new RivalTalk(new Random(1),script);
         check(talk.judge(moves,false,.50)==null,"empty board");

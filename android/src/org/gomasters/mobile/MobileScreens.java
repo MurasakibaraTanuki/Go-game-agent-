@@ -36,7 +36,7 @@ final class MobileScreens {
 
     MobileScreens(Activity activity) {
         this.activity=activity;
-        pixelFont=new Typeface.Builder(activity.getAssets(),"PixelifySans.ttf").setWeight(650).build();
+        pixelFont=new Typeface.Builder(activity.getAssets(),"Handjet.ttf").build();
     }
 
     private Bitmap loadArtwork(Artwork kind) {
@@ -272,8 +272,8 @@ final class MobileScreens {
 
     /** The club application. "later" is null when the form was opened to edit it. */
     void application(ClubMember member,Runnable back,Runnable later,Consumer<Boolean> saved) {
-        LinearLayout root=page("Анкета клуба",back);
-        detail(root,"Заполните анкету, чтобы вступить в школьный клуб го. Соперники увидят вас за доской.");
+        LinearLayout root=page("Анкета школы",back);
+        detail(root,"Заполните анкету, чтобы поступить в школу го «Кая». Соперники увидят вас за доской.");
         LinearLayout looks=card(root);
         add(looks,text("Аватарка",16,TEXT,true),-2,0);
         int[] choice={member.avatar()};
@@ -330,7 +330,7 @@ final class MobileScreens {
         List<String> levels=ranks();
         int known=levels.indexOf(member.rank());
         NumberPicker rank=selection(about,"Ранг",levels,known<0?levels.indexOf("15k"):known);
-        action(root,member.joined()?"Сохранить анкету":"Вступить в клуб",true,()->{
+        action(root,member.joined()?"Сохранить анкету":"Поступить в школу",true,()->{
             String level=levels.get(rank.getValue());
             boolean moved=!level.equals(member.rank());
             try {member.join(name.getText().toString(),choice[0],level);}

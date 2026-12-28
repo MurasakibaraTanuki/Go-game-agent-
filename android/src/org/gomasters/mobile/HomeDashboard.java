@@ -80,7 +80,7 @@ final class HomeDashboard {
         talk.setFocusable(true);
         talk.setOnClickListener(v->conversation(last,running,solved,open,openLast));
         ui.add(body,talk,-2,6);
-        ui.add(body,tile("Школьный клуб","person",false,()->open.accept(Page.SCHOOL)),-2,8);
+        ui.add(body,tile("Школа го «Кая»","person",false,()->open.accept(Page.SCHOOL)),-2,8);
         ui.add(body,tile("Новая партия","board",true,()->open.accept(Page.NEW_GAME)),-2,5);
         ui.add(body,tile("Настройки","gear",false,()->open.accept(Page.SETTINGS)),-2,5);
         if(last!=null) {
@@ -166,7 +166,7 @@ final class HomeDashboard {
                     "Сыграть с Юки",()->open.accept(Page.NEW_GAME)));
                 if(SchoolClub.STORY)ui.action(answers,"Юки после занятий",false,()->go.accept(()->open.accept(Page.YUKI)));
                 ui.action(answers,"Расскажи о себе",false,()->answer(
-                    "Я Юки, преподаю го в этом павильоне. В детстве я так любила звук камней, что дедушка подарил мне доску. А теперь моя очередь тебя учить.",
+                    "Я Юки, преподаю го в школе «Кая». В детстве я засыпала под стук камней: дедушка по вечерам играл с соседом. Потом он научил и меня. А теперь моя очередь учить тебя.",
                     "Сыграть с Юки",()->open.accept(Page.NEW_GAME)));
             }
         }

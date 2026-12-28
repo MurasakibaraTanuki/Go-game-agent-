@@ -16,6 +16,7 @@ final class GoEngine implements AutoCloseable {
     private final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
     private int serial;
     private double[] cachedPolicy;
+    private double tolerance;
 
     GoEngine(File executable, File dir, String config, String main, String human) throws IOException {
         process = new ProcessBuilder(executable.getAbsolutePath(), "gtp", "-config", config,
@@ -41,6 +42,7 @@ final class GoEngine implements AutoCloseable {
         command("kata-set-rules chinese");
         command("komi " + komi);
         command("kata-set-param humanSLProfile rank_" + rank);
+        tolerance = tolerance(rank);
     }
 
     private String command(String cmd) throws IOException {
@@ -96,8 +98,51 @@ final class GoEngine implements AutoCloseable {
         return values;
     }
 
-    int choose() throws IOException {
-        double[] weights = policy();
+    /** A move less likely than this part of the best one is noise of the network, not a habit of the rank. */
+    static final double RARE = .05;
+    private static final int TRIES = 4;
+
+    /** Points a player of the rank does not give away with one move. Beginners may lose anything. */
+    static double tolerance(String rank) {
+        int level = Integer.parseInt(rank.substring(0, rank.length() - 1));
+        if (rank.endsWith("d")) return 8;
+        return level <= 5 ? 12 : level <= 10 ? 18 : level <= 15 ? 30 : Double.POSITIVE_INFINITY;
+    }
+
+    /**
+     * A move in the manner of the rank. The human network answers at a glance, without reading: a slip that
+     * the stronger network sees at once, such as a group left in atari, is replaced by another likely move.
+     */
+    int choose(int ply) throws IOException {
+        double[] weights = policy().clone();
+        double best = 0;
+        for (double p : weights) best = Math.max(best, p);
+        for (int i = 0; i <= PASS; i++) if (weights[i] < best * RARE) weights[i] = 0;
+        int move = sample(weights);
+        if (move == PASS || Double.isInfinite(tolerance)) return move;
+        double before = evaluate().whiteLead, least = Double.POSITIVE_INFINITY;
+        int safest = move;
+        for (int attempt = 0; attempt < TRIES; attempt++) {
+            if (attempt > 0) {
+                double left = 0;
+                for (double p : weights) left += Math.max(0, p);
+                if (left <= 0) break;
+                move = sample(weights);
+                if (move == PASS) break;
+            }
+            double after;
+            command("play " + ((ply & 1) == 0 ? "B " : "W ") + vertex(move));
+            try { after = evaluate().whiteLead; }
+            finally { command("undo"); }
+            double loss = (ply & 1) == 0 ? after - before : before - after;
+            if (loss <= tolerance) return move;
+            if (loss < least) { least = loss; safest = move; }
+            weights[move] = 0;
+        }
+        return safest;
+    }
+
+    private int sample(double[] weights) throws IOException {
         double total = 0;
         for (double p : weights) if (p > 0) total += p;
         if (!(total > 0)) throw new IOException("Модель не предложила ход");
