@@ -25,6 +25,16 @@ final class Goban extends View {
     private final Rect target=new Rect();
     private final Path face=new Path();
     private final float[] corners=new float[8];
+    private int lightChoice;
+    private SchoolDay light;
+    private ColorFilter grade;
+    // Shafts of light over the board and the shading of the room, in logical pixels. The graphics processor blends them.
+    private Bitmap air,shade;
+    private static final Xfermode MULTIPLY=new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY);
+    // Dust moves over an unchanged picture, so the board is not painted again for it.
+    private boolean changed=true;
+    private static final int DUST=22,DUST_MS=33;
+    private final Runnable dust=()->super.invalidate();
     private boolean aiming;
     private final Runnable hold=this::startAiming;
     private boolean coordinates;
@@ -109,6 +119,57 @@ final class Goban extends View {
         invalidate();
     }
 
+    /** Index in Atmosphere.CHOICES. */
+    void setLight(int choice) {
+        if(lightChoice==choice)return;
+        lightChoice=choice;invalidate();
+    }
+
+    @Override public void invalidate() {
+        changed=true;
+        super.invalidate();
+    }
+
+    private void updateLight(int w,int h,int unit) {
+        SchoolDay now=Atmosphere.day(lightChoice,java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY));
+        // A thumbnail is too small for light in the air, but keeps the colours of the hour.
+        boolean room=now!=null&&side()>=140*getResources().getDisplayMetrics().density;
+        if(now==light&&(shade!=null)==room&&(shade==null||shade.getWidth()==w&&shade.getHeight()==h))return;
+        // The sunny strips on the floor disappear at night.
+        if((now==SchoolDay.NIGHT)!=(light==SchoolDay.NIGHT))scene=null;
+        light=now;
+        grade=now==null?null:Atmosphere.grade(now);
+        air=room&&now!=SchoolDay.NIGHT?Atmosphere.air(now,w,h):null;
+        shade=room?Atmosphere.shade(now,w,h,w/2f,h/2f,side()/2/unit):null;
+    }
+
+    private void paintDust(Canvas canvas,int unit) {
+        removeCallbacks(dust);
+        if(!hasWindowFocus()||!isShown()||!ValueAnimator.areAnimatorsEnabled())return;
+        int w=shade.getWidth(),h=shade.getHeight();
+        double time=(android.view.animation.AnimationUtils.currentAnimationTimeMillis()%86400000L)/1000.0;
+        for(int i=0;i<DUST;i++) {
+            double fall=(time/(38+i%5*7)+i*.618034)%1;
+            float y=(float)(fall*h);
+            // Each speck stays near one shaft and sways a little.
+            double lane=i%3==0?.46:i%3==1?.785:.185+i%4*.02;
+            float x=(float)(lane*(w+Atmosphere.SLANT*h)-Atmosphere.SLANT*(h-y)+6*Math.sin(time*.5+i*2.1)+i%7*3-9);
+            float shine=x<0||x>=w?0:air==null?.4f:Atmosphere.shaft(x,y,w,h);
+            if(shine<.2f)continue;
+            pen.setColor(0xfffff4d8);
+            pen.setAlpha((int)(shine*(165+75*Math.sin(time*1.3+i*1.7))));
+            // The specks keep the pixel size of the scene, but glide between its pixels.
+            float left=Math.round(x*unit),top=Math.round(y*unit),speck=(1+i%2)*unit;
+            canvas.drawRect(left,top,left+speck,top+speck,pen);
+        }
+        postDelayed(dust,DUST_MS);
+    }
+
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if(focused)super.invalidate();
+    }
+
     void setPerspective(boolean enabled) {
         if(perspective==enabled)return;
         perspective=enabled;
@@ -179,13 +240,31 @@ final class Goban extends View {
         float s=side();
         if(s<=0)return;
         int unit=unit();
+        if(changed)updateLight((getWidth()+unit-1)/unit,(getHeight()+unit-1)/unit,unit);
         if(scene==null)scene=composeScene(unit);
         if(frame==null||frame.getWidth()!=scene.getWidth()||frame.getHeight()!=scene.getHeight()) {
             frame=Bitmap.createBitmap(scene.getWidth(),scene.getHeight(),Bitmap.Config.ARGB_8888);
             // Opaque pictures are copied without blending.
             frame.setHasAlpha(false);
             frameCanvas=new Canvas(frame);
+            changed=true;
         }
+        if(changed)compose(s,unit);
+        target.set(0,0,frame.getWidth()*unit,frame.getHeight()*unit);
+        pen.setColor(Color.WHITE);
+        pen.setColorFilter(grade);
+        canvas.drawBitmap(frame,null,target,pen);
+        pen.setColorFilter(null);
+        if(shade==null)return;
+        pen.setXfermode(MULTIPLY);
+        canvas.drawBitmap(shade,null,target,pen);
+        pen.setXfermode(null);
+        if(air!=null)canvas.drawBitmap(air,null,target,pen);
+        paintDust(canvas,unit);
+    }
+
+    private void compose(float s,int unit) {
+        changed=false;
         pen.setColor(Color.WHITE);
         // The camera moves over the whole scene: floor and rims slide out of view as it approaches.
         frameCanvas.save();
@@ -194,9 +273,6 @@ final class Goban extends View {
         frameCanvas.drawBitmap(scene,0,0,pen);
         frameCanvas.restore();
         paintBoard(frameCanvas,s,unit);
-        target.set(0,0,frame.getWidth()*unit,frame.getHeight()*unit);
-        pen.setColor(Color.WHITE);
-        canvas.drawBitmap(frame,null,target,pen);
     }
 
     /** Logical position of a point given in board pixels, seen through the camera. */
@@ -341,7 +417,7 @@ final class Goban extends View {
             leftEdge=left();rightEdge=leftEdge+s;topEdge=top();bottomEdge=topEdge+s;
             outline.addRect(leftEdge,topEdge,rightEdge,bottomEdge,Path.Direction.CW);
         }
-        Bitmap image=Tatami.floor(w,h,w/2,h/2,Math.max(24,Math.round(s*.62f/unit))).copy(Bitmap.Config.ARGB_8888,true);
+        Bitmap image=Tatami.floor(w,h,w/2,h/2,Math.max(24,Math.round(s*.62f/unit)),light!=SchoolDay.NIGHT).copy(Bitmap.Config.ARGB_8888,true);
         Canvas c=new Canvas(image);
         Paint plain=new Paint();
         boolean wide=getWidth()-(rightEdge-leftEdge)>getHeight()-(bottomEdge-topEdge);
@@ -475,7 +551,7 @@ final class Goban extends View {
         panX=clamp(downX*(1-zoom),zoom,getWidth());panY=clamp(downY*(1-zoom),zoom,getHeight());
         selected=pointAt(downX,downY);invalidate();
     }
-    @Override protected void onDetachedFromWindow(){removeCallbacks(hold);scene=frame=null;super.onDetachedFromWindow();}
+    @Override protected void onDetachedFromWindow(){removeCallbacks(hold);removeCallbacks(dust);scene=frame=air=shade=null;super.onDetachedFromWindow();}
 
     @Override public boolean onTouchEvent(MotionEvent e) {
         if(!isEnabled()||!isClickable())return false;

@@ -1503,6 +1503,7 @@ public final class MainActivity extends Activity {
         for(BoardAppearance.Surface item:BoardAppearance.Surface.values())surfaces.add(item.label);
         for(BoardAppearance.Stones item:BoardAppearance.Stones.values())stones.add(item.label);
         appearanceOption(page,"Наклон 3D","cameraTilt",Arrays.asList("Лёгкий · 16°","Средний · 29°","Сильный · 42°"),preview);
+        appearanceOption(page,"Свет",Atmosphere.KEY,Atmosphere.CHOICES,preview);
         appearanceOption(page,"Доска",BoardAppearance.SURFACE_KEY,surfaces,preview);
         appearanceOption(page,"Камни",BoardAppearance.STONES_KEY,stones,preview);
         appearanceOption(page,"Подписи",BoardAppearance.SIDES_KEY,
@@ -1544,6 +1545,7 @@ public final class MainActivity extends Activity {
             appearanceIndex(BoardAppearance.SIDES_KEY,2)==0);
         target.setTilt(new float[]{16,29,42}[appearanceIndex("cameraTilt",3)]);
         target.setPerspective(is3D());
+        target.setLight(appearanceIndex(Atmosphere.KEY,Atmosphere.CHOICES.size()));
     }
 
     private void displaySetting(int setting,boolean enabled) {

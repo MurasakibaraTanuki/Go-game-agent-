@@ -11,7 +11,7 @@ final class Tatami {
     private Tatami() {}
 
     /** Mats lie in a pinwheel around the half mat centred at (cx, cy). All arguments are logical pixels. */
-    static Bitmap floor(int w,int h,int cx,int cy,int mat) {
+    static Bitmap floor(int w,int h,int cx,int cy,int mat,boolean sun) {
         int[] pixels=new int[w*h];
         int period=3*mat,left=cx-period/2,top=cy-period/2;
         IntStream.range(0,h).parallel().forEach(y->{for(int x=0;x<w;x++) {
@@ -24,13 +24,12 @@ final class Tatami {
             if(half) {along=gx-mat;across=gy-mat;index=0;}
             else if(upright) {along=gy-(column==0?mat:0);across=gx-column*mat;index=column==0?1:2;}
             else {along=gx-(row==2?mat:0);across=gy-row*mat;index=row==0?3:4;}
-            pixels[y*w+x]=pixel(x,y,w,h,along,across,index,mat);
+            pixels[y*w+x]=pixel(sun&&sunlight(x,y,w,h),along,across,index,mat);
         }});
         return Bitmap.createBitmap(pixels,w,h,Bitmap.Config.ARGB_8888);
     }
 
-    private static int pixel(int x,int y,int w,int h,int along,int across,int index,int mat) {
-        boolean lit=sunlight(x,y,w,h);
+    private static int pixel(boolean lit,int along,int across,int index,int mat) {
         int edge=Math.min(across,mat-1-across);
         if(edge<BORDER) {
             if(edge==0||edge==BORDER-1)return 0xff0d2429;
@@ -50,10 +49,10 @@ final class Tatami {
         return color;
     }
 
-    /** Slanted light from the shoji, with stepped edges. */
+    /** Slanted sunlight from the shoji, with stepped edges. */
     private static boolean sunlight(int x,int y,int w,int h) {
         int step=y/4;
-        float s=(x+.55f*(step*4)+(noise(step,7,3)%5-2))/(w+.55f*h);
+        float s=Atmosphere.across(x+noise(step,7,3)%5-2,step*4,w,h);
         return s>.17f&&s<.27f||s>.30f&&s<.33f||s>.74f&&s<.83f||s>.86f&&s<.88f;
     }
 

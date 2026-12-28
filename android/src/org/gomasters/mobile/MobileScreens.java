@@ -2,6 +2,7 @@ package org.gomasters.mobile;
 
 import android.app.Activity;
 import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -72,6 +73,8 @@ final class MobileScreens {
         TextView view=new TextView(activity);
         view.setText(value); view.setTextSize(size); view.setTextColor(color);
         if(heading)view.setTypeface(pixelFont);
+        // Light words often lie right on a picture.
+        if(Color.luminance(color)>.2f)view.setShadowLayer(dp(2),0,dp(1),0xff101520);
         return view;
     }
 

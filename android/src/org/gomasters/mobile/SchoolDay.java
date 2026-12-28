@@ -1,14 +1,13 @@
 package org.gomasters.mobile;
 
 enum SchoolDay {
-    DAWN("Доброе утро",0x3cffa774),
-    DAY("Привет",0x00000000),
-    DUSK("Добрый вечер",0x5ca43b45),
-    NIGHT("Доброй ночи",0x99182258);
+    DAWN("Доброе утро"),
+    DAY("Привет"),
+    DUSK("Добрый вечер"),
+    NIGHT("Доброй ночи");
 
     final String greeting;
-    final int tint;
-    SchoolDay(String greeting,int tint){this.greeting=greeting;this.tint=tint;}
+    SchoolDay(String greeting){this.greeting=greeting;}
 
     static SchoolDay at(int hour) {
         if(hour<5||hour>=21)return NIGHT;
