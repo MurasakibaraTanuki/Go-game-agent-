@@ -112,6 +112,61 @@ def check_no_bars():
         raise AssertionError("There is an empty strip below the review")
 
 
+def check_drawing(area):
+    """The board must really reach the screen: look for the colour of wood."""
+    adb("shell", "dumpsys", "gfxinfo", PACKAGE, "reset")
+    time.sleep(5)
+    report = adb("shell", "dumpsys", "gfxinfo", PACKAGE)
+    for line in report.splitlines():
+        if line.startswith(("Total frames", "Janky frames:", "50th percentile", "90th percentile")):
+            print(line, flush=True)
+    raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True, check=True).stdout
+    width, height = (int.from_bytes(raw[i:i + 4], "little") for i in (0, 4))
+    header = len(raw) - width * height * 4
+    left, top, right, bottom = area
+    colours = []
+    for step in range(200):
+        x = left + (right - left) * (40 + step % 20) // 100
+        y = top + (bottom - top) * (40 + step // 10) // 100
+        at = header + (y * width + x) * 4
+        colours.append(tuple(raw[at:at + 3]))
+    wood = sum(r > 120 and r > g > b for r, g, b in colours)
+    print(f"Wood on {wood} of 200 board samples, for example {colours[0]}.", flush=True)
+    assert wood >= 120, colours[:20]
+
+
+def scroll_to_start(text="Начать партию"):
+    for _ in range(7):
+        nodes, _ = snapshot()
+        for node in nodes:
+            if node.get("text") == text:
+                center(node)
+                return
+        for node in nodes:
+            if node.get("scrollable") == "true":
+                left, top, right, bottom = bounds(node)
+                x = str(left + (right - left) // 25)
+                adb("shell", "input", "swipe", x, str(top + 3 * (bottom - top) // 4),
+                    x, str(top + (bottom - top) // 4), "300")
+                break
+    raise AssertionError(f"{text} was not reachable")
+
+
+def check_puzzles():
+    center(wait_for(lambda n: n.get("content-desc")=="Задачи" and n.get("clickable")=="true"))
+    label("Доступно задач: 12088")
+    center(exact("Решать"))
+    board("Координаты показаны.")
+    adb("shell", "input", "keyevent", "4")
+    adb("shell", "input", "keyevent", "4")
+    label("Yuki Go")
+
+
+def rotate(quarter):
+    adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
+    adb("shell", "settings", "put", "system", "user_rotation", str(quarter))
+
+
 def screenshot():
     raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True, check=True).stdout
     width, height = (int.from_bytes(raw[i:i + 4], "little") for i in (0, 4))
