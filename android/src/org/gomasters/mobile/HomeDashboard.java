@@ -20,7 +20,7 @@ import java.util.Date;
 import java.util.function.Consumer;
 
 final class HomeDashboard {
-    enum Page {HOME, PLAY, NEW_GAME, PUZZLES, ARCHIVE, SETTINGS, PROFILE}
+    enum Page {HOME, PLAY, NEW_GAME, PUZZLES, ARCHIVE, SETTINGS, PROFILE, NOVEL_VISUALS}
     private static final int INK=0xff181512, CREAM=0xffffefd5, GOLD=0xffedb567, MUTED=0xffbbaa92, EDGE=0xff826043;
     private final Activity host;
     private final MobileScreens ui;
@@ -47,6 +47,7 @@ final class HomeDashboard {
         hero.setClipToOutline(true);
         ui.add(body,hero,Math.min(245,Math.max(162,host.getResources().getConfiguration().screenHeightDp/4)),12);
         ui.add(body,tile("Новая партия","board",true,()->open.accept(Page.NEW_GAME)),-2,15);
+        ui.add(body,tile("Новелла: проверка сцен","board",false,()->open.accept(Page.NOVEL_VISUALS)),-2,8);
         ui.add(body,tile("Настройки","gear",false,()->open.accept(Page.SETTINGS)),-2,8);
         if(last!=null) {
             ui.section(body,running?"Продолжить партию":"Последняя партия");

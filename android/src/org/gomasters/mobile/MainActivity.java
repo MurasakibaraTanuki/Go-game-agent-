@@ -207,6 +207,7 @@ public final class MainActivity extends Activity {
             case ARCHIVE:showArchive();break;
             case SETTINGS:settings();break;
             case PROFILE:showProfile();break;
+            case NOVEL_VISUALS:homeShown=false;new NovelVisualScreen(this,this::showHome).show();break;
         }
     }
 
