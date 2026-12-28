@@ -1,0 +1,28 @@
+{
+  "authorCommit": "c8c993369c5444534f3183c5817bc9119a2796e9",
+  "authorVersion": "2.16-draft",
+  "authorSha256": "054096074e04e12bf0383d3650ab272a27602725f83531ff6024de6853861f62",
+  "visualStoryCommit": "6327896d341bfe17990bc1120140e04ee2bf016c",
+  "visualStoryVersion": "2.15-draft",
+  "counts": {
+    "scenes_restage": 47,
+    "variants_restage": 47,
+    "kind_text": 295,
+    "variants_reuse_candidate": 291,
+    "kind_again": 11,
+    "kind_eyes": 33,
+    "scenes_reuse_candidate": 247,
+    "variants_not_staged": 558,
+    "kind_insert": 522,
+    "kind_outcome": 32,
+    "kind_sport": 4,
+    "scenes_new": 1,
+    "variants_new": 1,
+    "runtime_images": 159,
+    "backgrounds": 43,
+    "used_backgrounds": 32,
+    "used_bodies": 28,
+    "used_heads": 53,
+    "missing_opponents": 12
+  }
+}

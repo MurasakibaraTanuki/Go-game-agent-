@@ -1,0 +1,898 @@
+scene	variant	kind	visual_status	text_comparison	paragraphs_latest	candidate_backgrounds	old_cast_if_available	anchor	condition_or_pov	art_tasks
+001	text	text	restage	changed_or_new	16	school_autumn,corridor_autumn	rin,sota,mori	main	-	A01,A04,A09
+001	again	again	reuse_candidate	same	7	school_autumn,corridor_autumn	rin,sota,mori	again	-	A01,A04,A09
+001	eyes:0	eyes	reuse_candidate	same	7	school_autumn	sota,mori	eyes	Рин	A01,A04,A09
+001	eyes:1	eyes	reuse_candidate	same	7	school_autumn	yuki,sota,rin,mori	eyes	Мио	A01,A04,A09
+001	eyes:2	eyes	reuse_candidate	same	8	school_autumn	sota,rin,mori	eyes	Юки	A01,A04,A09
+001	eyes:3	eyes	reuse_candidate	same	9	school_autumn	rin,mori	eyes	Соты	A01,A04,A09
+001	eyes:4	eyes	reuse_candidate	same	7	school_autumn,corridor_autumn	sota,rin	eyes	Мори	A01,A04,A09
+002	text	text	restage	changed_or_new	22	school_autumn	rin,sota,mori,nana,yuki,mio,aya	main	-	A01,A04,A09
+002	again	again	reuse_candidate	same	6	school_autumn	rin,sota,nana,yuki,mio,aya	again	-	A01,A04,A09
+002	eyes:0	eyes	reuse_candidate	same	8	school_autumn	nana,sota,aya	eyes	Рин	A01,A04,A09
+002	eyes:1	eyes	reuse_candidate	same	8	school_autumn	sota,rin,mio,yuki,aya	eyes	Наны	A01,A04,A09
+002	eyes:2	eyes	reuse_candidate	same	8	school_autumn	mio,rin,yuki	eyes	Аи	A01,A04,A09
+002	eyes:3	eyes	reuse_candidate	same	8	school_autumn	nana,aya,rin	eyes	Соты	A01,A04,A09
+003	text	text	restage	changed_or_new	12	school_autumn	rin,sota,mori	main	-	A01,A04
+004	text	text	restage	changed_or_new	16	school_autumn	nana,mio,aya	main	-	A01,A06
+005	text	text	restage	changed_or_new	20	school_autumn	rin,kei,jun,mio,yuki,mori,aya	main	-	A01,A06,A09
+005	again	again	reuse_candidate	same	9	school_autumn	rin,kei,jun,mio,yuki,mori,aya	again	-	A01,A06,A09
+005	eyes:0	eyes	reuse_candidate	same	10	school_autumn	kei,jun,mio,yuki,mori,aya	eyes	Рин	A01,A06,A09
+005	eyes:1	eyes	reuse_candidate	same	9	school_autumn	mori,kei,rin	eyes	Аи	A01,A06,A09
+005	eyes:2	eyes	reuse_candidate	same	8	school_autumn	rin,kei,jun,mori,aya	eyes	Юки	A01,A06,A09
+005	eyes:3	eyes	reuse_candidate	same	8	school_autumn	rin,aya,mori	eyes	Кэя	A01,A06,A09
+006	text	text	restage	changed_or_new	22	school_autumn	mori,yuki,nana,aya,sota,rin,mio	main	-	A01,A06,A08
+006	again	again	reuse_candidate	same	4	school_autumn	mori,yuki,aya,sota	again	-	A01,A06,A08
+006	eyes:0	eyes	reuse_candidate	same	5	school_autumn	mori,yuki,sota,rin	eyes	Аи	A01,A06,A08
+006	eyes:1	eyes	reuse_candidate	same	7	school_autumn	mori,aya	eyes	Юки	A01,A06,A08
+006	eyes:2	eyes	reuse_candidate	same	5	school_autumn	mori,aya,sota	eyes	Кэя	A01,A06,A08
+006	eyes:3	eyes	reuse_candidate	same	7	school_autumn	aya,mio	eyes	Мори	A01,A06,A08
+007	text	text	restage	changed_or_new	14	school_autumn	jun,aya,mio,mori	main	-	A01,A04
+007	again	again	reuse_candidate	same	5	school_autumn	jun,aya,mio,mori	again	-	A01,A04
+007	eyes:0	eyes	reuse_candidate	same	6	school_autumn	jun,aya,mio,sota	eyes	Наны	A01,A04
+007	eyes:1	eyes	reuse_candidate	same	6	school_autumn	aya,jun	eyes	Мио	A01,A04
+007	eyes:2	eyes	reuse_candidate	same	5	school_autumn	jun,aya,mio	eyes	Мори	A01,A04
+008	text	text	restage	changed_or_new	12	school_autumn	mori,jun,aya,mio,rin,kei	main	-	A01,A04,A06
+009	text	text	restage	changed_or_new	9	school_autumn	yuki,nana,mio	main	-	A01,A04
+010	text	text	restage	changed_or_new	13	school_autumn	rin,sota,aya	main	-	A01,A06
+010	again	again	reuse_candidate	same	7	school_autumn	rin,sota,aya	again	-	A01,A06
+010	eyes:0	eyes	reuse_candidate	same	6	school_autumn	sota,aya	eyes	Рин	A01,A06
+010	eyes:1	eyes	reuse_candidate	same	7	school_autumn	sota,aya	eyes	Наны	A01,A06
+010	eyes:2	eyes	reuse_candidate	same	8	school_autumn	aya	eyes	Соты	A01,A06
+011	text	text	restage	changed_or_new	13	school_autumn	sota,nana,mori	main	-	A01
+012	text	text	restage	changed_or_new	13	school_autumn	sota,nana	main	-	A01,A04,A06
+013	text	text	restage	changed_or_new	13	school_autumn	aya,mori,yuki,sota,rin,mio,kei,jun	main	-	A01,A06
+013	again	again	reuse_candidate	same	5	school_autumn	aya,rin,jun,sota,kei	again	-	A01,A06
+013	eyes:0	eyes	reuse_candidate	same	5	school_autumn	rin,mio,jun,sota,kei	eyes	Аи	A01,A06
+013	eyes:1	eyes	reuse_candidate	same	6	school_autumn	mori,rin,jun,sota,kei	eyes	Юки	A01,A06
+013	eyes:2	eyes	reuse_candidate	same	5	school_autumn	kei,rin,jun	eyes	Соты	A01,A06
+014	text	text	restage	changed_or_new	14	school_autumn	sota,nana,mori	main	-	A01,A04,A06
+015	text	text	restage	changed_or_new	16	school_autumn	kei,rin,sota,nana,mio,jun,aya	main	-	A01,A06
+016	text	text	restage	changed_or_new	18	school_autumn	mori,aya,sota,nana,jun,mio	main	-	A01,A06
+016	again	again	reuse_candidate	same	6	school_autumn	mori,aya,sota,nana,jun,mio	again	-	A01,A06
+016	eyes:0	eyes	reuse_candidate	same	9	school_autumn	mori,nana,sota,jun	eyes	Мио	A01,A06
+016	eyes:1	eyes	reuse_candidate	same	7	school_autumn	mori,jun,nana	eyes	Аи	A01,A06
+017	text	text	restage	changed_or_new	13	cafe_autumn	aya,kei,rin,nana	main	-	A06,A09
+017	again	again	reuse_candidate	same	5	cafe_autumn	rin,nana	again	-	A06,A09
+017	eyes:0	eyes	reuse_candidate	same	6	cafe_autumn	rin,aya	eyes	Наны	A06,A09
+018	text	text	restage	changed_or_new	12	cafe_autumn	aya,sota,yuki	main	-	A06,A09
+019	text	text	restage	changed_or_new	9	school_autumn	jun	main	-	A01,A06
+020	text	text	restage	changed_or_new	5	school_autumn	mori,rin,mio,aya	main	-	A01,A04,A08,A09
+021	text	text	reuse_candidate	same	16	school_autumn	rin,kei	main	-	-
+022	text	text	reuse_candidate	same	13	school_autumn	rin,kei	main	-	-
+023	text	text	reuse_candidate	same	20	school_autumn	rin,kei	main	-	-
+024	text	text	reuse_candidate	same	23	school_autumn	rin,kei	main	-	-
+025	text	text	reuse_candidate	same	30	cafe_autumn	rin	main	-	-
+026	text	text	reuse_candidate	same	7	school_autumn	rin,mori	main	-	-
+027	text	text	reuse_candidate	same	20	school_autumn	rin,kei	main	-	-
+028	text	text	reuse_candidate	same	20	school_autumn	rin,mori,kei	main	-	-
+029	text	text	reuse_candidate	same	16	school_autumn,cafe_autumn	rin,sota,nana	main	-	-
+030	text	text	reuse_candidate	same	9	school_autumn	mori,rin,kei	main	-	-
+031	text	text	reuse_candidate	same	17	school_autumn	rin	main	-	-
+031	insert:0	insert	not_staged	same	1	school_autumn	-	after	если пройдены 024	-
+031	insert:1	insert	not_staged	same	1	school_autumn	-	after	если пройдены 023	-
+032	text	text	reuse_candidate	same	21	school_autumn	rin	main	-	-
+033	text	text	reuse_candidate	same	13	school_autumn	rin,sota,nana,kei	main	-	-
+034	text	text	reuse_candidate	same	17	school_autumn	rin,kei	main	-	-
+035	text	text	reuse_candidate	same	10	school_autumn	rin	main	-	-
+036	text	text	reuse_candidate	same	31	school_autumn,cafe_autumn	rin,kei	main	-	A05,A09
+036	insert:0	insert	not_staged	same	5	school_autumn	-	after	если пройдены 188	A05,A09
+036	insert:1	insert	not_staged	same	6	school_autumn	-	after	если пройдены 189	A05,A09
+036	insert:2	insert	not_staged	same	5	school_autumn	-	after	если пройдены 190	A05,A09
+037	text	text	reuse_candidate	same	18	school_autumn	rin,kei	main	-	-
+038	text	text	reuse_candidate	same	31	school_autumn,cafe_autumn	rin,nana	main	-	-
+038	insert:0	insert	not_staged	same	1	school_autumn	-	before	если партию Рин – Кэй выиграл(а) Рин	-
+038	insert:1	insert	not_staged	same	1	school_autumn	-	before	если партию Рин – Кэй выиграл(а) Кэй	-
+038	insert:2	insert	not_staged	same	1	cafe_autumn	-	after	если пройдены 032	-
+038	insert:3	insert	not_staged	same	1	cafe_autumn	-	after	если пройдены 033	-
+039	text	text	reuse_candidate	same	11	school_autumn	kei,rin,sota	main	-	A01,A04,A06,A09
+039	insert:0	insert	not_staged	same	1	school_autumn	-	before	если партию Рин – Кэй выиграл(а) Рин	A01,A04,A06,A09
+039	insert:1	insert	not_staged	same	1	school_autumn	-	before	если партию Рин – Кэй выиграл(а) Кэй	A01,A04,A06,A09
+040	text	text	reuse_candidate	same	30	school_empty_autumn,school_closing_autumn	rin,kei,mori	main	-	A01,A04,A06,A09
+040	insert:0	insert	not_staged	same	1	school_empty_autumn	-	before	если пройдены 027	A01,A04,A06,A09
+040	insert:1	insert	not_staged	same	1	school_empty_autumn	-	before	если пройдены 028	A01,A04,A06,A09
+040	insert:2	insert	not_staged	same	1	school_empty_autumn	-	before	если пройдены 216	A01,A04,A06,A09
+040	insert:3	insert	not_staged	same	1	school_empty_autumn	-	before	если пройдены 217	A01,A04,A06,A09
+040	insert:4	insert	not_staged	same	1	school_empty_autumn	-	before	если пройдены 230; если на ярмарке вы сделали подарок	A01,A04,A06,A09
+040	outcome:163	outcome	not_staged	same	1	school_closing_autumn	-	after	исход школы 163	A01,A04,A06,A09
+040	outcome:164	outcome	not_staged	same	1	school_closing_autumn	-	after	исход школы 164	A01,A04,A06,A09
+040	outcome:165	outcome	not_staged	same	1	school_closing_autumn	-	after	исход школы 165	A01,A04,A06,A09
+041	text	text	reuse_candidate	same	25	cafe_autumn	nana,sota	main	-	-
+042	text	text	reuse_candidate	same	16	cafe_autumn	nana,sota	main	-	-
+043	text	text	reuse_candidate	same	21	cafe_autumn	sota,nana	main	-	-
+043	insert:0	insert	not_staged	same	1	cafe_autumn	-	after	если пройдены 011	-
+043	insert:1	insert	not_staged	same	3	cafe_autumn	-	after	если пройдены 012	-
+044	text	text	reuse_candidate	same	19	cafe_autumn	sota,nana	main	-	-
+045	text	text	reuse_candidate	same	28	cafe_autumn	nana	main	-	-
+046	text	text	reuse_candidate	same	11	school_autumn	nana,sota	main	-	-
+047	text	text	reuse_candidate	same	20	school_autumn	nana,mori	main	-	-
+048	text	text	reuse_candidate	same	20	school_autumn,cafe_autumn	nana,mori	main	-	-
+049	text	text	reuse_candidate	same	21	school_autumn,cafe_autumn	sota,nana,aya	main	-	-
+050	text	text	reuse_candidate	same	14	cafe_autumn	nana,sota	main	-	-
+050	insert:0	insert	not_staged	same	2	cafe_autumn	-	after	если пройдены 044	-
+050	insert:1	insert	not_staged	same	2	cafe_autumn	-	after	если пройдены 043	-
+051	text	text	reuse_candidate	same	8	cafe_autumn	nana,sota	main	-	-
+052	text	text	reuse_candidate	same	19	cafe_autumn	nana,sota	main	-	-
+053	text	text	reuse_candidate	same	14	cafe_autumn	nana,sota	main	-	-
+054	text	text	reuse_candidate	same	29	cafe_autumn,school_autumn	nana,sota,mori	main	-	-
+054	insert:0	insert	not_staged	same	4	cafe_autumn	-	before	если пройдены 188	-
+054	insert:1	insert	not_staged	same	2	cafe_autumn	-	before	если пройдены 189	-
+054	insert:2	insert	not_staged	same	4	cafe_autumn	-	before	если пройдены 190	-
+055	text	text	reuse_candidate	same	3	school_autumn	mori,sota	main	-	-
+055	insert:0	insert	not_staged	same	8	school_autumn	-	after	если пройдены 114	-
+055	insert:1	insert	not_staged	same	9	school_autumn	-	after	если пройдены 053	-
+056	text	text	reuse_candidate	same	11	school_autumn	sota	main	-	-
+057	text	text	reuse_candidate	same	15	school_autumn	sota	main	-	-
+058	text	text	reuse_candidate	same	14	school_autumn	sota,nana	main	-	-
+059	text	text	reuse_candidate	same	20	school_winter	nana,sota,mori,mio,jun	main	-	-
+060	text	text	reuse_candidate	same	19	cafe_empty_winter	nana,sota	main	-	-
+060	insert:0	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 057	-
+060	insert:1	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 058	-
+060	insert:2	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 219	-
+060	insert:3	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 220	-
+060	insert:4	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 231; если на ярмарке вы сделали подарок	-
+060	outcome:163	outcome	not_staged	same	1	cafe_empty_winter	-	after	исход школы 163	-
+060	outcome:164	outcome	not_staged	same	1	cafe_empty_winter	-	after	исход школы 164	-
+060	outcome:165	outcome	not_staged	same	1	cafe_empty_winter	-	after	исход школы 165	-
+061	text	text	reuse_candidate	same	11	school_autumn	mio,jun	main	-	-
+062	text	text	reuse_candidate	same	13	school_autumn	mio,jun	main	-	-
+063	text	text	reuse_candidate	same	10	cafe_autumn	mio,jun	main	-	-
+064	text	text	reuse_candidate	same	14	school_autumn	mio,jun	main	-	-
+065	text	text	reuse_candidate	same	17	school_autumn,cafe_autumn	mio	main	-	-
+066	text	text	reuse_candidate	same	11	hall_empty_autumn	mio,jun,rin,kei	main	-	-
+067	text	text	reuse_candidate	same	13	school_autumn	mio	main	-	-
+068	text	text	reuse_candidate	same	14	school_autumn	mio,jun	main	-	-
+069	text	text	reuse_candidate	same	15	school_autumn	mori,sota,jun,mio	main	-	-
+070	text	text	reuse_candidate	same	14	cafe_empty_autumn	mio,jun	main	-	A02,A06
+071	text	text	reuse_candidate	same	9	cafe_autumn	sota,mio	main	-	-
+072	text	text	reuse_candidate	same	9	cafe_autumn	mio,jun,sota	main	-	-
+073	text	text	reuse_candidate	same	10	school_autumn,corridor_autumn	mio,jun,sota	main	-	-
+074	text	text	reuse_candidate	same	16	cafe_autumn	mio,jun	main	-	-
+074	insert:0	insert	not_staged	same	2	cafe_autumn	-	before	если пройдены 239	-
+074	insert:1	insert	not_staged	same	3	cafe_autumn	-	before	если пройдены 240	-
+075	text	text	reuse_candidate	same	8	cafe_autumn	mio	main	-	-
+076	text	text	reuse_candidate	same	22	cafe_autumn	mio,jun	main	-	-
+076	insert:0	insert	not_staged	same	6	cafe_autumn	-	after	если пройдены 188	-
+076	insert:1	insert	not_staged	same	3	cafe_autumn	-	after	если пройдены 189	-
+076	insert:2	insert	not_staged	same	4	cafe_autumn	-	after	если пройдены 190	-
+077	text	text	reuse_candidate	same	8	cafe_autumn,school_autumn	mio,jun	main	-	-
+078	text	text	reuse_candidate	same	4	school_autumn	mio,mori	main	-	-
+078	insert:0	insert	not_staged	same	1	school_autumn	-	before	если пройдены 067	-
+078	insert:1	insert	not_staged	same	1	school_autumn	-	before	если пройдены 068	-
+079	text	text	reuse_candidate	same	7	school_autumn	mio,jun,mori	main	-	-
+079	insert:0	insert	not_staged	same	1	school_autumn	-	before	если пройдены 067	-
+079	insert:1	insert	not_staged	same	1	school_autumn	-	before	если пройдены 068	-
+080	text	text	reuse_candidate	same	26	school_winter,cafe_empty_winter	mio	main	-	-
+080	insert:0	insert	not_staged	same	1	school_winter	-	before	если пройдены 164; в четвёрке: Мио	-
+080	insert:1	insert	not_staged	same	1	school_winter	-	before	если пройдены 164; вне четвёрки: Мио	-
+080	insert:2	insert	not_staged	same	1	school_winter	-	before	если пройдены 063	-
+080	insert:3	insert	not_staged	same	1	school_winter	-	before	если пройдены 064	-
+080	insert:4	insert	not_staged	same	1	school_winter	-	before	если пройдены 222	-
+080	insert:5	insert	not_staged	same	1	school_winter	-	before	если пройдены 223	-
+080	insert:6	insert	not_staged	same	1	school_winter	-	before	если пройдены 232; если на ярмарке вы сделали подарок	-
+080	insert:7	insert	not_staged	same	1	cafe_empty_winter	-	here	если не пройдены 250	-
+080	insert:8	insert	not_staged	same	1	cafe_empty_winter	-	here	если пройдены 250	-
+080	outcome:163	outcome	not_staged	same	1	cafe_empty_winter	-	after	исход школы 163	-
+080	outcome:164	outcome	not_staged	same	1	cafe_empty_winter	-	after	исход школы 164	-
+080	outcome:165	outcome	not_staged	same	1	cafe_empty_winter	-	after	исход школы 165	-
+081	text	text	reuse_candidate	same	18	cafe_autumn	aya	main	-	-
+082	text	text	reuse_candidate	same	13	cafe_autumn	aya,kei	main	-	-
+083	text	text	reuse_candidate	same	13	cafe_autumn,school_autumn	aya,kei	main	-	-
+084	text	text	reuse_candidate	same	15	cafe_autumn,school_autumn	aya,kei	main	-	-
+085	text	text	reuse_candidate	same	13	school_autumn,cafe_autumn	aya,mori	main	-	-
+086	text	text	reuse_candidate	same	11	hall_empty_autumn	aya,kei	main	-	-
+087	text	text	reuse_candidate	same	12	hall_empty_autumn	aya,kei	main	-	-
+088	text	text	reuse_candidate	same	11	hall_empty_autumn	aya,kei	main	-	-
+089	text	text	reuse_candidate	same	13	cafe_autumn	aya,sota,nana,mori	main	-	-
+090	text	text	reuse_candidate	same	15	school_autumn	aya,kei	main	-	-
+091	text	text	reuse_candidate	same	14	school_autumn	aya,mori,kei	main	-	-
+092	text	text	reuse_candidate	same	13	school_autumn	aya,mori	main	-	-
+092	insert:0	insert	not_staged	same	1	school_autumn	-	after	если партию Ая – Мори выиграл(а) Ая	-
+092	insert:1	insert	not_staged	same	1	school_autumn	-	after	если партию Ая – Мори выиграл(а) Мори	-
+093	text	text	reuse_candidate	same	11	school_autumn,cafe_autumn	aya,mori	main	-	-
+093	insert:0	insert	not_staged	same	1	cafe_autumn	-	after	если партию Ая – Мори выиграл(а) Ая	-
+093	insert:1	insert	not_staged	same	1	cafe_autumn	-	after	если партию Ая – Мори выиграл(а) Мори	-
+094	text	text	reuse_candidate	same	14	cafe_autumn	aya,kei	main	-	-
+095	text	text	reuse_candidate	same	9	cafe_autumn	aya	main	-	-
+096	text	text	reuse_candidate	same	13	cafe_autumn,corridor_autumn	aya,kei	main	-	-
+097	text	text	reuse_candidate	same	8	cafe_autumn,school_autumn	aya,kei	main	-	-
+098	text	text	reuse_candidate	same	18	hall_cleared	aya	main	-	A04,A09
+098	insert:0	insert	not_staged	same	5	hall_cleared	-	after	если пройдены 188	A04,A09
+098	insert:1	insert	not_staged	same	5	hall_cleared	-	after	если пройдены 189	A04,A09
+098	insert:2	insert	not_staged	same	5	hall_cleared	-	after	если пройдены 190	A04,A09
+098	insert:3	insert	not_staged	same	1	hall_cleared	-	before	если пройдены 087	A04,A09
+098	insert:4	insert	not_staged	changed_or_new	1	hall_cleared	-	before	если пройдены 088	A04,A09
+099	text	text	reuse_candidate	same	8	school_winter	aya,kei,mori	main	-	-
+099	insert:0	insert	not_staged	same	1	school_winter	-	before	если пройдены 087	-
+099	insert:1	insert	not_staged	same	1	school_winter	-	before	если пройдены 088	-
+100	text	text	reuse_candidate	same	28	cafe_winter,corridor,cafe_empty_winter,street_winter	aya,kei,mori	main	-	-
+100	insert:0	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 083	-
+100	insert:1	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 084	-
+100	insert:2	insert	not_staged	same	3	cafe_winter	-	before	если пройдены 225	-
+100	insert:3	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 226	-
+100	insert:4	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 233; если на ярмарке вы сделали подарок	-
+100	insert:5	insert	not_staged	same	4	corridor	-	here	если пройдены 254	-
+100	insert:6	insert	not_staged	same	2	corridor	-	here	если пройдены 255	-
+100	insert:7	insert	not_staged	changed_or_new	1	cafe_winter	-	before	если пройдены 295	-
+100	outcome:163	outcome	not_staged	same	1	street_winter	-	after	исход школы 163	-
+100	outcome:164	outcome	not_staged	same	1	street_winter	-	after	исход школы 164	-
+100	outcome:165	outcome	not_staged	same	1	street_winter	-	after	исход школы 165	-
+101	text	text	reuse_candidate	same	10	school_autumn,school_empty_autumn	yuki,mori	main	-	-
+102	text	text	reuse_candidate	same	10	school_autumn	mori	main	-	-
+103	text	text	reuse_candidate	same	18	school_autumn	kei	main	-	-
+104	text	text	reuse_candidate	same	11	school_autumn	sota,aya,jun,mio	main	-	-
+105	text	text	reuse_candidate	same	15	school_autumn	mori,nana,jun,kei,sota	main	-	-
+106	text	text	reuse_candidate	same	10	school_autumn	mori,rin,aya,mio,kei,sota,nana	main	-	-
+107	text	text	reuse_candidate	same	12	school_autumn	mori,aya,sota,rin,kei	main	-	-
+108	text	text	reuse_candidate	same	10	school_autumn,cafe_autumn	mori,aya,sota,rin,kei	main	-	-
+109	text	text	reuse_candidate	same	11	hall_empty_autumn,corridor_autumn,cafe_autumn	rin,kei,nana,sota	main	-	-
+109	insert:0	insert	not_staged	same	1	hall_empty_autumn	-	before	если пройдены 107	-
+109	insert:1	insert	not_staged	same	1	hall_empty_autumn	-	before	если пройдены 108	-
+110	text	text	reuse_candidate	same	13	cafe_winter,school_winter	mori,aya,kei	main	-	-
+111	text	text	reuse_candidate	same	9	hall_empty_winter,school_empty_winter	mori,jun,sota,nana,aya,kei	main	-	-
+112	text	text	reuse_candidate	same	13	cafe_empty_winter,school_empty_winter	mori,sota	main	-	A01,A02,A04,A06
+112	insert:0	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 203	A01,A02,A04,A06
+112	insert:1	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 204	A01,A02,A04,A06
+112	insert:2	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 164, 153; если не пройдены 203, 204	A01,A02,A04,A06
+112	insert:3	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 164; если не пройдены 153	A01,A02,A04,A06
+112	insert:4	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 103; если не пройдены 262	A01,A02,A04,A06
+112	insert:5	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 263	A01,A02,A04,A06
+112	insert:6	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 264	A01,A02,A04,A06
+112	insert:7	insert	not_staged	same	1	cafe_empty_winter	-	before	если пройдены 104	A01,A02,A04,A06
+112	insert:8	insert	not_staged	same	5	cafe_empty_winter	-	before	если пройдены 188	A01,A02,A04,A06
+112	insert:9	insert	not_staged	same	3	cafe_empty_winter	-	before	если пройдены 189	A01,A02,A04,A06
+112	insert:10	insert	not_staged	same	4	cafe_empty_winter	-	before	если пройдены 190	A01,A02,A04,A06
+112	outcome:163	outcome	not_staged	same	1	cafe_empty_winter	-	after	исход школы 163	A01,A02,A04,A06
+112	outcome:165	outcome	not_staged	same	1	cafe_empty_winter	-	after	исход школы 165	A01,A02,A04,A06
+113	text	text	reuse_candidate	same	12	school_autumn	rin	main	-	-
+114	text	text	reuse_candidate	same	11	cafe_autumn,school_autumn	nana,sota	main	-	-
+115	text	text	reuse_candidate	same	13	school_autumn	mio,jun,sota	main	-	-
+116	text	text	reuse_candidate	same	12	school_autumn,corridor_autumn	aya,mori	main	-	-
+116	insert:0	insert	not_staged	same	1	corridor_autumn	-	after	если партию Ая – Мори выиграл(а) Ая	-
+116	insert:1	insert	not_staged	same	1	corridor_autumn	-	after	если партию Ая – Мори выиграл(а) Мори	-
+117	text	text	reuse_candidate	same	9	cafe_autumn,school_autumn	aya,kei	main	-	-
+118	text	text	reuse_candidate	same	13	school_winter	rin,kei	main	-	-
+118	insert:0	insert	not_staged	same	1	school_winter	-	before	если пройдены 037	-
+118	insert:1	insert	not_staged	same	1	school_winter	-	before	если пройдены 027	-
+118	insert:2	insert	not_staged	same	1	school_winter	-	before	если пройдены 028	-
+118	insert:3	insert	not_staged	same	4	school_winter	-	before	если пройдены 188	-
+118	insert:4	insert	not_staged	same	1	school_winter	-	before	если пройдены 189	-
+118	insert:5	insert	not_staged	same	3	school_winter	-	before	если пройдены 190	-
+118	outcome:163	outcome	not_staged	same	1	school_winter	-	after	исход школы 163	-
+118	outcome:164	outcome	not_staged	same	1	school_winter	-	after	исход школы 164	-
+118	outcome:165	outcome	not_staged	same	1	school_winter	-	after	исход школы 165	-
+119	text	text	reuse_candidate	same	11	cafe_winter	mio,jun	main	-	-
+119	insert:0	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 282	-
+119	insert:1	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 164; в четвёрке: Мио	-
+119	insert:2	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 164; вне четвёрки: Мио	-
+119	insert:3	insert	not_staged	same	10	cafe_winter	-	before	если пройдены 115	-
+119	insert:4	insert	not_staged	same	3	cafe_winter	-	before	если пройдены 077	-
+119	insert:5	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 063	-
+119	insert:6	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 064	-
+119	insert:7	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 188	-
+119	insert:8	insert	not_staged	same	3	cafe_winter	-	before	если пройдены 189	-
+119	insert:9	insert	not_staged	same	2	cafe_winter	-	before	если пройдены 190	-
+119	outcome:163	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 163	-
+119	outcome:164	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 164	-
+119	outcome:165	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 165	-
+120	text	text	reuse_candidate	same	11	cafe_winter	aya,kei	main	-	-
+120	insert:0	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 116	-
+120	insert:1	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 117	-
+120	insert:2	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 097	-
+120	insert:3	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 083	-
+120	insert:4	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 084	-
+120	insert:5	insert	not_staged	same	4	cafe_winter	-	before	если пройдены 188	-
+120	insert:6	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 189	-
+120	insert:7	insert	not_staged	same	2	cafe_winter	-	before	если пройдены 190	-
+120	outcome:163	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 163	-
+120	outcome:164	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 164	-
+120	outcome:165	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 165	-
+121	text	text	reuse_candidate	same	13	cafe_winter	nana,sota,mori	main	-	-
+121	insert:0	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 114	-
+121	insert:1	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 053	-
+121	insert:2	insert	not_staged	same	5	cafe_winter	-	before	если пройдены 188	-
+121	insert:3	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 189	-
+121	insert:4	insert	not_staged	same	3	cafe_winter	-	before	если пройдены 190	-
+121	insert:5	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 283	-
+121	outcome:163	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 163	-
+121	outcome:164	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 164	-
+121	outcome:165	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 165	-
+122	text	text	restage	changed_or_new	8	school_autumn	mori,yuki,aya,sota	main	-	A01,A06
+123	text	text	reuse_candidate	same	21	cafe_empty_winter,laundry	nana	main	-	A07
+123	insert:0	insert	not_staged	same	2	laundry	-	here	если пройдены 251	A07
+123	insert:1	insert	not_staged	same	4	laundry	-	here	если пройдены 252	A07
+124	text	text	reuse_candidate	same	24	cafe_empty_winter,museum,street_winter	nana,sota	main	-	A05,A07,A09
+124	insert:0	insert	not_staged	same	4	cafe_empty_winter	-	here	если пройдены 251	A05,A07,A09
+124	insert:1	insert	not_staged	same	3	cafe_empty_winter	-	here	если пройдены 252	A05,A07,A09
+125	text	text	reuse_candidate	same	11	school_autumn	yuki	main	-	-
+126	text	text	reuse_candidate	same	22	cafe_autumn	yuki	main	-	-
+127	text	text	reuse_candidate	same	10	cafe_autumn,school_autumn	yuki,nana	main	-	-
+128	text	text	reuse_candidate	same	12	cafe_autumn,school_yuki_private,school_autumn	yuki	main	-	A04,A06,A09
+129	text	text	reuse_candidate	same	14	hall_empty_autumn,school_autumn	mori,yuki,kei	main	-	-
+129	insert:0	insert	not_staged	same	4	hall_empty_autumn	-	before	если пройдена одна из 122, 142	-
+130	text	text	reuse_candidate	same	17	school_autumn,cafe_autumn	sota,mori,yuki,aya	main	-	-
+131	text	text	reuse_candidate	same	6	school_autumn	yuki,mori	main	-	-
+132	text	text	reuse_candidate	same	6	cafe_autumn,school_autumn	yuki,rin	main	-	-
+132	insert:0	insert	not_staged	same	3	school_autumn	-	after	если партию Юки – Рин выиграл(а) Юки	-
+132	insert:1	insert	not_staged	same	3	school_autumn	-	after	если партию Юки – Рин выиграл(а) Рин	-
+133	text	text	reuse_candidate	same	18	school_autumn,cafe_autumn	yuki,kei,rin	main	-	-
+134	text	text	reuse_candidate	same	12	corridor_autumn,cafe_autumn	yuki	main	-	-
+134	insert:0	insert	not_staged	same	1	corridor_autumn	-	before	если пройдены 127	-
+134	insert:1	insert	not_staged	same	1	corridor_autumn	-	before	если пройдены 128	-
+135	text	text	reuse_candidate	same	33	cafe_autumn	yuki	main	-	-
+135	insert:0	insert	not_staged	same	3	cafe_autumn	-	after	если пройдены 188	-
+135	insert:1	insert	not_staged	same	3	cafe_autumn	-	after	если пройдены 189	-
+135	insert:2	insert	not_staged	same	4	cafe_autumn	-	after	если пройдены 190	-
+136	text	text	reuse_candidate	same	12	cafe_autumn,school_winter	yuki	main	-	-
+137	text	text	reuse_candidate	same	15	cafe_winter,school_winter,corridor	yuki,rin,kei	main	-	-
+138	text	text	reuse_candidate	same	9	school_winter,cafe_winter	yuki,mori	main	-	-
+139	text	text	reuse_candidate	same	32	cafe_winter	yuki	main	-	A05,A09
+139	insert:0	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 164; в четвёрке: Юки	A05,A09
+139	insert:1	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 201	A05,A09
+139	insert:2	insert	not_staged	same	1	cafe_winter	-	before	если пройдена одна из 199, 200	A05,A09
+139	insert:3	insert	not_staged	same	1	cafe_winter	-	before	если пройдена одна из 197, 198	A05,A09
+139	insert:4	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 228	A05,A09
+139	insert:5	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 229	A05,A09
+139	insert:6	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 132	A05,A09
+139	insert:7	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 234; если на ярмарке вы сделали подарок	A05,A09
+139	outcome:163	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 163	A05,A09
+139	outcome:164	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 164	A05,A09
+139	outcome:165	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 165	A05,A09
+140	text	text	reuse_candidate	same	16	cafe_winter	yuki,mori	main	-	A05,A09
+140	insert:0	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 164; в четвёрке: Юки	A05,A09
+140	insert:1	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 201	A05,A09
+140	insert:2	insert	not_staged	same	1	cafe_winter	-	before	если пройдена одна из 199, 200	A05,A09
+140	insert:3	insert	not_staged	same	1	cafe_winter	-	before	если пройдена одна из 197, 198	A05,A09
+140	insert:4	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 132	A05,A09
+140	insert:5	insert	not_staged	same	5	cafe_winter	-	before	если пройдены 188	A05,A09
+140	insert:6	insert	not_staged	same	2	cafe_winter	-	before	если пройдены 189	A05,A09
+140	insert:7	insert	not_staged	same	3	cafe_winter	-	before	если пройдены 190	A05,A09
+140	insert:8	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 281	A05,A09
+140	outcome:163	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 163	A05,A09
+140	outcome:164	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 164	A05,A09
+140	outcome:165	outcome	not_staged	same	1	cafe_winter	-	after	исход школы 165	A05,A09
+141	text	text	reuse_candidate	same	12	hall_empty_autumn	sota,nana,mori,rin	main	-	-
+141	again	again	reuse_candidate	same	5	hall_empty_autumn	mori,sota,rin,kei	again	-	-
+141	eyes:0	eyes	reuse_candidate	same	6	hall_empty_autumn	mori,sota	eyes	Рин	-
+141	eyes:1	eyes	reuse_candidate	same	6	hall_empty_autumn	mori,sota,rin	eyes	Кэя	-
+142	text	text	reuse_candidate	same	10	hall_pair_autumn	yuki,mio,jun,mori	main	-	A04
+143	text	text	reuse_candidate	same	7	hall_empty_autumn	rin,mori	main	-	-
+143	insert:0	insert	not_staged	same	5	hall_empty_autumn	-	after	если пройдены 014	-
+143	insert:1	insert	not_staged	same	7	hall_empty_autumn	-	after	если пройдены 015	-
+143	insert:2	insert	not_staged	same	1	hall_empty_autumn	-	after	если пройдены 143	-
+144	text	text	reuse_candidate	same	7	hall_pair_autumn	rin	main	-	A04
+144	insert:0	insert	not_staged	same	5	hall_pair_autumn	-	after	если пройдены 014	A04
+144	insert:1	insert	not_staged	same	4	hall_pair_autumn	-	after	если пройдены 015	A04
+145	text	text	reuse_candidate	same	7	hall_pair_autumn	rin	main	-	A04
+145	insert:0	insert	not_staged	same	6	hall_pair_autumn	-	after	если пройдены 014	A04
+145	insert:1	insert	not_staged	same	4	hall_pair_autumn	-	after	если пройдены 015	A04
+146	text	text	reuse_candidate	same	9	corridor_autumn,school_autumn	nana,aya,sota,mori	main	-	-
+146	insert:0	insert	not_staged	same	1	school_autumn	-	after	если пройдены 008; если не пройдены 142	-
+147	text	text	reuse_candidate	same	6	hall_empty_autumn	aya,sota,nana,mio,mori	main	-	-
+147	insert:0	insert	not_staged	same	4	hall_empty_autumn	-	before	если пройдены 144	-
+147	insert:1	insert	not_staged	same	3	hall_empty_autumn	-	before	если пройдены 145	-
+147	insert:2	insert	not_staged	same	4	hall_empty_autumn	-	before	если пройдены 179	-
+147	insert:3	insert	not_staged	same	3	hall_empty_autumn	-	before	если пройдены 180	-
+147	insert:4	insert	not_staged	same	1	hall_empty_autumn	-	before	если пройдены 209	-
+147	insert:5	insert	not_staged	same	2	hall_empty_autumn	-	before	если пройдены 210	-
+148	text	text	reuse_candidate	same	6	hall_empty_autumn	jun,mio,mori	main	-	-
+148	insert:0	insert	not_staged	same	6	hall_empty_autumn	-	before	если пройдены 014; если не пройдены 052	-
+148	insert:1	insert	not_staged	same	5	hall_empty_autumn	-	before	если пройдены 014, 052	-
+148	insert:2	insert	not_staged	same	5	hall_empty_autumn	-	before	если пройдены 014, 096	-
+148	insert:3	insert	not_staged	same	4	hall_empty_autumn	-	before	если пройдены 015, 096	-
+148	insert:4	insert	not_staged	same	5	hall_empty_autumn	-	before	если пройдены 015; если не пройдены 052	-
+148	insert:5	insert	not_staged	same	6	hall_empty_autumn	-	before	если пройдены 015, 052	-
+148	insert:6	insert	not_staged	same	4	hall_empty_autumn	-	before	если пройдены 015, 036	-
+148	insert:7	insert	not_staged	same	1	hall_empty_autumn	-	after	если пройдены 148; если не пройдены 257	-
+148	insert:8	insert	not_staged	same	1	hall_empty_autumn	-	after	если пройдены 148, 257	-
+149	text	text	reuse_candidate	same	1	hall_pair_autumn	-	main	-	A04
+149	insert:0	insert	not_staged	same	5	hall_pair_autumn	-	after	если пройдены 014	A04
+149	insert:1	insert	not_staged	same	6	hall_pair_autumn	-	after	если пройдены 015	A04
+150	text	text	reuse_candidate	same	1	hall_pair_autumn	-	main	-	A04
+150	insert:0	insert	not_staged	same	5	hall_pair_autumn	-	after	если пройдены 014	A04
+150	insert:1	insert	not_staged	same	6	hall_pair_autumn	-	after	если пройдены 015	A04
+151	text	text	reuse_candidate	same	9	school_winter	sota,nana	main	-	-
+151	insert:0	insert	not_staged	same	2	school_winter	-	after	если пройдены 009	-
+152	text	text	reuse_candidate	same	10	hall_pair_empty_night	mori,jun,mio,aya	main	-	A04,A09
+152	insert:0	insert	not_staged	same	3	hall_pair_empty_night	-	before	если пройдены 173	A04,A09
+152	insert:1	insert	not_staged	same	3	hall_pair_empty_night	-	before	если пройдены 174	A04,A09
+152	insert:2	insert	not_staged	same	1	hall_pair_empty_night	-	after	если не пройдены 142, 176; очков у своей пары после двух туров: 2	A04,A09
+152	insert:3	insert	not_staged	same	1	hall_pair_empty_night	-	after	если не пройдены 142, 176; очков у своей пары после двух туров: 1	A04,A09
+152	insert:4	insert	not_staged	same	1	hall_pair_empty_night	-	after	если не пройдены 142, 176; очков у своей пары после двух туров: 0	A04,A09
+152	insert:5	insert	not_staged	same	4	hall_pair_empty_night	-	before	если пройдены 014; если пройдена одна из 149, 182	A04,A09
+152	insert:6	insert	not_staged	same	3	hall_pair_empty_night	-	before	если пройдены 015; если пройдена одна из 149, 182	A04,A09
+152	insert:7	insert	not_staged	same	3	hall_pair_empty_night	-	before	если пройдены 014; если пройдена одна из 150	A04,A09
+152	insert:8	insert	not_staged	same	3	hall_pair_empty_night	-	before	если пройдены 014; если пройдена одна из 183, 184	A04,A09
+152	insert:9	insert	not_staged	same	4	hall_pair_empty_night	-	before	если пройдены 015; если пройдена одна из 150, 183, 184	A04,A09
+152	insert:10	insert	not_staged	same	1	hall_pair_empty_night	-	after	если пройдены 036; если не пройдены 142, 176	A04,A09
+152	insert:11	insert	not_staged	same	1	hall_pair_empty_night	-	after	если пройдены 052; если не пройдены 142, 176, 283	A04,A09
+152	insert:12	insert	not_staged	same	1	hall_pair_empty_night	-	after	если пройдены 096; если не пройдены 142, 176, 246	A04,A09
+152	insert:13	insert	not_staged	same	1	hall_pair_empty_night	-	before	если пройдены 135; если не пройдены 281	A04,A09
+152	insert:14	insert	not_staged	same	1	hall_pair_empty_night	-	after	если пройдены 096, 246; если не пройдены 142, 176	A04,A09
+153	text	text	reuse_candidate	same	5	hall_empty_winter	mio,jun,mori	main	-	-
+153	insert:0	insert	not_staged	same	1	hall_empty_winter	-	before	если пройдены 014	-
+153	insert:1	insert	not_staged	same	2	hall_empty_winter	-	before	если пройдены 015	-
+153	insert:2	insert	not_staged	same	3	hall_empty_winter	-	before	если пройдены 076; если не пройдены 282	-
+153	insert:3	insert	not_staged	same	1	hall_empty_winter	-	before	если пройдены 115	-
+153	insert:4	insert	not_staged	same	4	hall_empty_winter	-	after	если пройдены 153	-
+153	insert:5	insert	not_staged	same	1	hall_empty_winter	-	after	если пройдены 014, 258	-
+153	insert:6	insert	not_staged	same	1	hall_empty_winter	-	after	если пройдены 015, 258	-
+153	insert:7	insert	not_staged	same	1	hall_empty_winter	-	after	если пройдены 014, 259	-
+153	insert:8	insert	not_staged	same	1	hall_empty_winter	-	after	если пройдены 015, 259	-
+154	text	text	reuse_candidate	same	5	hall_pair_winter	mio,jun	main	-	A04
+154	insert:0	insert	not_staged	same	3	hall_pair_winter	-	after	если пройдены 014	A04
+154	insert:1	insert	not_staged	same	3	hall_pair_winter	-	after	если пройдены 015	A04
+155	text	text	reuse_candidate	same	4	hall_pair_winter	mio,jun	main	-	A04
+155	insert:0	insert	not_staged	same	3	hall_pair_winter	-	after	если пройдены 014	A04
+155	insert:1	insert	not_staged	same	4	hall_pair_winter	-	after	если пройдены 015	A04
+156	text	text	reuse_candidate	same	11	hall_empty_winter	mori,sota,nana	main	-	-
+156	insert:0	insert	not_staged	same	4	hall_empty_winter	-	after	кубок выиграли без дележа: Я, Сота	-
+156	insert:1	insert	not_staged	same	3	hall_empty_winter	-	after	кубок выиграли без дележа: Я, Кэй	-
+156	insert:2	insert	not_staged	same	3	hall_empty_winter	-	after	кубок выиграли без дележа: Юки	-
+156	insert:3	insert	not_staged	same	4	hall_empty_winter	-	after	кубок выиграли без дележа: Рин, Нана	-
+156	insert:4	insert	not_staged	same	4	hall_empty_winter	-	after	кубок выиграли без дележа: Ая, Кэй	-
+156	insert:5	insert	not_staged	same	4	hall_empty_winter	-	after	кубок выиграли без дележа: Ая, Рин	-
+156	insert:6	insert	not_staged	same	3	hall_empty_winter	-	after	кубок выиграли без дележа: Сота, Нана	-
+156	insert:7	insert	not_staged	same	3	hall_empty_winter	-	after	кубок выиграли без дележа: Мио, Дзюн	-
+156	insert:8	insert	not_staged	same	3	hall_empty_winter	-	after	первое место разделили пары: 2	-
+156	insert:9	insert	not_staged	same	2	hall_empty_winter	-	after	первое место разделили пары: 3	-
+156	insert:10	insert	not_staged	same	1	hall_empty_winter	-	after	если не пройдены 036, 052, 076, 096, 135, 142, 176, 177; очков у своей пары после трёх туров: 3	-
+156	insert:11	insert	not_staged	same	1	hall_empty_winter	-	after	если не пройдены 036, 052, 076, 096, 135, 142, 176, 177; очков у своей пары после трёх туров: 1	-
+156	insert:12	insert	not_staged	same	1	hall_empty_winter	-	after	если не пройдены 036, 052, 076, 096, 135, 142, 176, 177; очков у своей пары после трёх туров: 2	-
+156	insert:13	insert	not_staged	same	1	hall_empty_winter	-	after	если не пройдены 036, 052, 076, 096, 135, 142, 176, 177; очков у своей пары после трёх туров: 0	-
+156	insert:14	insert	not_staged	same	1	hall_empty_winter	-	after	если пройдены 142; если не пройдены 036, 052, 076, 096, 135	-
+156	insert:15	insert	not_staged	same	1	hall_empty_winter	-	after	если пройдена одна из 176, 177; если не пройдены 036, 052, 076, 096, 135	-
+156	insert:16	insert	not_staged	same	2	hall_empty_winter	-	after	если пройдены 036; если пройдена одна из 154, 185	-
+156	insert:17	insert	not_staged	same	2	hall_empty_winter	-	after	если пройдены 036; если пройдена одна из 155, 186, 187	-
+156	insert:18	insert	not_staged	same	3	hall_empty_winter	-	after	если пройдены 036; если пройдена одна из 142, 176, 177	-
+156	insert:19	insert	not_staged	same	2	hall_empty_winter	-	after	если пройдены 052; если пройдена одна из 154, 185; если не пройдены 283	-
+156	insert:20	insert	not_staged	same	3	hall_empty_winter	-	after	если пройдены 052; если пройдена одна из 155, 186, 187; если не пройдены 283	-
+156	insert:21	insert	not_staged	same	3	hall_empty_winter	-	after	если пройдены 052; если пройдена одна из 142, 176, 177; если не пройдены 283	-
+156	insert:22	insert	not_staged	same	2	hall_empty_winter	-	after	если пройдены 076; если пройдена одна из 154, 185; если не пройдены 282	-
+156	insert:23	insert	not_staged	same	4	hall_empty_winter	-	after	если пройдены 076; если пройдена одна из 155, 186, 187; если не пройдены 282	-
+156	insert:24	insert	not_staged	same	4	hall_empty_winter	-	after	если пройдены 076; если пройдена одна из 142, 176, 177; если не пройдены 282	-
+156	insert:25	insert	not_staged	same	1	hall_empty_winter	-	after	если пройдены 096; если пройдена одна из 154, 185	-
+156	insert:26	insert	not_staged	same	1	hall_empty_winter	-	after	если пройдены 096; если пройдена одна из 155, 186, 187	-
+156	insert:27	insert	not_staged	same	1	hall_empty_winter	-	after	если пройдены 096; если пройдена одна из 142, 176, 177	-
+156	insert:28	insert	not_staged	same	2	hall_empty_winter	-	after	если пройдены 135; если пройдена одна из 154, 185; если не пройдены 281	-
+156	insert:29	insert	not_staged	same	3	hall_empty_winter	-	after	если пройдены 135; если пройдена одна из 155, 186, 187; если не пройдены 281	-
+156	insert:30	insert	not_staged	same	3	hall_empty_winter	-	after	если пройдены 135; если пройдена одна из 142, 176, 177; если не пройдены 281	-
+157	text	text	reuse_candidate	same	22	cafe_winter	aya,sota,yuki,kei,rin,mio,jun,mori,nana	main	-	A05
+157	again	again	reuse_candidate	same	7	cafe_winter	aya,sota,yuki,jun,mori,nana,rin,kei	again	-	A05
+157	eyes:0	eyes	reuse_candidate	same	8	cafe_winter	aya,sota,yuki,jun,mori,rin,kei	eyes	Наны	A05
+157	eyes:1	eyes	reuse_candidate	same	6	cafe_winter	jun,nana,sota,aya,yuki,kei	eyes	Мио	A05
+157	insert:0	insert	not_staged	same	5	cafe_winter	-	after	если не пройдены 041	A05
+158	text	text	reuse_candidate	same	16	cafe_winter	mori,sota,aya,nana,kei,rin	main	-	-
+159	text	text	reuse_candidate	same	25	cafe_winter	sota,nana,mori,aya,rin	main	-	-
+160	text	text	reuse_candidate	same	14	cafe_winter	mori,sota,aya,nana,kei,rin	main	-	-
+161	text	text	reuse_candidate	same	8	office_old,school_autumn	jun,mio	main	-	-
+161	insert:0	insert	not_staged	same	1	office_old	-	before	если не пройдены 065	-
+161	insert:1	insert	not_staged	same	1	office_old	-	before	если пройдены 065	-
+162	text	text	reuse_candidate	same	2	corridor,school_winter	kei,mori	main	-	-
+162	insert:0	insert	not_staged	same	1	school_winter	-	after	жребий не понадобился	-
+162	insert:1	insert	not_staged	same	1	school_winter	-	after	три пары тянули жребий на одно место	-
+162	insert:2	insert	not_staged	same	1	school_winter	-	after	три пары тянули жребий на два места	-
+162	insert:3	insert	not_staged	same	1	school_winter	-	after	если пройдены 014; последний тур выиграли: Рин	-
+162	insert:4	insert	not_staged	same	1	school_winter	-	after	если пройдены 014; последний тур выиграли: Кэй	-
+162	insert:5	insert	not_staged	same	1	school_winter	-	after	если не пройдены 014; последний тур выиграли: Рин, Кэй	-
+162	insert:6	insert	not_staged	same	1	school_winter	-	after	если не пройдены 014; последний тур выиграли: Рин; последний тур проиграли: Кэй	-
+162	insert:7	insert	not_staged	same	1	school_winter	-	after	если не пройдены 014; последний тур выиграли: Кэй; последний тур проиграли: Рин	-
+162	insert:8	insert	not_staged	same	1	school_winter	-	after	если не пройдены 014; последний тур проиграли: Рин, Кэй	-
+162	insert:9	insert	not_staged	same	3	school_winter	-	after	в четвёрке: Рин; вне четвёрки: Кэй; место решили очки: Кэй	-
+162	insert:10	insert	not_staged	same	3	school_winter	-	after	в четвёрке: Рин; вне четвёрки: Кэй; место решал жребий: Кэй	-
+162	insert:11	insert	not_staged	same	5	school_winter	-	after	в четвёрке: Кэй; вне четвёрки: Рин; место решили очки: Рин	-
+162	insert:12	insert	not_staged	same	5	school_winter	-	after	в четвёрке: Кэй; вне четвёрки: Рин; место решал жребий: Рин	-
+162	insert:13	insert	not_staged	same	3	school_winter	-	after	в четвёрке: Рин, Кэй	-
+162	insert:14	insert	not_staged	same	6	school_winter	-	after	вне четвёрки: Рин, Кэй; место решили очки: Кэй	-
+162	insert:15	insert	not_staged	same	6	school_winter	-	after	вне четвёрки: Рин, Кэй; место решал жребий: Кэй	-
+162	insert:16	insert	not_staged	same	1	school_winter	-	after	в четвёрке: Я	-
+162	insert:17	insert	not_staged	same	1	school_winter	-	after	если пройдены 153; вне четвёрки: Я	-
+162	insert:18	insert	not_staged	same	4	school_winter	-	after	если пройдены 036; в четвёрке: Я; вне четвёрки: Рин	-
+162	insert:19	insert	not_staged	same	3	school_winter	-	after	если пройдены 036; если не пройдены 122, 142, 176, 177; в четвёрке: Рин; вне четвёрки: Я	-
+162	insert:20	insert	not_staged	same	3	school_winter	-	after	если пройдены 036; в четвёрке: Рин, Я	-
+162	insert:21	insert	not_staged	same	1	school_winter	-	after	если пройдены 036; если не пройдены 122, 142, 176, 177; вне четвёрки: Рин, Я	-
+163	text	text	reuse_candidate	same	10	school_winter	mori,rin,nana,aya,sota	main	-	A01,A02
+163	insert:0	insert	not_staged	same	4	school_winter	-	after	если пройдены 266	A01,A02
+163	insert:1	insert	not_staged	same	2	school_winter	-	after	если пройдены 267	A01,A02
+164	text	text	restage	changed_or_new	4	school_winter	mori,nana,sota	main	-	A01,A02,A06,A08
+164	insert:0	insert	not_staged	same	2	school_winter	-	after	если пройдены 014; в четвёрке: Сота, Я	A01,A02,A06,A08
+164	insert:1	insert	not_staged	same	2	school_winter	-	after	если не пройдены 014; в четвёрке: Кэй, Я	A01,A02,A06,A08
+164	insert:2	insert	not_staged	same	2	school_winter	-	after	в четвёрке: Юки	A01,A02,A06,A08
+164	insert:3	insert	not_staged	same	4	school_winter	-	after	если пройдены 266	A01,A02,A06,A08
+164	insert:4	insert	not_staged	same	2	school_winter	-	after	если пройдены 267	A01,A02,A06,A08
+164	insert:5	insert	not_staged	same	1	school_winter	-	after	если пройдены 277	A01,A02,A06,A08
+164	sport:0:invited	sport	not_staged	changed_or_new	1	school_winter	-	after	Я / invited	A01,A02,A06,A08
+164	sport:0:notInvited	sport	not_staged	same	1	school_winter	-	after	Я / notInvited	A01,A02,A06,A08
+165	text	text	reuse_candidate	same	12	school_empty_winter,cafe_empty_winter	mori,nana,rin,aya,sota,yuki,kei	main	-	A01,A02,A05
+165	insert:0	insert	not_staged	same	1	cafe_empty_winter	-	after	если пройдены 158	A01,A02,A05
+165	insert:1	insert	not_staged	same	4	cafe_empty_winter	-	after	если пройдены 266	A01,A02,A05
+165	insert:2	insert	not_staged	same	2	cafe_empty_winter	-	after	если пройдены 267	A01,A02,A05
+165	insert:3	insert	not_staged	same	1	cafe_empty_winter	-	after	если пройдены 277	A01,A02,A05
+166	text	text	reuse_candidate	same	12	cafe_winter	sota,mori,nana,rin	main	-	-
+166	insert:0	insert	not_staged	same	1	cafe_winter	-	after	если пройдены 003	-
+166	insert:1	insert	not_staged	same	1	cafe_winter	-	after	если не пройдены 041	-
+166	insert:2	insert	not_staged	same	3	cafe_winter	-	after	если пройдены 277	-
+167	text	text	reuse_candidate	same	8	school_winter,cafe_winter	sota,mori	main	-	-
+167	insert:0	insert	not_staged	same	1	cafe_winter	-	after	если пройдены 003	-
+167	insert:1	insert	not_staged	same	1	cafe_winter	-	after	если не пройдены 041	-
+167	insert:2	insert	not_staged	same	2	school_winter	-	before	если пройдены 164; в четвёрке: Сота	-
+167	insert:3	insert	not_staged	same	1	school_winter	-	before	если пройдены 164; вне четвёрки: Сота	-
+167	insert:4	insert	not_staged	same	1	school_winter	-	before	если пройдены 164; в четвёрке: Нана	-
+167	insert:5	insert	not_staged	same	3	cafe_winter	-	after	если пройдены 277	-
+168	text	text	reuse_candidate	same	9	school_winter	kei,rin	main	-	-
+168	insert:0	insert	not_staged	changed_or_new	1	school_winter	-	before	если пройдены 164; вне четвёрки: Рин	-
+168	insert:1	insert	not_staged	changed_or_new	1	school_winter	-	before	если пройдены 164; в четвёрке: Рин	-
+168	insert:2	insert	not_staged	same	5	school_winter	-	after	если пройдены 036	-
+168	insert:3	insert	not_staged	same	1	school_winter	-	before	если не пройдены 021; если партию Рин – Кэй выиграл(а) Рин	-
+168	insert:4	insert	not_staged	same	1	school_winter	-	before	если не пройдены 021; если партию Рин – Кэй выиграл(а) Кэй	-
+168	insert:5	insert	not_staged	same	2	school_winter	-	after	если пройдена одна из 191, 192	-
+168	insert:6	insert	not_staged	same	1	school_winter	-	after	если пройдена одна из 193, 194	-
+168	insert:7	insert	not_staged	same	1	school_winter	-	after	если пройдены 195	-
+168	sport:0:invited	sport	not_staged	same	1	school_winter	-	after	Кэй / invited	-
+168	sport:0:notInvited	sport	not_staged	same	1	school_winter	-	after	Кэй / notInvited	-
+169	text	text	reuse_candidate	same	12	cafe_winter	kei,rin	main	-	-
+169	insert:0	insert	not_staged	same	1	cafe_winter	-	before	если не пройдены 021; если партию Рин – Кэй выиграл(а) Рин	-
+169	insert:1	insert	not_staged	same	1	cafe_winter	-	before	если не пройдены 021; если партию Рин – Кэй выиграл(а) Кэй	-
+169	insert:2	insert	not_staged	same	2	cafe_winter	-	after	если пройдена одна из 191, 192	-
+169	insert:3	insert	not_staged	same	1	cafe_winter	-	after	если пройдена одна из 193, 194	-
+169	insert:4	insert	not_staged	same	1	cafe_winter	-	after	если пройдены 195	-
+170	text	text	reuse_candidate	same	10	school_winter	jun,mio,nana	main	-	-
+170	insert:0	insert	not_staged	same	1	school_winter	-	after	если пройдены 004	-
+170	insert:1	insert	not_staged	same	1	school_winter	-	before	если пройдены 185	-
+170	insert:2	insert	not_staged	same	1	school_winter	-	before	если пройдены 154	-
+170	insert:3	insert	not_staged	same	1	school_winter	-	before	если пройдены 155, 261	-
+170	insert:4	insert	not_staged	same	1	school_winter	-	before	если пройдены 186	-
+170	insert:5	insert	not_staged	same	1	school_winter	-	before	если пройдены 187	-
+171	text	text	reuse_candidate	same	9	school_winter,cafe_winter	jun,mio,sota	main	-	-
+171	insert:0	insert	not_staged	same	1	school_winter	-	before	если пройдены 164; вне четвёрки: Дзюн	-
+171	insert:1	insert	not_staged	changed_or_new	4	school_winter	-	before	если пройдены 164; в четвёрке: Мио	-
+171	insert:2	insert	not_staged	same	1	cafe_winter	-	after	если пройдены 004	-
+171	insert:3	insert	not_staged	same	1	school_winter	-	before	если пройдены 185	-
+171	insert:4	insert	not_staged	same	1	school_winter	-	before	если пройдены 154	-
+171	insert:5	insert	not_staged	same	1	school_winter	-	before	если пройдены 155, 261	-
+171	insert:6	insert	not_staged	same	1	school_winter	-	before	если пройдены 186	-
+171	insert:7	insert	not_staged	same	1	school_winter	-	before	если пройдены 187	-
+172	text	text	reuse_candidate	same	3	school_closing	-	main	-	A01,A02
+172	insert:0	insert	not_staged	same	5	school_closing	-	before	есть тренировочная партия с соперником «Мужчина в дорожном плаще»	A01,A02
+172	insert:1	insert	not_staged	same	1	school_closing	-	before	если пройдены 203	A01,A02
+172	insert:2	insert	not_staged	same	1	school_closing	-	before	если пройдены 204	A01,A02
+172	insert:3	insert	not_staged	same	1	school_closing	-	before	если пройдены 164; в четвёрке: Ая	A01,A02
+172	insert:4	insert	not_staged	same	1	school_closing	-	before	сыграно тренировочных партий: 6 или больше	A01,A02
+172	insert:5	insert	not_staged	same	1	school_closing	-	before	если пройдены 236; если стиль в анкете: дерусь	A01,A02
+172	insert:6	insert	not_staged	same	1	school_closing	-	before	если пройдены 236; если стиль в анкете: строю территорию	A01,A02
+172	insert:7	insert	not_staged	same	1	school_closing	-	before	если пройдены 236; если стиль в анкете: по обстановке	A01,A02
+172	insert:8	insert	not_staged	same	1	school_closing	-	before	если пройдены 236; если стиль в анкете: не заполнять	A01,A02
+172	insert:9	insert	not_staged	same	1	school_closing	-	before	если пройдены 014, 257; если не пройдены 176, 177	A01,A02
+172	insert:10	insert	not_staged	changed_or_new	1	school_closing	-	before	если пройдены 014, 256; если не пройдены 176, 177	A01,A02
+172	insert:11	insert	not_staged	changed_or_new	1	school_closing	-	before	если пройдены 015, 257; если не пройдены 176, 177	A01,A02
+172	insert:12	insert	not_staged	changed_or_new	1	school_closing	-	before	если пройдены 015, 256; если не пройдены 176, 177	A01,A02
+172	insert:13	insert	not_staged	same	6	school_closing	-	before	если пройдены 188; если пройдена одна из 036, 052, 076, 096, 135; если не пройдены 281, 282, 283	A01,A02
+172	insert:14	insert	not_staged	same	4	school_closing	-	before	если пройдены 189; если пройдена одна из 036, 052, 076, 096, 135; если не пройдены 281, 282, 283	A01,A02
+172	insert:15	insert	not_staged	same	2	school_closing	-	before	если пройдены 190; если пройдена одна из 036, 052, 076, 096, 135; если не пройдены 281, 282, 283	A01,A02
+172	insert:16	insert	not_staged	same	1	school_closing	-	before	если пройдены 277	A01,A02
+172	insert:17	insert	not_staged	same	1	school_closing	-	before	если пройдены 276	A01,A02
+172	insert:18	insert	not_staged	changed_or_new	3	school_closing	-	before	если пройдены 275	A01,A02
+172	insert:19	insert	not_staged	changed_or_new	4	school_closing	-	before	если пройдены 270	A01,A02
+172	insert:20	insert	not_staged	changed_or_new	1	school_closing	-	before	если пройдены 269	A01,A02
+172	insert:21	insert	not_staged	changed_or_new	2	school_closing	-	before	если пройдены 276	A01,A02
+173	text	text	reuse_candidate	same	5	school_winter	jun,mio,mori,sota	main	-	-
+174	text	text	reuse_candidate	same	6	school_winter,hall_empty_autumn	jun,mio	main	-	-
+175	text	text	reuse_candidate	same	5	school_winter,corridor	mori	main	-	-
+175	insert:0	insert	not_staged	same	1	corridor	-	after	если не пройдены 081; если партию Ая – Мори выиграл(а) Ая	-
+175	insert:1	insert	not_staged	same	1	corridor	-	after	если не пройдены 081; если партию Ая – Мори выиграл(а) Мори	-
+176	text	text	reuse_candidate	same	2	hall_empty_winter,hall_pair_winter	mori,yuki	main	-	-
+177	text	text	reuse_candidate	same	2	hall_empty_winter	mori,yuki	main	-	-
+178	text	text	reuse_candidate	same	6	school_winter	mori,kei,aya,rin,jun	main	-	-
+179	text	text	reuse_candidate	same	5	hall_pair_autumn	rin	main	-	A04
+179	insert:0	insert	not_staged	same	7	hall_pair_autumn	-	after	если пройдены 014	A04
+179	insert:1	insert	not_staged	same	5	hall_pair_autumn	-	after	если пройдены 015	A04
+180	text	text	reuse_candidate	same	9	hall_pair_autumn	mori,rin	main	-	A04
+180	insert:0	insert	not_staged	same	4	hall_pair_autumn	-	after	если пройдены 014	A04
+180	insert:1	insert	not_staged	same	4	hall_pair_autumn	-	after	если пройдены 015	A04
+181	text	text	reuse_candidate	same	3	hall_pair_autumn	rin,mori	main	-	A04
+181	insert:0	insert	not_staged	same	1	hall_pair_autumn	-	after	если пройдены 014	A04
+181	insert:1	insert	not_staged	same	1	hall_pair_autumn	-	after	если пройдены 015	A04
+182	text	text	reuse_candidate	same	1	hall_pair_autumn	-	main	-	A04
+182	insert:0	insert	not_staged	same	5	hall_pair_autumn	-	after	если пройдены 014	A04
+182	insert:1	insert	not_staged	same	5	hall_pair_autumn	-	after	если пройдены 015	A04
+183	text	text	reuse_candidate	same	1	hall_pair_autumn	-	main	-	A04
+183	insert:0	insert	not_staged	same	6	hall_pair_autumn	-	after	если пройдены 014	A04
+183	insert:1	insert	not_staged	same	6	hall_pair_autumn	-	after	если пройдены 015	A04
+184	text	text	reuse_candidate	same	1	hall_pair_autumn	-	main	-	A04
+184	insert:0	insert	not_staged	same	1	hall_pair_autumn	-	after	если пройдены 014	A04
+184	insert:1	insert	not_staged	same	1	hall_pair_autumn	-	after	если пройдены 015	A04
+185	text	text	reuse_candidate	same	5	hall_pair_winter	jun,mio,mori	main	-	A04
+185	insert:0	insert	not_staged	same	3	hall_pair_winter	-	after	если пройдены 014	A04
+185	insert:1	insert	not_staged	same	3	hall_pair_winter	-	after	если пройдены 015	A04
+186	text	text	reuse_candidate	same	5	hall_pair_winter	mio,jun	main	-	A04
+186	insert:0	insert	not_staged	same	3	hall_pair_winter	-	after	если пройдены 014	A04
+186	insert:1	insert	not_staged	same	4	hall_pair_winter	-	after	если пройдены 015	A04
+187	text	text	reuse_candidate	same	2	hall_pair_winter	jun,mori	main	-	A04
+187	insert:0	insert	not_staged	same	1	hall_pair_winter	-	after	если пройдены 014	A04
+187	insert:1	insert	not_staged	same	1	hall_pair_winter	-	after	если пройдены 015	A04
+188	text	text	restage	changed_or_new	6	corridor_autumn	mori	main	-	A01
+189	text	text	restage	changed_or_new	4	corridor_autumn	mori	main	-	A01
+190	text	text	restage	changed_or_new	4	corridor_autumn	mori	main	-	A01
+191	text	text	reuse_candidate	same	4	school_autumn	kei	main	-	-
+192	text	text	reuse_candidate	same	3	school_autumn	kei	main	-	-
+193	text	text	reuse_candidate	same	2	school_autumn	kei	main	-	-
+194	text	text	reuse_candidate	same	4	school_autumn	kei	main	-	-
+195	text	text	reuse_candidate	same	5	school_autumn	kei	main	-	-
+196	text	text	reuse_candidate	same	13	school_autumn	kei,rin	main	-	-
+197	text	text	reuse_candidate	same	4	school_autumn	yuki	main	-	-
+198	text	text	reuse_candidate	same	3	school_autumn	yuki	main	-	-
+199	text	text	reuse_candidate	same	4	school_autumn	yuki	main	-	-
+200	text	text	reuse_candidate	same	5	school_autumn	yuki	main	-	-
+201	text	text	reuse_candidate	same	5	school_autumn	yuki	main	-	-
+202	text	text	reuse_candidate	same	6	school_autumn	yuki	main	-	-
+203	text	text	reuse_candidate	same	2	school_winter	mori	main	-	A01,A06
+203	insert:0	insert	not_staged	changed_or_new	4	school_winter	-	after	вне четвёрки: Сота	A01,A06
+203	insert:1	insert	not_staged	changed_or_new	4	school_winter	-	after	в четвёрке: Сота	A01,A06
+204	text	text	reuse_candidate	same	3	school_winter	mori	main	-	A01,A06
+204	insert:0	insert	not_staged	same	4	school_winter	-	after	если не пройдены 208	A01,A06
+204	insert:1	insert	not_staged	same	4	school_winter	-	after	если пройдены 208	A01,A06
+205	text	text	reuse_candidate	same	16	school_empty_winter	kei,mori,sota	main	-	-
+205	insert:0	insert	not_staged	same	1	school_empty_winter	-	before	если пройдены 159	-
+205	insert:1	insert	not_staged	same	1	school_empty_winter	-	before	если пройдены 188	-
+205	insert:2	insert	not_staged	same	1	school_empty_winter	-	before	если пройдены 189	-
+205	insert:3	insert	not_staged	same	1	school_empty_winter	-	before	если пройдены 190	-
+206	text	text	reuse_candidate	same	14	school_review,school_review_empty	nana	main	-	A04,A06,A08,A09
+206	insert:0	insert	not_staged	same	1	school_review	-	before	если пройдены 047; если не пройдены 218	A04,A06,A08,A09
+206	insert:1	insert	not_staged	same	1	school_review	-	before	если пройдены 048; если не пройдены 218	A04,A06,A08,A09
+206	insert:2	insert	not_staged	same	1	school_review	-	before	если пройдены 251	A04,A06,A08,A09
+206	insert:3	insert	not_staged	changed_or_new	1	school_review	-	before	если пройдены 252; если не пройдены 283	A04,A06,A08,A09
+206	insert:4	insert	not_staged	changed_or_new	2	school_review	-	before	если пройдены 252, 283	A04,A06,A08,A09
+206	insert:5	insert	not_staged	changed_or_new	4	school_review_empty	-	after	если пройдены 052; если не пройдены 283	A04,A06,A08,A09
+206	insert:6	insert	not_staged	changed_or_new	1	school_review	-	before	если пройдены 277	A04,A06,A08,A09
+207	text	text	reuse_candidate	same	11	school_winter	mori,aya,mio,rin,kei,yuki,jun	main	-	A01,A06,A08
+207	insert:0	insert	not_staged	changed_or_new	2	school_winter	-	before	если пройдены 277	A01,A06,A08
+207	insert:1	insert	not_staged	same	1	school_winter	-	before	если пройдены 276	A01,A06,A08
+207	insert:2	insert	not_staged	same	2	school_winter	-	before	если пройдены 267	A01,A06,A08
+207	insert:3	insert	not_staged	changed_or_new	3	school_winter	-	before	если пройдены 266; в четвёрке: Кэй	A01,A06,A08
+207	insert:4	insert	not_staged	changed_or_new	3	school_winter	-	before	если пройдены 266; вне четвёрки: Кэй	A01,A06,A08
+207	insert:5	insert	not_staged	changed_or_new	2	school_winter	-	before	есть тренировочная партия с соперником «Женщина с рулеткой»	A01,A06,A08
+207	insert:6	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 173	A01,A06,A08
+207	insert:7	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 174; в четвёрке: Дзюн	A01,A06,A08
+207	insert:8	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 174; вне четвёрки: Дзюн	A01,A06,A08
+207	insert:9	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 065; если не пройдены 115	A01,A06,A08
+207	insert:10	insert	not_staged	changed_or_new	2	school_winter	-	after	если пройдены 059	A01,A06,A08
+207	insert:11	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 085	A01,A06,A08
+207	insert:12	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 021; если не пройдены 113	A01,A06,A08
+207	insert:13	insert	not_staged	changed_or_new	2	school_winter	-	after	если пройдены 125	A01,A06,A08
+207	insert:14	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 174; если пройдена одна из 158, 160; в четвёрке: Я	A01,A06,A08
+207	insert:15	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 174; если пройдена одна из 158, 160; если не пройдены 142, 176, 177; вне четвёрки: Я	A01,A06,A08
+208	text	text	reuse_candidate	same	9	school_autumn	rin,kei	main	-	-
+209	text	text	reuse_candidate	same	6	hall_pair_autumn	rin	main	-	A04
+209	insert:0	insert	not_staged	same	3	hall_pair_autumn	-	after	если пройдены 014	A04
+209	insert:1	insert	not_staged	same	4	hall_pair_autumn	-	after	если пройдены 015	A04
+210	text	text	reuse_candidate	same	6	hall_pair_autumn	rin	main	-	A04
+210	insert:0	insert	not_staged	same	6	hall_pair_autumn	-	after	если пройдены 014	A04
+210	insert:1	insert	not_staged	same	4	hall_pair_autumn	-	after	если пройдены 015	A04
+210	insert:2	insert	not_staged	same	2	hall_pair_autumn	-	after	если пройдены 190	A04
+211	text	text	reuse_candidate	same	1	hall_pair_autumn	-	main	-	A04
+211	insert:0	insert	not_staged	same	4	hall_pair_autumn	-	after	если пройдены 014	A04
+211	insert:1	insert	not_staged	same	4	hall_pair_autumn	-	after	если пройдены 015	A04
+212	text	text	reuse_candidate	same	1	hall_pair_autumn	-	main	-	A04
+212	insert:0	insert	not_staged	same	6	hall_pair_autumn	-	after	если пройдены 014	A04
+212	insert:1	insert	not_staged	same	4	hall_pair_autumn	-	after	если пройдены 015	A04
+212	insert:2	insert	not_staged	same	1	hall_pair_autumn	-	after	если пройдены 190; если не пройдены 210	A04
+212	insert:3	insert	not_staged	same	1	hall_pair_autumn	-	after	если пройдены 190, 210	A04
+213	text	text	reuse_candidate	same	2	hall_pair_winter	jun,mio	main	-	A04
+213	insert:0	insert	not_staged	same	3	hall_pair_winter	-	after	если пройдены 014	A04
+213	insert:1	insert	not_staged	same	4	hall_pair_winter	-	after	если пройдены 015	A04
+214	text	text	reuse_candidate	same	3	hall_pair_winter	jun,mio	main	-	A04
+214	insert:0	insert	not_staged	same	3	hall_pair_winter	-	after	если пройдены 014	A04
+214	insert:1	insert	not_staged	same	3	hall_pair_winter	-	after	если пройдены 015	A04
+214	insert:2	insert	not_staged	same	5	hall_pair_winter	-	after	если пройдены 190	A04
+215	text	text	reuse_candidate	same	9	school_winter	rin	main	-	-
+216	text	text	reuse_candidate	same	6	school_winter	rin	main	-	-
+217	text	text	reuse_candidate	same	9	school_winter	rin	main	-	-
+218	text	text	reuse_candidate	same	5	cafe_winter	nana	main	-	-
+219	text	text	reuse_candidate	same	5	cafe_empty_winter	nana	main	-	-
+220	text	text	reuse_candidate	same	9	cafe_empty_winter	nana	main	-	-
+221	text	text	reuse_candidate	same	7	cafe_winter	mio	main	-	-
+222	text	text	reuse_candidate	same	8	cafe_winter	mio	main	-	-
+223	text	text	reuse_candidate	same	7	cafe_winter	mio	main	-	-
+224	text	text	restage	changed_or_new	5	school_winter	aya	main	-	A06
+224	insert:0	insert	not_staged	changed_or_new	1	school_winter	-	before	если пройдены 269	A06
+224	insert:1	insert	not_staged	changed_or_new	1	school_winter	-	before	если пройдены 270	A06
+224	insert:2	insert	not_staged	changed_or_new	2	school_winter	-	before	если пройдены 271	A06
+225	text	text	reuse_candidate	same	10	school_winter	aya	main	-	-
+226	text	text	reuse_candidate	same	9	school_winter	aya	main	-	-
+227	text	text	reuse_candidate	same	7	corridor	yuki	main	-	-
+228	text	text	reuse_candidate	same	6	corridor	yuki	main	-	-
+229	text	text	reuse_candidate	same	7	corridor	yuki	main	-	-
+230	text	text	reuse_candidate	same	12	fair_market_day	rin	main	-	A03,A06,A09
+231	text	text	reuse_candidate	same	12	fair_market_day	nana	main	-	A03,A06,A09
+232	text	text	reuse_candidate	same	12	fair_market_day	mio	main	-	A03,A06,A09
+233	text	text	reuse_candidate	same	11	fair_market_day	aya	main	-	A03,A06,A09
+234	text	text	reuse_candidate	same	11	fair_market_day	yuki	main	-	A03,A06,A09
+235	text	text	reuse_candidate	same	15	fair_market_day	jun,sota	main	-	A03,A06,A09
+236	text	text	restage	changed_or_new	14	corridor_autumn	aya,mio	main	-	A01,A06,A09
+237	text	text	restage	changed_or_new	7	corridor_autumn	mori,aya,sota,mio	main	-	A01,A06,A09
+237	insert:0	insert	not_staged	changed_or_new	1	corridor_autumn	-	before	если в анкете указано имя	A01,A06,A09
+237	insert:1	insert	not_staged	changed_or_new	4	corridor_autumn	-	before	если в анкете не указано имя	A01,A06,A09
+237	insert:2	insert	not_staged	changed_or_new	3	corridor_autumn	-	before	если в анкете сила не указана	A01,A06,A09
+237	insert:3	insert	not_staged	changed_or_new	3	corridor_autumn	-	before	если в анкете 20–10 кю	A01,A06,A09
+237	insert:4	insert	not_staged	changed_or_new	2	corridor_autumn	-	before	если в анкете 9–2 кю	A01,A06,A09
+237	insert:5	insert	not_staged	changed_or_new	2	corridor_autumn	-	before	если в анкете 1 кю и сильнее	A01,A06,A09
+237	insert:6	insert	not_staged	changed_or_new	3	corridor_autumn	-	before	если стиль в анкете: дерусь	A01,A06,A09
+237	insert:7	insert	not_staged	changed_or_new	2	corridor_autumn	-	before	если стиль в анкете: строю территорию	A01,A06,A09
+237	insert:8	insert	not_staged	changed_or_new	3	corridor_autumn	-	before	если стиль в анкете: по обстановке	A01,A06,A09
+237	insert:9	insert	not_staged	changed_or_new	2	corridor_autumn	-	before	если стиль в анкете: не заполнять	A01,A06,A09
+238	text	text	reuse_candidate	same	7	cafe_empty_autumn	mio	main	-	-
+239	text	text	reuse_candidate	same	4	cafe_empty_autumn,street_autumn	mio	main	-	-
+240	text	text	reuse_candidate	same	13	cafe_empty_autumn	mio	main	-	-
+241	text	text	reuse_candidate	same	18	school_winter	mio,jun	main	-	-
+241	insert:0	insert	not_staged	same	1	school_winter	-	after	если пройдены 072	-
+241	insert:1	insert	not_staged	same	1	school_winter	-	after	если пройдены 073	-
+242	text	text	reuse_candidate	same	13	school_winter	nana,sota	main	-	-
+242	insert:0	insert	not_staged	same	2	school_winter	-	before	если пройдены 188	-
+242	insert:1	insert	not_staged	same	2	school_winter	-	before	если пройдены 189	-
+242	insert:2	insert	not_staged	same	2	school_winter	-	before	если пройдены 190	-
+243	text	text	reuse_candidate	same	5	school_winter,cafe_winter	nana	main	-	-
+244	text	text	reuse_candidate	same	7	school_winter,cafe_winter	nana	main	-	-
+245	text	text	restage	changed_or_new	17	office_old,corridor	aya	main	-	A05,A06
+245	insert:0	insert	not_staged	same	1	corridor	-	here	если пройдены 225	A05,A06
+245	insert:1	insert	not_staged	same	1	corridor	-	here	если пройдены 226	A05,A06
+245	insert:2	insert	not_staged	changed_or_new	1	corridor	-	here	если пройдены 233	A05,A06
+245	insert:3	insert	not_staged	changed_or_new	1	corridor	-	here	если пройдены 295	A05,A06
+245	insert:4	insert	not_staged	changed_or_new	1	corridor	-	here	если пройдены 269	A05,A06
+245	insert:5	insert	not_staged	changed_or_new	1	corridor	-	here	если пройдены 270	A05,A06
+245	insert:6	insert	not_staged	changed_or_new	1	corridor	-	here	если пройдены 271	A05,A06
+246	text	text	reuse_candidate	same	7	corridor	aya	main	-	-
+247	text	text	reuse_candidate	same	13	corridor	aya	main	-	-
+248	text	text	reuse_candidate	same	15	school_autumn	mio	main	-	-
+249	text	text	reuse_candidate	same	12	school_autumn	mio	main	-	-
+250	text	text	restage	changed_or_new	21	school_winter	mio	main	-	A06
+250	insert:0	insert	not_staged	same	1	school_winter	-	after	если пройдены 072	A06
+250	insert:1	insert	not_staged	same	1	school_winter	-	after	если пройдены 073	A06
+251	text	text	reuse_candidate	same	8	cafe_winter,cafe_empty_winter	nana,sota	main	-	-
+251	insert:0	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 243	-
+251	insert:1	insert	not_staged	same	1	cafe_winter	-	before	если пройдены 244	-
+251	insert:2	insert	not_staged	same	1	cafe_empty_winter	-	after	если пройдены 047	-
+251	insert:3	insert	not_staged	same	1	cafe_empty_winter	-	after	если пройдены 048	-
+252	text	text	reuse_candidate	same	8	cafe_winter,cafe_empty_winter	nana	main	-	-
+252	insert:0	insert	not_staged	same	1	cafe_empty_winter	-	after	если пройдены 243	-
+252	insert:1	insert	not_staged	same	3	cafe_empty_winter	-	after	если пройдены 244	-
+253	text	text	reuse_candidate	same	5	corridor	aya	main	-	-
+253	insert:0	insert	not_staged	same	1	corridor	-	here	если пройдены 246	-
+253	insert:1	insert	not_staged	same	1	corridor	-	here	если пройдены 247	-
+254	text	text	reuse_candidate	same	6	corridor	aya	main	-	-
+255	text	text	reuse_candidate	same	7	corridor,cafe_empty_winter	aya	main	-	-
+256	text	text	restage	changed_or_new	6	cafe_autumn	mori	main	-	A04
+257	text	text	restage	changed_or_new	4	school_autumn	-	main	-	A04
+257	insert:0	insert	not_staged	changed_or_new	3	school_autumn	-	here	если пройдены 014	A04
+257	insert:1	insert	not_staged	changed_or_new	3	school_autumn	-	here	если пройдены 015	A04
+258	text	text	reuse_candidate	same	4	school_autumn	-	main	-	-
+258	insert:0	insert	not_staged	same	3	school_autumn	-	here	если пройдены 014	-
+258	insert:1	insert	not_staged	same	1	school_autumn	-	here	если пройдены 015	-
+259	text	text	reuse_candidate	same	1	school_autumn	-	main	-	-
+259	insert:0	insert	not_staged	same	4	school_autumn	-	here	если пройдены 014	-
+259	insert:1	insert	not_staged	same	4	school_autumn	-	here	если пройдены 015	-
+260	text	text	reuse_candidate	same	5	hall_pair_winter	mio,jun,mori	main	-	A04
+261	text	text	reuse_candidate	same	2	hall_pair_winter	jun	main	-	A04
+261	insert:0	insert	not_staged	same	4	hall_pair_winter	-	here	если пройдены 014	A04
+261	insert:1	insert	not_staged	same	4	hall_pair_winter	-	here	если пройдены 015	A04
+262	text	text	reuse_candidate	same	9	corridor,school_autumn	kei	main	-	-
+263	text	text	restage	changed_or_new	4	school_autumn	kei	main	-	A04
+264	text	text	reuse_candidate	same	6	school_autumn	kei	main	-	-
+265	text	text	restage	changed_or_new	11	cafe_winter_day	kei	main	-	A04,A05,A06,A09
+265	insert:0	insert	not_staged	same	1	cafe_winter_day	-	here	если пройдены 015; если не пройдены 142, 176, 177	A04,A05,A06,A09
+265	insert:1	insert	not_staged	same	1	cafe_winter_day	-	here	если пройдена одна из 142, 176, 177; если не пройдены 014	A04,A05,A06,A09
+265	insert:2	insert	not_staged	same	1	cafe_winter_day	-	here	если пройдены 014	A04,A05,A06,A09
+266	text	text	restage	changed_or_new	5	cafe_winter_day	kei	main	-	A05,A06,A09
+267	text	text	restage	changed_or_new	4	cafe_winter_day	kei	main	-	A05,A06,A09
+268	text	text	reuse_candidate	same	13	school_winter	mori,aya	main	-	A06
+269	text	text	reuse_candidate	same	10	school_winter	aya	main	-	A06
+270	text	text	reuse_candidate	same	10	school_winter,corridor	aya,mori	main	-	A06
+271	text	text	reuse_candidate	same	9	school_winter,corridor	aya,mori	main	-	A06
+272	text	text	restage	changed_or_new	9	school_winter	aya,mio,mori	main	-	A06
+273	text	text	restage	changed_or_new	7	school_winter	mori,aya,sota	main	-	A06
+274	text	text	restage	changed_or_new	3	school_winter	mori,sota,aya	main	-	A06
+275	text	text	restage	changed_or_new	7	school_winter	mori,aya,sota	main	-	A06
+276	text	text	restage	changed_or_new	6	school_winter	aya,sota,mori	main	-	A06
+277	text	text	restage	changed_or_new	9	school_winter	sota,aya,nana,rin	main	-	A06
+278	text	text	restage	changed_or_new	12	corridor,school_winter	sota	main	-	A06,A09
+278	insert:0	insert	not_staged	changed_or_new	1	corridor	-	here	если пройдены 275	A06,A09
+278	insert:1	insert	not_staged	changed_or_new	1	corridor	-	here	если пройдены 159	A06,A09
+278	insert:2	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 036	A06,A09
+278	insert:3	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 076; если не пройдены 282	A06,A09
+278	insert:4	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 135; если не пройдены 281	A06,A09
+279	text	text	restage	changed_or_new	9	school_winter	aya,mori	main	-	A06
+279	insert:0	insert	not_staged	changed_or_new	2	school_winter	-	here	если пройдены 246	A06
+279	insert:1	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 036	A06
+279	insert:2	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 076; если не пройдены 282	A06
+279	insert:3	insert	not_staged	changed_or_new	1	school_winter	-	after	если пройдены 135; если не пройдены 281	A06
+280	text	text	reuse_candidate	same	13	corridor,cafe_empty_winter	aya,mori	main	-	-
+280	insert:0	insert	not_staged	same	1	corridor	-	here	если пройдены 271	-
+281	text	text	reuse_candidate	same	9	corridor	yuki	main	-	-
+282	text	text	reuse_candidate	same	10	school_winter	mio	main	-	A06
+283	text	text	reuse_candidate	same	8	cafe_empty_winter	nana	main	-	A06
+284	text	text	reuse_candidate	same	6	office_old	-	main	-	A05,A06
+284	insert:0	insert	not_staged	same	1	office_old	-	here	если пройдены 286	A05,A06
+284	insert:1	insert	not_staged	same	1	office_old	-	here	если пройдены 287	A05,A06
+284	insert:2	insert	not_staged	same	1	office_old	-	here	если пройдены 245	A05,A06
+285	text	text	restage	changed_or_new	6	school_autumn	jun,mori	main	-	A01,A06
+286	text	text	restage	changed_or_new	2	school_autumn	jun	main	-	A06
+287	text	text	restage	changed_or_new	3	school_autumn	jun	main	-	A06
+288	text	text	reuse_candidate	same	7	office_old	-	main	-	A05,A06
+288	insert:0	insert	not_staged	same	4	office_old	-	here	если пройдены 188	A05,A06
+288	insert:1	insert	not_staged	same	1	office_old	-	here	если пройдены 189	A05,A06
+288	insert:2	insert	not_staged	same	1	office_old	-	here	если пройдены 190	A05,A06
+289	text	text	reuse_candidate	same	10	office_old	-	main	-	A05,A06
+289	insert:0	insert	not_staged	same	6	office_old	-	here	если пройдены 188	A05,A06
+289	insert:1	insert	not_staged	same	4	office_old	-	here	если пройдены 189	A05,A06
+289	insert:2	insert	not_staged	same	1	office_old	-	here	если пройдены 190	A05,A06
+290	text	text	reuse_candidate	same	6	office_old	-	main	-	A05,A06
+290	insert:0	insert	not_staged	same	1	office_old	-	here	если пройдены 188	A05,A06
+290	insert:1	insert	not_staged	same	1	office_old	-	here	если пройдены 189	A05,A06
+290	insert:2	insert	not_staged	same	1	office_old	-	here	если пройдены 190	A05,A06
+291	text	text	reuse_candidate	same	3	entry_winter,corridor	sota	main	-	A01,A02,A04,A05,A06,A08,A09
+291	insert:0	insert	not_staged	changed_or_new	1	PLAN:school_january_open	-	here	если пройдены 163	A01,A02,A04,A05,A06,A08,A09
+291	insert:1	insert	not_staged	changed_or_new	1	PLAN:school_january_open	-	here	если пройдены 163; если пройдена одна из 107, 108	A01,A02,A04,A05,A06,A08,A09
+291	insert:2	insert	not_staged	changed_or_new	1	PLAN:school_january_open	-	here	если пройдены 163; если не пройдены 107, 108	A01,A02,A04,A05,A06,A08,A09
+291	insert:3	insert	not_staged	changed_or_new	3	PLAN:school_january_open	-	here	если пройдены 163	A01,A02,A04,A05,A06,A08,A09
+291	insert:4	insert	not_staged	changed_or_new	1	PLAN:school_january_open	-	here	если пройдены 163	A01,A02,A04,A05,A06,A08,A09
+291	insert:5	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; если не пройдены 203	A01,A02,A04,A05,A06,A08,A09
+291	insert:6	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164, 203	A01,A02,A04,A05,A06,A08,A09
+291	insert:7	insert	not_staged	changed_or_new	1	corridor	-	here	если пройдены 204	A01,A02,A04,A05,A06,A08,A09
+291	insert:8	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; в четвёрке: Сота	A01,A02,A04,A05,A06,A08,A09
+291	insert:9	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; в четвёрке: Юки	A01,A02,A04,A05,A06,A08,A09
+291	insert:10	insert	not_staged	changed_or_new	3	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; занимается в закрытой группе: Рин	A01,A02,A04,A05,A06,A08,A09
+291	insert:11	insert	not_staged	changed_or_new	3	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; в закрытую группу в итоге не попал(а): Рин	A01,A02,A04,A05,A06,A08,A09
+291	insert:12	insert	not_staged	changed_or_new	3	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; занимается в закрытой группе: Кэй	A01,A02,A04,A05,A06,A08,A09
+291	insert:13	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; занимается в закрытой группе: Дзюн	A01,A02,A04,A05,A06,A08,A09
+291	insert:14	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; занимается в закрытой группе: Мио	A01,A02,A04,A05,A06,A08,A09
+291	insert:15	insert	not_staged	changed_or_new	2	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; занимается в закрытой группе: Нана	A01,A02,A04,A05,A06,A08,A09
+291	insert:16	insert	not_staged	changed_or_new	2	PLAN:school_glass_group/cafe_view	-	here	если пройдены 164; в закрытую группу в итоге не попал(а): Нана	A01,A02,A04,A05,A06,A08,A09
+291	insert:17	insert	not_staged	changed_or_new	4	PLAN:cafe_january_club/school_dance	-	here	если пройдены 165	A01,A02,A04,A05,A06,A08,A09
+291	insert:18	insert	not_staged	changed_or_new	2	corridor	-	here	если пройдены 266	A01,A02,A04,A05,A06,A08,A09
+291	insert:19	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 267, 164; занимается в закрытой группе: Кэй	A01,A02,A04,A05,A06,A08,A09
+291	insert:20	insert	not_staged	changed_or_new	1	PLAN:resolved_school_outcome	-	here	если пройдены 267; если пройдена одна из 163, 165	A01,A02,A04,A05,A06,A08,A09
+291	insert:21	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 267, 164; в закрытую группу в итоге не попал(а): Кэй	A01,A02,A04,A05,A06,A08,A09
+291	insert:22	insert	not_staged	changed_or_new	1	PLAN:resolved_school_outcome	-	here	если пройдены 277; если пройдена одна из 163, 165	A01,A02,A04,A05,A06,A08,A09
+291	insert:23	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 277, 164; в закрытую группу в итоге не попал(а): Ая	A01,A02,A04,A05,A06,A08,A09
+291	insert:24	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 277, 164; занимается в закрытой группе: Ая	A01,A02,A04,A05,A06,A08,A09
+291	insert:25	insert	not_staged	changed_or_new	1	corridor	-	here	если пройдены 276	A01,A02,A04,A05,A06,A08,A09
+291	insert:26	insert	not_staged	changed_or_new	3	PLAN:cafe_january_club/school_dance	-	here	если пройдены 040, 165; если не пройдены 178	A01,A02,A04,A05,A06,A08,A09
+291	insert:27	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 123, 164	A01,A02,A04,A05,A06,A08,A09
+291	insert:28	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 080, 164	A01,A02,A04,A05,A06,A08,A09
+291	insert:29	insert	not_staged	changed_or_new	1	PLAN:cafe_january_club/school_dance	-	here	если пройдены 100, 165	A01,A02,A04,A05,A06,A08,A09
+291	insert:30	insert	not_staged	changed_or_new	1	PLAN:school_january_open	-	here	если пройдены 139, 163	A01,A02,A04,A05,A06,A08,A09
+291	insert:31	insert	not_staged	changed_or_new	1	PLAN:school_glass_group/cafe_view	-	here	если пройдены 124, 164	A01,A02,A04,A05,A06,A08,A09
+292	text	text	reuse_candidate	same	7	school_closing	mori	main	-	A01,A02,A06
+292	insert:0	insert	not_staged	same	6	school_closing	-	here	если пройдены 040	A01,A02,A06
+292	insert:1	insert	not_staged	same	3	school_closing	-	here	если пройдена одна из 123, 124	A01,A02,A06
+292	insert:2	insert	not_staged	changed_or_new	6	school_closing	-	here	если пройдены 080	A01,A02,A06
+292	insert:3	insert	not_staged	same	7	school_closing	-	here	если пройдены 100	A01,A02,A06
+292	insert:4	insert	not_staged	same	5	school_closing	-	here	если пройдены 139	A01,A02,A06
+292	insert:5	insert	not_staged	same	2	school_closing	-	here	если пройдена одна из 118, 119, 120, 121, 140	A01,A02,A06
+292	insert:6	insert	not_staged	same	5	school_closing	-	here	если пройдены 112	A01,A02,A06
+292	insert:7	insert	not_staged	same	3	school_closing	-	here	если пройдены 205	A01,A02,A06
+292	insert:8	insert	not_staged	same	3	school_closing	-	here	если пройдены 280	A01,A02,A06
+293	text	text	reuse_candidate	same	10	school_closing,station_winter_night,train_winter	sota	main	-	A01,A02,A06
+293	insert:0	insert	not_staged	changed_or_new	6	school_closing	-	here	если пройдены 040, 216	A01,A02,A06
+293	insert:1	insert	not_staged	changed_or_new	8	school_closing	-	here	если пройдены 040, 217	A01,A02,A06
+293	insert:2	insert	not_staged	changed_or_new	2	school_closing	-	here	если пройдена одна из 123, 124	A01,A02,A06
+293	insert:3	insert	not_staged	changed_or_new	4	school_closing	-	here	если пройдены 080	A01,A02,A06
+293	insert:4	insert	not_staged	changed_or_new	6	school_closing	-	here	если пройдены 100	A01,A02,A06
+293	insert:5	insert	not_staged	changed_or_new	6	school_closing	-	here	если пройдены 139	A01,A02,A06
+293	insert:6	insert	not_staged	changed_or_new	5	school_closing	-	here	если пройдена одна из 118, 119, 120, 121, 140	A01,A02,A06
+293	insert:7	insert	not_staged	changed_or_new	5	school_closing	-	here	если пройдены 112	A01,A02,A06
+293	insert:8	insert	not_staged	changed_or_new	5	school_closing	-	here	если пройдены 205	A01,A02,A06
+293	insert:9	insert	not_staged	changed_or_new	4	school_closing	-	here	если пройдены 280	A01,A02,A06
+294	text	text	reuse_candidate	same	9	office_new	-	main	-	A06
+294	insert:0	insert	not_staged	changed_or_new	1	office_new	-	here	если пройдены 163	A06
+294	insert:1	insert	not_staged	changed_or_new	1	office_new	-	here	если пройдены 164	A06
+294	insert:2	insert	not_staged	changed_or_new	1	office_new	-	here	если пройдены 165	A06
+294	insert:3	insert	not_staged	changed_or_new	1	office_new	-	here	если пройдены 203	A06
+294	insert:4	insert	not_staged	changed_or_new	2	office_new	-	here	если пройдены 040	A06
+294	insert:5	insert	not_staged	changed_or_new	2	office_new	-	here	если пройдена одна из 123, 124	A06
+294	insert:6	insert	not_staged	changed_or_new	2	office_new	-	here	если пройдены 080	A06
+294	insert:7	insert	not_staged	changed_or_new	4	office_new	-	here	если пройдены 100	A06
+294	insert:8	insert	not_staged	changed_or_new	3	office_new	-	here	если пройдены 139	A06
+294	insert:9	insert	not_staged	changed_or_new	1	office_new	-	here	если пройдена одна из 118, 119, 120, 121, 140	A06
+294	insert:10	insert	not_staged	changed_or_new	1	office_new	-	here	если пройдены 112	A06
+294	insert:11	insert	not_staged	changed_or_new	1	office_new	-	here	если пройдены 205	A06
+294	insert:12	insert	not_staged	changed_or_new	1	office_new	-	here	если пройдены 280	A06
+295	text	text	new	changed_or_new	8	PLAN:school_half_lit_cabinet (school_winter temporary; A01)	aya	main	-	A01,A06,A09

@@ -1,0 +1,21 @@
+mode	opponent	name	rank	sprite_id	visual_status	purpose
+club	rin	Рин	3 дан	rin	exists	match: before / win / loss / stop
+club	nana	Нана	2 кю	nana	exists	match: before / win / loss / stop
+club	mio	Мио	3 кю	mio	exists	match: before / win / loss / stop
+club	aya	Ая	1 кю	aya	exists	match: before / win / loss / stop
+club	yuki	Юки	2 дан	yuki	exists	match: before / win / loss / stop
+club	kei	Кэй	2 дан	kei	exists	match: before / win / loss / stop
+club	sota	Сота	3 кю	sota	exists	match: before / win / loss / stop
+club	dzun	Дзюн	2 кю	jun	exists	match: before / win / loss / stop
+club	courier	Курьер в мокром дождевике / Ёити, курьер на выходном	10 кю	-	missing_portrait	match: before / win / loss / stop
+club	ono	Женщина с телефоном у уха / Госпожа Оно, сегодня с мужем	4 кю	-	missing_portrait	match: before / win / loss / stop
+club	riku	Мальчик с учебником математики / Рику	1 дан	-	missing_portrait	match: before / win / loss / stop
+club	fujita	Мужчина в дорожном плаще / Господин Фудзита	3 дан	-	missing_portrait	match: before / win / loss / stop
+club	thomas	Мужчина с разговорником / Томас	6 кю	-	missing_portrait	match: before / win / loss / stop
+club	midori	Женщина с рулеткой / Мидори	12 кю	-	missing_portrait	match: before / win / loss / stop
+club	saki	Девушка, которая зашла от дождя / Саки	20 кю	-	missing_portrait	match: before / win / loss / stop
+club	isikawa	Человек с чемоданом / Господин Исикава с чемоданом	3 кю	-	missing_portrait	match: before / win / loss / stop
+fair	candy	Старик с конфетами	5 кю	-	missing_portrait	match: before / win / loss / stop
+fair	twins	Близнецы на одном стуле	14 кю	-	missing_portrait	match: before / win / loss / stop
+fair	chestnut	Продавец каштанов	8 кю	-	missing_portrait	match: before / win / loss / stop
+fair	student	Студент в шапке с помпоном	1 дан	-	missing_portrait	match: before / win / loss / stop
