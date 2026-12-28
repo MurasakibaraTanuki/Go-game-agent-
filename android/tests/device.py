@@ -91,14 +91,26 @@ def open_home():
     label("Yuki Go")
 
 
+def navigation_bar():
+    """Whether the system shows its bar. The borders of buttons in a UI dump may be cut where the bar would be."""
+    report = adb("shell", "dumpsys", "window", "windows")
+    parts = re.split(r"(?m)^  Window #\d+ ", report)
+    bar = next((part for part in parts if "NavigationBar" in part.splitlines()[0]), None)
+    assert bar, "No navigation bar in the report"
+    shown = re.findall(r"isVisible=(\w+)", bar)
+    assert shown, bar[:3000]
+    return shown[-1] == "true"
+
+
 def check_no_bars(lowest):
-    """The last row of buttons reaches the lower edge, where the navigation bar would be."""
-    height = max(bounds(node)[3] for node in snapshot()[0])
-    size = list(map(int, re.findall(r"\d+", adb("shell", "wm", "size"))))
-    height = max(height, size[-1])
-    gap = height - bounds(lowest)[3]
-    print(f"The review ends {gap} of {height} pixels above the lower edge.", flush=True)
-    assert gap < .04 * height
+    """The bar of the phone does not take a strip from the review."""
+    height = int(re.findall(r"\d+", adb("shell", "wm", "size"))[-1])
+    shown = navigation_bar()
+    print(f"The review ends {height - bounds(lowest)[3]} of {height} pixels above the lower edge, "
+          f"navigation bar shown: {shown}.", flush=True)
+    if shown:
+        sketch(screenshot())
+    assert not shown
 
 
 def check_drawing(area):
@@ -302,6 +314,7 @@ def main():
         label("Tester")
         scroll_to_start("Поступить в школу")
         label("Новая партия")
+        assert navigation_bar(), "The home screen keeps the bar of the phone"
         check_puzzles()
         center(exact("Новая партия"))
         scroll_to_start()
