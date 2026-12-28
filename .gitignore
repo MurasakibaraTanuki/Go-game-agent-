@@ -10,6 +10,9 @@ models/*
 build/
 dist/
 *.apk
+*.p12
+*.jks
+*.keystore
 *.bin.gz
 .env
 android/out/

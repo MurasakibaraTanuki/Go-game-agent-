@@ -54,23 +54,37 @@ cp external/masame/src-tauri/resources/licenses/katago/* "$work/assets/notices/"
 cp external/masame/src-tauri/resources/licenses/linux-engine/eigen-MPL-2.0.txt "$work/assets/notices/"
 cp "$ANDROID_HOME/ndk/27.2.12479018/NOTICE" "$work/assets/notices/Android-NDK-NOTICE.txt"
 "$tools/aapt2" compile --dir android/res -o "$work/resources.zip"
+# Every published build needs a higher version code than the installed one.
+version_args=()
+if [[ -n "${ANDROID_VERSION_CODE:-}" ]]; then
+  version_args=(--version-code "$ANDROID_VERSION_CODE" --version-name "0.2.$ANDROID_VERSION_CODE" --replace-version)
+fi
 "$tools/aapt2" link -o "$work/base.apk" -I "$platform" --manifest android/AndroidManifest.xml \
-  --min-sdk-version 26 --target-sdk-version 34 -A "$work/assets" -0 model "$work/resources.zip"
+  --min-sdk-version 26 --target-sdk-version 34 "${version_args[@]}" -A "$work/assets" -0 model "$work/resources.zip"
 javac -encoding UTF-8 --release 8 -cp "$platform" -d "$work/classes" android/src/org/gomasters/mobile/*.java
 jar cf "$work/classes.jar" -C "$work/classes" .
 "$tools/d8" --min-api 26 --lib "$platform" --output "$work/dex" "$work/classes.jar"
 cp "$work/dex/classes.dex" "$work/"
 (cd "$work" && zip -q -0 -r base.apk lib classes.dex)
 "$tools/zipalign" -P 16 -f 4 "$work/base.apk" "$work/aligned.apk"
-# Preview signing only. Supply an existing private keystore for updateable local builds.
+# Android installs an update only when it has the signature of the installed app. The permanent key comes from
+# ANDROID_KEYSTORE_BASE64 or a file in ANDROID_PREVIEW_KEYSTORE. Without them the key is temporary.
 key=${ANDROID_PREVIEW_KEYSTORE:-"$out/debug.p12"}
+if [[ -n "${ANDROID_KEYSTORE_BASE64:-}" ]]; then
+  key="$work/release.p12"
+  if ! (umask 077; tr -d '[:space:]' <<<"$ANDROID_KEYSTORE_BASE64" | base64 -d > "$key") ||
+     ! keytool -list -keystore "$key" -storepass android -alias androiddebugkey >/dev/null 2>&1; then
+    echo "ANDROID_KEYSTORE_BASE64 is damaged. Copy the whole line of the key file into the secret again." >&2
+    exit 1
+  fi
+fi
 if [[ ! -f "$key" ]]; then
   keytool -genkeypair -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 3650 -keystore "$key" \
     -storepass android -keypass android -dname "CN=Go Masters Development"
 fi
 apk="$out/GoMasters-Android.apk"
 "$tools/apksigner" sign --ks "$key" --ks-pass pass:android --ks-key-alias androiddebugkey --out "$apk" "$work/aligned.apk"
-"$tools/apksigner" verify --verbose "$apk"
+"$tools/apksigner" verify --verbose --print-certs "$apk"
 "$tools/zipalign" -c -P 16 4 "$apk"
 python3 android/verify_apk.py "$apk" "${verify_args[@]}"
 "$tools/aapt2" dump badging "$apk" | head -30
