@@ -11,7 +11,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT=Path(__file__).parent
 def marked(t,v):return '\n\n'.join(v[str(i)][1]+': '+p if v and str(i) in v else p for i,p in enumerate(re.split(r'\n\n+',t)))
-def plain(t):return re.sub(r'\[\[(.*?)\|(.*?)\]\]',r'\1',t).replace('{name}','(имя)').replace('{rank}','(сила)')
+def plain(t):return re.sub(r'\[\[(.*?)\|(.*?)\]\]',r'\1',t).replace('{name}','(имя)').replace('{rank}','(сила)').replace('{four}','(итоговый состав)')
 OUT=ROOT/'dist'
 data=json.loads((OUT/'Seventh_Board_Novel.json').read_text())
 fontroot=Path(os.environ.get('NOVEL_FONT_DIR','/usr/share/fonts/truetype/artifacts'))

@@ -116,8 +116,8 @@ CARD['birds']=[dict(id=k,name=n,art=(ROOT/'art'/f'bird_{k}.svg').read_text(encod
 BANDS={'none':'сила не указана','weak':'20–10 кю','middle':'9–2 кю','strong':'1 кю и сильнее'}
 def plain(t):
     """Print version of [[text without a name|text with the name]] and of the placeholders."""
-    return re.sub(r'\[\[(.*?)\|(.*?)\]\]',r'\1',t).replace('{name}','(имя)').replace('{rank}','(сила)')
-# Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (final list of invitations; won/lost in the last round; lot/noLot: whether a draw decided the place; champ: the only winners; share: number of pairs sharing the first place; mine: own points after two rounds; total: own points after three rounds).
+    return re.sub(r'\[\[(.*?)\|(.*?)\]\]',r'\1',t).replace('{name}','(имя)').replace('{rank}','(сила)').replace('{four}','(итоговый состав)')
+# Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (in/out: first list of invitations; seat/noSeat: who really studies there after the refusals; won/lost in the last round; lot/noLot: whether a draw decided the place; champ: the only winners; share: number of pairs sharing the first place; mine: own points after two rounds; total: own points after three rounds).
 NPC={'rin_kei':('Рин','Кэй'),'yuki_rin':('Юки','Рин'),'aya_mori':('Ая','Мори')}
 def when(x):
     out=[]
@@ -126,6 +126,8 @@ def when(x):
     if x.get('forbids'): out.append('если не пройдены '+', '.join(x['forbids']))
     if x.get('npc'): out.append('если партию '+' – '.join(NPC[x['npc']['match']])+' выиграл(а) '+x['npc']['winner'])
     c=x.get('cup',{})
+    if c.get('seat'): out.append('занимается в закрытой группе: '+', '.join(c['seat']))
+    if c.get('noSeat'): out.append('в закрытую группу в итоге не попал(а): '+', '.join(c['noSeat']))
     if c.get('in'): out.append('в четвёрке: '+', '.join(c['in']))
     if c.get('out'): out.append('вне четвёрки: '+', '.join(c['out']))
     if c.get('won'): out.append('последний тур выиграли: '+', '.join(c['won']))
@@ -179,7 +181,7 @@ for sid,s in SCENES.items():
     assert places=={None} or not places or places=={'in','out'},(sid,'place options must cover both cases')
     for x in s.get('historyInserts',[]):
         assert item_flags(x)<=SCENES.keys(),(sid,x)
-        assert set(x.get('cup',{}))<={'in','out','won','lost','lot','noLot','draw','mine','total','champ','share'},x
+        assert set(x.get('cup',{}))<={'in','out','seat','noSeat','won','lost','lot','noLot','draw','mine','total','champ','share'},x
         if x.get('npc'): assert x['npc']['winner'] in NPC[x['npc']['match']],x
         x['when']=when(x)
     for c in s['choices']:

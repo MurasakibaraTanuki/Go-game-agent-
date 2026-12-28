@@ -1,9 +1,9 @@
 {
-  "scenes": 294,
-  "words": 41245,
-  "contextWords": 14376,
-  "sportVariantWords": 105,
-  "contextVariants": 491,
+  "scenes": 295,
+  "words": 41197,
+  "contextWords": 14996,
+  "sportVariantWords": 106,
+  "contextVariants": 522,
   "shortVersions": 11,
   "otherEyes": 33,
   "playWords": 4239,
@@ -14,10 +14,10 @@
     "293",
     "294"
   ],
-  "pathCount": 437894553600,
+  "pathCount": 467087523840,
   "minScenes": 56,
   "maxScenes": 87,
-  "minWords": 7815,
-  "maxWords": 11705,
-  "states": 10712
+  "minWords": 7767,
+  "maxWords": 11608,
+  "states": 10766
 }
