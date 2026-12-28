@@ -23,7 +23,7 @@ const seatCases=new Set();
 /* The name stands right over the line it belongs to, and only marked lines get a name. */
 function checkVoices(r,id){
  const kids=r.els.story.children,s=data.scenes[id],ps=paragraphs(r.run('fill('+JSON.stringify(s.text)+')'));let last=null;
- if(!s.voices||!kids.some(e=>e.textContent===ps[0]))return 0;
+ if(!s.voices||!kids.some(e=>e.textContent===ps.find(p=>p!=='[тут]')))return 0;
  ps.forEach((p,i)=>{const v=s.voices[i];if(p==='[тут]'){last=undefined;return}const at=kids.findIndex(e=>e.textContent===p&&(e.className==='said')===!!v);assert(at>=0,id+': '+p);
   if(v&&v[1]!==last&&last!==undefined&&i)assert.equal(kids[at-1].textContent,v[1],id+': '+p);last=v?v[1]:null});
  return 1;
@@ -328,7 +328,7 @@ const missed=ALL.filter(x=>!hits.has(x));
  assert.equal(opts(['001','175','268']),'269,270,271');assert.equal(['269','270','271'].map(x=>opts(['001',x,'156'])).join(),'272,273,274');assert.equal(opts(['001','271','274']),'275,276');
  for(const x of ['272','273','275'])assert.equal(opts(['001',x]),'277');assert.equal(opts(['001','277']),'278,279');
  has(['001','275','277','278'],'На тебя я тоже сержусь');has(['001','272','277','278'],'!На тебя я тоже сержусь');has(['001','159','277','278'],'Подпись я не заберу');
- has(['001','277','207'],'ходили в администрацию','!извинился за потерянное');has(['001','276','207'],'извинился за потерянное','!ходили в администрацию');
+ has(['001','277','207'],'ходили в администрацию','!Простите ещё раз за потерянное');has(['001','276','207'],'Простите ещё раз за потерянное','!ходили в администрацию');
  has(['001','277','172'],'прозрачную плёнку');has(['001','276','172'],'Под обложкой? Надо же');has(['001','276','288','291'],'потерял важное письмо');has(['001','277','163','288','291'],'Сота занял Ае место');
  for(const [x,part] of [['269','Четыре дня продержалась'],['270','пойти не к кому'],['271','решила, что так можно']])has(['001','096',x,'225','245'],part);
  /* The hero is free not to forgive, and the couple is not mentioned after a break. */
@@ -340,7 +340,7 @@ const missed=ALL.filter(x=>!hits.has(x));
   r.open(['001',...h,'156','265']);assert.equal(data.scenes['265'].historyInserts.filter(x=>shown(r,x.text)&&r.run('applies('+JSON.stringify(x)+',new Set(history),cupState(new Set(history)))')).length,1);assert(text().includes(part));assert.equal(r.options().map(o=>o.to).join(),'266,267');
  }
  has(['001','156','265','266','162','207'],'Я с марта без работы');has(['001','156','265','267','162','207'],'Все успели после работы','!без работы');
- for(const end of ['163','164','165']){has(['001','156','265','266','162','207',end],'в этом пиджаке');has(['001','156','265','267','162','207',end],'заходи к часу')}
+ for(const end of ['163','164','165']){has(['001','156','265','266','162','207',end],'Ты с весны приходил ко мне в нём');has(['001','156','265','267','162','207',end],'заходи к часу')}
  console.log('Passed the routes of review 8 and editions 2.14 and 2.15.');
 }
 /* Rereading: nothing is skipped on the first reading, later only unchanged text, and never a decision. */
