@@ -74,7 +74,7 @@ def person(head,body):
     for k in keys: assert len(p['texts'][k])==1,(pid,k)
     assert re.fullmatch(r'\d+[kd]',code),pid
     return p
-CLUB=dict(hero='2k',evenings=[],people=[],before=[],after=[],afterResign=[],afterStop=[],right=[],wrong=[])
+CLUB=dict(hero='2k',evenings=[],people=[],before=[],after=[],afterAny=[],afterResign=[],afterStop=[],right=[],wrong=[])
 for mark,head,body in blocks('play_club.txt'):
     if mark=='@@': CLUB['people'].append(person(head,body))
     elif head=='evenings':
@@ -82,7 +82,7 @@ for mark,head,body in blocks('play_club.txt'):
             m=re.fullmatch(r'(\d+): ([\d ]+|end) \| (.+)',line);ids=[] if m[2]=='end' else m[2].split()
             assert set(ids)<=SCENES.keys(),line
             CLUB['evenings'].append(dict(week=int(m[1]),scenes=ids,end=m[2]=='end',text=m[3]))
-    else: CLUB[{'repeat before':'before','repeat after':'after','repeat resign':'afterResign','repeat stop':'afterStop','problem right':'right','problem wrong':'wrong'}[head]]=lines(body)
+    else: CLUB[{'repeat before':'before','repeat after':'after','repeat any':'afterAny','repeat resign':'afterResign','repeat stop':'afterStop','problem right':'right','problem wrong':'wrong'}[head]]=lines(body)
 WEEKS={e['week'] for e in CLUB['evenings']}
 for p in CLUB['people']:
     if p['kind']=='guest': assert len(p['labels'])==len(p['where'])==len(p['texts']['before'])==len(p['texts']['talk'])==2,p['id']
@@ -260,7 +260,7 @@ for group,ids in groups.items():
         d=variants[group];keep=dict(text=d[outcome]);take_speakers(keep,(group,outcome));d[outcome]=keep['text']
         if 'voices' in keep: voices[outcome]=keep['voices']
     for sid in ids: SCENES[sid]['variants'],SCENES[sid]['variantVoices']=variants[group],voices
-data={'title':'Пока не убраны камни','version':'2.18-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.19-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.

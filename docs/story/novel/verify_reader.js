@@ -175,7 +175,7 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
   const kept=r.run('play.games.length');r.run('view=null');r.els.back.onclick();assert(r.run('play.games.length')<kept,'going back keeps later games');
  }
  for(const p of data.club.people){assert(met.has(p.id),p.id+' never comes');p.texts.talk.forEach((_,i)=>assert(talked.has(p.id+i),p.id+' talk '+(i+1)+' is never told'))}
- for(const [flag,week,who] of [['113',11,'rin'],['205',13,'rin'],['103',9,'kei'],['229',11,'yuki']]){r.open(['001',flag,'112']);assert(!JSON.parse(r.run('JSON.stringify(opponentsFor('+week+').members.map(p=>p.id))')).includes(who),who+' after '+flag)}
+ for(const [flag,week,who] of [['113',11,'rin'],['103',9,'kei'],['229',11,'yuki']]){r.open(['001',flag,'112']);assert(!JSON.parse(r.run('JSON.stringify(opponentsFor('+week+').members.map(p=>p.id))')).includes(who),who+' after '+flag)}
  for(const id of FAIR){
   r.run('play=emptyPlay()');r.open(['001',id]);r.run("view={step:'fair',fair:true};render()");assert.equal(r.run('tokens()'),0);
   for(const t of data.problems){
@@ -275,6 +275,19 @@ const missed=ALL.filter(x=>!hits.has(x));
  for(const [out,key] of [['win','after'],['loss+','after'],['resign','afterResign'],['stop','afterStop']]){const seen=new Set();
   for(let i=0;i<4;i++){r.run("startGame('rin',3)");r.run("endGame("+JSON.stringify(out)+')');if(i){const t=data.club[key].find(x=>shown(r,x));assert(t,'repeat '+out+' '+i);seen.add(t)}}
   assert(seen.size>1);r.run('play=emptyPlay();view=null')}
+ /* A visitor and a player of the fair: the button does not say how the game was lost, so the text must not say it either. */
+ for(const [who,week] of [['isikawa',13],['courier',5],['candy',0],['student',0]])for(const [out,key,tokens] of [['win','afterAny',8],['loss','afterAny',4],['stop','afterStop',0]]){
+  for(let i=0;i<4;i++){r.run("startGame('"+who+"',"+week+")");r.run("endGame('"+out+"')");assert(!/[Пп]одсчитали/.test(text()),who+' '+out);if(i)assert(data.club[key].some(x=>shown(r,x)),who+' '+out+' '+i)}
+  if(!week)assert.equal(r.run('tokens()'),tokens,who+' '+out);r.run('play=emptyPlay();view=null')}
+ /* Free play: everybody is there, the season table and the story do not change. */
+ const table=()=>JSON.stringify(r.els.story.children.filter(e=>e.className==='scores'));
+ for(const h of [['001','191','112'],['001','191','205','284','290','294'],['001','191','288','292'],['001','191','289','293']]){
+  r.open(h);const before=table(),story=text();r.run("view={step:'list',week:13};render()");const names=JSON.stringify(r.els.choices.children);
+  for(const p of data.club.people)assert(names.includes(p.labels[0]),h.at(-1)+': '+p.id);
+  for(const p of data.club.people)for(const out of ['win','loss','stop'])for(let i=0;i<4;i++){r.run("startGame('"+p.id+"',13)");r.run("endGame('"+out+"')")}
+  assert(text().includes('Счёт в свободной игре: 4:4, прервано: 4.'));r.run("view={step:'list',week:13};render()");assert(text().includes('Счёт свободной игры: побед '+4*data.club.people.length));
+  r.run('view=null;render()');assert.equal(table(),before,h.at(-1)+': season table');assert.equal(text(),story,h.at(-1)+': story');r.run('play=emptyPlay();view=null')}
+ {r.run("play.games.push(...Array(8).fill({who:'fujita',week:13,out:'win',at:1}))");r.open(['001','172']);assert(!text().includes('господин Фудзита. Камней'));r.run('play=emptyPlay();view=null')}
  const has=(h,...parts)=>{r.open(h);const t=text();for(const p of parts)assert(p[0]==='!'?!t.includes(p.slice(1)):t.includes(p),h.at(-1)+': '+p+'\n'+t)};
  const opts=h=>{r.open(h);return r.options().map(o=>o.to).join()};
  /* Mio: the reader rubs the caption out, or she does it herself. */
@@ -307,6 +320,9 @@ const missed=ALL.filter(x=>!hits.has(x));
  }
  assert.equal(arcs.size,8);has(['001','189','122','141','142','146','147','151','152','156'],'болею за белых');has(['001','189','014','141','143','145','256','146','147','176','151','152','156'],'Я там только посидела');
  for(const who of ['036','052','076','096','135'])assert.equal(new Set([cup('014',true,'256','258','260'),cup('014',false,'256','258','260'),['001','122','141','142','146','147','151','152','156']].map(h=>{r.open([...h.slice(0,-1),who,'156']);const on=data.scenes['156'].historyInserts.filter(x=>(x.requires||[]).includes(who)&&shown(r,x.text));assert.equal(on.length,1);return on[0].text})).size,3);
+ /* Scene 153: nobody discusses the plan after Mori's rule, and the clock starts last. */
+ for(const partner of ['014','015'])for(const plan of ['258','259']){r.open(['001',partner,'143','152',plan,'153']);const t=text();assert(t.trim().endsWith('И пустил часы.'),partner+' '+plan+t.slice(-200))}
+ has(['001','057','283','121'],'всё ещё должен позицию','!как договаривались');has(['001','058','283','121'],'Не раздумал','!должен позицию');
  /* Why Dzun votes the way he does, and the hero's first answer in every kind of ending. */
  has(['001','173','152'],'Третья сошлась');has(['001','174','152'],'опять сломал');has(['001','173','207'],'Без стола'.toLowerCase(),'пять против');
  for(const seed of [1,2,3,4,5,6,7,8]){r.setSeed(seed*977);r.open([...cup('014',true,'256','258','260'),'174','162','207']);const t=text();assert(t.includes(r.cup().invited.includes('Дзюн')?'сам и спрошу':'отдам листок тому'));assert(t.includes('четыре против'))}
@@ -325,7 +341,7 @@ const missed=ALL.filter(x=>!hits.has(x));
  }
  has(['001','163','288','291'],'Следующий','!Кто ждёт?');has(['001','052','252','283','206'],'Сегодня без сторожа','!дала мне карточку');has(['001','052','252','219','206'],'засмеялся из вежливости','!Сегодня без сторожа');
  has(['001','080','288','292'],'сама обвела свою птицу','!Теперь не сотрёшь');has(['001','036','216','040','289','293'],'правую');has(['001','036','217','040','289','293'],'До января','!правую');
- assert.equal(opts(['001','096','268','270','224']),'225,226,295');assert.equal(opts(['001','295']),'245');has(['001','096','270','295','245'],'не сегодня','!На ярмарке');has(['001','096','270','225','233','245'],'На ярмарке хотела','!не сегодня');
+ assert.equal(opts(['001','096','268','270','224']),'225,226,295');assert.equal(opts(['001','295']),'245');has(['001','096','270','295','245'],'не сегодня','!На ярмарке');has(['001','096','270','225','233','245'],'На ярмарке я это письмо','!не сегодня');
  for(const [x,part] of [[['269'],'неделю ждал'],[['270'],'Оно было его'],[['271','275','277','278'],'Я начал в субботу'],[['271','275','277','279'],'Мори при всех извинялся, а ты'],[['271','275','277','279'],'!Я начал в субботу'],[['271','275','277','278'],'!Мори при всех извинялся, а ты'],[['271','276'],'Я не стал его поправлять']])has(['001',...x,'172'],part);
  for(const [x,part] of [['163','рамка с семью'],['164','стеклянная дверь'],['165','через стену танцуют']])has(['001',x,'290','294'],part);
  /* Aya's letter: three ways to deal with it, and Mori's apology can still be stopped. */

@@ -66,7 +66,7 @@ function currentChoices(s){const seen=new Set(history),cup=cupState(seen),mine=c
 /* Single games between characters: D12 plus the rank code, ties are rolled again. Mori plays Aya with a handicap, so his code is 3. */
 const npcMatches={rin_kei:['Рин','Кэй',7101],yuki_rin:['Юки','Рин',7202],aya_mori:['Ая','Мори',7303]};
 function npcWinner(key){const [a,b,k]=npcMatches[key],rng=randomFor(k);let x,y;do{x=1+Math.floor(rng()*12)+ranks[a];y=1+Math.floor(rng()*12)+ranks[b]}while(x===y);return x>y?a:b;}
-function applies(x,seen,cup){return (!x.card||(x.card.name===undefined||x.card.name===!!cardName())&&(x.card.band===undefined||x.card.band===bandOf())&&(x.card.style===undefined||x.card.style===card.style))&&(!x.gift||play.gifts.length>0)&&Object.entries(x.club||{}).every(([who,n])=>play.games.filter(g=>g.week&&(who==='total'||g.who===who)).length>=n)&&(x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y))&&(!x.any||x.any.some(y=>seen.has(y)))&&(!x.npc||npcWinner(x.npc.match)===x.npc.winner)&&(!x.cup||x.cup.mine===undefined||cup.max===2&&cup.points[0]===x.cup.mine&&(x.cup.hope===undefined||(cup.points[3]===1)===x.cup.hope))&&(!x.cup||x.cup.mine!==undefined||(cup.max===3&&(!x.cup.champ||leaders(cup).length===1&&x.cup.champ.every(n=>leaders(cup)[0]===teamOf(cup,n)))&&(!x.cup.share||leaders(cup).length===x.cup.share)&&(!x.cup.total||x.cup.total.includes(cup.points[0]))&&(x.cup.in||[]).every(n=>cup.invited.includes(n))&&!(x.cup.out||[]).some(n=>cup.invited.includes(n))&&(x.cup.seat||[]).every(n=>cup.seats.includes(n))&&!(x.cup.noSeat||[]).some(n=>cup.seats.includes(n))&&(x.cup.won||[]).every(n=>lastRound(cup,n)==='1')&&(x.cup.lost||[]).every(n=>lastRound(cup,n)==='0')&&(!x.cup.draw||x.cup.draw===drawFor(cup))&&(x.cup.lot||[]).every(n=>byLot(cup,n))&&!(x.cup.noLot||[]).some(n=>byLot(cup,n))));}
+function applies(x,seen,cup){return (!x.card||(x.card.name===undefined||x.card.name===!!cardName())&&(x.card.band===undefined||x.card.band===bandOf())&&(x.card.style===undefined||x.card.style===card.style))&&(!x.gift||play.gifts.length>0)&&Object.entries(x.club||{}).every(([who,n])=>play.games.filter(g=>g.week&&g.week!==FREE&&(who==='total'||g.who===who)).length>=n)&&(x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y))&&(!x.any||x.any.some(y=>seen.has(y)))&&(!x.npc||npcWinner(x.npc.match)===x.npc.winner)&&(!x.cup||x.cup.mine===undefined||cup.max===2&&cup.points[0]===x.cup.mine&&(x.cup.hope===undefined||(cup.points[3]===1)===x.cup.hope))&&(!x.cup||x.cup.mine!==undefined||(cup.max===3&&(!x.cup.champ||leaders(cup).length===1&&x.cup.champ.every(n=>leaders(cup)[0]===teamOf(cup,n)))&&(!x.cup.share||leaders(cup).length===x.cup.share)&&(!x.cup.total||x.cup.total.includes(cup.points[0]))&&(x.cup.in||[]).every(n=>cup.invited.includes(n))&&!(x.cup.out||[]).some(n=>cup.invited.includes(n))&&(x.cup.seat||[]).every(n=>cup.seats.includes(n))&&!(x.cup.noSeat||[]).some(n=>cup.seats.includes(n))&&(x.cup.won||[]).every(n=>lastRound(cup,n)==='1')&&(x.cup.lost||[]).every(n=>lastRound(cup,n)==='0')&&(!x.cup.draw||x.cup.draw===drawFor(cup))&&(x.cup.lot||[]).every(n=>byLot(cup,n))&&!(x.cup.noLot||[]).some(n=>byLot(cup,n))));}
 function leaders(cup){const top=Math.max(...cup.points);return [0,1,2,3].filter(i=>cup.points[i]===top);}
 const teamOf=(cup,n)=>cup.teams.findIndex(t=>t.includes(n));
 function lastRound(cup,n){return cup.results[teamOf(cup,n)][2];}
@@ -160,10 +160,13 @@ const personById=id=>club.people.concat(fair.people).find(p=>p.id===id);
 const here=()=>history[history.length-1];
 /* The last page of the season itself; the hero's decision and January come after it. */
 const seasonEnds=id=>book.scenes[id].choices.length>0&&book.scenes[id].text.includes('[КОНЕЦ');
+/* Free play after the end: outside the story, open to everybody, with a score of its own. */
+const FREE=club.evenings.find(e=>e.end).week;
 function eveningOf(id){return club.evenings.find(e=>e.end?seasonEnds(id)||!book.scenes[id].choices.length:e.scenes.includes(id));}
 function weeksBefore(who,week){return new Set(play.games.filter(g=>g.who===who&&g.week&&g.week!==week).map(g=>g.week)).size;}
 /* Regulars come on fixed evenings; two visitors are chosen by the seed, and one of them is somebody you have met once. */
 function opponentsFor(week){
+ if(week===FREE)return {members:club.people.filter(p=>p.kind==='member'),guests:club.people.filter(p=>p.kind==='guest')};
  const seen=new Set(history),members=club.people.filter(p=>p.kind==='member'&&p.where.some(w=>w.evening===week&&!w.forbids.some(x=>seen.has(x))));
  const rng=randomFor(week*5021+77),guests=club.people.filter(p=>p.kind==='guest').map(p=>({p,visits:weeksBefore(p.id,week),r:rng()})).filter(g=>{const [a,b]=g.p.where[Math.min(g.visits,1)];return week>=a&&week<=b}).sort((a,b)=>a.r-b.r);
  const known=guests.find(g=>g.visits===1),rest=guests.filter(g=>g!==known).sort((a,b)=>(a.visits>1)-(b.visits>1)||a.r-b.r);
@@ -179,12 +182,12 @@ function startGame(who,week){
 function endGame(out){
  const {who,week}=view,p=personById(who),again=play.games.some(g=>g.who===who&&g.out===out),same=play.games.some(g=>g.who===who&&(g.week||0)===(week||0));
  const talks=p.texts.talk||[],done=play.games.filter(g=>g.who===who&&g.talk).length,talk=!same&&week&&done<talks.length&&(p.kind!=='guest'||done===weeksBefore(who,week))?talks[done]:'';
- const repeat=out==='stop'?club.afterStop:out==='resign'?club.afterResign:club.after,text=again?repeat[play.games.length%repeat.length]:p.texts[out][0];
+ const repeat=out==='stop'?club.afterStop:p.kind!=='member'?club.afterAny:out==='resign'?club.afterResign:club.after,text=again?repeat[play.games.length%repeat.length]:p.texts[out][0];
  play.games.push({who,week:week||0,out,talk:talk?1:0,at:history.length});persist();
  view={step:'after',who,week,text,talk};render();
 }
 const isWin=o=>o==='win'||o==='win+',isLoss=o=>o==='loss'||o==='loss+'||o==='resign';
-function tally(who){const g=play.games.filter(x=>x.who===who);return [g.filter(x=>isWin(x.out)).length,g.filter(x=>isLoss(x.out)).length,g.filter(x=>x.out==='stop').length];}
+function tally(who,free){const g=play.games.filter(x=>(!who||x.who===who)&&(x.week===FREE)===!!free);return [g.filter(x=>isWin(x.out)).length,g.filter(x=>isLoss(x.out)).length,g.filter(x=>x.out==='stop').length];}
 function tokens(){return play.solved.filter(s=>problemById(s.id).place==='fair').length+play.games.filter(g=>!g.week).reduce((n,g)=>n+(isWin(g.out)?2:isLoss(g.out)?1:0),0)-play.gifts.reduce((n,g)=>n+fair.gifts.find(x=>x.id===g.id).cost,0);}
 function neighbours(p){const x=p%9,y=(p-x)/9,o=[];if(x)o.push(p-1);if(x<8)o.push(p+1);if(y)o.push(p-9);if(y<8)o.push(p+9);return o;}
 /* Returns null for a move without liberties: suicide is not allowed. */
@@ -256,10 +259,11 @@ function renderPlay(){
   button('Вернуться к истории','',()=>{view=null;render()});
  }
  if(v.step==='list'){
-  head('ТРЕНИРОВКА','Свободная доска');prose(eveningOf(here()).text);
+  head(week===FREE?'ВНЕ ИСТОРИИ':'ТРЕНИРОВКА',week===FREE?'Свободная игра':'Свободная доска');prose(eveningOf(here()).text);
+  const [w,l,s]=tally('',true);if(week===FREE&&w+l+s)make(el('story'),'p','play','Счёт свободной игры: побед '+w+', поражений '+l+(s?', прервано '+s:'')+'.');
   const o=opponentsFor(week),row=p=>button(nameOf(p,week),rankOf(p,week),()=>startGame(p.id,week));
   if(o.members.length){make(el('choices'),'p','group','Свои');o.members.forEach(row)}
-  if(o.guests.length){make(el('choices'),'p','group','Незнакомцы в кафе');o.guests.forEach(row)}
+  if(o.guests.length){make(el('choices'),'p','group',week===FREE?'Гости кафе':'Незнакомцы в кафе');o.guests.forEach(row)}
   const tasks=book.problems.filter(p=>p.place==='club'),next=tasks.find(p=>!play.solved.some(s=>s.id===p.id));
   make(el('choices'),'p','group','Одному');button(next?'Решить задачу':'Перерешать задачи',play.solved.filter(s=>problemById(s.id).place==='club').length+' из '+tasks.length,()=>openTask((next||tasks[0]).id,false));
   button('Вернуться к истории','',home);
@@ -283,8 +287,8 @@ function renderPlay(){
   for(const [k,t] of outs)button(t,'',()=>endGame(k));
  }
  if(v.step==='after'){
-  const p=personById(v.who),[a,b,c]=tally(v.who);head(week?'ТРЕНИРОВКА':'ЯРМАРКА ГО · ЖЕТОНОВ: '+tokens(),'После партии');prose(v.text);if(v.talk)prose(v.talk);
-  make(story,'p','play',(p.kind==='guest'?'Сила соперника: '+p.rank+'. ':'')+'Счёт ваших партий: '+a+':'+b+(c?', прервано: '+c:'')+'.');
+  const p=personById(v.who),[a,b,c]=tally(v.who,week===FREE);head(week?'ТРЕНИРОВКА':'ЯРМАРКА ГО · ЖЕТОНОВ: '+tokens(),'После партии');prose(v.text);if(v.talk)prose(v.talk);
+  make(story,'p','play',(p.kind==='guest'?'Сила соперника: '+p.rank+'. ':'')+(week===FREE?'Счёт в свободной игре: ':'Счёт ваших партий: ')+a+':'+b+(c?', прервано: '+c:'')+'.');
   button('Сыграть ещё раз','',()=>startGame(v.who,week));button(week?'Выбрать другого соперника':'Вернуться к прилавкам','',list);if(week)button('Вернуться к истории','',home);
  }
  if(v.step==='task'){
@@ -311,7 +315,7 @@ function seasonBox(){
  const seen=new Set(history),own=[['Кэй',['191','192','263'],['193','194','195','264']],['Юки',['197','198'],['199','200','201']],['Кубок',['144','179','149','182','154','185'],['145','180','181','150','183','184','155','186','187']]];
  const rows=new Map(),add=(k,a,b,c=0)=>{const r=rows.get(k)||[0,0,0];r[0]+=a;r[1]+=b;r[2]+=c;rows.set(k,r)};
  for(const [k,w,l] of own){const a=w.filter(x=>seen.has(x)).length,b=l.filter(x=>seen.has(x)).length;if(a+b)add(k,a,b)}
- for(const g of play.games){const p=personById(g.who);add(p.kind==='member'?p.labels[0]:g.week?'Незнакомцы в кафе':'Ярмарка',isWin(g.out)?1:0,isLoss(g.out)?1:0,g.out==='stop'?1:0)}
+ for(const g of play.games.filter(g=>g.week!==FREE)){const p=personById(g.who);add(p.kind==='member'?p.labels[0]:g.week?'Незнакомцы в кафе':'Ярмарка',isWin(g.out)?1:0,isLoss(g.out)?1:0,g.out==='stop'?1:0)}
  if(!rows.size)return;
  const box=make(el('story'),'section','scores'),bird=book.card.birds.find(b=>b.id===card.bird),top=make(box,'div','owner');if(bird)picture(top,'',bird.art);make(top,'h2','','Партии за сезон'+(cardName()?'. '+cardName():''));const t=make(box,'table'),h=make(t,'tr');const cut=[...rows.values()].some(x=>x[2]);for(const x of ['С кем','Победы','Поражения',...(cut?['Прервано']:[])])make(h,'th','',x);
  for(const [k,x] of rows){const r=make(t,'tr');make(r,'td','',k);for(const n of cut?x:x.slice(0,2))make(r,'td','',String(n))}
