@@ -1674,7 +1674,7 @@ public final class MainActivity extends Activity {
         if(puzzles.backToFilters())return;
         if(inGame&&board.cancelSelection()) return;
         if(inGame&&focus){ focus=false;setFocus();return;}
-        if(!homeShown){showHome();return;}
+        if(!homeShown){if(inGame||!screens.goBack())showHome();return;}
         super.onBackPressed();
     }
     @Override protected void onDestroy() {

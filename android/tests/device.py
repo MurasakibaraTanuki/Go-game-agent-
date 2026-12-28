@@ -188,7 +188,9 @@ def check_menu():
     time.sleep(1)
     nodes = [n for n in snapshot()[0] if n.get("text") and n.get("clickable") == "true"]
     for node in nodes:
-        print(f"  {node.get('text')}: {node.get('bounds')}, drawn {drawn_middle(node, density):+.1f} dp from the middle", flush=True)
+        shift = drawn_middle(node, density) if node.get("enabled") == "true" else 0
+        print(f"  {node.get('text')}: {node.get('bounds')}, drawn {shift:+.1f} dp from the middle", flush=True)
+        assert abs(shift) < 8, "The line is drawn away from the place where it is touched"
     back = lambda: adb("shell", "input", "keyevent", "4")
     back()
     label("Ваш ход")
@@ -208,6 +210,8 @@ def check_menu():
                 back()
             elif line == "Баланс позиции":
                 center(exact("Закрыть"))
+            # The card of the home screen says "Ваш ход" as well, the button exists only in the game.
+            wait_for(lambda n: n.get("content-desc") == "Меню партии", timeout=30)
             if line != "Режим фокуса":
                 label("Ваш ход", timeout=30)
             print(f"  {line}: works", flush=True)

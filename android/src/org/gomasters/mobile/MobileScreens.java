@@ -187,7 +187,19 @@ final class MobileScreens {
         p.topMargin=dp(gap);root.addView(child,p);
     }
 
+    /** Where the open page returns to: its own button and the one of the phone do the same. */
+    private Runnable back;
+
+    boolean goBack() {
+        Runnable action=back;
+        back=null;
+        if(action==null)return false;
+        action.run();
+        return true;
+    }
+
     LinearLayout page(String title,Runnable back) {
+        this.back=back;
         ScrollView scroll=new ScrollView(activity);
         scroll.setFillViewport(true);
         LinearLayout body=column();
