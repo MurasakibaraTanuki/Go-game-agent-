@@ -1,8 +1,0 @@
-(;GE[life and death]DI[10k]DP[52]SO[javierinner]CO[0]AB[aq]AB[bq]AB[cq]AB[cr]AB[ds]AB[ao]AB[bo]AB[bp]AW[an]AW[bn]AW[cn]AW[co]AW[cp]AW[dp]AW[dq]AW[dr]AW[er]AW[fr]C[White to get the best result (assume the rest of the board is settled)]AW[es]AP[goproblems]
-(;W[bs]
-(;B[cs];W[ar]C[It's a seki! Congrats!CHOICERIGHT])
-(;B[br];W[cs]C[Black diesRIGHT]))
-(;W[cs];B[bs]C[Black lives with 4 points of territory while you get at most 1 point for the capture. You could have got a better result.])
-(;W[br];B[cs])
-(;W[ar];B[bs]C[Black lives with 4 points of territory while you get at most 1 point for the capture if you win the ko. You could have got a better result.]TR[cs])
-(;W[as];B[cs]))

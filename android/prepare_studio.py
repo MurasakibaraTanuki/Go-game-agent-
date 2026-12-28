@@ -2,14 +2,11 @@
 import argparse
 import hashlib
 import shutil
-import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from play import MODELS, digest
+from models import MODELS, ROOT, digest
 
 ENGINES = [f"lib/{abi}/libkatago.so" for abi in ("arm64-v8a", "x86_64")]
 

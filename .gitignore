@@ -1,22 +1,19 @@
+# Downloads, engines and models
+external/
+*.bin.gz
+# Builds
+build/
+android/out/
+.gradle/
+*.apk
 __pycache__/
 *.pyc
-*.egg-info/
-.venv/
-external/
-data/*
-!data/README.md
-models/*
-!models/README.md
-build/
-dist/
-*.apk
+# Signing keys and secrets: the repository is public
 *.p12
 *.jks
 *.keystore
-*.bin.gz
 .env
-android/out/
-.gradle/
+# Local settings of the editor
 .idea/
 *.iml
 local.properties

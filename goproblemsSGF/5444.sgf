@@ -1,9 +1,0 @@
-(;GE[life and death]DI[1k]DP[19]SO[nutcase]CO[4]AB[hb]AB[pb]AB[pc]AB[pd]AB[oa]AB[nb]AB[od]AB[ne]AB[me]AB[le]AB[kd]AB[jd]AB[id]AB[hd]AB[hc]AW[ic]AW[jc]AW[kc]AW[mb]AW[ob]AW[nd]AW[md]AW[ld]AW[oc]AW[nc]
-(;B[lc];W[na]
-(;B[kb];W[lb]
-(;B[la];W[jb];B[ja]C[RIGHT])
-(;B[jb];W[la]C[Wrong.]))
-(;B[lb];W[kb];B[ka];W[ja]C[Wrong.]))
-(;B[ka];W[na]C[Wrong.])
-(;B[lb];W[na];B[lc];W[kb]C[Wrong.];B[ka];W[ja]C[Wrong.])
-(;B[na];W[lc];B[ka];W[ma];B[pa];W[kb]C[Wrong.]))

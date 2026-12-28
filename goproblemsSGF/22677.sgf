@@ -1,8 +1,0 @@
-(;GE[best move]DI[30k]DP[86]SO[Irregular go]CO[0]SZ[9]AB[gc]AB[cg]AB[gg]AB[cc]AB[ee]AB[ge]AB[ce]AB[ec]AB[eg]AW[bd]AB[cd]AW[be]AB[cf]AW[bf]AB[ch]AW[bg]AB[ci]AW[bh]LB[bd:1]LB[cd:2]LB[be:3]LB[cf:4]LB[bf:5]LB[ch:6]LB[bg:7]LB[ci:8]LB[bh:9]AB[dc]LB[dc:10]LB[bc:11]AB[eb]LB[eb:12]AW[bc]AW[cb]LB[cb:13]AB[da]LB[da:14]AW[ca]LB[ca:15]C[Some people seem to tell me my problems are useless. At the least, Dame filling and Handicap games are better than Irregular board and Irregular rules! There's no reason for normal boards to be useless! Useless are their thinking!]AP[goproblems]
-(;B[db];W[bb];B[bi];W[ah]C[Fill the dame.];B[ai]C[Well done!RIGHT])
-(;B[bi];W[ah]
-(;B[db];W[bb]C[Fill the dame.];B[ai]C[Well done!RIGHT])
-(;B[bb]C[RIGHT]))
-(;B[ea]C[Point worse.])
-(;B[ai];W[bi])
-(;B[bb]C[RIGHT]))

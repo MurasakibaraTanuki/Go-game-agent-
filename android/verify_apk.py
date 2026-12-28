@@ -1,13 +1,10 @@
 """Verify that a Go Masters APK contains its complete offline runtime."""
 import argparse
 import hashlib
-import sys
 from pathlib import Path
 from zipfile import BadZipFile, ZIP_STORED, ZipFile
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from play import MODELS
+from models import MODELS
 
 
 def verify(path, require_x86_64=False):
@@ -15,12 +12,10 @@ def verify(path, require_x86_64=False):
         names = set(apk.namelist())
         required = {
             "AndroidManifest.xml", "classes.dex", "assets/game.cfg",
-            "assets/analysis.cfg", "assets/go-hero.png", "assets/banner-match.jpg",
-            "assets/banner-archive.jpg", "assets/go-problems.bin", "assets/notices/KataGo-networks.txt",
+            "assets/analysis.cfg", "assets/go-problems.bin", "assets/notices/KataGo-networks.txt",
             "assets/rival-lines.txt", "assets/school-classmates.png", "assets/school-date.png",
             "assets/school-portrait.png", "assets/school-garden.png", "assets/school-room.png",
             "assets/Handjet.ttf", "assets/Handjet-OFL.txt",
-            "assets/yuki.png",
         }
         engines = {"lib/arm64-v8a/libkatago.so": 183, "lib/x86_64/libkatago.so": 62}
         arm64, x86_64 = engines

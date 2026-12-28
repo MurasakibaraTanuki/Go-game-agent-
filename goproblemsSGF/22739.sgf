@@ -1,9 +1,0 @@
-(;GE[best move]DI[30k]DP[80]SO[Irregular go]CO[0]AW[bb]AW[bc]AW[bd]AW[be]AW[cd]AW[cb]AW[db]AW[dc]AW[dd]AW[de]AW[df]AW[bf]AW[ff]AW[fe]AW[fd]AW[fc]AW[fb]AW[gb]AW[hc]AW[id]AW[je]AW[kf]AW[ke]AW[kd]AW[kc]AW[kb]AW[mb]AW[nb]AW[ob]AW[nc]AW[nd]AW[ne]AW[nf]AW[mf]AW[of]AW[bh]AW[bi]AW[bj]AW[bk]AW[ch]AW[dh]AW[di]AW[dj]AW[dk]AW[eh]AW[fh]AW[fi]AW[fj]AW[fk]AW[hh]AW[ih]AW[jh]AW[hj]AW[hi]AW[ij]AW[jj]AW[hk]AW[hl]AW[il]AW[jl]AW[fl]AW[dl]AW[bl]AB[ag]AB[bg]AB[af]AB[ae]AB[ad]AB[ac]AB[ab]AB[ba]AB[aa]AB[ca]AB[da]AB[ea]AB[eb]AB[ec]AB[ed]AB[ee]AB[eg]AB[ef]AB[dg]AB[cg]AB[fg]AB[fa]AB[ga]AB[ha]AB[ia]AB[ib]AB[gd]AB[he]AB[ge]AB[gf]AB[gg]AB[hf]AB[hg]AB[if]AB[ig]AB[jg]AB[kg]AB[ja]AB[ka]AB[la]AB[lb]AB[ld]AB[lc]AB[le]AB[lf]AB[lg]AB[ma]AB[na]AB[oa]AB[pa]AB[pb]AB[pc]AB[pd]AB[pe]AB[pf]AB[pg]AB[og]AB[ng]AB[mg]AB[kh]AB[ki]AB[kj]AB[kk]AB[kl]AB[km]AB[jm]AB[im]AB[hm]AB[gl]AB[gm]AB[gk]AB[gj]AB[gi]AB[gh]AB[fm]AB[em]AB[el]AB[ek]AB[ej]AB[dm]AB[cm]AB[cl]AB[ck]AB[cj]AB[bm]AB[am]AB[al]AB[ak]AB[aj]AB[ai]AB[ah]C[]AP[goproblems]
-(;B[cf]C[FORCE]
-(;W[ji]
-(;B[jk]C[RIGHT])
-(;B[ik]C[FORCE];W[jk]))
-(;W[jk]
-(;B[ji]C[RIGHT])
-(;B[ii]C[FORCE];W[ji])))
-(;B[ce]C[FORCE];W[cf]))

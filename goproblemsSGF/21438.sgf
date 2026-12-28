@@ -1,9 +1,0 @@
-(;GE[endgame]DI[20k]DP[70]SO[KTX-CRH]CO[0]AB[br]AB[as]AW[bs]AW[dr]AW[es]AB[ds]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AB[fs]C[The triangles are edges of the board. This is a 2x5 board. Irregular boards are not good in many people's brains. But these can be go problems because used go rules?!FORCE]AP[goproblems]
-(;B[cs]TR[fs]TR[fr]TR[fq]TR[eq]TR[cq]TR[dq]TR[bq]TR[aq]C[RIGHT])
-(;B[er]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[Black: 1 prisoner.FORCE];W[ar]TR[fs]TR[fq]TR[fr]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AB[dq]C[Both: 1 prisoner.FORCE]
-(;B[cr]TR[fs]TR[fr]TR[fq]TR[eq]TR[cq]TR[dq]TR[bq]TR[aq]C[RIGHT])
-(;B[cs]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AW[bq]C[FORCE];W[cr]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]AB[cq]C[White: 2 prisoners. Black: 1 prisoner.FORCE];B[br]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[Black: 3 prisoners. White: 2 prisoners.FORCE];W[cr]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[bq]TR[cq]TR[aq]C[Both: 3 prisoners. This game is draw.]))
-(;B[ar]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[cq]TR[aq]TR[bq]AW[bq]AW[aq]C[FORCE]
-(;W[cr]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq])
-(;W[cs]TR[fs]TR[fr]TR[fq]TR[eq]TR[cq]TR[dq]TR[bq]TR[aq]))
-(;B[cr]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[bq]TR[cq]TR[aq]C[FORCE];W[cs]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[White: 1 prisoner.FORCE];B[ds]TR[fs]TR[fr]TR[fq]TR[eq]TR[dq]TR[cq]TR[bq]TR[aq]C[Black: 2 prisoners. White: 1 prisoner.FORCE];W[cs]TR[fs]TR[fr]TR[eq]TR[fq]TR[dq]TR[cq]TR[bq]TR[aq]C[Both: 2 prisoners. This game is draw.]))

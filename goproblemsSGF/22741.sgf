@@ -1,9 +1,0 @@
-(;GE[endgame]DI[30k]DP[80]SO[Irregular go]CO[0]AW[ap]AW[ar]AW[aq]AW[as]AW[bs]AW[cs]AW[es]AW[er]AW[eq]AW[ep]AW[fq]AW[gr]AW[hs]AW[gq]AW[eo]AW[fo]AW[go]AW[ho]AW[hp]AW[hq]AW[ao]AW[bo]AW[co]AW[jo]AW[jp]AW[jq]AW[kq]AW[kr]AW[ks]AW[lo]AW[lp]AW[lq]AB[bn]AB[an]AB[cn]AB[dn]AB[fn]AB[en]AB[gn]AB[hn]AB[in]AB[jn]AB[kn]AB[ln]AB[mn]AB[mo]AB[mp]AB[mq]AB[mr]AB[ms]AB[ls]AB[ko]AB[lr]AB[kp]C[As someone says, I copied some problems from this database because I lack self confidence. Even though I created 2 useful Fuseki problems recently( 22733, 22734), someone gave it 1 star. I don't know why. 'Even if I create original on a normal board, if people hate me, copying is good' I thought. Better than irregular board/rules! Sorry if this original sucks too. 'CRY' shaped.]AP[goproblems]
-(;B[do]C[FORCE];W[dp]
-(;B[io]C[FORCE];W[ip]C[RIGHT])
-(;B[ip]C[FORCE];W[io]))
-(;B[io]C[FORCE];W[ip]
-(;B[do]C[FORCE];W[dp]C[RIGHT])
-(;B[dp]C[FORCE];W[do]))
-(;B[dp]C[FORCE];W[do])
-(;B[ip]C[FORCE];W[io]))

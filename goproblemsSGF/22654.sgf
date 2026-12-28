@@ -1,8 +1,0 @@
-(;GE[best move]DI[30k]DP[94]SO[Irregular go]CO[0]SZ[9]AB[gc]AB[cg]AB[gg]AB[cc]AB[ee]AB[ce]AB[ec]AB[ge]AB[eg]AW[cf]AB[df]AW[cd]AB[dd]AW[be]LB[cf:1]LB[df:2]LB[cd:3]LB[dd:4]LB[be:5]C[WARNING: I specified it's not for the Black's player to lose the Black's Atari stone.]AP[goproblems]
-(;B[de]C[RIGHT])
-(;B[bf]C[RIGHT])
-(;B[bd]C[RIGHT])
-(;B[dc];W[de])
-(;B[ed];W[de])
-(;B[ef];W[de])
-(;B[dg];W[de]))

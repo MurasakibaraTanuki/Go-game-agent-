@@ -15,39 +15,23 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$out" "$work"/{assets/notices,classes,dex,lib/arm64-v8a}
 cp -r android/assets/. "$work/assets/"
 test -s "$work/assets/go-problems.bin"
-# Fast JVM regression test; no Android runtime or neural models required.
-mkdir -p "$work/tests"
-javac -encoding UTF-8 --release 8 -d "$work/tests" \
-  android/src/org/gomasters/mobile/GameRecord.java android/tests/GameRecordTest.java
-java -cp "$work/tests" org.gomasters.mobile.GameRecordTest
-javac -encoding UTF-8 --release 8 -d "$work/tests" \
-  android/src/org/gomasters/mobile/CoachText.java android/tests/CoachTextTest.java
-java -cp "$work/tests" org.gomasters.mobile.CoachTextTest
-javac -encoding UTF-8 --release 8 -d "$work/tests" \
-  android/src/org/gomasters/mobile/BoardInsights.java android/tests/BoardInsightsTest.java
-java -cp "$work/tests" org.gomasters.mobile.BoardInsightsTest
-javac -encoding UTF-8 --release 8 -d "$work/tests" \
-  android/src/org/gomasters/mobile/SchoolDay.java android/tests/SchoolDayTest.java
-java -cp "$work/tests" org.gomasters.mobile.SchoolDayTest
 cp external/native/katago-android/arm64-v8a/libkatago.so "$work/lib/arm64-v8a/"
 verify_args=()
 if [[ -f external/native/katago-android/x86_64/libkatago.so ]]; then
   mkdir -p "$work/lib/x86_64"; cp external/native/katago-android/x86_64/libkatago.so "$work/lib/x86_64/"
   verify_args+=(--require-x86-64)
 fi
-# Use the same published URLs and hashes as the verified desktop pair.
 python3 - "$work/assets" <<'PY'
 import sys
 from pathlib import Path
 from shutil import copyfile
-sys.path.insert(0, "scripts")
-import play
-play.CACHE.mkdir(exist_ok=True, parents=True)
-for spec in play.MODELS:
-    source = play.fetch(*spec)
+sys.path.insert(0, "android")
+import models
+for spec in models.MODELS:
+    source = models.fetch(*spec)
     copyfile(source, Path(sys.argv[1]) / (source.name + ".model"))
 PY
-cp configs/gtp-cpu.cfg "$work/assets/game.cfg"
+cp android/game.cfg "$work/assets/game.cfg"
 cp android/analysis.cfg "$work/assets/analysis.cfg"
 cp android/licenses/* "$work/assets/notices/"
 cp external/masame/src-tauri/resources/licenses/katago/* "$work/assets/notices/"

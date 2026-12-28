@@ -1,9 +1,0 @@
-(
-;GE[best move]DI[10k]DP[51]SO[:go]CO[0] AB[je][jd][jc][ib][kb][ja][la] AW[le][ld][kd][kc][lb] C[White to play to keep as much territory as possible. Avoid ko.]
-
-(; W[mb]; B[ma]; W[na]; B[ka] C[FORCE] TR[nb]; W[nb] C[RIGHT Good!])
-(; W[ma]; B[mb]; W[ka]; B[na] (; W[la]; B[lc])(; W[jb] C[Ko.]))
-(; W[nb]; B[na]; W[oa]; B[mb] C[Uh oh.])
-(; W[na]; B[mb] C[Uh oh.])
-
-)

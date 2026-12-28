@@ -51,13 +51,11 @@ def prepareOfflineAssets = tasks.register('prepareOfflineAssets', Sync) {
         rename(/(.+\.gz)/, '$1.model')
     }
     from('analysis.cfg')
-    from(rootProject.file('configs/gtp-cpu.cfg')) {
-        rename { 'game.cfg' }
-    }
+    from('game.cfg')
     inputs.files(engines.collect { new File(offline, it) })
     doFirst {
         if (!file('assets/go-problems.bin').isFile()) {
-            throw new GradleException('Missing assets/go-problems.bin. See android/README.ru.md.')
+            throw new GradleException('Missing assets/go-problems.bin. See docs/DEVELOPMENT.md.')
         }
         def missing = (models.collect { "assets/$it" } + engines).findAll {
             !new File(offline, it).isFile()

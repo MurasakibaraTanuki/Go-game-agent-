@@ -1,7 +1,0 @@
-(;GE[elementary]DI[15k]DP[64]SO[KTX-CRH]CO[0]TR[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[dr]TR[er]TR[es]C[The triangles are edges of the irregular board. I'll ignore even if you flag down or vote down.FORCE]AP[goproblems]
-(;B[bs]TR[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[dr]TR[er]TR[es]C[The result is...FORCE];W[cs]TR[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[dr]TR[er]TR[es]C[Seki.RIGHT])
-(;B[cs]TR[ar]TR[aq]TR[bq]TR[dq]TR[cq]TR[dr]TR[er]TR[es]C[The result is...FORCE];W[bs]TR[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[dr]TR[er]TR[es]C[Seki.RIGHT])
-(;B[br]TR[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[dr]TR[er]TR[es]C[White can't shut up.FORCE];W[bs]TR[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[dr]TR[er]TR[es]LB[cs:A]C[Black's ko is meaningless.])
-(;B[cr]TR[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[dr]TR[er]TR[es]C[White can't shut up.FORCE];W[cs]TR[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[dr]TR[er]TR[es]LB[bs:A]C[Black's ko is meaningless.])
-(;B[as]TR[ar]TR[aq]TR[bq]TR[dq]TR[cq]TR[dr]TR[er]TR[es]LB[br:A]LB[bs:B]LB[cs:C]C[White's heaven.])
-(;B[ds]TR[ar]TR[aq]TR[bq]TR[cq]TR[dq]TR[dr]TR[er]TR[es]LB[bs:A]LB[cr:B]LB[cs:C]C[White's heaven.]))

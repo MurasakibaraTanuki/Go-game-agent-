@@ -1,8 +1,0 @@
-(;GE[tesuji]DI[10k]DP[51]SO[vougalar]CO[0]AB[cr]AB[cq]AB[dq]AB[co]AB[cj]AB[ej]AW[dr]AW[er]AW[jq]AW[hq]AW[hp]AW[gq]AB[gp]AB[fp]AB[gn]C[FORCE]AP[goproblems]
-(;B[fr];W[fq]C[FORCE]
-(;B[eq];W[gr]C[FORCE];B[ds];W[fs]C[RIGHT])
-(;B[ds];W[eq]C[FORCE];B[es];W[gr]C[FORCE];B[fs];W[gs]C[FORCE];B[cs]))
-(;B[fq];W[fr]C[FORCE];B[ds];W[es]C[FORCE];B[cs])
-(;B[eq]
-(;W[fr])
-(;W[fq]C[CHOICEFORCE];B[ds];W[fs])))

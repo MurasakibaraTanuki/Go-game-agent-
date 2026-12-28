@@ -1,9 +1,0 @@
-(;GE[best move]DI[25k]DP[79]SO[yoursandbox]CO[0]AW[ap]AW[bp]AW[cp]AW[dq]AW[dr]AW[ds]AW[br]AB[ao]AB[bo]AB[co]AB[do]AB[ep]AB[eq]AB[er]AB[es]AB[bq]AB[aq]AB[cs]AW[as]AB[cr]AB[dp]AW[ar]AW[fs]AW[fr]AW[gr]AW[hr]AW[ir]AW[jr]AW[kr]AW[lr]AW[ls]AB[fq]AB[gq]AB[iq]AB[hq]AB[jq]AB[kq]AB[lq]AB[mq]AB[mr]AB[nr]AW[os]AW[ps]AW[qs]AW[rs]AW[ss]AB[or]AB[pr]AB[qr]AB[rr]AB[sr]AP[goproblems]
-(;B[cq]C[FORCE]
-(;W[ms];B[ns]C[RIGHT])
-(;W[ns];B[ms]C[RIGHT]))
-(;B[bs]C[FORCE]
-(;W[ms];B[ns]C[RIGHT])
-(;W[ns];B[ms]C[RIGHT]))
-(;B[ms]C[FORCE];W[cq])
-(;B[ns]C[FORCE];W[cq]))

@@ -1,9 +1,65 @@
-# Preparation audit
+# Состояние проекта
 
-2026-11-27: Python reference unit tests passed (6/6) using `PYTHONPATH=src python -m unittest discover -s tests -v`. Synthetic demo and source manifest listing ran successfully. No live KataGo executable or weights were available; actual JSON engine integration, source retrieval, packaging, training and hardware testing remain unverified. The CWI binary archive download failed (external DNS/download unavailable). The user created MurasakibaraTanuki/Go-game-agent-, a public repository; the project scaffold is being published there. No third-party payloads, model weights, trained player profiles or installable application are bundled. Project name, Windows/Android priorities and three initial masters are provisional decisions. Private repository was recommended; current visibility is public and has not been changed.
+Обновлено 28 декабря 2026. Когда задача готова, перенесите её из «Предстоит» или «Сейчас» в «Сделано».
 
-## Session checkpoint: 2026-11-27
-Initial 19 files committed on main (193671f0c153fef3baa4eba7fcfb74db22527443); key paths verified. GitHub Actions configured but run result not yet verified. User decisions: Pandanet-inspired UX; Masame candidate for technical base pending audit; maximum board + clocks Focus Mode (#1); phone-only local animated zoom with second-tap placement and optional auto zoom-out (#2); desktop direct click; physical electronic goban uses real stones; configurable human-like response time; short, evidence-based on-demand review explanations, 1–3 sentences, no additional language model required (#3). See PLAN.ru.md for the next session checklist. No trained profiles, complete UI, external archives, real engine test or hardware integration have been completed. Repository remains public.
+## Сделано
 
-## First playable desktop session, 2026-11-27
-See [the implementation and validation report](FIRST_PLAY.ru.md) for the Masame decision, pinned assets, real offline game, window checks and CWI corpus index. The earlier preparation results above are historical.
+**Игра**
+- Партия 19 × 19 с KataGo без интернета, ранги 20k–9d, коми, часы с бёёми, сдача, подсчёт очков.
+- Соперник ходит по сети Human SL. Случайные ходы отсекаются, а ходы, которые теряют слишком много для ранга, заменяются.
+- Ввод в два касания: первое выбирает точку и приближает доску, второе ставит камень. Есть ввод одним касанием и режим фокуса.
+- Пиксельная доска 2D и 3D, татами, чаши, опускание камня, свет по времени суток.
+- Вертикальный и горизонтальный экран, без панелей телефона во время игры и разбора.
+
+**Соперники**
+- Школа го «Кая»: пять соперников, счёт партий и побед с каждым.
+- Анкета игрока: имя, ранг, аватарка.
+- Реплики в ключевые моменты и факты, если игрок долго думает.
+
+**После партии**
+- Окна «Сводка» и «Винрейт», ключевые моменты, точность.
+- Тренер показывает до трёх ходов и их продолжения, есть карта территории.
+- Ветки с пробными ходами, архив партий, сохранение в SGF.
+
+**Остальное**
+- 12 088 задач с фильтром по рангу и разделу, загрузка своих задач.
+- Профили на одном телефоне, график рейтинга.
+- Сад с временами года и погодой.
+- Автоматическая сборка APK с проверкой на эмуляторе.
+
+## Сейчас
+
+| Задача | Что осталось |
+|---|---|
+| Обновление без удаления | Добавить в GitHub секрет `ANDROID_KEYSTORE_BASE64` ([как это сделать](DEVELOPMENT.md#подпись)), затем пересобрать. До этого при каждой установке старую версию приходится удалять |
+| Проверка на телефоне | Плавность, нагрев, вырез камеры, скорость ответа соперника. На эмуляторе это не проверить |
+| Сила соперника | Крупные ошибки, больше 20 очков, реже не стали. Если они мешают, дать сопернику короткий расчёт вариантов |
+
+## Предстоит
+
+**Ближайшее**
+- Картинки аватарок игрока: файлы `avatar-1.png` … `avatar-8.png`, 168 × 168.
+- Решить, когда переносить эту ветку в `main`. Будут конфликты: в `main` приложение без школы и соперников.
+
+**Новелла**
+- Пока развивается отдельно. На вкладке «История» стоит «Скоро».
+- После решения об объединении: убрать старые сюжетные сцены (они скрыты) и согласовать персонажей. Юки и Мио в игре и в новелле разные люди.
+
+**Идеи без срока**
+- Тренер объясняет ход: слабые группы, самое важное место, почему здесь ([#3](https://github.com/MurasakibaraTanuki/Go-game-agent-/issues/3)).
+- Загрузка чужих партий SGF для разбора.
+- Ветки разбора сохраняются после закрытия приложения.
+- Доски 9 × 9 и 13 × 13, фора.
+- Звук камней.
+- Соперники в стиле мастеров: Такэмия, Ли Седоль, Ли Чхан Хо.
+- Английский и китайский языки.
+- Электронная доска с настоящими камнями.
+
+## Принятые решения
+
+- Главная платформа — Android. Программа для ПК удалена из этой ветки, её код остаётся в `main`.
+- Весь интерфейс пиксельный, без окон в стиле системы.
+- Паузы перед ответом соперника сделаны намеренно.
+- Вода, дождь и фонари анимируются сменой цвета, игровой движок не нужен.
+- Реплики соперников общие: без имён и профессий, пол игрока не угадывается.
+- Игра и новелла развиваются отдельно, пока не решено иначе.

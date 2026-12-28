@@ -184,12 +184,6 @@ final class PixelBoard {
         }
     }
 
-    static int timeWidth(String text) {
-        int width=0;
-        for(int i=0;i<text.length();i++)width+=advance(text.charAt(i));
-        return width;
-    }
-
     private static int advance(char sign) {return sign>='0'&&sign<='9'?5:sign=='×'?4:sign==':'?2:3;}
 
     /** Scales are powers of two. Each doubling rounds the diagonals instead of leaving large blocks. */

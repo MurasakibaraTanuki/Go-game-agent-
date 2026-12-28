@@ -5,14 +5,14 @@ on:
     branches: [main]
     paths:
       - 'android/**'
-      - 'configs/gtp-cpu.cfg'
-      - 'scripts/play.py'
+      - 'build.gradle'
+      - 'settings.gradle'
       - '.github/workflows/android.yml'
   pull_request:
     paths:
       - 'android/**'
-      - 'configs/gtp-cpu.cfg'
-      - 'scripts/play.py'
+      - 'build.gradle'
+      - 'settings.gradle'
       - '.github/workflows/android.yml'
 permissions:
   contents: read

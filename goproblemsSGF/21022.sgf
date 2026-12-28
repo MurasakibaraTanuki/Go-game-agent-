@@ -1,9 +1,0 @@
-(;GE[tesuji]DI[12k]DP[56]SO[vougalar]CO[0]AW[ar]AW[cr]AW[bs]AW[bq]AW[cp]AW[co]AW[do]AW[cm]AW[ck]AW[el]AW[fm]AB[bm]AB[bn]AB[bo]AB[bp]AB[cq]AB[dq]AB[dp]AB[eo]AP[goproblems]
-(;B[dm]
-(;W[cl];B[cn]C[RIGHT])
-(;W[en];B[dn]C[RIGHT])
-(;W[cn];B[cl]C[RIGHT]))
-(;B[cn];W[dn];B[dm];W[en])
-(;B[dn];W[cn]
-(;B[dm];W[cl])
-(;B[cl];W[dm])))
