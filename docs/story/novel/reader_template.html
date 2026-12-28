@@ -7,27 +7,75 @@
 header{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;margin-bottom:36px;font:13px/1.4 system-ui,sans-serif}
 .brand{display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:700;letter-spacing:1px;text-transform:uppercase}.stones{display:inline-flex;align-items:center;gap:3px}.stones i{height:13px;width:13px;background:#242321;border-radius:50%;display:block}.stones i+i{background:#fff;border:1px solid #7f796b}
 h1{font-size:clamp(28px,6vw,43px);font-weight:normal;line-height:1.2;margin:12px 0 28px;color:var(--accent)}.scene{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.1em}p{white-space:pre-wrap;margin:0 0 1em}
-article{min-height:50vh}.choices{display:grid;gap:9px;margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
+article{min-height:50vh}article.short{min-height:0}.choices{display:grid;gap:9px;margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
 button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:15px/1.5 system-ui,sans-serif;padding:12px 15px;cursor:pointer;text-align:left}
 button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
 button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:space-between;gap:12px}.nav{display:flex;gap:7px}button.small{font-size:12px;padding:7px 10px}.scores{margin:28px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font:13px/1.5 system-ui,sans-serif}.scores h2{margin:0 0 8px;color:var(--accent);font-size:16px}.scores table{border-collapse:collapse;width:100%}.scores th,.scores td{padding:6px;text-align:left;border-bottom:1px solid var(--line)}.scores p{margin:8px 0 0}.hint{font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:20px}
 @media(prefers-color-scheme:dark){:root{--paper:#1d221e;--ink:#ebe5d5;--muted:#b5b6a6;--line:#495047;--accent:#b0cfb9;--panel:#252d27}}
 @media(max-width:450px){main{padding:16px 18px 70px}header{gap:8px;margin-bottom:24px}.brand{font-size:11px;letter-spacing:.5px}.nav{gap:4px}button.small{padding:6px 7px}}
+.eyes{font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.06em;color:var(--accent);margin:0 0 14px}p+.eyes{margin-top:26px}
+.voice{font:600 13px/1.3 system-ui,sans-serif;color:var(--accent);margin:0 0 3px}.voice.me{color:var(--muted)}.said{margin-top:0}
+.play{font:14px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 12px}
+.glossary{margin-top:30px;font:14px/1.6 system-ui,sans-serif;color:var(--muted)}.glossary summary{cursor:pointer;padding:8px 0;color:var(--accent)}.glossary dt{font-weight:600;color:var(--ink)}.glossary dd{margin:0 0 8px}
+.field{width:100%;font:16px/1.4 system-ui,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}.hint button{margin-top:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:26px 0 0;font:15px/1.5 system-ui,sans-serif}.card h2{margin:0 0 4px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.card label,.card .label{display:block;margin:16px 0 6px;color:var(--muted);font-size:14px}.card .field{background:var(--paper)}.card .given{padding:10px 0;border-bottom:1px solid var(--line)}
+.birds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.birds button{padding:4px 0;border-radius:12px;text-align:center;font-size:10.5px;line-height:1.3}.birds svg{display:block;width:calc(100% - 8px);height:auto;border-radius:9px;margin:0 auto 4px}.birds button[aria-pressed=true]{outline:3px solid var(--accent);border-color:var(--accent)}
+.owner{display:flex;align-items:center;gap:12px;margin-bottom:12px}.owner div{width:52px;flex:none}.owner svg{display:block;width:100%;border-radius:9px}.owner h2{margin:0}
+.side{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px;font:14px/1.55 system-ui,sans-serif;color:var(--muted)}.side p{margin:0 0 12px}.side button{width:100%;background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:600}
+.who{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.who small{color:var(--muted);font-size:13px;font-weight:400;white-space:nowrap}
+.group{font:600 13px/1.4 system-ui,sans-serif;color:var(--muted);margin:14px 0 0}
+.board{max-width:430px;margin:0 auto 18px;touch-action:manipulation}.board svg{display:block;width:100%;height:auto;border-radius:10px}.board [data-p]{cursor:pointer;outline:none}.board [data-p]:focus-visible{stroke:var(--accent);stroke-width:4}
+.gift{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}.gift svg,.shelf svg{display:block;width:100%;height:auto}.gift b{display:block}.gift small{color:var(--muted);font-size:13px}
+.shelf{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.shelf span{width:64px}.big{width:190px;margin:0 auto 22px}.big svg{display:block;width:100%}
 </style></head><body><main>
 <header><span class="brand"><span class="stones" aria-hidden="true"><i></i><i></i></span>Пока не убраны камни</span><div class="nav"><button id="back" class="small">Назад</button><button id="reset" class="small">Сначала</button></div></header>
 <div class="scene" id="scene"></div><h1 id="title"></h1><article id="story"></article><div class="choices" id="choices"></div>
-<div class="hint">Автономная книга. Выборы сохраняются на этом устройстве. Результат партии при чтении выбирайте сами; в приложении он будет приходить из игрового движка.</div>
+<details class="glossary"><summary>Слова го</summary><dl id="glossary"></dl></details>
+<div class="hint">Автономная книга. Выборы сохраняются на этом устройстве. Результат партии отмечайте сами, движка здесь нет.<br><button id="level" class="small" type="button"></button></div>
 </main>
 <script>
 'use strict';
 const book=/*__NOVEL_DATA__*/;
-const KEY='seventh-board-book-v2.1';
+const KEY='seventh-board-book-v2.6';
 let history=['001'],seed=Math.floor(Math.random()*4294967295)>>>0;
-try{const h=JSON.parse(localStorage.getItem(KEY));if(h&&Array.isArray(h.history)&&h.history.length&&h.history[0]==='001'&&h.history.every(x=>book.scenes[x])){history=h.history;seed=h.seed>>>0}}catch(e){}
+/* The form is checked field by field, so a damaged or older save cannot break the page. */
+function readCard(c){card=emptyCard();if(typeof c.name==='string')card.name=c.name.slice(0,20);if(rankStep(String(c.rank))!==null)card.rank=c.rank;if(book.card.styles.some(([k])=>k===c.style))card.style=c.style;if(book.card.birds.some(b=>b.id===c.bird))card.bird=c.bird;}
+const cardName=()=>card.name.trim(),bandOf=()=>{if(!card.rank)return 'none';const s=rankStep(card.rank);return s<=-9?'weak':s<=-1?'middle':'strong'};
+/* [[without a name|with {name}]], {name} and {rank} come from the form. */
+function fill(t){return t.replace(/\[\[(.*?)\|(.*?)\]\]/g,(_,a,b)=>cardName()?b:a).replace(/\{name\}/g,()=>cardName()).replace(/\{rank\}/g,()=>card.rank?rankName(card.rank):'').replace(/\{four\}/g,()=>{const x=cupState(new Set(history)).seats.filter(n=>n!=='Я');return x.slice(0,-1).join(', ')+' и '+x.at(-1)});}
+/* Ranks as steps: 1 kyu is 0, 1 dan is 1. Everybody moves by the distance between the reader and the hero (2 kyu),
+   inside the range that Human SL knows: 20 kyu to 9 dan. The prose keeps the original ranks. */
+function rankStep(code){const m=/^(\d+)([kd])$/.exec(code);if(!m)return null;const n=Number(m[1]);return m[2]==='k'?(n>=1&&n<=20?1-n:null):(n>=1&&n<=9?n:null);}
+const rankCode=s=>s>0?s+'d':(1-s)+'k',rankName=code=>code.slice(0,-1)+(code.endsWith('k')?' кю':' дан');
+function engineRank(code){return card.rank?rankCode(Math.max(-19,Math.min(9,rankStep(code)+rankStep(card.rank)-rankStep(book.club.hero)))):code;}
+/* Optional games, solved problems and gifts. "at" is the length of the history, so going back removes later entries. */
+const emptyPlay=()=>({games:[],solved:[],gifts:[]});
+let play=emptyPlay(),view=null;
+const emptyCard=()=>({name:'',rank:'',style:'none',bird:''});let card=emptyCard();
+try{const h=JSON.parse(localStorage.getItem(KEY));if(h&&Array.isArray(h.history)&&h.history.length&&h.history[0]==='001'&&h.history.every(x=>book.scenes[x])){history=h.history;seed=h.seed>>>0;const q=h.play;if(q&&['games','solved','gifts'].every(k=>Array.isArray(q[k])))play=q;readCard(h.card||{rank:h.level})}}catch(e){}
 const el=id=>document.getElementById(id);
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({history,seed}))}catch(e){}}
-function currentChoices(s){const seen=new Set(history);return s.choices.filter(c=>c.requires.every(x=>seen.has(x))&&!c.forbids.some(x=>seen.has(x))).map(c=>({label:c.label,to:c.ifVisited&&!seen.has(c.ifVisited)?c.otherwise:c.to}));}
-const ranks={'Рин':5,'Кэй':4,'Юки':4,'Ая':2,'Нана':1,'Дзюн':1,'Мио':0,'Сота':0,'Я':1};
+/* What was read in earlier playthroughs ("old") and in this one ("now"), as hashes of the authored text.
+   An edited text gets a new hash, so it counts as unread. The current history is never replaced by this memory. */
+const READ='seventh-board-read-v1',HERE='[тут]';let memory={old:new Set(),now:new Set()},full=false,skipped=[];
+try{const m=JSON.parse(localStorage.getItem(READ));for(const k of ['old','now'])if(m&&Array.isArray(m[k]))memory[k]=new Set(m[k])}catch(e){}
+function mark(t){let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;return x.toString(36);}
+const isOld=t=>memory.old.has(mark(t));
+function saveMemory(){try{localStorage.setItem(READ,JSON.stringify({old:[...memory.old],now:[...memory.now]}))}catch(e){}}
+for(const [term,meaning] of book.glossary||[]){const g=el('glossary'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=term;b.textContent=meaning;g.append(a,b)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({history,seed,play,card}))}catch(e){}}
+function currentChoices(s){const seen=new Set(history),cup=cupState(seen),mine=cup.invited.includes('Я');return s.choices.filter(c=>c.requires.every(x=>seen.has(x))&&!c.forbids.some(x=>seen.has(x))&&(!c.place||(c.place==='in')===mine)).map(c=>({label:c.label,to:c.ifVisited&&!seen.has(c.ifVisited)?c.otherwise:c.to}));}
+/* Single games between characters: D12 plus the rank code, ties are rolled again. Mori plays Aya with a handicap, so his code is 3. */
+const npcMatches={rin_kei:['Рин','Кэй',7101],yuki_rin:['Юки','Рин',7202],aya_mori:['Ая','Мори',7303]};
+function npcWinner(key){const [a,b,k]=npcMatches[key],rng=randomFor(k);let x,y;do{x=1+Math.floor(rng()*12)+ranks[a];y=1+Math.floor(rng()*12)+ranks[b]}while(x===y);return x>y?a:b;}
+function applies(x,seen,cup){return (!x.card||(x.card.name===undefined||x.card.name===!!cardName())&&(x.card.band===undefined||x.card.band===bandOf())&&(x.card.style===undefined||x.card.style===card.style))&&(!x.gift||play.gifts.length>0)&&Object.entries(x.club||{}).every(([who,n])=>play.games.filter(g=>g.week&&(who==='total'||g.who===who)).length>=n)&&(x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y))&&(!x.any||x.any.some(y=>seen.has(y)))&&(!x.npc||npcWinner(x.npc.match)===x.npc.winner)&&(!x.cup||x.cup.mine===undefined||cup.max===2&&cup.points[0]===x.cup.mine&&(x.cup.hope===undefined||(cup.points[3]===1)===x.cup.hope))&&(!x.cup||x.cup.mine!==undefined||(cup.max===3&&(!x.cup.champ||leaders(cup).length===1&&x.cup.champ.every(n=>leaders(cup)[0]===teamOf(cup,n)))&&(!x.cup.share||leaders(cup).length===x.cup.share)&&(!x.cup.total||x.cup.total.includes(cup.points[0]))&&(x.cup.in||[]).every(n=>cup.invited.includes(n))&&!(x.cup.out||[]).some(n=>cup.invited.includes(n))&&(x.cup.seat||[]).every(n=>cup.seats.includes(n))&&!(x.cup.noSeat||[]).some(n=>cup.seats.includes(n))&&(x.cup.won||[]).every(n=>lastRound(cup,n)==='1')&&(x.cup.lost||[]).every(n=>lastRound(cup,n)==='0')&&(!x.cup.draw||x.cup.draw===drawFor(cup))&&(x.cup.lot||[]).every(n=>byLot(cup,n))&&!(x.cup.noLot||[]).some(n=>byLot(cup,n))));}
+function leaders(cup){const top=Math.max(...cup.points);return [0,1,2,3].filter(i=>cup.points[i]===top);}
+const teamOf=(cup,n)=>cup.teams.findIndex(t=>t.includes(n));
+function lastRound(cup,n){return cup.results[teamOf(cup,n)][2];}
+/* A place is decided by the draw when the second and the third pair have equal points and this pair has the same number. */
+function drawFor(cup){const s=[...cup.points].sort((a,b)=>b-a);return s[1]!==s[2]?'none':s[0]>s[1]?'one':'two';}
+function byLot(cup,n){const s=[...cup.points].sort((a,b)=>b-a);return drawFor(cup)!=='none'&&cup.points[teamOf(cup,n)]===s[1];}
+/* Scenes where the reader plays a real game and then reports the result. */
+const PLAY=new Set(['030','131','143','148','153','262']);
+const ranks={'Рин':5,'Кэй':4,'Юки':4,'Ая':2,'Нана':1,'Дзюн':1,'Мио':0,'Сота':0,'Я':1,'Мори':3};
 function randomFor(key){let x=(seed^key)>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return (x/4294967296)}}
 function pairsFor(round,seen){
  let player=seen.has('014')?'Сота':'Кэй';
@@ -43,10 +91,10 @@ function cupState(seen){
   const rt=pairsFor(r,seen);
   for(let i=0;i<2;i++){
    const [a,b]=rounds[r-1][i];let win;
-   const manual=[['144','145'],['149','150'],['154','155']][r-1];
+   const wins=[['144','179'],['149','182'],['154','185']][r-1];
    if(rt[a].includes('Я')||rt[b].includes('Я')){
     const my=rt[a].includes('Я')?a:b,other=my===a?b:a;
-    win=seen.has(manual[0])?my:other;
+    win=wins.some(x=>seen.has(x))?my:other;
    }else{
     const rng=randomFor(r*9137+i*717+23);
     const skill=j=>rt[j].reduce((x,n)=>x+ranks[n],0);
@@ -59,10 +107,16 @@ function cupState(seen){
  const rng=randomFor(73999),tie=points.map(()=>rng());
  const order=[0,1,2,3].sort((a,b)=>points[b]-points[a]||tie[a]-tie[b]);
  const invited=order.slice(0,2).flatMap(i=>teams[i]);
- return {max,teams,points,results,rounds,invited};
+ /* Who really studies in the closed group. A free place goes down the table; in a pair the stronger one is asked first.
+    Sota (shifts) and Yuki (does not want to come every week) refuse, the hero keeps the place only if he said yes. */
+ const refuses=n=>n==='Сота'||n==='Юки'||n==='Я'&&!seen.has('203');
+ const queue=order.slice(2).flatMap(i=>[...teams[i]].sort((a,b)=>ranks[b]-ranks[a]));
+ const seats=[...invited,...queue].filter(n=>!refuses(n)).slice(0,4);
+ return {max,teams,points,results,rounds,invited,seats};
 }
+const called=n=>n==='Я'?cardName()||n:n,pairName=t=>t.map(called).join(' / ');
 function scoreTable(id,seen,cup){
- const display=['141','146','147','151','152','156','157','162','163','164','165'].includes(id);
+ const display=['141','146','147','151','152','156','157','162'].includes(id);
  if(!display)return;
  const {max,teams,points,results,rounds,invited}=cup;
  const heading=document.createElement('h2');heading.textContent=max?'Таблица школьного кубка':'Составы пар';
@@ -70,29 +124,224 @@ function scoreTable(id,seen,cup){
  const addText=(parent,tag,t)=>{let v=document.createElement(tag);v.textContent=t;parent.append(v);return v};
  const table=document.createElement('table'),tr=document.createElement('tr');['Пара','I','II','III','Очки'].forEach(x=>addText(tr,'th',x));table.append(tr);
  const nextRound=id==='141'?1:id==='147'?2:id==='152'?3:Math.max(1,max);const labelTeams=pairsFor(nextRound,seen);
- [0,1,2,3].sort((a,b)=>points[b]-points[a]||a-b).forEach(i=>{const row=document.createElement('tr');addText(row,'td',labelTeams[i].join(' / '));for(let j=0;j<3;j++)addText(row,'td',results[i][j]??'·');addText(row,'td',String(points[i]));table.append(row)});
+ [0,1,2,3].sort((a,b)=>points[b]-points[a]||a-b).forEach(i=>{const row=document.createElement('tr');addText(row,'td',pairName(labelTeams[i]));for(let j=0;j<3;j++)addText(row,'td',results[i][j]??'·');addText(row,'td',String(points[i]));table.append(row)});
  box.append(table);
- if(id==='164'){
-   addText(box,'p','Первые приглашения: '+invited.join(', ')+'. При отказе — очередь следующих участников.');
+ if(id==='162'){
+   addText(box,'p','Первые приглашения: '+invited.map(called).join(', ')+'. При отказе — очередь следующих участников.');
  }
- if(['141','147','152'].includes(id)){const rr=nextRound;addText(box,'p','Матчи тура: '+rounds[rr-1].map(([a,b])=>labelTeams[a].join(' / ')+' — '+labelTeams[b].join(' / ')).join('; ')+'.');}
+ if(['141','147','152'].includes(id)){const rr=nextRound;addText(box,'p','Матчи тура: '+rounds[rr-1].map(([a,b])=>pairName(labelTeams[a])+' — '+pairName(labelTeams[b])).join('; ')+'.');}
  addText(box,'p','Результаты других пар рассчитаны автоматически по D12; броски стабильны при возврате к сцене. Исход своей партии выбирает читатель.');el('story').append(box);
 }
-function go(to){history.push(to);persist();render()}
-function render(){const id=history[history.length-1],s=book.scenes[id];el('scene').textContent='СЦЕНА '+id+' · ПРОЧИТАНО '+history.length;el('title').textContent=s.title;el('story').replaceChildren();
+/* A scene read in an earlier playthrough comes back short: told by somebody whose story was read to the end, once each. */
+function shortOf(s){
+ if(full||!s.again||!isOld(s.text))return null;
+ return (s.eyes||[]).find(e=>e.after.some(id=>isOld(book.scenes[id].text))&&!isOld(e.text))||{text:s.again,voices:s.againVoices};
+}
+/* The authored blocks that the scene shows right now, in order. */
+function blocksOf(id){
+ const s=book.scenes[id],seen=new Set(history),cup=cupState(seen),outcome=['163','164','165'].find(x=>seen.has(x)),out=[];
+ const inserts=(s.historyInserts||[]).filter(x=>applies(x,seen,cup)),put=pos=>inserts.filter(x=>x.position===pos).forEach(x=>out.push(x.text));
+ if(s.variants&&s.variants[outcome])out.push(s.variants[outcome]);
+ put('before');const brief=shortOf(s);out.push(brief?brief.text:s.text);put('here');put('after');
+ if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[])out.push(cup.invited.includes(x.person)?x.invited:x.notInvited);
+ return out;
+}
+/* Skipping never decides anything: it stops at new text, at a choice, at a game, at the form, at the fair and at the cup table. */
+const STOP=new Set(['146','151','156','162']);
+function canSkip(){const id=here();return blocksOf(id).every(isOld)&&currentChoices(book.scenes[id]).length===1&&!PLAY.has(id)&&!STOP.has(id)&&id!==book.card.scene&&!fair.companions[id];}
+/* One known scene is just a click, so the button appears when there are at least two in a row. */
+function canSkipFar(){if(!canSkip())return false;history.push(currentChoices(book.scenes[here()])[0].to);const more=canSkip();history.pop();return more}
+function remember(){for(const t of blocksOf(here()))memory.now.add(mark(t));if(shortOf(book.scenes[here()]))memory.now.add(mark(book.scenes[here()].text));saveMemory()}
+function skipRead(){const names=[];while(canSkip()){remember();names.push(book.scenes[here()].title);history.push(currentChoices(book.scenes[here()])[0].to)}view=null;full=false;skipped=names;persist();render()}
+function go(to){remember();view=null;full=false;skipped=[];history.push(to);persist();render()}
+/* --- Training in the club and the go fair ------------------------------------------------ */
+const club=book.club,fair=book.fair,problemById=id=>book.problems.find(p=>p.id===id);
+const personById=id=>club.people.concat(fair.people).find(p=>p.id===id);
+const here=()=>history[history.length-1];
+/* The last page of the season itself; the hero's decision and January come after it. */
+const seasonEnds=id=>book.scenes[id].choices.length>0&&book.scenes[id].text.includes('[КОНЕЦ');
+function eveningOf(id){return club.evenings.find(e=>e.end?seasonEnds(id)||!book.scenes[id].choices.length:e.scenes.includes(id));}
+function weeksBefore(who,week){return new Set(play.games.filter(g=>g.who===who&&g.week&&g.week!==week).map(g=>g.week)).size;}
+/* Regulars come on fixed evenings; two visitors are chosen by the seed, and one of them is somebody you have met once. */
+function opponentsFor(week){
+ const seen=new Set(history),members=club.people.filter(p=>p.kind==='member'&&p.where.some(w=>w.evening===week&&!w.forbids.some(x=>seen.has(x))));
+ const rng=randomFor(week*5021+77),guests=club.people.filter(p=>p.kind==='guest').map(p=>({p,visits:weeksBefore(p.id,week),r:rng()})).filter(g=>{const [a,b]=g.p.where[Math.min(g.visits,1)];return week>=a&&week<=b}).sort((a,b)=>a.r-b.r);
+ const known=guests.find(g=>g.visits===1),rest=guests.filter(g=>g!==known).sort((a,b)=>(a.visits>1)-(b.visits>1)||a.r-b.r);
+ return {members,guests:(known?[known,...rest]:rest).slice(0,2).map(g=>g.p)};
+}
+function nameOf(p,week){return p.kind==='guest'?p.labels[Math.min(weeksBefore(p.id,week),1)]:p.labels[0];}
+function rankOf(p,week){return p.kind==='guest'&&!play.games.some(g=>g.who===p.id)?'сила неизвестна':p.rank;}
+function startGame(who,week){
+ const p=personById(who),same=play.games.filter(g=>g.who===who&&(g.week||0)===(week||0)).length,before=p.texts.before;
+ const text=same?club.before[(play.games.length)%club.before.length]:p.kind==='guest'?before[Math.min(weeksBefore(who,week),1)]:before[weeksBefore(who,week)%before.length];
+ view={step:'game',who,week,text};render();
+}
+function endGame(out){
+ const {who,week}=view,p=personById(who),again=play.games.some(g=>g.who===who&&g.out===out),same=play.games.some(g=>g.who===who&&(g.week||0)===(week||0));
+ const talks=p.texts.talk||[],done=play.games.filter(g=>g.who===who&&g.talk).length,talk=!same&&week&&done<talks.length&&(p.kind!=='guest'||done===weeksBefore(who,week))?talks[done]:'';
+ const repeat=out==='stop'?club.afterStop:out==='resign'?club.afterResign:club.after,text=again?repeat[play.games.length%repeat.length]:p.texts[out][0];
+ play.games.push({who,week:week||0,out,talk:talk?1:0,at:history.length});persist();
+ view={step:'after',who,week,text,talk};render();
+}
+const isWin=o=>o==='win'||o==='win+',isLoss=o=>o==='loss'||o==='loss+'||o==='resign';
+function tally(who){const g=play.games.filter(x=>x.who===who);return [g.filter(x=>isWin(x.out)).length,g.filter(x=>isLoss(x.out)).length,g.filter(x=>x.out==='stop').length];}
+function tokens(){return play.solved.filter(s=>problemById(s.id).place==='fair').length+play.games.filter(g=>!g.week).reduce((n,g)=>n+(isWin(g.out)?2:isLoss(g.out)?1:0),0)-play.gifts.reduce((n,g)=>n+fair.gifts.find(x=>x.id===g.id).cost,0);}
+function neighbours(p){const x=p%9,y=(p-x)/9,o=[];if(x)o.push(p-1);if(x<8)o.push(p+1);if(y)o.push(p-9);if(y<8)o.push(p+9);return o;}
+/* Returns null for a move without liberties: suicide is not allowed. */
+function place(board,p,colour){
+ const b=board.split('');b[p]=colour;
+ const chain=q=>{const c=b[q],s=new Set([q]),st=[q];let free=0;while(st.length)for(const n of neighbours(st.pop())){if(b[n]==='.')free++;else if(b[n]===c&&!s.has(n)){s.add(n);st.push(n)}}return {s,free}};
+ for(const n of neighbours(p))if(b[n]!=='.'&&b[n]!==colour){const c=chain(n);if(!c.free)for(const q of c.s)b[q]='.'}
+ return chain(p).free?b.join(''):null;
+}
+function boardSvg(board,active,marks,last){
+ const c=i=>24+i*34;let s='<svg viewBox="0 0 320 320" role="group" aria-label="Доска 9 на 9"><rect width="320" height="320" fill="#e3bf78"/><path d="';
+ for(let i=0;i<9;i++)s+='M24 '+c(i)+'H296M'+c(i)+' 24V296';
+ s+='" stroke="#7a5c33" stroke-width="1.2"/>';
+ for(const p of [20,24,40,56,60])s+='<circle cx="'+c(p%9)+'" cy="'+c((p-p%9)/9)+'" r="3" fill="#7a5c33"/>';
+ for(let p=0;p<81;p++){const x=c(p%9),y=c((p-p%9)/9),v=board[p];
+  if(v==='B')s+='<circle cx="'+x+'" cy="'+y+'" r="15.6" fill="#25262a"/>';
+  else if(v==='W')s+='<circle cx="'+x+'" cy="'+y+'" r="15.2" fill="#fbfaf5" stroke="#7f796b"/>';
+  else if(active)s+='<rect data-p="'+p+'" x="'+(x-17)+'" y="'+(y-17)+'" width="34" height="34" fill="transparent" tabindex="0" role="button" aria-label="'+'АБВГДЕЖЗИ'[p%9]+((p-p%9)/9+1)+'"/>';
+  if(v!=='.'&&marks.includes(p))s+='<path d="M'+x+' '+(y-8)+'l7 12h-14z" fill="none" stroke="#c8553d" stroke-width="2.4"/>';
+  if(v!=='.'&&p===last)s+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="none" stroke="#c8553d" stroke-width="2.6"/>';
+ }
+ return s+'</svg>';
+}
+const voice=kind=>{const c=fair.companions[here()],l=view.fair&&c?c[kind]:club[kind];return l[(play.solved.length+view.tries)%l.length]};
+const rankByName=n=>club.people.find(p=>p.labels[0]===n).kata;
+/* Who to set up on the board for the games that belong to the story. */
+function storyStrength(id){
+ const s=n=>n+' '+rankName(engineRank(rankByName(n)));
+ if(id==='030'||id==='262')return s('Кэй');if(id==='131')return s('Юки');
+ const round=['143','148','153'].indexOf(id)+1;if(!round)return '';
+ const t=pairsFor(round,new Set(history));return 'напарник '+s(t[0][1])+', соперники '+t[round].map(s).join(' и ');
+}
+const strengthNote=text=>card.rank?'Сила для вашего ранга ('+rankName(card.rank)+'): '+text+'.':'Сила: '+text+'. Чтобы подстроить её под себя, укажите свою силу в анкете внизу страницы.';
+function tryPoint(p){
+ const t=problemById(view.id);if(view.step!=='task'||view.state==='solved'||t.board[p]!=='.')return;
+ if(place(t.board,p,'B')===null){view={...view,note:'Сюда ходить нельзя: у камня не будет ни одного дыхания. Попыткой это не считается.'};render();return}
+ if(p===t.answer){const text=voice('right');if(!play.solved.some(s=>s.id===t.id)){play.solved.push({id:t.id,at:history.length});persist()}view={...view,state:'solved',board:place(t.board,p,'B'),last:p,text};}
+ else{const reply=t.replies[p],b=place(t.board,p,'B');view={...view,state:'wrong',tries:view.tries+1,board:reply===undefined?b:place(b,reply,'W'),last:reply===undefined?p:reply,text:voice('wrong'),note:reply===undefined?'Этот ход слишком далеко от дела.':'Белые ответили, и ничего не вышло.'};}
+ render();
+}
+function openTask(id,isFair){view={step:'task',id,fair:isFair,state:'open',tries:0};render()}
+function give(id){play.gifts.push({id,at:history.length});persist();view={step:'gift',id,fair:true};render()}
+const make=(parent,tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;parent.append(n);return n};
+/* The paper form. Every change is saved at once. */
+function cardForm(parent){
+ const box=make(parent,'section','card'),seen=new Set(history),reason=Object.keys(book.card.reasons).find(x=>seen.has(x));make(box,'h2','','Школа го «Кая» · анкета');
+ const field=(id,text,node)=>{const l=make(box,'label','',text);l.htmlFor=id;node.id=id;node.className='field';box.append(node);return node};
+ const name=field('card-name','Имя',document.createElement('input'));name.type='text';name.maxLength=20;name.autocomplete='off';name.value=card.name;name.oninput=()=>{card.name=name.value;persist()};
+ const pick=(id,text,list,value,set)=>{const f=field(id,text,document.createElement('select'));for(const [k,t] of list){const o=make(f,'option','',t);o.value=k}f.value=value;f.onchange=()=>{set(f.value);persist()}};
+ pick('card-rank','Сила в интернете',[['','Не знаю'],...[...Array(29)].map((_,i)=>rankCode(i-19)).map(c=>[c,c==='20k'?'20 кю или только начинаю':rankName(c)])],card.rank,v=>{card.rank=v});
+ pick('card-style','Стиль',book.card.styles,card.style,v=>{card.style=v});
+ make(box,'p','label','Вместо фотографии');const row=make(box,'div','birds'),all=[];
+ for(const b of book.card.birds){const n=make(row,'button');n.type='button';n.innerHTML=b.art;make(n,'span','',b.name);all.push([b.id,n]);n.onclick=()=>{card.bird=card.bird===b.id?'':b.id;persist();mark()}}
+ const mark=()=>all.forEach(([k,n])=>n.setAttribute('aria-pressed',String(card.bird===k)));mark();
+ if(reason){make(box,'p','label','Почему пришёл (почерк Аи)');make(box,'p','given',book.card.reasons[reason])}
+}
+function button(label,note,fn,cls){const b=make(el('choices'),'button',cls||'choice');b.type='button';const a=make(b,'span','',label);if(note){b.className+=' who';make(b,'small','',note)}else if(!cls){const r=make(b,'span','','→');r.setAttribute('aria-hidden','true')}b.onclick=fn;return a;}
+function side(text,label,fn){const box=make(el('choices'),'section','side');make(box,'p','',text);const b=make(box,'button','',label);b.type='button';b.onclick=fn;}
+const picture=(parent,cls,art)=>{const n=make(parent,'div',cls);n.innerHTML=art;return n};
+function renderPlay(){
+ const v=view,story=el('story'),prose=t=>{for(const x of t.split(/\n\s*\n/))if(x)make(story,'p','',x)};
+ story.className='short';story.replaceChildren();el('choices').replaceChildren();el('back').disabled=false;
+ const week=v.week,isFair=v.fair||!week&&v.step!=='task'&&v.step!=='list';
+ const head=(a,b)=>{el('scene').textContent=a;el('title').textContent=b};
+ const home=()=>{view=null;render()},list=()=>{view=isFair?{step:'fair',fair:true}:{step:'list',week:eveningOf(here()).week};render()};
+ el('level').hidden=v.step==='card';
+ if(v.step==='card'){
+  head('ШКОЛА ГО «КАЯ»','Моя анкета');prose('Сила в интернете нужна, чтобы подобрать соперников за доской. Их ранги в тексте от неё не меняются.');cardForm(story);
+  button('Вернуться к истории','',()=>{view=null;render()});
+ }
+ if(v.step==='list'){
+  head('ТРЕНИРОВКА','Свободная доска');prose(eveningOf(here()).text);
+  const o=opponentsFor(week),row=p=>button(nameOf(p,week),rankOf(p,week),()=>startGame(p.id,week));
+  if(o.members.length){make(el('choices'),'p','group','Свои');o.members.forEach(row)}
+  if(o.guests.length){make(el('choices'),'p','group','Незнакомцы в кафе');o.guests.forEach(row)}
+  const tasks=book.problems.filter(p=>p.place==='club'),next=tasks.find(p=>!play.solved.some(s=>s.id===p.id));
+  make(el('choices'),'p','group','Одному');button(next?'Решить задачу':'Перерешать задачи',play.solved.filter(s=>problemById(s.id).place==='club').length+' из '+tasks.length,()=>openTask((next||tasks[0]).id,false));
+  button('Вернуться к истории','',home);
+ }
+ if(v.step==='fair'){
+  const c=fair.companions[here()],n=tokens();head('ЯРМАРКА ГО · ЖЕТОНОВ: '+n,'Прилавки');prose(fair.intro);
+  if(play.gifts.length){make(story,'p','group',c.name+': подарки');const s=make(story,'div','shelf');for(const g of play.gifts)picture(s,'',fair.gifts.find(x=>x.id===g.id).art).setAttribute('style','width:64px')}
+  const tasks=book.problems.filter(p=>p.place==='fair'),done=tasks.filter(p=>play.solved.some(s=>s.id===p.id)),next=tasks.find(p=>!done.includes(p));
+  make(el('choices'),'p','group','Стенд с задачами');button(next?'Решить задачу':'Все задачи решены. Повторить',done.length+' из '+tasks.length,()=>openTask((next||tasks[0]).id,true));
+  make(el('choices'),'p','group','Партии на доске 9×9');for(const p of fair.people)button(p.labels[0],p.rank,()=>startGame(p.id,0));
+  make(el('choices'),'p','group','Призы');
+  for(const g of fair.gifts){const own=play.gifts.some(x=>x.id===g.id),b=make(el('choices'),'button','gift');b.type='button';picture(b,'',g.art);const t=make(b,'span');make(t,'b','',g.name);make(t,'small','',own?'уже подарено':n>=g.cost?'жетонов: '+g.cost+' · подарить '+c.to:'жетонов: '+g.cost);b.disabled=own||n<g.cost;b.onclick=()=>give(g.id)}
+  button('Уйти с ярмарки','',home);
+ }
+ if(v.step==='game'){
+  const p=personById(v.who);head(week?'ТРЕНИРОВКА':'ЯРМАРКА ГО · ДОСКА 9×9',nameOf(p,week));prose(v.text);
+  make(el('choices'),'p','play','Сыграйте эту партию на доске и отметьте, чем она закончилась. Если играть не хочется, выберите исход сами.');
+  const known=p.kind!=='guest'||play.games.some(g=>g.who===p.id),strength=strengthNote(rankName(engineRank(p.kata)));
+  if(known)make(el('choices'),'p','play',strength);else{const d=make(el('choices'),'details','play');make(d,'summary','','Показать силу незнакомца');make(d,'p','',strength)}
+  const outs=p.kind==='member'?[['win+','Я выиграл с большим запасом'],['win','Я выиграл, разница в несколько очков'],['loss','Я проиграл, разница в несколько очков'],['loss+','Я проиграл с большим отставанием'],['resign','Я сдался или не уложился во время'],['stop','Партию прервали, результата нет']]:[['win','Я выиграл'],['loss','Я проиграл или сдался'],['stop','Партию прервали, результата нет']];
+  for(const [k,t] of outs)button(t,'',()=>endGame(k));
+ }
+ if(v.step==='after'){
+  const p=personById(v.who),[a,b,c]=tally(v.who);head(week?'ТРЕНИРОВКА':'ЯРМАРКА ГО · ЖЕТОНОВ: '+tokens(),'После партии');prose(v.text);if(v.talk)prose(v.talk);
+  make(story,'p','play',(p.kind==='guest'?'Сила соперника: '+p.rank+'. ':'')+'Счёт ваших партий: '+a+':'+b+(c?', прервано: '+c:'')+'.');
+  button('Сыграть ещё раз','',()=>startGame(v.who,week));button(week?'Выбрать другого соперника':'Вернуться к прилавкам','',list);if(week)button('Вернуться к истории','',home);
+ }
+ if(v.step==='task'){
+  const t=problemById(v.id),pool=book.problems.filter(p=>p.place===t.place),next=pool.find(p=>!play.solved.some(s=>s.id===p.id));
+  head(v.fair?'ЯРМАРКА ГО · ЖЕТОНОВ: '+tokens():'ТРЕНИРОВКА','Задача '+(pool.indexOf(t)+1)+' из '+pool.length);
+  prose('Ход чёрных. '+t.task);
+  const box=picture(story,'board',boardSvg(v.state==='open'?t.board:v.board,v.state==='open',t.marks,v.last));
+  const hit=e=>{const p=e.target&&e.target.dataset&&e.target.dataset.p;if(p!==undefined&&p!=='')tryPoint(Number(p))};
+  box.onclick=hit;box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(e)}};
+  if(v.state==='open'&&v.note)prose(v.note);
+  if(v.state!=='open'){prose(v.state==='solved'?t.solved:v.note);prose(v.text)}
+  if(v.state==='wrong')button('Попробовать ещё раз','',()=>{view={...view,state:'open',last:undefined,note:''};render()});
+  if(v.state==='solved'){const after=next||pool[(pool.indexOf(t)+1)%pool.length];button('Следующая задача','',()=>openTask(after.id,v.fair))}
+  button(v.fair?'Вернуться к прилавкам':'Вернуться к списку','',list);
+ }
+ if(v.step==='gift'){
+  const c=fair.companions[here()],g=fair.gifts.find(x=>x.id===v.id);head('ПОДАРОК',g.name);picture(story,'big',g.art);prose(c.gifts[g.id]);
+  button('Вернуться к прилавкам','',list);button('Уйти с ярмарки','',home);
+ }
+ window.scrollTo({top:0,behavior:'instant'});
+}
+/* Shown on the last page: the games of this season, those of the story included. */
+function seasonBox(){
+ const seen=new Set(history),own=[['Кэй',['191','192','263'],['193','194','195','264']],['Юки',['197','198'],['199','200','201']],['Кубок',['144','179','149','182','154','185'],['145','180','181','150','183','184','155','186','187']]];
+ const rows=new Map(),add=(k,a,b,c=0)=>{const r=rows.get(k)||[0,0,0];r[0]+=a;r[1]+=b;r[2]+=c;rows.set(k,r)};
+ for(const [k,w,l] of own){const a=w.filter(x=>seen.has(x)).length,b=l.filter(x=>seen.has(x)).length;if(a+b)add(k,a,b)}
+ for(const g of play.games){const p=personById(g.who);add(p.kind==='member'?p.labels[0]:g.week?'Незнакомцы в кафе':'Ярмарка',isWin(g.out)?1:0,isLoss(g.out)?1:0,g.out==='stop'?1:0)}
+ if(!rows.size)return;
+ const box=make(el('story'),'section','scores'),bird=book.card.birds.find(b=>b.id===card.bird),top=make(box,'div','owner');if(bird)picture(top,'',bird.art);make(top,'h2','','Партии за сезон'+(cardName()?'. '+cardName():''));const t=make(box,'table'),h=make(t,'tr');const cut=[...rows.values()].some(x=>x[2]);for(const x of ['С кем','Победы','Поражения',...(cut?['Прервано']:[])])make(h,'th','',x);
+ for(const [k,x] of rows){const r=make(t,'tr');make(r,'td','',k);for(const n of cut?x:x.slice(0,2))make(r,'td','',String(n))}
+}
+function render(){el('level').hidden=here()===book.card.scene;el('level').textContent=card.rank?'Анкета. Сила: '+rankName(card.rank):'Моя анкета';if(view){renderPlay();return}const id=history[history.length-1],s=book.scenes[id];el('scene').textContent='СЦЕНА '+id+' · ПРОЧИТАНО '+history.length;el('title').textContent=s.title;el('story').className='';el('story').replaceChildren();
 const seen=new Set(history),cup=cupState(seen);
-const outcome=['163','164','165'].find(x=>seen.has(x));const context=(s.historyInserts||[]).filter(x=>(x.requires||[]).every(y=>seen.has(y))&&!(x.forbids||[]).some(y=>seen.has(y)));
-const appendProse=t=>{for(const paragraph of t.split(/\n\s*\n/)){if(!paragraph)continue;const node=document.createElement('p');node.textContent=paragraph;el('story').append(node)}};
-if(s.variants&&s.variants[outcome])appendProse(s.variants[outcome]);
-for(const x of context.filter(x=>x.position==='before'))appendProse(x.text);
-appendProse(s.text);
-for(const x of context.filter(x=>x.position==='after'))appendProse(x.text);
+const outcome=['163','164','165'].find(x=>seen.has(x));const context=(s.historyInserts||[]).filter(x=>applies(x,seen,cup));
+/* voices: the speakers by the number of the paragraph; the name stands over the line and is not repeated while the same person goes on. */
+let lastLabel=null;const appendProse=(t,who,from=0)=>{let i=from;for(const paragraph of fill(t).split(/\n\s*\n/)){if(!paragraph)continue;const w=who&&who[i++];if(w&&w[1]!==lastLabel)make(el('story'),'div',w[0]==='Я'?'voice me':'voice',w[1]);lastLabel=w?w[1]:null;make(el('story'),'p',w?'said':'',paragraph)}return i};
+if(s.variants&&s.variants[outcome])appendProse(s.variants[outcome],s.variantVoices[outcome]);
+for(const x of context.filter(x=>x.position==='before'))appendProse(x.text,x.voices);
+const brief=shortOf(s),[head,tail]=(brief?brief.text:s.text).split(HERE);
+if(brief&&brief.who)make(el('story'),'p','eyes','Глазами '+brief.who);
+const voices=brief?brief.voices:s.voices,cut=appendProse(head,voices);if(brief&&brief.who&&context.some(x=>x.position==='after'))make(el('story'),'p','eyes','И снова я');if(tail!==undefined){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text,x.voices);appendProse(tail,voices,cut+1)}
+for(const x of context.filter(x=>x.position==='after'))appendProse(x.text,x.voices);
+if(id===book.card.scene)cardForm(el('story'));
 scoreTable(id,seen,cup);
-if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[])appendProse(cup.invited.includes(x.person)?x.invited:x.notInvited);
-el('choices').replaceChildren();const options=currentChoices(s);for(const o of options){let b=document.createElement('button');b.type='button';b.className='choice';let label=document.createElement('span');label.textContent=o.label;let arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(label,arrow);b.onclick=()=>go(o.to);el('choices').append(b)}
+if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[]){const k=cup.invited.includes(x.person)?'invited':'notInvited';appendProse(x[k],x[k+'Voices'])}
+if(seasonEnds(id))seasonBox();
+if(!s.choices.length)remember();
+el('choices').replaceChildren();
+if(skipped.length)make(el('choices'),'p','play','Промотано: '+skipped.join(', ')+'. «Назад» возвращает по одной сцене.');
+if(brief){const b=make(el('choices'),'button','small',brief.who?'Показать, как это было в первый раз':'Эту сцену вы уже читали, здесь короткая версия. Показать целиком');b.type='button';b.onclick=()=>{full=true;render()}}
+if(canSkipFar()){const b=make(el('choices'),'button','','Промотать знакомое до нового места');b.type='button';b.onclick=skipRead}
+if(fair.companions[id])side('На ярмарке есть стенд с задачами, доски 9×9 и прилавок с призами. Подарок можно вручить сразу.','Пройтись по ярмарке',()=>{view={step:'fair',fair:true};render()});if(PLAY.has(id)){const n=document.createElement('p');n.className='play';n.textContent='Сыграйте эту партию на доске и отметьте, чем она закончилась. Если играть не хочется, выберите исход сами. '+strengthNote(storyStrength(id));el('choices').append(n)}const options=currentChoices(s);for(const o of options){let b=document.createElement('button');b.type='button';b.className='choice';let label=document.createElement('span');label.textContent=o.label;let arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(label,arrow);b.onclick=()=>go(o.to);el('choices').append(b)}
 if(!options.length){let b=document.createElement('button');b.textContent='Начать другую историю';b.onclick=()=>restart();el('choices').append(b)}
+const evening=eveningOf(id);if(evening)side(evening.text,evening.end?'Свободная игра, вне истории':'Потренироваться в клубе',()=>{view={step:'list',week:evening.week};render()});
 el('back').disabled=history.length===1;window.scrollTo({top:0,behavior:'instant'});}
-function restart(){if(history.length>1&&!confirm('Начать заново? Текущее прохождение будет сброшено.'))return;history=['001'];seed=Math.floor(Math.random()*4294967295)>>>0;persist();render()}
-el('reset').onclick=restart;el('back').onclick=()=>{if(history.length>1){history.pop();persist();render()}};
+function restart(){if(history.length>1&&!confirm('Начать заново? Текущее прохождение будет сброшено.'))return;for(const x of memory.now)memory.old.add(x);memory.now=new Set();saveMemory();full=false;skipped=[];history=['001'];play=emptyPlay();view=null;seed=Math.floor(Math.random()*4294967295)>>>0;persist();render()}
+el('level').onclick=()=>{view={step:'card'};render()};
+el('reset').onclick=restart;el('back').onclick=()=>{if(view){view=['list','fair','card'].includes(view.step)?null:view.fair||!view.week&&view.step!=='task'?{step:'fair',fair:true}:{step:'list',week:eveningOf(here()).week};render();return}full=false;skipped=[];if(history.length>1){history.pop();for(const k of ['games','solved','gifts'])play[k]=play[k].filter(x=>x.at<=history.length);persist();render()}};
 render();
 </script></body></html>
