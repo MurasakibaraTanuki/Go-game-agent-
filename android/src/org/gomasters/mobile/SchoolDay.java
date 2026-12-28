@@ -22,14 +22,14 @@ enum SchoolDay {
     }
 
     String welcome(boolean running,boolean played,int solved) {
-        if(running)return greeting+"! Я оставила камни на доске. Продолжим?";
+        if(running)return greeting+"! Партия не закончена. Продолжим?";
         if(played)return greeting+"! Сыграем ещё или разберём прошлую партию?";
-        if(solved>0)return greeting+"! Вижу, ты уже решаешь задачи. Сыграем партию?";
+        if(solved>0)return greeting+"! Как задачи? Может, теперь партию?";
         switch(this) {
-            case DAWN:return "Доброе утро! Чай уже заварился. Начнём с одной задачи?";
-            case DAY:return "Привет! Я Юки. Давай сыграем в тени клёна?";
-            case DUSK:return "Добрый вечер! Я зажгла фонари. Сыграем партию?";
-            default:return "Ещё не спишь? Давай тихонько решим одну задачу.";
+            case DAWN:return "Доброе утро! Сыграем или начнём с задачи?";
+            case DAY:return "Привет! Я Юки. Сыграем?";
+            case DUSK:return "Добрый вечер! Есть время на партию?";
+            default:return "Уже поздно. Может, одну задачу перед сном?";
         }
     }
 }
