@@ -14,6 +14,7 @@ button.choice{color:var(--accent);font-weight:600;display:flex;justify-content:s
 @media(prefers-color-scheme:dark){:root{--paper:#1d221e;--ink:#ebe5d5;--muted:#b5b6a6;--line:#495047;--accent:#b0cfb9;--panel:#252d27}}
 @media(max-width:450px){main{padding:16px 18px 70px}header{gap:8px;margin-bottom:24px}.brand{font-size:11px;letter-spacing:.5px}.nav{gap:4px}button.small{padding:6px 7px}}
 .eyes{font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.06em;color:var(--accent);margin:0 0 14px}p+.eyes{margin-top:26px}
+.voice{font:600 13px/1.3 system-ui,sans-serif;color:var(--accent);margin:0 0 3px}.voice.me{color:var(--muted)}.said{margin-top:0}
 .play{font:14px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 12px}
 .glossary{margin-top:30px;font:14px/1.6 system-ui,sans-serif;color:var(--muted)}.glossary summary{cursor:pointer;padding:8px 0;color:var(--accent)}.glossary dt{font-weight:600;color:var(--ink)}.glossary dd{margin:0 0 8px}
 .field{width:100%;font:16px/1.4 system-ui,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}.hint button{margin-top:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:26px 0 0;font:15px/1.5 system-ui,sans-serif}.card h2{margin:0 0 4px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.card label,.card .label{display:block;margin:16px 0 6px;color:var(--muted);font-size:14px}.card .field{background:var(--paper)}.card .given{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -129,7 +130,7 @@ function scoreTable(id,seen,cup){
 /* A scene read in an earlier playthrough comes back short: told by somebody whose story was read to the end, once each. */
 function shortOf(s){
  if(full||!s.again||!isOld(s.text))return null;
- return (s.eyes||[]).find(e=>e.after.some(id=>isOld(book.scenes[id].text))&&!isOld(e.text))||{text:s.again};
+ return (s.eyes||[]).find(e=>e.after.some(id=>isOld(book.scenes[id].text))&&!isOld(e.text))||{text:s.again,voices:s.againVoices};
 }
 /* The authored blocks that the scene shows right now, in order. */
 function blocksOf(id){
@@ -313,13 +314,14 @@ function seasonBox(){
 function render(){el('level').hidden=here()===book.card.scene;el('level').textContent=card.rank?'Анкета. Сила: '+rankName(card.rank):'Моя анкета';if(view){renderPlay();return}const id=history[history.length-1],s=book.scenes[id];el('scene').textContent='СЦЕНА '+id+' · ПРОЧИТАНО '+history.length;el('title').textContent=s.title;el('story').className='';el('story').replaceChildren();
 const seen=new Set(history),cup=cupState(seen);
 const outcome=['163','164','165'].find(x=>seen.has(x));const context=(s.historyInserts||[]).filter(x=>applies(x,seen,cup));
-const appendProse=t=>{t=fill(t);for(const paragraph of t.split(/\n\s*\n/)){if(!paragraph)continue;const node=document.createElement('p');node.textContent=paragraph;el('story').append(node)}};
+/* voices: the speakers by the number of the paragraph; the name stands over the line and is not repeated while the same person goes on. */
+let lastLabel=null;const appendProse=(t,who,from=0)=>{let i=from;for(const paragraph of fill(t).split(/\n\s*\n/)){if(!paragraph)continue;const w=who&&who[i++];if(w&&w[1]!==lastLabel)make(el('story'),'div',w[0]==='Я'?'voice me':'voice',w[1]);lastLabel=w?w[1]:null;make(el('story'),'p',w?'said':'',paragraph)}return i};
 if(s.variants&&s.variants[outcome])appendProse(s.variants[outcome]);
-for(const x of context.filter(x=>x.position==='before'))appendProse(x.text);
+for(const x of context.filter(x=>x.position==='before'))appendProse(x.text,x.voices);
 const brief=shortOf(s),[head,tail]=(brief?brief.text:s.text).split(HERE);
 if(brief&&brief.who)make(el('story'),'p','eyes','Глазами '+brief.who);
-appendProse(head);if(brief&&brief.who&&context.some(x=>x.position==='after'))make(el('story'),'p','eyes','И снова я');if(tail!==undefined){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text);appendProse(tail)}
-for(const x of context.filter(x=>x.position==='after'))appendProse(x.text);
+const voices=brief?brief.voices:s.voices,cut=appendProse(head,voices);if(brief&&brief.who&&context.some(x=>x.position==='after'))make(el('story'),'p','eyes','И снова я');if(tail!==undefined){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text,x.voices);appendProse(tail,voices,cut+1)}
+for(const x of context.filter(x=>x.position==='after'))appendProse(x.text,x.voices);
 if(id===book.card.scene)cardForm(el('story'));
 scoreTable(id,seen,cup);
 if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[])appendProse(cup.invited.includes(x.person)?x.invited:x.notInvited);

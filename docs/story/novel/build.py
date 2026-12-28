@@ -13,8 +13,9 @@ for f in sorted(ROOT.glob('[0-9]*.txt')):
         header,*lines=chunk.strip().splitlines()
         sid,title=header.split(' | ',1)
         if sid in SCENES: raise ValueError(f'duplicate {sid}')
-        choices=[];body=[]
+        choices=[];body=[];stage=[]
         for line in lines:
+            if line.startswith('& '): stage.append(line[2:].strip());continue # for the artist, never shown to the reader
             if line.startswith('-> '):
                 rule,label=line[3:].split(' | ',1)
                 m=pattern.fullmatch(rule)
@@ -23,6 +24,7 @@ for f in sorted(ROOT.glob('[0-9]*.txt')):
                 choices.append(dict(to=dest,label=label,ifVisited=condition,otherwise=alt,requires=req.split(',') if req else [],forbids=forbid.split(',') if forbid else [],place=place))
             else: body.append(line)
         SCENES[sid]={'title':title,'text':'\n'.join(body).strip(),'choices':choices,'source':f.name}
+        if stage: SCENES[sid]['stage']=' '.join(stage)
 assert set(SCENES)=={f'{i:03d}' for i in range(1,len(SCENES)+1)}
 HERE='[тут]' # a paragraph of its own: inserts with position "here" go in this place
 # Short versions of common scenes for a reader who has read the full text in an earlier playthrough.
@@ -143,6 +145,27 @@ def when(x):
     if 'style' in k: out.append('если стиль в анкете: '+dict(CARD['styles'])[k['style']].lower())
     if x.get('gift'): out.append('если на ярмарке вы сделали подарок')
     return '; '.join(out)
+# Who speaks. A paragraph `@Рин: «...»` or `@Рин (Девушка): «...»` (a label until the name is known) is a line of that person;
+# the mark leaves the text and goes to `voices`: {number of the paragraph: [person, label]}. In the game this is the name plate.
+CAST={'Я','Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори','Начальник','Хозяин','Смотритель','Мидори','Фудзита','Парень','Отец','Ито'}
+SPEECH=re.compile(r'@([А-ЯЁ][а-яё]*)(?: \((.+?)\))?: («.+»\.?)')
+def take_speakers(d,where,key='text',who='voices'):
+    parts=re.split(r'\n\n+',d[key]);found={}
+    for i,p in enumerate(parts):
+        if not p.startswith('@'): continue
+        m=SPEECH.fullmatch(p);assert m and m[1] in CAST,(where,p)
+        parts[i]=m[3];found[str(i)]=[m[1],m[2] or m[1]]
+    if not found: return
+    d[key]='\n\n'.join(parts);d[who]=found
+    for i,p in enumerate(parts):
+        assert str(i) in found or not p.startswith('«'),(where,'a line without a speaker',p)
+        assert len(p)<=270,(where,'too long for one box on the screen',len(p),p)
+for sid,s in SCENES.items():
+    take_speakers(s,sid)
+    if 'again' in s: take_speakers(s,sid+' again',key='again',who='againVoices')
+    for x in s.get('eyes',[])+s.get('historyInserts',[]): take_speakers(x,sid)
+def marked(text,who,form='{}: {}'):
+    return '\n\n'.join(form.format((who or {})[str(i)][1],p) if str(i) in (who or {}) else p for i,p in enumerate(re.split(r'\n\n+',text)))
 def item_flags(x): return set(x.get('requires',[]))|set(x.get('forbids',[]))|set(x.get('any',[]))
 def words(s): return len(re.findall(r'\b[\w-]+\b',s['text'].replace(HERE,'')))
 for sid,s in SCENES.items(): assert HERE not in s['text'] or f'\n\n{HERE}\n\n' in '\n\n'+s['text']+'\n\n' and 'again' not in s,sid
@@ -228,24 +251,25 @@ variants=json.loads((ROOT/'epilogue_variants.json').read_text())
 groups={'rin':['040','118'],'nana':['060','121'],'mio':['080','119'],'aya':['100','120'],'yuki':['139','140'],'go':['112']}
 for group,ids in groups.items():
     for sid in ids: SCENES[sid]['variants']=variants[group]
-data={'title':'Пока не убраны камни','version':'2.15-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.16-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.
 template=(ROOT/'reader_template.html').read_text(encoding='utf-8')
-payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+payload=json.dumps({**data,'scenes':{k:{a:b for a,b in s.items() if a!='stage'} for k,s in SCENES.items()}},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 (OUT/'Seventh_Board_Novel.html').write_text(template.replace('/*__NOVEL_DATA__*/',payload),encoding='utf-8')
 # Manuscript as markdown with visible conditions for review.
 out=['# Пока не убраны камни\n','Полная интерактивная рукопись. Для прохождения откройте автономный HTML.\n']
 for sid,s in SCENES.items():
-    here='\n\n'.join(f"Вставка ({x['when']}): {x['text']}" for x in s.get('historyInserts',[]) if x['position']=='here')
-    out.extend([f'\n## {sid}. {s["title"]}\n',plain(s['text'].replace(HERE,here))+'\n'])
-    if 'again' in s: out.append('\nКороткая версия для повторного чтения:\n\n'+s['again']+'\n')
-    for x in s.get('eyes',[]): out.append(f"\nГлазами {x['who']} (если раньше прочитана одна из сцен {', '.join(x['after'])}):\n\n{x['text']}\n")
+    M='**{}:** {}'
+    here='\n\n'.join(f"Вставка ({x['when']}): {marked(x['text'],x.get('voices'),M)}" for x in s.get('historyInserts',[]) if x['position']=='here')
+    out.extend([f'\n## {sid}. {s["title"]}\n',('*Для художника: '+s['stage']+'*\n\n' if 'stage' in s else '')+plain(marked(s['text'],s.get('voices'),M).replace(HERE,here))+'\n'])
+    if 'again' in s: out.append('\nКороткая версия для повторного чтения:\n\n'+marked(s['again'],s.get('againVoices'),M)+'\n')
+    for x in s.get('eyes',[]): out.append(f"\nГлазами {x['who']} (если раньше прочитана одна из сцен {', '.join(x['after'])}):\n\n{marked(x['text'],x.get('voices'),M)}\n")
     for condition,variant in s.get('variants',{}).items():
         out.append(f'\nВставка после {condition}: {variant}\n')
     for item in s.get('historyInserts',[]):
-        if item['position']!='here': out.append(f"\nВставка ({item['position']}; {item['when']}): {plain(item['text'])}\n")
+        if item['position']!='here': out.append(f"\nВставка ({item['position']}; {item['when']}): {plain(marked(item['text'],item.get('voices'),M))}\n")
     for item in s.get('sportReactions',[]):
         out.append(f"\nРеакция ({item['person']} в списке четырёх первых приглашений): {item['invited']}\n")
         out.append(f"\nРеакция ({item['person']} вне первого списка): {item['notInvited']}\n")

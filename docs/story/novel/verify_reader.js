@@ -19,6 +19,14 @@ function reader(){
 }
 const paragraphs=t=>t.split(/\n\s*\n/);
 const shown=(r,t)=>paragraphs(r.run('fill('+JSON.stringify(t)+')')).every(p=>r.els.story.children.some(e=>e.textContent===p));
+/* The name stands right over the line it belongs to, and only marked lines get a name. */
+function checkVoices(r,id){
+ const kids=r.els.story.children,s=data.scenes[id],ps=paragraphs(r.run('fill('+JSON.stringify(s.text)+')'));let last=null;
+ if(!s.voices||!kids.some(e=>e.textContent===ps[0]))return 0;
+ ps.forEach((p,i)=>{const v=s.voices[i];if(p==='[тут]'){last=null;return}const at=kids.findIndex(e=>e.textContent===p&&(e.className==='said')===!!v);assert(at>=0,id+': '+p);
+  if(v&&v[1]!==last&&i)assert.equal(kids[at-1].textContent,v[1],id+': '+p);last=v?v[1]:null});
+ return 1;
+}
 function checkScene(r,id){
  const seen=r.run('history');
  for(const x of data.scenes[id].historyInserts||[]){
@@ -301,7 +309,8 @@ const missed=ALL.filter(x=>!hits.has(x));
  /* The hero is free not to forgive, and the couple is not mentioned after a break. */
  assert.equal(opts(['001','052','243','252']),'219,220,283');assert.equal(opts(['001','135','227']),'228,229,281');
  assert.equal(opts(['001','078','059','052','283','172']),'121,119'.split(',').slice(0,1).concat('080').join());assert.equal(opts(['001','076','078','282','172']),'119');assert.equal(opts(['001','135','137','281','172']),'140');
- assert.equal(opts(['001','076','282','269']),'235,152');has(['001','253','271','280'],'И ещё конверт');has(['001','253','269','280'],'!И ещё конверт');
+ assert.equal(opts(['001','076','282','269']),'235,152');{const r=reader();let n=0;for(const id of Object.keys(data.scenes)){r.open([id]);n+=checkVoices(r,id)}assert.equal(n,Object.values(data.scenes).filter(s=>s.voices).length);console.log('Passed the speakers of '+n+' scenes.')}
+ has(['001','253','271','280'],'И ещё конверт');has(['001','253','269','280'],'!И ещё конверт');
  for(const [h,part] of [[['015','143'],'на каком ходу он начинает нервничать'],[['014','143'],'счёт всех его партий'],[['122','142'],'десятки его партий'],[['015','143','176'],'десятки его партий']]){
   r.open(['001',...h,'156','265']);assert.equal(data.scenes['265'].historyInserts.filter(x=>shown(r,x.text)&&r.run('applies('+JSON.stringify(x)+',new Set(history),cupState(new Set(history)))')).length,1);assert(text().includes(part));assert.equal(r.options().map(o=>o.to).join(),'266,267');
  }
