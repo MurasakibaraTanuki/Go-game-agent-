@@ -164,7 +164,7 @@ final class HomeDashboard {
                 ui.action(answers,"Как начинать партию?",false,()->answer(
                     "В углу две стороны доски помогают тебе окружить территорию. Попробуй начать с угла, а потом посмотри на свободные стороны.",
                     "Сыграть с Юки",()->open.accept(Page.NEW_GAME)));
-                ui.action(answers,"Юки после занятий",false,()->go.accept(()->open.accept(Page.YUKI)));
+                if(SchoolClub.STORY)ui.action(answers,"Юки после занятий",false,()->go.accept(()->open.accept(Page.YUKI)));
                 ui.action(answers,"Расскажи о себе",false,()->answer(
                     "Я Юки, преподаю го в этом павильоне. В детстве я так любила звук камней, что дедушка подарил мне доску. А теперь моя очередь тебя учить.",
                     "Сыграть с Юки",()->open.accept(Page.NEW_GAME)));

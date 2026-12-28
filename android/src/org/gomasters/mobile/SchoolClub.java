@@ -12,6 +12,11 @@ import org.gomasters.mobile.SchoolStory.Stage;
 
 /** All relationship data lives in the active player's local profile. */
 final class SchoolClub {
+    /**
+     * The scenes, sympathy and dates belong to the visual novel. They stay hidden until it is decided how the two
+     * are joined. Saved progress is kept untouched.
+     */
+    static final boolean STORY=false;
     private final Activity host;
     private final MobileScreens ui;
     private final SharedPreferences prefs;
@@ -50,7 +55,11 @@ final class SchoolClub {
     void record(Person person,String gameId,int points) {
         if(person==null)return;
         SchoolStory story=read(person);
-        if(story.finish(gameId,points))save(person,story);
+        Stage stage=story.stage;
+        int warmth=story.warmth;
+        if(!story.finish(gameId,points))return;
+        if(!STORY) {story.stage=stage;story.warmth=warmth;}
+        save(person,story);
     }
 
     private int dp(int size){return ui.dp(size);}
@@ -65,10 +74,10 @@ final class SchoolClub {
         LinearLayout labels=ui.column();
         labels.setPadding(dp(12),0,0,0);
         labels.addView(ui.text(person.title(),18,MobileScreens.GOLD,true));
-        labels.addView(ui.text(compact?person.bio:story.status(),15,MobileScreens.TEXT,false));
-        String progress=compact?story.status():"Партий "+story.games+"   ·   Побед "+story.wins;
+        labels.addView(ui.text(compact||!STORY?person.bio:story.status(),15,MobileScreens.TEXT,false));
+        String progress=compact&&STORY?story.status():"Партий "+story.games+"   ·   Побед "+story.wins;
         labels.addView(ui.text(progress,14,0xff9cdfc6,false));
-        if(!compact||story.stage!=Stage.INTRO)
+        if(STORY&&(!compact||story.stage!=Stage.INTRO))
             labels.addView(ui.text("Симпатия  "+story.warmth+" / 10",14,0xffffacb3,false));
         row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
         if(compact)row.addView(ui.text("›",24,MobileScreens.GOLD,false));
@@ -139,16 +148,21 @@ final class SchoolClub {
     private void scene(Dialog dialog,Person p) {
         SchoolStory story=read(p);
         Stage stage=story.stage;
-        boolean evening=stage==Stage.DATE||stage==Stage.COUPLE||stage==Stage.CONFESSION||stage==Stage.WALK;
+        boolean evening=STORY&&(stage==Stage.DATE||stage==Stage.COUPLE||stage==Stage.CONFESSION||stage==Stage.WALK);
         LinearLayout body=page(dialog,evening);
         LinearLayout conversation=ui.column();
         conversation.setBackground(ui.surface(false));
         conversation.addView(card(p,story,false));
-        TextView line=ui.text(story.line(p),17,MobileScreens.TEXT,false);
+        TextView line=ui.text(STORY?story.line(p):story.games==0?p.intro:"Сыграем ещё?",17,MobileScreens.TEXT,false);
         line.setPadding(dp(16),0,dp(16),dp(18));
         conversation.addView(line);
         body.addView(conversation);
         Runnable play=()->{dialog.dismiss();challenge.accept(p);};
+        if(!STORY) {
+            ui.action(body,"Сыграть партию",true,play);
+            ui.action(body,"‹  В клуб",false,()->roster(dialog));
+            return;
+        }
         Consumer<Boolean> choose=personal->{
             if(read(p).stage!=stage)return;
             story.choose(personal);

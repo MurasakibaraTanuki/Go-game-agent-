@@ -293,7 +293,6 @@ public final class MainActivity extends Activity {
         screens.add(card,screens.text("Скоро",26,MobileScreens.GOLD,true),-2,0);
         screens.add(card,screens.text("Здесь появится визуальная новелла о школе го. Мы над ней уже работаем.",17,MobileScreens.TEXT,false),-2,8);
         screens.add(page,card,-2,16);
-        screens.action(page,"В школьный клуб",true,()->openPage(HomeDashboard.Page.SCHOOL));
     }
 
     private void showProfile() {
@@ -1142,7 +1141,7 @@ public final class MainActivity extends Activity {
         LinearLayout header=screens.column();
         TextView title=screens.text(resultTitle(result),20,MobileScreens.TEXT,true);
         title.setGravity(Gravity.CENTER);header.addView(title);
-        if(storyRival!=null) {
+        if(SchoolClub.STORY&&storyRival!=null) {
             Button after=screens.button("После партии · "+storyRival.name,true,()->{
                 dialog.dismiss();showHome();club.show(storyRival);
             });
