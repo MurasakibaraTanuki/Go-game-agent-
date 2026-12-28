@@ -90,6 +90,16 @@ def open_home():
     label("Yuki Go")
 
 
+def check_no_bars(lowest):
+    """The last row of buttons reaches the lower edge, where the navigation bar would be."""
+    height = max(bounds(node)[3] for node in snapshot()[0])
+    size = list(map(int, re.findall(r"\d+", adb("shell", "wm", "size"))))
+    height = max(height, size[-1])
+    gap = height - bounds(lowest)[3]
+    print(f"The review ends {gap} of {height} pixels above the lower edge.", flush=True)
+    assert gap < .04 * height
+
+
 def check_drawing(area):
     """The board must really reach the screen: look for the colour of wood."""
     adb("shell", "dumpsys", "gfxinfo", PACKAGE, "reset")
@@ -250,6 +260,7 @@ def main():
         label("Ключевые моменты",timeout=390)
         center(exact("Графики"))
         exact("График вероятности победы чёрных")
+        check_no_bars(exact("Закрыть"))
         center(exact("Закрыть"))
         label("Партия завершена · вы сдались")
         adb("shell","am","force-stop",PACKAGE)

@@ -124,6 +124,36 @@ final class MobileScreens {
 
     void pixelFont(TextView view) {view.setTypeface(pixelFont);}
 
+    /** Windows of this activity that cover the whole screen, bars included. */
+    private int covers;
+
+    /** Hides the bars of the phone around a board. A swipe from the edge shows them for a moment. */
+    static void fullScreen(android.view.Window window,boolean full) {
+        window.getDecorView().setSystemUiVisibility(full?View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|
+            View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION:0);
+        if(android.os.Build.VERSION.SDK_INT<28)return;
+        android.view.WindowManager.LayoutParams layout=window.getAttributes();
+        int mode=full?android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES:
+            android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+        if(layout.layoutInDisplayCutoutMode!=mode) {layout.layoutInDisplayCutoutMode=mode;window.setAttributes(layout);}
+    }
+
+    boolean covered() {return covers>0;}
+
+    /** Shows a board with its controls in a window of its own that takes the whole screen. */
+    void show(android.app.Dialog dialog,BoardFrame frame) {
+        dialog.setContentView(frame);
+        android.view.Window window=dialog.getWindow();
+        fullScreen(window,true);
+        frame.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override public void onViewAttachedToWindow(View view) {covers++;}
+            @Override public void onViewDetachedFromWindow(View view) {covers--;}
+        });
+        frame.getViewTreeObserver().addOnWindowFocusChangeListener(focused->{if(focused)fullScreen(window,true);});
+        dialog.show();
+        window.setLayout(-1,-1);
+    }
+
     /** Without a title it is a menu. */
     GameDialog dialog(String title) {return new GameDialog(activity,this,title);}
 

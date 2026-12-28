@@ -29,6 +29,15 @@ final class BoardFrame extends ViewGroup {
         addView(header);addView(board);addView(controls);
     }
 
+    /** Controls keep clear of the camera. In a wide window the floor continues below it on the left. */
+    @Override public android.view.WindowInsets onApplyWindowInsets(android.view.WindowInsets insets) {
+        if(android.os.Build.VERSION.SDK_INT<28)return super.onApplyWindowInsets(insets);
+        android.view.DisplayCutout cutout=insets.getDisplayCutout();
+        if(cutout==null)setPadding(0,0,0,0);
+        else setPadding(0,cutout.getSafeInsetTop(),cutout.getSafeInsetRight(),cutout.getSafeInsetBottom());
+        return insets;
+    }
+
     /** A strip just wide enough for the clock, for screens where the board matters most. */
     BoardFrame slim() {least=112;most=160;part=.15f;return this;}
 

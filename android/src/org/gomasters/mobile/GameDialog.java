@@ -40,7 +40,7 @@ final class GameDialog extends Dialog {
         window.setBackgroundDrawable(new ColorDrawable(0));
         window.setDimAmount(.5f);
         // The system bars stay as they are in the window below.
-        window.getDecorView().setSystemUiVisibility(host.getWindow().getDecorView().getSystemUiVisibility());
+        MobileScreens.fullScreen(window,ui.covered()||host.getWindow().getDecorView().getSystemUiVisibility()!=0);
     }
 
     GameDialog message(String text) {

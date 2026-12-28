@@ -101,7 +101,7 @@ public final class MainActivity extends Activity {
         if(Build.VERSION.SDK_INT>=28)gameView.setOnApplyWindowInsetsListener((view,insets)->{
             android.view.DisplayCutout cutout=insets.getDisplayCutout();
             view.setPadding(0,cutout==null?0:cutout.getSafeInsetTop(),cutout==null?0:cutout.getSafeInsetRight(),cutout==null?0:cutout.getSafeInsetBottom());
-            return insets;
+            return insets.consumeDisplayCutout();
         });
         screens=new MobileScreens(this);
         dashboard=new HomeDashboard(this,screens);
@@ -546,14 +546,8 @@ public final class MainActivity extends Activity {
     private void setFocus() {
         board.setMenuClearance(focus?dp(54):0);
         updatePanel();
-        int flags=View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
-        // Nothing but the game stays on the screen. A swipe from the edge shows the system bars for a moment.
-        getWindow().getDecorView().setSystemUiVisibility(inGame?flags:0);
-        if(Build.VERSION.SDK_INT>=28) {
-            WindowManager.LayoutParams window=getWindow().getAttributes();
-            int mode=inGame?WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES:WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
-            if(window.layoutInDisplayCutoutMode!=mode) {window.layoutInDisplayCutoutMode=mode;getWindow().setAttributes(window);}
-        }
+        // Nothing but the board stays on the screen.
+        MobileScreens.fullScreen(getWindow(),inGame||puzzles.solving());
     }
     @Override public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus); if(hasFocus && status!=null) setFocus();
@@ -1065,8 +1059,7 @@ public final class MainActivity extends Activity {
         });
         close.setOnClickListener(v->dialog.dismiss());
         slider.setProgress(initial);show.accept(initial);
-        dialog.setContentView(new BoardFrame(this,heading,replay,BoardFrame.scrolling(root))); dialog.show();
-        if(dialog.getWindow()!=null) dialog.getWindow().setLayout(-1,-1);
+        screens.show(dialog,new BoardFrame(this,heading,replay,BoardFrame.scrolling(root)));
     }
 
     private Timeline timeline(GameRecord record) {
@@ -1227,8 +1220,8 @@ public final class MainActivity extends Activity {
         graph.listener=render;
         dialog.setOnDismissListener(d->{if(graph.listener==render)graph.listener=null;});
         BoardFrame frame=new BoardFrame(this,header,replay,root,.54f);
-        frame.setPadding(dp(10),dp(6),dp(10),dp(6));
-        dialog.setContentView(frame);dialog.show();render.run();
+        header.setPadding(dp(8),dp(6),dp(8),0);root.setPadding(dp(5),0,dp(5),dp(5));
+        screens.show(dialog,frame);render.run();
     }
 
     private File analysisExecutable() {
@@ -1303,7 +1296,7 @@ public final class MainActivity extends Activity {
         coach.setOnClickListener(v->coach(branch.current,branch.current.size()));
         close.setOnClickListener(v->dialog.dismiss());
         render[0].run();
-        dialog.setContentView(new BoardFrame(this,heading,board,BoardFrame.scrolling(root)));dialog.show();
+        screens.show(dialog,new BoardFrame(this,heading,board,BoardFrame.scrolling(root)));
     }
 
     private void coach(GameRecord record,int selected) {
@@ -1336,8 +1329,7 @@ public final class MainActivity extends Activity {
         map.setEnabled(false);
         screens.action(root,"Закрыть",false,panel::dismiss);
         panel.setOnDismissListener(d->{task.close();if(analysis==task)analysis=null;});
-        panel.setContentView(new BoardFrame(this,intro,preview,root));panel.show();
-        if(panel.getWindow()!=null)panel.getWindow().setLayout(-1,-1);
+        screens.show(panel,new BoardFrame(this,intro,preview,root));
         analysisWorker.execute(()->{
             try {
                 PositionAnalysis.Result result=task.run(
@@ -1403,18 +1395,21 @@ public final class MainActivity extends Activity {
         prev.setOnClickListener(v->slider.setProgress(Math.max(0,slider.getProgress()-1)));
         next.setOnClickListener(v->slider.setProgress(Math.min(line.moves.size(),slider.getProgress()+1)));
         close.setOnClickListener(v->dialog.dismiss());
-        show.accept(0);dialog.setContentView(new BoardFrame(this,title,replay,BoardFrame.scrolling(root)));dialog.show();
-        if(dialog.getWindow()!=null)dialog.getWindow().setLayout(-1,-1);
+        show.accept(0);screens.show(dialog,new BoardFrame(this,title,replay,BoardFrame.scrolling(root)));
     }
 
     private Button reviewButton(LinearLayout row,String label) {
         Button button=screens.button(label,false,()->{});
-        button.setMinWidth(0);button.setMinimumWidth(0);button.setTextSize(14);
+        button.setMinWidth(0);button.setMinimumWidth(0);
+        // The text shrinks to its place, so the buttons of a row stay equal. Only two long words take two lines.
+        button.setMaxLines(label.length()>12?2:1);
+        button.setAutoSizeTextTypeUniformWithConfiguration(10,14,1,android.util.TypedValue.COMPLEX_UNIT_SP);
         button.setPadding(dp(5),dp(5),dp(5),dp(5));
+        row.setBaselineAligned(false);
         button.setTextColor(new android.content.res.ColorStateList(
             new int[][]{new int[]{-android.R.attr.state_enabled},new int[0]},
             new int[]{0xff918374,MobileScreens.TEXT}));
-        LinearLayout.LayoutParams layout=new LinearLayout.LayoutParams(0,-2,1);
+        LinearLayout.LayoutParams layout=new LinearLayout.LayoutParams(0,dp(50),1);
         layout.setMargins(dp(3),dp(3),dp(3),dp(3));
         row.addView(button,layout);
         return button;

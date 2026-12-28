@@ -266,7 +266,10 @@ final class PuzzleScreen {
         library=false;
         exercise=new Exercise(tasks,index);
         activity.setContentView(exercise.build());
+        MobileScreens.fullScreen(activity.getWindow(),true);
     }
+
+    boolean solving() {return exercise!=null;}
 
     boolean backToFilters() {
         if(exercise==null)return false;
@@ -278,6 +281,7 @@ final class PuzzleScreen {
         if(exercise==null)return;
         exercise.cancelPending();
         exercise=null;
+        MobileScreens.fullScreen(activity.getWindow(),false);
     }
 
     private final class Exercise {
