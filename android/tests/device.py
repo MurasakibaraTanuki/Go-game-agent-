@@ -156,17 +156,34 @@ def rotate(quarter):
     adb("shell", "settings", "put", "system", "user_rotation", str(quarter))
 
 
-def drawn_middle(node, density):
-    """The height at which the words of a row are really drawn, relative to its middle, in dp."""
+def screenshot():
     raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True, check=True).stdout
     width, height = (int.from_bytes(raw[i:i + 4], "little") for i in (0, 4))
-    header = len(raw) - width * height * 4
+    return width, height, raw[len(raw) - width * height * 4:]
+
+
+def sketch(picture):
+    """The screen in letters: the pictures of a failed run are not always at hand."""
+    width, height, pixels = picture
+    print(f"Screen {width} x {height}", flush=True)
+    for y in range(0, height - 7, 8):
+        line = ""
+        for x in range(0, width - 4, 5):
+            light = max(max(pixels[(v * width + u) * 4:(v * width + u) * 4 + 3])
+                        for v in range(y, y + 8, 2) for u in range(x, x + 5))
+            line += " .:-=+*#%@"[light * 9 // 255]
+        print("|" + line, flush=True)
+
+
+def drawn_middle(node, density, picture):
+    """The height at which the words of a row are really drawn, relative to its middle, in dp."""
+    width, height, pixels = picture
     left, top, right, bottom = bounds(node)
     reach = bottom - top
     rows = []
     for y in range(max(0, top - reach), min(height, bottom + reach)):
-        line = raw[header + (y * width + left) * 4:header + (y * width + right) * 4]
-        if sum(min(line[i], line[i + 1]) > 215 and line[i + 2] > 170 for i in range(0, len(line), 4)) > 3:
+        line = pixels[(y * width + left) * 4:(y * width + right) * 4]
+        if sum(min(line[i], line[i + 1]) > 200 and line[i + 2] > 160 for i in range(0, len(line), 4)) > 3:
             rows.append(y)
     middle = (top + bottom) / 2
     # Neighbouring rows are in the picture as well: take the words closest to the middle.
@@ -176,8 +193,7 @@ def drawn_middle(node, density):
             groups.append([])
         groups[-1].append(y)
         last = y
-    assert groups, f"No words near {node.get('text')}"
-    return min(((g[0] + g[-1]) / 2 - middle for g in groups), key=abs) / density
+    return min(((g[0] + g[-1]) / 2 - middle for g in groups), key=abs) / density if groups else 99
 
 
 def check_menu():
@@ -186,15 +202,21 @@ def check_menu():
     center(wait_for(lambda n: n.get("content-desc") == "Меню партии"))
     label("Подсчёт очков")
     time.sleep(1)
-    nodes = [n for n in snapshot()[0] if n.get("text") and n.get("clickable") == "true"]
-    for node in nodes:
-        shift = drawn_middle(node, density) if node.get("enabled") == "true" else 0
+    # Words, not the cross and not the faded lines.
+    nodes = [n for n in snapshot()[0] if len(n.get("text")) > 1
+             and n.get("clickable") == "true" and n.get("enabled") == "true"]
+    assert len(nodes) >= 10, [n.get("text") for n in nodes]
+    picture = screenshot()
+    shifts = [drawn_middle(node, density, picture) for node in nodes]
+    for node, shift in zip(nodes, shifts):
         print(f"  {node.get('text')}: {node.get('bounds')}, drawn {shift:+.1f} dp from the middle", flush=True)
-        assert abs(shift) < 8, "The line is drawn away from the place where it is touched"
+    failures = []
+    if max(map(abs, shifts)) >= 8:
+        failures.append("The lines are drawn away from the place where they are touched")
+        sketch(picture)
     back = lambda: adb("shell", "input", "keyevent", "4")
     back()
     label("Ваш ход")
-    failures = []
     for line, result in (("Подсчёт очков", "с учётом коми"), ("Баланс позиции", "%"), ("Перейти в 3D", None),
                          ("Перейти в 2D", None), ("Режим фокуса", None), ("Выйти из фокуса", "Ваш ход"),
                          ("Сдаться", "Партия завершится"), ("Просмотр партии / SGF", "2 / 2"),
