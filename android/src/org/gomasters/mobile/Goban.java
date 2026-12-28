@@ -272,7 +272,9 @@ final class Goban extends View {
         pen.setColorFilter(null);
         if(shade==null)return;
         pen.setXfermode(MULTIPLY);
+        pen.setColorFilter(Atmosphere.fading(light,(CLOSE-zoom)/(CLOSE-1)));
         canvas.drawBitmap(shade,null,target,pen);
+        pen.setColorFilter(null);
         pen.setXfermode(null);
         if(air!=null)canvas.drawBitmap(air,null,target,pen);
         paintDust(canvas,unit);

@@ -104,8 +104,10 @@ final class SchoolClub {
         body.setGravity(Gravity.BOTTOM);
         body.setPadding(dp(14),dp(14),dp(14),dp(18));
         scroll.addView(body);
+        MobileScreens.besideCamera(scroll,true,true);
         stage.addView(scroll);
         dialog.setContentView(stage);
+        if(ui.wide())MobileScreens.fullScreen(dialog.getWindow(),true);
         return body;
     }
 

@@ -138,6 +138,22 @@ final class MobileScreens {
         if(layout.layoutInDisplayCutoutMode!=mode) {layout.layoutInDisplayCutoutMode=mode;window.setAttributes(layout);}
     }
 
+    /** A phone on its side. Every strip of the height counts there. */
+    boolean wide() {
+        return activity.getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+    }
+
+    /** The picture goes on below the camera, the contents keep clear of it. */
+    static void besideCamera(View view,boolean left,boolean right) {
+        if(android.os.Build.VERSION.SDK_INT<28)return;
+        int l=view.getPaddingLeft(),t=view.getPaddingTop(),r=view.getPaddingRight(),b=view.getPaddingBottom();
+        view.setOnApplyWindowInsetsListener((v,insets)->{
+            android.view.DisplayCutout cutout=insets.getDisplayCutout();
+            v.setPadding(l+(left&&cutout!=null?cutout.getSafeInsetLeft():0),t,r+(right&&cutout!=null?cutout.getSafeInsetRight():0),b);
+            return insets;
+        });
+    }
+
     boolean covered() {return covers>0;}
 
     /** Shows a board with its controls in a window of its own that takes the whole screen. */
@@ -205,6 +221,7 @@ final class MobileScreens {
         LinearLayout body=column();
         body.setPadding(dp(16),dp(14),dp(16),dp(22));
         scroll.addView(body);
+        besideCamera(scroll,true,true);
         activity.setContentView(classroom(scroll));
         LinearLayout header=new LinearLayout(activity);
         header.setGravity(Gravity.CENTER_VERTICAL);

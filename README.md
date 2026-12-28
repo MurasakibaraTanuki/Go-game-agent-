@@ -2,7 +2,12 @@
 
 Приложение для игры в го на Android. Работает без интернета: движок KataGo, нейросети и 12 088 задач лежат внутри APK. Соперники играют в манере людей от 20 кю до 9 дана, после партии Юки помогает разобрать ходы.
 
-**Скачать:** откройте последнюю зелёную сборку ветки в [GitHub Actions](https://github.com/MurasakibaraTanuki/Go-game-agent-/actions/workflows/android.yml?query=branch%3Aclaude%2Ftatami-landscape-speed) и возьмите в разделе Artifacts файл `GoMasters-Android`. Нужен телефон ARM64 с Android 8.0 или новее.
+**Скачать:** откройте последнюю зелёную сборку ветки в [GitHub Actions](https://github.com/MurasakibaraTanuki/Go-game-agent-/actions/workflows/android.yml?query=branch%3Aclaude%2Ftatami-landscape-speed) и возьмите файл в разделе Artifacts:
+
+- `Yuki-Go-Update` — маленькое обновление, если Yuki Go уже установлена и вы сыграли в ней хотя бы один ход. Партии сохраняются.
+- `GoMasters-Android` — полная версия, около 130 МБ, для первой установки.
+
+Нужен телефон ARM64 с Android 8.0 или новее.
 
 ## Документы
 

@@ -7,7 +7,7 @@ from zipfile import BadZipFile, ZIP_STORED, ZipFile
 from models import MODELS
 
 
-def verify(path, require_x86_64=False):
+def verify(path, require_x86_64=False, update=False):
     with ZipFile(path) as apk:
         names = set(apk.namelist())
         required = {
@@ -26,6 +26,11 @@ def verify(path, require_x86_64=False):
             "assets/" + url.rsplit("/", 1)[-1] + ".model": checksum
             for url, checksum in MODELS
         }
+        if update:
+            bundled = models.keys() & names
+            if bundled:
+                raise ValueError("An update must not contain networks: " + ", ".join(sorted(bundled)))
+            models = {}
         missing = sorted((required | models.keys()) - names)
         if missing:
             raise ValueError("Missing APK entries: " + ", ".join(missing))
@@ -56,9 +61,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("apk", type=Path)
     parser.add_argument("--require-x86-64", action="store_true")
+    parser.add_argument("--update", action="store_true", help="an update without the networks")
     args = parser.parse_args()
     try:
-        verify(args.apk, args.require_x86_64)
+        verify(args.apk, args.require_x86_64, args.update)
     except (OSError, ValueError, BadZipFile) as error:
         parser.exit(1, f"{args.apk}: {error}\n")
     print(f"Verified offline APK: {args.apk}")

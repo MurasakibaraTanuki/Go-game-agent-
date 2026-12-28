@@ -281,7 +281,7 @@ final class PuzzleScreen {
         if(exercise==null)return;
         exercise.cancelPending();
         exercise=null;
-        MobileScreens.fullScreen(activity.getWindow(),false);
+        MobileScreens.fullScreen(activity.getWindow(),ui.wide());
     }
 
     private final class Exercise {

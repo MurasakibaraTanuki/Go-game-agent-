@@ -28,19 +28,36 @@ final class HomeDashboard {
 
     HomeDashboard(Activity host,MobileScreens ui) {this.host=host;this.ui=ui;}
 
+    private Runnable again;
+    private boolean wide;
+
+    /** The phone was turned: a wide window has a layout of its own. */
+    void turn() {if(again!=null&&wide!=ui.wide())again.run();}
+
     void show(GameArchive.Entry last,boolean running,int solved,Consumer<Page> open,Runnable openLast) {
+        again=()->show(last,running,solved,open,openLast);
+        wide=ui.wide();
         LinearLayout shell=ui.column();
         shell.setBackgroundColor(INK);
         FrameLayout stage=new FrameLayout(host);
         shell.addView(stage,new LinearLayout.LayoutParams(-1,0,1));
         SchoolScene garden=new SchoolScene(host,ui,true);
         stage.addView(garden);
+        // On its side the garden has the full height of the left half, everything else stands on the right.
+        LinearLayout halves=new LinearLayout(host),right=ui.column();
+        FrameLayout left=new FrameLayout(host);
+        if(wide) {
+            halves.addView(left,new LinearLayout.LayoutParams(0,-1,1));
+            halves.addView(right,new LinearLayout.LayoutParams(0,-1,1));
+            stage.addView(halves,new FrameLayout.LayoutParams(-1,-1));
+        }
         ScrollView scroll=new ScrollView(host);
         scroll.setFillViewport(true);
         scroll.setVerticalScrollBarEnabled(false);
-        stage.addView(scroll);
+        if(wide)right.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));else stage.addView(scroll);
         LinearLayout body=ui.column();
-        body.setPadding(d(14),d(10),d(14),d(10));
+        body.setPadding(d(14),d(wide?6:10),d(14),d(wide?6:10));
+        body.setGravity(wide?Gravity.CENTER_VERTICAL:Gravity.NO_GRAVITY);
         scroll.addView(body);
         LinearLayout header=new LinearLayout(host);
         header.setGravity(Gravity.CENTER_VERTICAL);
@@ -61,17 +78,20 @@ final class HomeDashboard {
             weather.setContentDescription("Погода и время, "+garden.seasonName());
         }));
         header.addView(weather);
-        ui.add(body,header,-2,0);
+        if(wide) {
+            header.setPadding(d(16),d(10),d(14),0);
+            left.addView(header,new FrameLayout.LayoutParams(-1,-2,Gravity.TOP));
+            MobileScreens.besideCamera(header,true,false);
+            MobileScreens.besideCamera(right,false,true);
+        } else ui.add(body,header,-2,0);
         // Let the garden breathe on taller screens. Keep the controls scrollable on small ones.
         View spacer=new View(host);
-        body.addView(spacer,new LinearLayout.LayoutParams(-1,d(90),1));
+        if(!wide)body.addView(spacer,new LinearLayout.LayoutParams(-1,d(90),1));
         stage.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
             int w=r-l,h=b-t;
-            if(w==or-ol&&h==ob-ot)return;
-            boolean wide=w>h*1.25f;
-            body.setPadding(wide?Math.max(d(14),w/2):d(14),d(10),d(14),d(10));
+            if(wide||w==or-ol&&h==ob-ot)return;
             LinearLayout.LayoutParams gap=(LinearLayout.LayoutParams)spacer.getLayoutParams();
-            gap.height=wide?0:Math.max(d(28),Math.min(d(180),h-d(last==null?395:500)));
+            gap.height=Math.max(d(28),Math.min(d(180),h-d(395)));
             spacer.setLayoutParams(gap);
         });
         TextView welcome=ui.text("",16,CREAM,false);
@@ -80,35 +100,31 @@ final class HomeDashboard {
         talk.setFocusable(true);
         talk.setOnClickListener(v->conversation(last,running,solved,open,openLast));
         ui.add(body,talk,-2,6);
-        ui.add(body,tile("Школа го «Кая»","person",false,()->open.accept(Page.SCHOOL)),-2,8);
-        ui.add(body,tile("Новая партия","board",true,()->open.accept(Page.NEW_GAME)),-2,5);
-        ui.add(body,tile("Настройки","gear",false,()->open.accept(Page.SETTINGS)),-2,5);
-        if(last!=null) {
-            LinearLayout row=new LinearLayout(host);
-            row.setBackground(ripple(ui.surface(false),0x44ffce86));
-            row.setPadding(d(12),d(10),d(12),d(12));
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            Goban diagram=new Goban(host,point->{});
-            GameRecord record=new GameRecord(last.moves,last.komi);
-            diagram.stones=record.position(record.size());
-            diagram.last=record.last(record.size());diagram.moveCount=record.size();diagram.describe();
-            diagram.setEnabled(false);
-            diagram.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            row.addView(diagram,new LinearLayout.LayoutParams(d(68),d(68)));
-            LinearLayout info=ui.column();
-            info.setPadding(d(12),0,0,0);
-            String title=running?"Продолжить партию":"Последняя партия";
-            info.addView(ui.text(title,18,GOLD,true));
-            info.addView(text(last.opponent+" "+last.rank+"  ·  Ходов "+record.size(),14,MUTED,false));
-            info.addView(text(last.label,14,CREAM,false));
-            row.addView(info,new LinearLayout.LayoutParams(0,-2,1));
-            row.addView(text("›",25,GOLD,true));
-            row.setContentDescription(title);
-            row.setFocusable(true);
-            row.setOnClickListener(v->openLast.run());
-            ui.add(body,row,-2,6);
+        View club=tile("Школа го «Кая»","person",false,()->open.accept(Page.SCHOOL)),
+            game=tile("Новая партия","board",true,()->open.accept(Page.NEW_GAME)),
+            settings=tile("Настройки","gear",false,()->open.accept(Page.SETTINGS));
+        if(wide) {
+            ui.add(body,game,-2,5);
+            LinearLayout pair=new LinearLayout(host);
+            for(View half:new View[]{club,settings}) {
+                // Half a row: the word shrinks instead of breaking.
+                TextView label=(TextView)((LinearLayout)half).getChildAt(1);
+                label.setMaxLines(1);
+                label.setGravity(Gravity.CENTER_VERTICAL);
+                label.setAutoSizeTextTypeUniformWithConfiguration(12,20,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+                label.getLayoutParams().height=d(30);
+            }
+            pair.addView(club,new LinearLayout.LayoutParams(0,-1,1.25f));
+            LinearLayout.LayoutParams second=new LinearLayout.LayoutParams(0,-1,1);
+            second.leftMargin=d(6);
+            pair.addView(settings,second);
+            ui.add(body,pair,-2,5);
+        } else {
+            ui.add(body,club,-2,8);
+            ui.add(body,game,-2,5);
+            ui.add(body,settings,-2,5);
         }
-        shell.addView(bottom(Page.HOME,open));
+        (wide?right:shell).addView(bottom(Page.HOME,open));
         host.setContentView(shell);
     }
 
@@ -136,6 +152,7 @@ final class HomeDashboard {
         body.setGravity(Gravity.BOTTOM);
         body.setPadding(d(14),d(22),d(14),d(20));
         scroll.addView(body);
+        MobileScreens.besideCamera(scroll,true,true);
         TextView line=ui.text("О чём поговорим за чаем?",17,CREAM,false);
         line.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         View box=speech(line,false);
@@ -144,6 +161,7 @@ final class HomeDashboard {
         body.addView(answers);
         Consumer<Runnable> go=action->{dialog.dismiss();action.run();};
         class Talk {
+            boolean greeted=true;
             void answer(String reply,String label,Runnable action) {
                 line.setText(reply);
                 answers.removeAllViews();
@@ -153,14 +171,17 @@ final class HomeDashboard {
             void topics() {
                 line.setText("Чай ещё горячий. Что тебе сегодня интересно?");
                 answers.removeAllViews();
-                ui.action(answers,"Как лучше тренироваться?",true,()->answer(
+                // The greeting offers the last game, so the way to it comes first.
+                if(last!=null) {
+                    if(greeted)line.setText(running?"Ходов сыграно: "+last.moves.size()+". Доска ждёт тебя.":
+                        "Прошлая партия: "+(last.opponent.equals("Юки")?"":last.opponent+" "+last.rank+", ")+last.label.toLowerCase(java.util.Locale.ROOT)+". Посмотрим, где был перелом?");
+                    ui.action(answers,running?"Продолжить партию":"Разобрать прошлую партию",true,()->go.accept(openLast));
+                }
+                greeted=false;
+                ui.action(answers,"Как лучше тренироваться?",last==null,()->answer(
                     solved==0?"Начни с одной задачи. Прежде чем поставить камень, представь самый сильный ответ соперника.":
                     "У тебя уже есть решённые задачи! Попробуй найти два разных ответа соперника и проверить оба в уме.",
                     "Выбрать задачу",()->open.accept(Page.PUZZLES)));
-                if(last!=null)ui.action(answers,running?"Что делать дальше?":"Вспомним партию?",false,()->answer(
-                    running?"Сыграно ходов — "+last.moves.size()+". Посмотри, какая из твоих групп слабее всего. Ей нужна помощь?":
-                    "Давай посмотрим на график нашей партии и выберем самый резкий поворот. Попробуй найти другой ход, а я покажу свои варианты.",
-                    running?"Продолжить партию":"Открыть разбор",openLast));
                 ui.action(answers,"Как начинать партию?",false,()->answer(
                     "В углу две стороны доски помогают тебе окружить территорию. Попробуй начать с угла, а потом посмотри на свободные стороны.",
                     "Сыграть с Юки",()->open.accept(Page.NEW_GAME)));
@@ -176,6 +197,7 @@ final class HomeDashboard {
         room.addView(new SchoolScene(host,ui,false,true));
         room.addView(scroll);
         dialog.setContentView(room);
+        if(ui.wide())MobileScreens.fullScreen(dialog.getWindow(),true);
         dialog.show();
     }
 

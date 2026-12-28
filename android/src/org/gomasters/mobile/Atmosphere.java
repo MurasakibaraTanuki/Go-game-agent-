@@ -77,6 +77,20 @@ final class Atmosphere {
         return Math.max(0,Math.min(1,Math.min(s-from+soft,to+soft-s)/soft));
     }
 
+    /** Colour of the light in the middle of the board. */
+    private static int lamp(SchoolDay day) {return day==SchoolDay.NIGHT?0xfffff5e2:Color.WHITE;}
+
+    /**
+     * The dark corners belong to the whole room. They leave as the camera approaches: round shadows that stay
+     * over a straight grid make the board look bulging. One is the resting camera, zero is the close one.
+     */
+    static ColorFilter fading(SchoolDay day,float strength) {
+        if(strength>=1)return null;
+        int keep=Math.round(255*Math.max(0,strength)),lamp=lamp(day),rest=255-keep;
+        return new LightingColorFilter(Color.rgb(keep,keep,keep),
+            Color.rgb(Color.red(lamp)*rest/255,Color.green(lamp)*rest/255,Color.blue(lamp)*rest/255));
+    }
+
     /**
      * How much light falls on each place, for multiplying: black stones stay black. The board has the given centre
      * and half extent. All values are logical pixels.
@@ -84,7 +98,7 @@ final class Atmosphere {
     static Bitmap shade(SchoolDay day,int w,int h,float cx,float cy,float reach) {
         boolean night=day==SchoolDay.NIGHT;
         int edge=day==SchoolDay.DAWN?0xffa9a3bc:day==SchoolDay.DAY?0xffb4b8c4:day==SchoolDay.DUSK?0xff8f7a9c:0xffa07c64;
-        int lamp=night?0xfffff5e2:Color.WHITE;
+        int lamp=lamp(day);
         int[] tones=new int[STEPS+2];
         for(int i=0;i<tones.length;i++)tones[i]=PixelBoard.mix(lamp,edge,Math.min(1,i/(float)STEPS));
         float corner=(float)Math.hypot(Math.max(cx,w-cx),Math.max(cy,h-cy));

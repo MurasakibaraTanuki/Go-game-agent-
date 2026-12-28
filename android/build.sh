@@ -50,7 +50,6 @@ jar cf "$work/classes.jar" -C "$work/classes" .
 "$tools/d8" --min-api 26 --lib "$platform" --output "$work/dex" "$work/classes.jar"
 cp "$work/dex/classes.dex" "$work/"
 (cd "$work" && zip -q -0 -r base.apk lib classes.dex)
-"$tools/zipalign" -P 16 -f 4 "$work/base.apk" "$work/aligned.apk"
 # Android installs an update only when it has the signature of the installed app. The permanent key comes from
 # ANDROID_KEYSTORE_BASE64 or a file in ANDROID_PREVIEW_KEYSTORE. Without them the key is temporary.
 key=${ANDROID_PREVIEW_KEYSTORE:-"$out/debug.p12"}
@@ -66,10 +65,19 @@ if [[ ! -f "$key" ]]; then
   keytool -genkeypair -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 3650 -keystore "$key" \
     -storepass android -keypass android -dname "CN=Go Masters Development"
 fi
-apk="$out/GoMasters-Android.apk"
-"$tools/apksigner" sign --ks "$key" --ks-pass pass:android --ks-key-alias androiddebugkey --out "$apk" "$work/aligned.apk"
-"$tools/apksigner" verify --verbose --print-certs "$apk"
-"$tools/zipalign" -c -P 16 4 "$apk"
-python3 android/verify_apk.py "$apk" "${verify_args[@]}"
-"$tools/aapt2" dump badging "$apk" | head -30
+publish() { # <unaligned APK> <file name> [options of verify_apk.py]
+  local apk="$out/$2"
+  "$tools/zipalign" -P 16 -f 4 "$1" "$work/aligned.apk"
+  "$tools/apksigner" sign --ks "$key" --ks-pass pass:android --ks-key-alias androiddebugkey --out "$apk" "$work/aligned.apk"
+  "$tools/apksigner" verify --verbose --print-certs "$apk"
+  "$tools/zipalign" -c -P 16 4 "$apk"
+  python3 android/verify_apk.py "$apk" "${@:3}"
+}
+publish "$work/base.apk" GoMasters-Android.apk "${verify_args[@]}"
+# The app keeps its own copy of the networks, so an update installed over it does not need to carry them again.
+cp "$work/base.apk" "$work/update.apk"
+zip -q -d "$work/update.apk" 'assets/*.model'
+publish "$work/update.apk" GoMasters-Update.apk --update "${verify_args[@]}"
+ls -l "$out"/*.apk
+"$tools/aapt2" dump badging "$out/GoMasters-Android.apk" | head -30
 (cd "$out" && sha256sum GoMasters-Android.apk > SHA256SUMS)

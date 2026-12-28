@@ -279,6 +279,49 @@ def check_landscape():
     label("Ваш ход")
 
 
+def ask_yuki(answer):
+    center(exact("Юки"))
+    center(exact(answer))
+
+
+def check_update(apk):
+    """An update without the networks goes over the installed app and still has an opponent."""
+    adb("shell", "am", "force-stop", PACKAGE)
+    print("Update:", adb("install", "-r", str(apk)).strip(), flush=True)
+    open_home()
+    ask_yuki("Разобрать прошлую партию")
+    board("Ходов: 2.")
+    center(exact("Закрыть"))
+    center(exact("Новая партия"))
+    scroll_to_start()
+    label("Ваш ход")
+    left, top, right, bottom = bounds(board("Ходов: 0."))
+    x, y = (left + right) / 2, (top + bottom) / 2
+    tap(x, y)
+    board("Выбран пункт")
+    tap(x, y)
+    board("Ходов: 2.")
+    print("Passed the update without networks: the old game is there and the opponent replies.", flush=True)
+
+
+def check_wide_home():
+    """On its side the home screen shows all entries at once."""
+    adb("shell", "cmd", "overlay", "enable", CUTOUT, check=False)
+    rotate(1)
+    try:
+        wait_for(lambda n: n.get("text") == "История" and bounds(n)[0] > 300)
+        time.sleep(1)
+        nodes = snapshot()[0]
+        for name in ("Yuki Go", "Юки", "Новая партия", "Настройки", "История", "Профиль"):
+            node = next((n for n in nodes if n.get("text") == name), None)
+            assert node is not None, f"{name} is not visible on the wide home screen"
+            print(f"  {name}: {node.get('bounds')}", flush=True)
+    finally:
+        rotate(0)
+        adb("shell", "cmd", "overlay", "disable", CUTOUT, check=False)
+    print("Passed the wide home screen.", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apk", type=Path, default=Path("android/out/GoMasters-Android.apk"))
@@ -346,7 +389,7 @@ def main():
         label("Ваш ход")
         adb("shell","am","force-stop",PACKAGE)
         open_home()
-        center(wait_for(lambda n: n.get("content-desc")=="Продолжить партию" and n.get("clickable")=="true"))
+        ask_yuki("Продолжить партию")
         label("Ваш ход")
         board("Ходов: 2.")
         check_menu()
@@ -371,7 +414,7 @@ def main():
         label("Партия завершена · вы сдались")
         adb("shell","am","force-stop",PACKAGE)
         open_home()
-        center(wait_for(lambda n:n.get("content-desc")=="Последняя партия" and n.get("clickable")=="true"))
+        ask_yuki("Разобрать прошлую партию")
         board("Ходов: 2.")
         center(wait_for(lambda n:n.get("content-desc")=="Предыдущий ход"))
         board("Ходов: 1.")
@@ -390,6 +433,10 @@ def main():
         center(exact("Закрыть"))
         label("Yuki Go")
         print("Passed resignation, restore, move review, native KataGo analysis, ownership and variation navigation.",flush=True)
+        check_wide_home()
+        update = args.apk.with_name("GoMasters-Update.apk")
+        if update.is_file():
+            check_update(update)
     except Exception:
         Path("android/out").mkdir(parents=True,exist_ok=True)
         Path("android/out/device-logcat.txt").write_text(adb("logcat","-d","-t","1500",check=False), encoding="utf-8")

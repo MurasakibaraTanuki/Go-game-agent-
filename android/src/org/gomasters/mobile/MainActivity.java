@@ -558,8 +558,14 @@ public final class MainActivity extends Activity {
         board.setMenuClearance(focus?dp(54):0);
         updatePanel();
         // Nothing but the board stays on the screen.
-        MobileScreens.fullScreen(getWindow(),inGame||puzzles.solving());
+        MobileScreens.fullScreen(getWindow(),inGame||puzzles.solving()||screens.wide());
     }
+    @Override public void onConfigurationChanged(android.content.res.Configuration shape) {
+        super.onConfigurationChanged(shape);
+        setFocus();
+        if(homeShown)dashboard.turn();
+    }
+
     @Override public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus); if(hasFocus && status!=null) setFocus();
     }
@@ -659,13 +665,21 @@ public final class MainActivity extends Activity {
         try {
             // Android packaging expands assets with a .gz suffix.
             String bundledName = name.endsWith(".gz") ? name + ".model" : name;
-            try(InputStream in=getAssets().open(bundledName); OutputStream out=new FileOutputStream(tmp)) {
+            try(InputStream in=open(bundledName); OutputStream out=new FileOutputStream(tmp)) {
                 byte[] buf=new byte[65536]; int count;
                 while((count=in.read(buf))!=-1) out.write(buf,0,count);
             }
             Files.move(tmp.toPath(),dest.toPath(),StandardCopyOption.REPLACE_EXISTING);
         } finally { tmp.delete(); }
         return dest;
+    }
+
+    /** An update has no networks: the app keeps the ones copied by the full version. */
+    private InputStream open(String bundled) throws IOException {
+        try {return getAssets().open(bundled);}
+        catch(java.io.FileNotFoundException missing) {
+            throw new IOException("нет нейросетей. Установите полную версию Yuki Go поверх этой, партии сохранятся.",missing);
+        }
     }
 
     private synchronized void stopEngine() {
