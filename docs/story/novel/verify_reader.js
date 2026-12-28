@@ -271,6 +271,10 @@ const missed=ALL.filter(x=>!hits.has(x));
  for(const p of data.problems)for(const q of [p.answer,...Object.keys(p.replies).map(Number)])assert.notEqual(r.run('place('+JSON.stringify(p.board)+','+q+",'B')"),null,p.id+' '+q);
  r.open(['001','014','011']);for(const [out,want] of [['resign','0,1,0'],['stop','0,1,1'],['win','1,1,1']]){r.run("startGame('rin',3)");r.run("endGame("+JSON.stringify(out)+')');assert.equal(r.run("tally('rin')").join(),want)}
  assert.equal(r.cup().points.join(),'0,0,0,0');assert.equal(JSON.parse(r.store[KEY]).play.games.map(g=>g.out).join(),'resign,stop,win');r.run('play=emptyPlay();view=null');
+ /* A repeated game: the text must fit how it ended, so a game that was not finished is never counted. */
+ for(const [out,key] of [['win','after'],['loss+','after'],['resign','afterResign'],['stop','afterStop']]){const seen=new Set();
+  for(let i=0;i<4;i++){r.run("startGame('rin',3)");r.run("endGame("+JSON.stringify(out)+')');if(i){const t=data.club[key].find(x=>shown(r,x));assert(t,'repeat '+out+' '+i);seen.add(t)}}
+  assert(seen.size>1);r.run('play=emptyPlay();view=null')}
  const has=(h,...parts)=>{r.open(h);const t=text();for(const p of parts)assert(p[0]==='!'?!t.includes(p.slice(1)):t.includes(p),h.at(-1)+': '+p+'\n'+t)};
  const opts=h=>{r.open(h);return r.options().map(o=>o.to).join()};
  /* Mio: the reader rubs the caption out, or she does it herself. */
@@ -284,7 +288,7 @@ const missed=ALL.filter(x=>!hits.has(x));
  /* Aya: both requests, both answers, in the last round or not. */
  for(const ask of ['225','226'])for(const ans of ['246','247'])for(const seat of [[],['177'],['142']]){
   const h=['001','014','096','098','224',ask,'233','245',ans,'152',...seat];
-  has(h.slice(0,8),ask==='225'?'с начальником поговоришь сам':'просто побыть рядом','Там внизу был его адрес');
+  has(h.slice(0,8),ask==='225'?'с начальником поговоришь сам':'просто побыть рядом','Там внизу была его почта');
   has(['001','014',...(seat[0]==='142'?seat:[]),'096','245',ans,'152'],...(seat[0]==='142'?['!ошибка в дате']:[ans==='246'?'Про бланк можно':'Исправлять я не буду']));
   has([...h,'156','172','253'],ans==='246'?'три кабинета':'что об этом думает Ая');assert.equal(r.options().map(o=>o.to).join(),'254,255,280');
   has([...h,'253','254','100'],'Можно подсказать?');has([...h,'253','255','100'],'Я всё ещё немного сержусь');
@@ -317,12 +321,12 @@ const missed=ALL.filter(x=>!hits.has(x));
    const t=r.els.story.children.map(e=>e.textContent).join('\n');assert(t.includes('сидели Кэй, Ая, Рин и Нана.'));assert(!t.includes('Место ей не досталось'));assert(t.includes('Кто ждёт?')===false)}
   r.open([...h.slice(0,-1),'203','172','112','284','288','291']);assert.deepEqual([...r.cup().seats],['Я','Кэй','Ая','Рин']);
   r.open([...h.slice(0,-2),'163','172','112','284','288','291']);assert(r.els.story.children.some(e=>e.textContent.includes('Кто ждёт?')));
-  for(const end of ['292','293','294']){r.open([...h,'172','112','284',{292:'288',293:'289',294:'290'}[end],end]);assert(r.els.choices.children.some(e=>JSON.stringify(e).includes('Сыграть после сезона')),end)}
+  for(const end of ['292','293','294']){r.open([...h,'172','112','284',{292:'288',293:'289',294:'290'}[end],end]);assert(r.els.choices.children.some(e=>JSON.stringify(e).includes('Свободная игра, вне истории')),end);assert(r.els.choices.children.some(e=>JSON.stringify(e).includes('не входит в историю')),end+' free play note')}
  }
  has(['001','163','288','291'],'Следующий','!Кто ждёт?');has(['001','052','252','283','206'],'Сегодня без сторожа','!дала мне карточку');has(['001','052','252','219','206'],'засмеялся из вежливости','!Сегодня без сторожа');
  has(['001','080','288','292'],'сама обвела свою птицу','!Теперь не сотрёшь');has(['001','036','216','040','289','293'],'правую');has(['001','036','217','040','289','293'],'До января','!правую');
  assert.equal(opts(['001','096','268','270','224']),'225,226,295');assert.equal(opts(['001','295']),'245');has(['001','096','270','295','245'],'не сегодня','!На ярмарке');has(['001','096','270','225','233','245'],'На ярмарке хотела','!не сегодня');
- for(const [x,part] of [[['269'],'неделю ждал'],[['270'],'Оно было его'],[['271','275'],'Я начал в субботу'],[['271','276'],'Я не стал его поправлять']])has(['001',...x,'172'],part);
+ for(const [x,part] of [[['269'],'неделю ждал'],[['270'],'Оно было его'],[['271','275','277','278'],'Я начал в субботу'],[['271','275','277','279'],'Мори при всех извинялся, а ты'],[['271','275','277','279'],'!Я начал в субботу'],[['271','275','277','278'],'!Мори при всех извинялся, а ты'],[['271','276'],'Я не стал его поправлять']])has(['001',...x,'172'],part);
  for(const [x,part] of [['163','рамка с семью'],['164','стеклянная дверь'],['165','через стену танцуют']])has(['001',x,'290','294'],part);
  /* Aya's letter: three ways to deal with it, and Mori's apology can still be stopped. */
  assert.equal(opts(['001','175','268']),'269,270,271');assert.equal(['269','270','271'].map(x=>opts(['001',x,'156'])).join(),'272,273,274');assert.equal(opts(['001','271','274']),'275,276');

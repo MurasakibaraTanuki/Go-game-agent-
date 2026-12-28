@@ -74,7 +74,7 @@ def person(head,body):
     for k in keys: assert len(p['texts'][k])==1,(pid,k)
     assert re.fullmatch(r'\d+[kd]',code),pid
     return p
-CLUB=dict(hero='2k',evenings=[],people=[],before=[],after=[],right=[],wrong=[])
+CLUB=dict(hero='2k',evenings=[],people=[],before=[],after=[],afterResign=[],afterStop=[],right=[],wrong=[])
 for mark,head,body in blocks('play_club.txt'):
     if mark=='@@': CLUB['people'].append(person(head,body))
     elif head=='evenings':
@@ -82,7 +82,7 @@ for mark,head,body in blocks('play_club.txt'):
             m=re.fullmatch(r'(\d+): ([\d ]+|end) \| (.+)',line);ids=[] if m[2]=='end' else m[2].split()
             assert set(ids)<=SCENES.keys(),line
             CLUB['evenings'].append(dict(week=int(m[1]),scenes=ids,end=m[2]=='end',text=m[3]))
-    else: CLUB[{'repeat before':'before','repeat after':'after','problem right':'right','problem wrong':'wrong'}[head]]=lines(body)
+    else: CLUB[{'repeat before':'before','repeat after':'after','repeat resign':'afterResign','repeat stop':'afterStop','problem right':'right','problem wrong':'wrong'}[head]]=lines(body)
 WEEKS={e['week'] for e in CLUB['evenings']}
 for p in CLUB['people']:
     if p['kind']=='guest': assert len(p['labels'])==len(p['where'])==len(p['texts']['before'])==len(p['texts']['talk'])==2,p['id']
@@ -117,7 +117,7 @@ BANDS={'none':'сила не указана','weak':'20–10 кю','middle':'9�
 def plain(t):
     """Print version of [[text without a name|text with the name]] and of the placeholders."""
     return re.sub(r'\[\[(.*?)\|(.*?)\]\]',r'\1',t).replace('{name}','(имя)').replace('{rank}','(сила)').replace('{four}','(итоговый состав)')
-# Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (in/out: first list of invitations; seat/noSeat: who really studies there after the refusals; won/lost in the last round; lot/noLot: whether a draw decided the place; champ: the only winners; share: number of pairs sharing the first place; mine: own points after two rounds; total: own points after three rounds).
+# Conditions of an insert: requires (all), any (at least one), forbids (none), npc (simulated game), cup (in/out: first list of invitations; seat/noSeat: who really studies there after the refusals; won/lost in the last round; lot/noLot: whether a draw decided the place; champ: the only winners; share: number of pairs sharing the first place; mine: own points after two rounds; hope: with no points after two rounds, whether a win can still lead to a draw for the second place; total: own points after three rounds).
 NPC={'rin_kei':('Рин','Кэй'),'yuki_rin':('Юки','Рин'),'aya_mori':('Ая','Мори')}
 def when(x):
     out=[]
@@ -134,6 +134,7 @@ def when(x):
     if c.get('lost'): out.append('последний тур проиграли: '+', '.join(c['lost']))
     if c.get('draw'): out.append({'none':'жребий не понадобился','one':'три пары тянули жребий на одно место','two':'три пары тянули жребий на два места'}[c['draw']])
     if 'mine' in c: out.append(f"очков у своей пары после двух туров: {c['mine']}")
+    if 'hope' in c: out.append('победа в третьем туре ещё даёт шанс на жребий' if c['hope'] else 'в первую четвёрку уже не попасть')
     if 'total' in c: out.append('очков у своей пары после трёх туров: '+' или '.join(map(str,c['total'])))
     if c.get('champ'): out.append('кубок выиграли без дележа: '+', '.join(c['champ']))
     if c.get('share'): out.append(f"первое место разделили пары: {c['share']}")
@@ -149,7 +150,7 @@ def when(x):
     return '; '.join(out)
 # Who speaks. A paragraph `@Рин: «...»` or `@Рин (Девушка): «...»` (a label until the name is known) is a line of that person;
 # the mark leaves the text and goes to `voices`: {number of the paragraph: [person, label]}. In the game this is the name plate.
-CAST={'Я','Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори','Начальник','Хозяин','Смотритель','Мидори','Фудзита','Парень','Отец','Ито','Напарник'}
+CAST={'Я','Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори','Начальник','Хозяин','Смотритель','Мидори','Фудзита','Парень','Отец','Ито'}
 SPEECH=re.compile(r'@([А-ЯЁ][а-яё]*)(?: \((.+?)\))?: («.+»\.?)')
 def take_speakers(d,where,key='text',who='voices'):
     parts=re.split(r'\n\n+',d[key]);found={}
@@ -183,7 +184,7 @@ for sid,s in SCENES.items():
     assert places=={None} or not places or places=={'in','out'},(sid,'place options must cover both cases')
     for x in s.get('historyInserts',[]):
         assert item_flags(x)<=SCENES.keys(),(sid,x)
-        assert set(x.get('cup',{}))<={'in','out','seat','noSeat','won','lost','lot','noLot','draw','mine','total','champ','share'},x
+        assert set(x.get('cup',{}))<={'in','out','seat','noSeat','won','lost','lot','noLot','draw','mine','hope','total','champ','share'},x
         if x.get('npc'): assert x['npc']['winner'] in NPC[x['npc']['match']],x
         x['when']=when(x)
     for c in s['choices']:
@@ -259,7 +260,7 @@ for group,ids in groups.items():
         d=variants[group];keep=dict(text=d[outcome]);take_speakers(keep,(group,outcome));d[outcome]=keep['text']
         if 'voices' in keep: voices[outcome]=keep['voices']
     for sid in ids: SCENES[sid]['variants'],SCENES[sid]['variantVoices']=variants[group],voices
-data={'title':'Пока не убраны камни','version':'2.17-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.18-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.
