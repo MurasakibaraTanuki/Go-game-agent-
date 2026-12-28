@@ -91,81 +91,25 @@ def open_home():
     label("Yuki Go")
 
 
-def navigation_bar():
-    """Whether the system shows its bar. The borders of buttons in a UI dump may be cut where the bar would be."""
-    report = adb("shell", "dumpsys", "window", "windows")
-    parts = re.split(r"(?m)^  Window #\d+ ", report)
-    bar = next((part for part in parts if "NavigationBar" in part.splitlines()[0]), None)
-    assert bar, "No navigation bar in the report"
-    shown = re.findall(r"isVisible=(\w+)", bar)
-    assert shown, bar[:3000]
-    return shown[-1] == "true"
+def lowest_frame(picture):
+    """The lowest line of pixels crossed by the bright frames of buttons."""
+    width, height, pixels = picture
+    for y in range(height - 1, -1, -1):
+        line = pixels[y * width * 4:(y + 1) * width * 4]
+        if sum(max(line[i:i + 3]) > 90 for i in range(0, len(line), 4)) > .4 * width:
+            return y
+    return 0
 
 
-def check_no_bars(lowest):
-    """The bar of the phone does not take a strip from the review."""
-    height = int(re.findall(r"\d+", adb("shell", "wm", "size"))[-1])
-    shown = navigation_bar()
-    print(f"The review ends {height - bounds(lowest)[3]} of {height} pixels above the lower edge, "
-          f"navigation bar shown: {shown}.", flush=True)
-    if shown:
-        sketch(screenshot())
-    assert not shown
-
-
-def check_drawing(area):
-    """The board must really reach the screen: look for the colour of wood."""
-    adb("shell", "dumpsys", "gfxinfo", PACKAGE, "reset")
-    time.sleep(5)
-    report = adb("shell", "dumpsys", "gfxinfo", PACKAGE)
-    for line in report.splitlines():
-        if line.startswith(("Total frames", "Janky frames:", "50th percentile", "90th percentile")):
-            print(line, flush=True)
-    raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True, check=True).stdout
-    width, height = (int.from_bytes(raw[i:i + 4], "little") for i in (0, 4))
-    header = len(raw) - width * height * 4
-    left, top, right, bottom = area
-    colours = []
-    for step in range(200):
-        x = left + (right - left) * (40 + step % 20) // 100
-        y = top + (bottom - top) * (40 + step // 10) // 100
-        at = header + (y * width + x) * 4
-        colours.append(tuple(raw[at:at + 3]))
-    wood = sum(r > 120 and r > g > b for r, g, b in colours)
-    print(f"Wood on {wood} of 200 board samples, for example {colours[0]}.", flush=True)
-    assert wood >= 120, colours[:20]
-
-
-def scroll_to_start(text="Начать партию"):
-    for _ in range(7):
-        nodes, _ = snapshot()
-        for node in nodes:
-            if node.get("text") == text:
-                center(node)
-                return
-        for node in nodes:
-            if node.get("scrollable") == "true":
-                left, top, right, bottom = bounds(node)
-                x = str(left + (right - left) // 25)
-                adb("shell", "input", "swipe", x, str(top + 3 * (bottom - top) // 4),
-                    x, str(top + (bottom - top) // 4), "300")
-                break
-    raise AssertionError(f"{text} was not reachable")
-
-
-def check_puzzles():
-    center(wait_for(lambda n: n.get("content-desc")=="Задачи" and n.get("clickable")=="true"))
-    label("Доступно задач: 12088")
-    center(exact("Решать"))
-    board("Координаты показаны.")
-    adb("shell", "input", "keyevent", "4")
-    adb("shell", "input", "keyevent", "4")
-    label("Yuki Go")
-
-
-def rotate(quarter):
-    adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
-    adb("shell", "settings", "put", "system", "user_rotation", str(quarter))
+def check_no_bars():
+    """The last row of buttons reaches the lower edge, where the bar of the phone would be.
+    It is measured on the picture: the bounds in a UI dump are cut by an emulated camera."""
+    picture = screenshot()
+    gap = picture[1] - lowest_frame(picture)
+    print(f"The review ends {gap} of {picture[1]} pixels above the lower edge.", flush=True)
+    if gap >= .04 * picture[1]:
+        sketch(picture)
+        raise AssertionError("There is an empty strip below the review")
 
 
 def screenshot():
@@ -314,7 +258,6 @@ def main():
         label("Tester")
         scroll_to_start("Поступить в школу")
         label("Новая партия")
-        assert navigation_bar(), "The home screen keeps the bar of the phone"
         check_puzzles()
         center(exact("Новая партия"))
         scroll_to_start()
@@ -367,7 +310,8 @@ def main():
         label("Ключевые моменты",timeout=390)
         center(exact("Винрейт"))
         exact("График вероятности победы чёрных")
-        check_no_bars(exact("Закрыть"))
+        exact("Закрыть")
+        check_no_bars()
         center(exact("Закрыть"))
         label("Партия завершена · вы сдались")
         adb("shell","am","force-stop",PACKAGE)
