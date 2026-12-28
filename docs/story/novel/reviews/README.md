@@ -15,21 +15,10 @@
 
 ## Прошлые круги
 
-Незакрытое из круга 9 вошло в действующий план. На пункты кругов 7 и 8 автор ответил, но галочки в их файлах редактор не ставил.
-
-| Круг | Редакция | Итог | Материалы |
-|---|---|---|---|
-| 9 | 2.15 | 5 из 9 пунктов приняты, 4 частично, остаток в круге 10 | [план](archive/round09-editor.md) · [ответ автора](archive/round09-author-report.md) |
-| 8 | 2.12 | Возврат, 10 пунктов | [план](archive/round08-editor.md) · [ответ автора](archive/round08-author-report.md) |
-| 7 | 2.4 | 8,43 из 12, 10 пунктов | [план](archive/round07-editor.md) · [ответ автора](archive/round07-author-report.md) |
-| 6 | 2.3 | Принято 11 из 19 пунктов круга 5 | [план](archive/round06-editor.md) · [ответ автора](archive/round06-author-report.md) |
-| 5 | 2.2 | Возврат, 19 пунктов | [рецензия](archive/critic_round5.md) · [ответ автора](archive/round05-author-report.md) |
-| 1–4 | ранние | Черновики | [в истории Git](https://github.com/MurasakibaraTanuki/Go-game-agent-/tree/708fd7e9cda6b2e40d9a195c0305ce9c487051c5/docs/story/novel/reviews/archive) |
-
-Между кругами: [жанровая панель](archive/panel-genre-2.5.md) · [отзыв читательницы](archive/reader-2.14-01.md) · отчёты автора [2.7](archive/play-2.7-author-report.md), [2.10](archive/story-2.10-author-report.md), [2.14](archive/story-2.14-author-report.md), [2.15](archive/story-2.15-author-report.md). Отзывы читателей каждого круга лежат рядом, в [архиве](archive/).
+Круги 1–9 закрыты, их файлы из ветки удалены. Незакрытое из круга 9 вошло в действующий план. Старые отзывы и ответы можно прочитать [в истории Git](https://github.com/MurasakibaraTanuki/Go-game-agent-/tree/6982e963f4bf2ed0b2d097ca5a5a2dde5837010a/docs/story/novel/reviews/archive).
 
 ## Как добавить отзыв
 
 1. Скопируйте [шаблон](TEMPLATE.md) в эту папку, назовите `roundNN-....md`. Укажите редакцию и кто читал: человек или модель.
 2. Добавьте ссылку в раздел «Сейчас» и откройте PR в рабочую ветку, она указана в [README](../../../../README.md).
-3. Когда начинается новый круг, файлы прошлого переносятся в `archive/`.
+3. Когда круг закрыт, его файлы удаляются. Они остаются в истории Git.
