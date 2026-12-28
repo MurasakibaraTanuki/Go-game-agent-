@@ -200,7 +200,8 @@ def check_menu():
         try:
             menu(line)
             if line.startswith("Перейти"):
-                board("3D-доска." if "3D" in line else "2D-доска.")
+                wait_for(lambda n: n.get("content-desc", "").startswith("Доска го")
+                         and ("3D-доска." in n.get("content-desc")) == ("3D" in line), timeout=30)
             elif result:
                 label(result, timeout=30)
             if line in ("Подсчёт очков", "Сдаться", "Просмотр партии / SGF", "Ввод и отображение", "Новая партия"):

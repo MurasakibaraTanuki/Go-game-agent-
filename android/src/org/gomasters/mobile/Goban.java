@@ -573,6 +573,8 @@ final class Goban extends View {
         invalidate();
     }
 
+    boolean closeUp() {return selected>=0||zoom!=1;}
+
     boolean cancelSelection() {
         removeCallbacks(hold);aiming=false;
         if(selected<0 && zoom==1) return false;

@@ -46,6 +46,7 @@ public final class MainActivity extends Activity {
     private TextView status;
     private FrameLayout gameView;
     private View gameMenu;
+    private GameDialog openMenu;
     private MobileScreens screens;
     private HomeDashboard dashboard;
     private GameArchive archive;
@@ -86,7 +87,11 @@ public final class MainActivity extends Activity {
     private final Map<String,List<ReviewBranch>> reviewBranches=new HashMap<>();
     private PuzzleScreen puzzles;
     private final Runnable ticker = new Runnable() {
-        public void run() { updateClock(); ui.postDelayed(this, 200); }
+        public void run() {
+            updateClock();
+            if(openMenu!=null&&openMenu.isShowing())openMenu.refresh();
+            ui.postDelayed(this, 200);
+        }
     };
 
     @Override public void onCreate(Bundle state) {
@@ -161,6 +166,8 @@ public final class MainActivity extends Activity {
         BoardFrame frame=new BoardFrame(this,header,board,BoardFrame.scrolling(controls)).slim();
         frame.onShape(wide->{
             widePanel=wide;
+            // The lines of an open menu are laid out for the other shape.
+            if(openMenu!=null)ui.post(()->openMenu.dismiss());
             rivalSeat.stack(wide,86);ownSeat.stack(wide,134);
             for(LinearLayout group:new LinearLayout[]{header,footer}) {
                 group.setOrientation(wide?LinearLayout.VERTICAL:LinearLayout.HORIZONTAL);
@@ -922,6 +929,7 @@ public final class MainActivity extends Activity {
         String result=gameResult();
         if(result!=null&&(result.startsWith("B+")||result.startsWith("W+")))
             speak(result.charAt(0)==(botWhite?'B':'W')?RivalTalk.Moment.LOSE:RivalTalk.Moment.WIN);
+        if(openMenu!=null)openMenu.dismiss();
         message(endMessage());save();offerArchive();
     }
 
@@ -935,26 +943,28 @@ public final class MainActivity extends Activity {
 
     private void menu() {
         List<GameDialog.Item> items=new ArrayList<>();
-        items.add(new GameDialog.Item("Подсчёт очков",true,()->showEvaluation(false)));
-        items.add(new GameDialog.Item("Баланс позиции",true,()->showEvaluation(true)));
-        items.add(new GameDialog.Item("Пас",!gameOver&&board.active&&humanTurn(),()->human(GameRecord.PASS)));
-        items.add(new GameDialog.Item("Сдаться",!gameOver,this::resignDialog));
-        items.add(new GameDialog.Item(is3D()?"Перейти в 2D":"Перейти в 3D",true,()->displaySetting(5,!is3D())));
-        items.add(new GameDialog.Item("Показать всю доску",true,()->board.cancelSelection()));
-        if(focus)items.add(new GameDialog.Item("Часы партии",true,()->
+        items.add(new GameDialog.Item("Подсчёт очков",()->showEvaluation(false)));
+        items.add(new GameDialog.Item("Баланс позиции",()->showEvaluation(true)));
+        items.add(new GameDialog.Item("Пас",()->!gameOver&&board.active&&humanTurn(),()->human(GameRecord.PASS)));
+        items.add(new GameDialog.Item("Сдаться",()->!gameOver,this::resignDialog));
+        items.add(new GameDialog.Item(is3D()?"Перейти в 2D":"Перейти в 3D",()->displaySetting(5,!is3D())));
+        items.add(new GameDialog.Item("Показать всю доску",board::closeUp,()->board.cancelSelection()));
+        if(focus)items.add(new GameDialog.Item("Часы партии",()->
             screens.dialog("Часы партии").message("Чёрные  "+clockText(0)+"\nБелые  "+clockText(1)+
                 (gameOver?"":moves.size()%2==0?"\nХод чёрных":"\nХод белых")).button("Закрыть",true,null).show()));
-        items.add(new GameDialog.Item(focus?"Выйти из фокуса":"Режим фокуса",true,()->{
+        items.add(new GameDialog.Item(focus?"Выйти из фокуса":"Режим фокуса",()->{
             focus=!focus;
             prefs.edit().putBoolean("focus",focus).apply();
             setFocus();
             renderTime();
         }));
-        items.add(new GameDialog.Item("Просмотр партии / SGF",true,this::review));
-        items.add(new GameDialog.Item("Ввод и отображение",true,this::settings));
-        items.add(new GameDialog.Item("Новая партия",true,this::newGameDialog));
-        items.add(new GameDialog.Item("На главный экран",true,this::showHome));
-        screens.dialog(null).items(widePanel,items.toArray(new GameDialog.Item[0])).corner().show();
+        items.add(new GameDialog.Item("Просмотр партии / SGF",this::review));
+        items.add(new GameDialog.Item("Ввод и отображение",this::settings));
+        items.add(new GameDialog.Item("Новая партия",this::newGameDialog));
+        items.add(new GameDialog.Item("На главный экран",this::showHome));
+        if(openMenu!=null)openMenu.dismiss();
+        openMenu=screens.dialog(null).items(widePanel,items.toArray(new GameDialog.Item[0])).corner();
+        openMenu.show();
     }
 
     private void hideBalance() {

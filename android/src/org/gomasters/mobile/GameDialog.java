@@ -6,22 +6,30 @@ import android.content.res.ColorStateList;
 import android.graphics.drawable.*;
 import android.view.*;
 import android.widget.*;
+import java.util.*;
+import java.util.function.BooleanSupplier;
 
-/** A window in the frame of the game. System windows look different on every phone. */
+/**
+ * A panel in the frame of the game. System windows look different on every phone.
+ * The window itself always takes the whole screen, like the windows with a board: small windows
+ * beside a camera or without the bars of the phone may be drawn and touched in different places.
+ */
 final class GameDialog extends Dialog {
     private final MobileScreens ui;
+    private final FrameLayout screen;
     private final LinearLayout box,body,buttons;
+    private final List<Runnable> lines=new ArrayList<>();
     private TextView message;
-    private int width;
+    private int width,place=Gravity.CENTER;
 
     GameDialog(Activity host,MobileScreens ui,String title) {
-        super(host,android.R.style.Theme_Material_Dialog_NoActionBar);
+        super(host,android.R.style.Theme_Material_NoActionBar);
         this.ui=ui;
         boolean menu=title==null;
         box=ui.column();
         box.setBackground(ui.surface(false));
-        int side=ui.dp(menu?8:16);
-        box.setPadding(side,ui.dp(menu?8:14),side,ui.dp(menu?12:16));
+        int side=ui.dp(menu?10:16);
+        box.setPadding(side,ui.dp(menu?4:14),side,ui.dp(menu?9:16));
         if(!menu) {
             TextView heading=ui.text(title,20,MobileScreens.GOLD,true);
             if(android.os.Build.VERSION.SDK_INT>=28)heading.setAccessibilityHeading(true);
@@ -36,9 +44,33 @@ final class GameDialog extends Dialog {
         box.addView(scroll,middle);
         buttons=new LinearLayout(host);
         width=360;
+        // A tap beside the panel closes it.
+        box.setClickable(true);
+        screen=new FrameLayout(host) {
+            @Override public WindowInsets onApplyWindowInsets(WindowInsets insets) {
+                int left=insets.getSystemWindowInsetLeft(),top=insets.getSystemWindowInsetTop(),
+                    right=insets.getSystemWindowInsetRight(),bottom=insets.getSystemWindowInsetBottom();
+                DisplayCutout cutout=android.os.Build.VERSION.SDK_INT<28?null:insets.getDisplayCutout();
+                if(cutout!=null) {
+                    left=Math.max(left,cutout.getSafeInsetLeft());top=Math.max(top,cutout.getSafeInsetTop());
+                    right=Math.max(right,cutout.getSafeInsetRight());bottom=Math.max(bottom,cutout.getSafeInsetBottom());
+                }
+                setPadding(left,top,right,bottom);
+                return insets;
+            }
+            @Override protected void onMeasure(int widthSpec,int heightSpec) {
+                int room=MeasureSpec.getSize(widthSpec)-getPaddingLeft()-getPaddingRight();
+                box.getLayoutParams().width=Math.min(ui.dp(width),room-(place==Gravity.CENTER?ui.dp(24):ui.dp(12)));
+                super.onMeasure(widthSpec,heightSpec);
+            }
+        };
+        screen.setOnClickListener(v->{if(outside)cancel();});
         Window window=getWindow();
         window.setBackgroundDrawable(new ColorDrawable(0));
+        window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
         window.setDimAmount(.5f);
+        window.setStatusBarColor(0);window.setNavigationBarColor(0);
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         // The system bars stay as they are in the window below.
         MobileScreens.fullScreen(window,ui.covered()||host.getWindow().getDecorView().getSystemUiVisibility()!=0);
     }
@@ -68,11 +100,33 @@ final class GameDialog extends Dialog {
         return this;
     }
 
+    private boolean outside=true;
+
+    @Override public void setCancelable(boolean flag) {super.setCancelable(flag);outside=flag;}
+
+    @Override public void setCanceledOnTouchOutside(boolean cancel) {super.setCanceledOnTouchOutside(cancel);outside=cancel;}
+
+    /** The state of the game may change while its menu is open. */
+    void refresh() {for(Runnable line:lines)line.run();}
+
     /** Lines of a menu, in two columns when the window is low. */
     GameDialog items(boolean wide,Item... items) {
         width=wide?560:300;
+        LinearLayout top=new LinearLayout(getContext());
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView name=ui.text("Меню партии",17,MobileScreens.GOLD,true);
+        name.setPadding(ui.dp(4),0,0,0);
+        top.addView(name,new LinearLayout.LayoutParams(0,-2,1));
+        // It takes the place of the button that opens the menu: a second tap there only closes it.
+        TextView close=ui.text("×",24,MobileScreens.TEXT,true);
+        close.setGravity(Gravity.CENTER);
+        close.setContentDescription("Закрыть меню");
+        close.setOnClickListener(v->dismiss());
+        top.addView(close,new LinearLayout.LayoutParams(ui.dp(48),ui.dp(44)));
+        box.addView(top,0,new LinearLayout.LayoutParams(-1,-2));
         int columns=wide?2:1,rows=(items.length+columns-1)/columns;
         LinearLayout grid=new LinearLayout(getContext());
+        grid.setBaselineAligned(false);
         for(int c=0;c<columns;c++) {
             LinearLayout column=ui.column();
             for(int i=c*rows;i<Math.min(items.length,(c+1)*rows);i++) {
@@ -80,31 +134,44 @@ final class GameDialog extends Dialog {
                 TextView line=ui.text(item.label,17,MobileScreens.TEXT,true);
                 line.setGravity(Gravity.CENTER_VERTICAL);
                 line.setPadding(ui.dp(12),0,ui.dp(8),0);
-                line.setMinHeight(ui.dp(46));
-                line.setBackground(new RippleDrawable(ColorStateList.valueOf(0x44e9ac58),null,new ColorDrawable(-1)));
-                line.setEnabled(item.enabled);
-                line.setAlpha(item.enabled?1:.4f);
-                if(item.enabled)line.setOnClickListener(v->{dismiss();item.action.run();});
-                column.addView(line,new LinearLayout.LayoutParams(-1,-2));
+                // Every line has an edge of its own, so that it is clear what a finger covers.
+                line.setBackground(new RippleDrawable(ColorStateList.valueOf(0x88e9ac58),new ColorDrawable(0xff24404d),null));
+                line.setOnClickListener(v->{
+                    if(!item.enabled.getAsBoolean()) {refresh();return;}
+                    dismiss();item.action.run();
+                });
+                lines.add(()->{
+                    boolean enabled=item.enabled.getAsBoolean();
+                    line.setEnabled(enabled);line.setAlpha(enabled?1:.4f);
+                });
+                LinearLayout.LayoutParams place=new LinearLayout.LayoutParams(-1,ui.dp(43));
+                place.topMargin=ui.dp(4);
+                column.addView(line,place);
             }
-            grid.addView(column,new LinearLayout.LayoutParams(0,-2,1));
+            LinearLayout.LayoutParams place=new LinearLayout.LayoutParams(0,-2,1);
+            if(c>0)place.leftMargin=ui.dp(6);
+            grid.addView(column,place);
         }
+        refresh();
         return content(grid);
     }
 
     static final class Item {
         final String label;
-        final boolean enabled;
+        final BooleanSupplier enabled;
         final Runnable action;
-        Item(String label,boolean enabled,Runnable action) {this.label=label;this.enabled=enabled;this.action=action;}
+        Item(String label,Runnable action) {this(label,()->true,action);}
+        Item(String label,BooleanSupplier enabled,Runnable action) {this.label=label;this.enabled=enabled;this.action=action;}
     }
 
-    GameDialog corner() {getWindow().setGravity(Gravity.TOP|Gravity.END);return this;}
+    GameDialog corner() {place=Gravity.TOP|Gravity.END;return this;}
 
     @Override public void show() {
-        if(box.getParent()==null)setContentView(box);
-        int screen=getContext().getResources().getDisplayMetrics().widthPixels;
-        getWindow().setLayout(Math.min(ui.dp(width),screen-ui.dp(24)),ViewGroup.LayoutParams.WRAP_CONTENT);
+        if(box.getParent()==null) {
+            screen.addView(box,new FrameLayout.LayoutParams(-2,-2,place));
+            setContentView(screen);
+        }
         super.show();
+        getWindow().setLayout(-1,-1);
     }
 }
