@@ -113,8 +113,8 @@ public final class MainActivity extends Activity {
             return insets.consumeDisplayCutout();
         });
         screens=new MobileScreens(this);
-        dashboard=new HomeDashboard(this,screens);
-        script=RivalTalk.Script.parse(readLines());
+        dashboard=new HomeDashboard(this,screens,readLines("yuki-lines.txt"));
+        script=RivalTalk.Script.parse(readLines("rival-lines.txt"));
         for(String problem:script.problems)android.util.Log.w("GoMasters","rival-lines.txt: "+problem);
         talk=new RivalTalk(pace,script);
         member=new ClubMember(profiles.data("club-member"),profiles.login());
@@ -269,7 +269,7 @@ public final class MainActivity extends Activity {
             gameOver?outcomeLabel():humanTurn()?"Ваш ход":"Ход · "+opponent().name,gameEndedAt,komi,moves,opponent().name):
             history.isEmpty()?null:history.get(0);
         boolean running=started&&!gameOver;
-        dashboard.show(last,running,puzzles.solvedCount(),this::openPage,()->{
+        dashboard.show(last,running,!history.isEmpty(),puzzles.solvedCount(),this::openPage,()->{
             if(running)openGame();else if(last!=null)reviewEntry(last);
         });
         // Load the networks while the player is still looking at the garden.
@@ -475,8 +475,8 @@ public final class MainActivity extends Activity {
         if(moment!=RivalTalk.Moment.WIN&&moment!=RivalTalk.Moment.LOSE)ui.postDelayed(hush,9000);
     }
 
-    private String readLines() {
-        try(java.io.InputStream in=getAssets().open("rival-lines.txt")) {
+    private String readLines(String name) {
+        try(java.io.InputStream in=getAssets().open(name)) {
             java.io.ByteArrayOutputStream text=new java.io.ByteArrayOutputStream();
             byte[] part=new byte[4096];
             for(int count;(count=in.read(part))>0;)text.write(part,0,count);

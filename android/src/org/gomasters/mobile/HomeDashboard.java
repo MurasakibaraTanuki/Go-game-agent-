@@ -1,6 +1,7 @@
 package org.gomasters.mobile;
 
 import android.app.Activity;
+import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -17,7 +18,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import java.text.DateFormat;
-import java.util.Date;
+import java.util.*;
 import java.util.function.Consumer;
 
 final class HomeDashboard {
@@ -26,7 +27,11 @@ final class HomeDashboard {
     private final Activity host;
     private final MobileScreens ui;
 
-    HomeDashboard(Activity host,MobileScreens ui) {this.host=host;this.ui=ui;}
+    /** Text of assets/yuki-lines.txt. */
+    private final String words;
+    private SchoolDay light=SchoolDay.DAY;
+
+    HomeDashboard(Activity host,MobileScreens ui,String words) {this.host=host;this.ui=ui;this.words=words;}
 
     private Runnable again;
     private boolean wide;
@@ -34,8 +39,8 @@ final class HomeDashboard {
     /** The phone was turned: a wide window has a layout of its own. */
     void turn() {if(again!=null&&wide!=ui.wide())again.run();}
 
-    void show(GameArchive.Entry last,boolean running,int solved,Consumer<Page> open,Runnable openLast) {
-        again=()->show(last,running,solved,open,openLast);
+    void show(GameArchive.Entry last,boolean running,boolean archived,int solved,Consumer<Page> open,Runnable openLast) {
+        again=()->show(last,running,archived,solved,open,openLast);
         wide=ui.wide();
         LinearLayout shell=ui.column();
         shell.setBackgroundColor(INK);
@@ -95,10 +100,13 @@ final class HomeDashboard {
             spacer.setLayoutParams(gap);
         });
         TextView welcome=ui.text("",16,CREAM,false);
-        garden.onLight(day->welcome.setText(running&&!"Юки".equals(last.opponent)?last.opponent+" ждёт тебя за доской. Продолжим партию?":day.welcome(running,last!=null,solved)));
+        garden.onLight(day->{
+            light=day;
+            welcome.setText(running&&!"Юки".equals(last.opponent)?last.opponent+" ждёт тебя за доской. Продолжим партию?":day.welcome(running,last!=null,solved));
+        });
         View talk=speech(welcome,true);
         talk.setFocusable(true);
-        talk.setOnClickListener(v->conversation(last,running,solved,open,openLast));
+        talk.setOnClickListener(v->conversation(last,running,archived,open,openLast));
         ui.add(body,talk,-2,6);
         View club=tile("Школа го «Кая»","person",false,()->open.accept(Page.SCHOOL)),
             game=tile("Новая партия","board",true,()->open.accept(Page.NEW_GAME)),
@@ -128,6 +136,38 @@ final class HomeDashboard {
         host.setContentView(shell);
     }
 
+    /**
+     * The words appear letter by letter, as if she were speaking. The whole text has its place from the
+     * beginning, and so have the answers, so nothing jumps. A tap on the panel shows the rest at once.
+     */
+    private void speak(TextView line,View panel,String text,View answers) {
+        answers.setVisibility(View.INVISIBLE);
+        android.text.SpannableString shown=new android.text.SpannableString(text);
+        android.text.style.ForegroundColorSpan hidden=new android.text.style.ForegroundColorSpan(0);
+        Runnable[] step=new Runnable[1];
+        int[] said={android.animation.ValueAnimator.areAnimatorsEnabled()?0:text.length()};
+        // A new answer stops the previous one.
+        if(line.getTag() instanceof Runnable)line.removeCallbacks((Runnable)line.getTag());
+        step[0]=()->{
+            shown.removeSpan(hidden);
+            if(said[0]<text.length())shown.setSpan(hidden,said[0],text.length(),0);
+            line.setText(shown);
+            line.setContentDescription(text);
+            if(said[0]>=text.length()) {
+                panel.setOnClickListener(null);panel.setClickable(false);
+                line.setTag(null);
+                answers.setVisibility(View.VISIBLE);
+                return;
+            }
+            int wait=said[0]==0?200:YukiTalk.pause(text.charAt(said[0]-1));
+            said[0]++;
+            line.postDelayed(step[0],wait);
+        };
+        line.setTag(step[0]);
+        panel.setOnClickListener(v->{line.removeCallbacks(step[0]);said[0]=text.length();step[0].run();});
+        step[0].run();
+    }
+
     private View speech(TextView line,boolean interactive) {
         LinearLayout row=new LinearLayout(host);
         row.setBackground(ui.surface(false));
@@ -144,7 +184,7 @@ final class HomeDashboard {
         return row;
     }
 
-    private void conversation(GameArchive.Entry last,boolean running,int solved,Consumer<Page> open,Runnable openLast) {
+    private void conversation(GameArchive.Entry last,boolean running,boolean archived,Consumer<Page> open,Runnable openLast) {
         Dialog dialog=new Dialog(host,android.R.style.Theme_Material_NoActionBar);
         ScrollView scroll=new ScrollView(host);
         scroll.setFillViewport(true);
@@ -153,45 +193,48 @@ final class HomeDashboard {
         body.setPadding(d(14),d(22),d(14),d(20));
         scroll.addView(body);
         MobileScreens.besideCamera(scroll,true,true);
-        TextView line=ui.text("О чём поговорим за чаем?",17,CREAM,false);
-        line.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        TextView line=ui.text("",17,CREAM,false);
+        // A shadow would give away the words that are not said yet.
+        line.setShadowLayer(0,0,0,0);
         View box=speech(line,false);
         ui.add(body,box,-2,8);
         LinearLayout answers=ui.column();
         body.addView(answers);
         Consumer<Runnable> go=action->{dialog.dismiss();action.run();};
+        SharedPreferences memory=host.getSharedPreferences("yuki",0);
+        List<Long> stories=new ArrayList<>();
+        for(String time:memory.getString("stories","").split(","))if(!time.isEmpty())stories.add(Long.parseLong(time));
+        YukiTalk yuki=new YukiTalk(new Random(),words,memory.getStringSet("told",new HashSet<>()),stories);
         class Talk {
-            boolean greeted=true;
-            void answer(String reply,String label,Runnable action) {
-                line.setText(reply);
+            void topics(String greeting) {
                 answers.removeAllViews();
-                ui.action(answers,label,true,()->go.accept(action));
-                ui.action(answers,"Спросить ещё",false,this::topics);
-            }
-            void topics() {
-                line.setText("Чай ещё горячий. Что тебе сегодня интересно?");
-                answers.removeAllViews();
-                // The greeting offers the last game, so the way to it comes first.
-                if(last!=null) {
-                    if(greeted)line.setText(running?"Ходов сыграно: "+last.moves.size()+". Доска ждёт тебя.":
-                        "Прошлая партия: "+(last.opponent.equals("Юки")?"":last.opponent+" "+last.rank+", ")+last.label.toLowerCase(java.util.Locale.ROOT)+". Посмотрим, где был перелом?");
-                    ui.action(answers,running?"Продолжить партию":"Разобрать прошлую партию",true,()->go.accept(openLast));
-                }
-                greeted=false;
-                ui.action(answers,"Как лучше тренироваться?",last==null,()->answer(
-                    solved==0?"Начни с одной задачи. Прежде чем поставить камень, представь самый сильный ответ соперника.":
-                    "У тебя уже есть решённые задачи! Попробуй найти два разных ответа соперника и проверить оба в уме.",
-                    "Выбрать задачу",()->open.accept(Page.PUZZLES)));
-                ui.action(answers,"Как начинать партию?",false,()->answer(
-                    "В углу две стороны доски помогают тебе окружить территорию. Попробуй начать с угла, а потом посмотри на свободные стороны.",
-                    "Сыграть с Юки",()->open.accept(Page.NEW_GAME)));
+                if(last!=null&&running)ui.action(answers,"Продолжить партию",true,()->go.accept(openLast));
+                ui.action(answers,"Помоги, пожалуйста, с тренировкой",!running,()->training());
+                if(archived||last!=null&&!running)ui.action(answers,"Давай вспомним партию",false,()->go.accept(choose));
+                ui.action(answers,"Расскажи о себе",false,()->answer(yuki.about(System.currentTimeMillis())));
                 if(SchoolClub.STORY)ui.action(answers,"Юки после занятий",false,()->go.accept(()->open.accept(Page.YUKI)));
-                ui.action(answers,"Расскажи о себе",false,()->answer(
-                    "Я Юки, преподаю го в школе «Кая». В детстве я засыпала под стук камней: дедушка по вечерам играл с соседом. Потом он научил и меня. А теперь моя очередь учить тебя.",
-                    "Сыграть с Юки",()->open.accept(Page.NEW_GAME)));
+                speak(line,box,greeting,answers);
+            }
+            /** An archived game to choose, or the last one when the archive is empty. */
+            final Runnable choose=()->{if(archived)open.accept(Page.ARCHIVE);else openLast.run();};
+            // An unfinished game is not replaced by a new one from here.
+            void training() {answer(yuki.training(light,!running,archived||last!=null&&!running));}
+            void answer(YukiTalk.Reply reply) {
+                StringBuilder times=new StringBuilder();
+                for(long time:yuki.stories)times.append(time).append(',');
+                memory.edit().putStringSet("told",new HashSet<>(yuki.told)).putString("stories",times.toString()).apply();
+                answers.removeAllViews();
+                switch(reply.topic) {
+                    case PLAY:ui.action(answers,"Сыграть",true,()->go.accept(()->open.accept(Page.NEW_GAME)));break;
+                    case REVIEW:ui.action(answers,"Выбрать партию",true,()->go.accept(choose));break;
+                    case PUZZLE:ui.action(answers,"Решить задачу",true,()->go.accept(()->open.accept(Page.PUZZLES)));break;
+                    default:
+                }
+                ui.action(answers,"Спросить о другом",false,()->topics("Конечно. О чём ещё поговорим?"));
+                speak(line,box,reply.words,answers);
             }
         }
-        new Talk().topics();
+        new Talk().topics(running?"Ходов сыграно: "+last.moves.size()+". Доска ждёт тебя.":"Садись, чай ещё горячий. О чём поговорим?");
         ui.action(body,"В сад",false,dialog::dismiss);
         FrameLayout room=new FrameLayout(host);
         room.addView(new SchoolScene(host,ui,false,true));

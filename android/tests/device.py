@@ -284,14 +284,22 @@ def ask_yuki(answer):
     center(exact(answer))
 
 
+def remember_game():
+    """Yuki opens the archive, and the player chooses a game there."""
+    ask_yuki("Давай вспомним партию")
+    label("Завершённые партии")
+    center(label("Юки · "))
+
+
 def check_update(apk):
     """An update without the networks goes over the installed app and still has an opponent."""
     adb("shell", "am", "force-stop", PACKAGE)
     print("Update:", adb("install", "-r", str(apk)).strip(), flush=True)
     open_home()
-    ask_yuki("Разобрать прошлую партию")
+    remember_game()
     board("Ходов: 2.")
     center(exact("Закрыть"))
+    adb("shell", "input", "keyevent", "4")
     center(exact("Новая партия"))
     scroll_to_start()
     label("Ваш ход")
@@ -414,7 +422,7 @@ def main():
         label("Партия завершена · вы сдались")
         adb("shell","am","force-stop",PACKAGE)
         open_home()
-        ask_yuki("Разобрать прошлую партию")
+        remember_game()
         board("Ходов: 2.")
         center(wait_for(lambda n:n.get("content-desc")=="Предыдущий ход"))
         board("Ходов: 1.")
@@ -431,6 +439,9 @@ def main():
         center(exact("Закрыть"))
         center(exact("Закрыть"))
         center(exact("Закрыть"))
+        label("Завершённые партии")
+        adb("shell", "input", "keyevent", "4")
+        label("Новая партия")
         label("Yuki Go")
         print("Passed resignation, restore, move review, native KataGo analysis, ownership and variation navigation.",flush=True)
         check_wide_home()

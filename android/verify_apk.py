@@ -13,7 +13,7 @@ def verify(path, require_x86_64=False, update=False):
         required = {
             "AndroidManifest.xml", "classes.dex", "assets/game.cfg",
             "assets/analysis.cfg", "assets/go-problems.bin", "assets/notices/KataGo-networks.txt",
-            "assets/rival-lines.txt", "assets/school-classmates.png", "assets/school-date.png",
+            "assets/rival-lines.txt", "assets/yuki-lines.txt", "assets/school-classmates.png", "assets/school-date.png",
             "assets/school-portrait.png", "assets/school-garden.png", "assets/school-room.png",
             "assets/Handjet.ttf", "assets/Handjet-OFL.txt",
         }
