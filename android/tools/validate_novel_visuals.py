@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Check packaged visual references, paragraph counts, and image geometry."""
 import collections, hashlib, json, re, subprocess
+from compile_novel_review import story_versions, conditional_versions
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]/'assets/novel'
 m=json.loads((ROOT/'manifest.json').read_text());s=json.loads((ROOT/'story.json').read_text());c=json.loads((ROOT/'cues.json').read_text())
 assert c['storyVersion']==s['version']
 assert c['storySha256']==hashlib.sha256((ROOT/'story.json').read_bytes()).hexdigest()
 assert set(c['scenes'])==set(s['scenes'])
+assert c['reviewRevision']=='manual-stage-v1'
+assert c['reviewSourceSha256']==hashlib.sha256((ROOT.parents[1]/'novel-review/stage.txt').read_bytes()).hexdigest()
 assert len(m['characters'])==9
 files=set()
 def image(path,size=None,transparent=False):
@@ -27,20 +30,33 @@ for n,ch in m['characters'].items():
         for head in ch['heads'].values():
             hx,hy=[a-b for a,b in zip(body['headAnchor'],head['anchor'])]
             hw,hh=head['size'];assert 0<=hx and 0<=hy and hx+hw<=512 and hy+hh<=800,(n,k)
-for bg in m['backgrounds'].values():image(bg['file'])
+for bg in m['backgrounds'].values():
+    image(bg['file'])
+    if 'sourceSha256' in bg:
+        src=ROOT.parents[1]/bg['source']
+        assert src.is_file() and hashlib.sha256(src.read_bytes()).hexdigest()==bg['sourceSha256'],src
+        assert bg['boardState'] in ('empty','active','none')
 for avatar in m['avatars']:image(avatar['file'])
 counts=collections.Counter(); outfits=collections.Counter(); emotions=collections.Counter()
 for i,scene in s['scenes'].items():
-    versions={'text':scene['text']}
-    if scene.get('again'):versions['again']=scene['again']
-    for j,eye in enumerate(scene.get('eyes',[])):versions[f'eyes:{j}']=eye['text']
-    assert set(versions)==set(c['scenes'][i]),i
+    versions=story_versions(scene)
+    conditions={v:(t,pos) for v,t,pos in conditional_versions(scene)}
+    assert set(versions)|set(conditions)==set(c['scenes'][i]),i
+    for v,(t,pos) in conditions.items():
+        frames=c['scenes'][i][v]
+        assert len(frames)==len(re.split(r'\n\n+',t)),(i,v)
+        base=c['scenes'][i]['text']
+        anchor=(0 if pos=='before' else len(base)-1 if pos=='after' else next(j for j,p in enumerate(re.split(r'\n\n+',scene['text'])) if '[тут]' in p))
+        for frame in frames:
+            assert frame=={'background':base[anchor]['background'],'cast':[],'reviewStatus':'conditional_inherited'},(i,v)
+        counts['conditionalVariants']+=1
+        counts['conditionalFrames']+=len(frames)
     for v,t in versions.items():
         frames=c['scenes'][i][v];assert len(frames)==len(re.split(r'\n\n+',t)),(i,v)
         counts['variants']+=1
         for frame in frames:
             counts['frames']+=1
-            assert frame['background'] is None or frame['background'] in m['backgrounds'],(i,v)
+            assert frame['background'] in m['backgrounds'] and 'reviewStatus' not in frame,(i,v)
             cast=frame['cast'];assert len(cast)<=3 and len({a['character'] for a in cast})==len(cast)
             for a in cast:
                 ch=m['characters'][a['character']]
@@ -48,10 +64,22 @@ for i,scene in s['scenes'].items():
                 emotions[a['head']]+=1;outfits[ch['bodies'][a['body']]['outfit']]+=1
                 if i in ('230','231','232','233','234','235'):assert ch['bodies'][a['body']]['outfit']=='winter'
 # Verify exact cases requested by the editor.
-assert c['scenes']['098']['text'][0]['background']=='hall_empty_autumn'
-assert c['scenes']['265']['text'][0]['background']=='cafe_empty_winter'
+assert c['scenes']['098']['text'][0]['background']=='hall_cleared'
+assert c['scenes']['265']['text'][0]['background']=='cafe_winter_day'
 assert c['scenes']['278']['text'][0]['cast'][0]['body']=='winter-bag'
-assert c['scenes']['284']['text'][0]['background'] is None
+assert c['scenes']['284']['text'][0]['background']=='office_old'
+assert c['scenes']['152']['text'][-1]['background']=='hall_pair_empty_night'
+assert c['scenes']['206']['text'][0]['background']=='school_review'
+assert c['scenes']['206']['text'][10]['background']=='school_review_empty'
+assert c['scenes']['040']['text'][27]['background']=='school_closing_autumn'
+assert all(c['scenes'][i]['text'][0]['background']=='fair_market_day' for i in ('230','231','232','233','234','235'))
+assert c['scenes']['293']['text'][5]['background']=='station_winter_night'
+assert c['scenes']['294']['text'][0]['background']=='office_new'
+assert counts['variants']==c['counts']['manualVariants']==338
+assert counts['frames']==c['counts']['manualFrames']==3535
+assert counts['conditionalVariants']==c['counts']['conditionalVariants']
+assert counts['conditionalFrames']==c['counts']['conditionalFrames']
 assert set(str(x.relative_to(ROOT)) for x in ROOT.rglob('*.webp'))==files
 print(f"OK: {len(s['scenes'])} scenes; {counts['variants']} text variants; {counts['frames']} frames; {len(files)} images; 324 possible head/body combinations.")
+print(f"Conditional previews: {counts['conditionalVariants']} variants, {counts['conditionalFrames']} paragraphs (inherited backgrounds, not manually directed).")
 print('Explicit emotion cues:',dict(emotions));print('Story wardrobes:',dict(outfits))

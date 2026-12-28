@@ -118,7 +118,7 @@ final class NovelVisualScreen {
         try {
             variantIds=catalog.variants(id);
             List<String> labels=new ArrayList<>();
-            for(String v:variantIds) labels.add(v.equals("text")?"Основной текст":v.equals("again")?"Повторное чтение":"Другой взгляд "+(Integer.parseInt(v.substring(5))+1));
+            for(String v:variantIds) labels.add(catalog.variantLabel(id,v));
             fill(variants,labels);variants.setSelection(0);refresh();
         }catch(Exception e){prose.setText(e.getMessage());}
     }
@@ -136,7 +136,10 @@ final class NovelVisualScreen {
             paragraph=Math.min(paragraph,paragraphs.length-1);
             visual.setScene(sceneId,variant,paragraph);
             prose.setText(paragraphs[paragraph]);
-            status.setText(sceneId+" · "+(paragraph+1)+" / "+paragraphs.length);
+            JSONObject cue=catalog.frame(sceneId,variant,paragraph);
+            boolean inherited=cue!=null && "conditional_inherited".equals(cue.optString("reviewStatus"));
+            status.setText(sceneId+" · "+(paragraph+1)+" / "+paragraphs.length+
+                    (inherited?" · Условный фрагмент, фон унаследован":" · Ручная постановка"));
             previous.setEnabled(paragraph>0);next.setEnabled(paragraph+1<paragraphs.length);
             scroll.scrollTo(0,0);
         }catch(Exception e){prose.setText(e.getMessage());}

@@ -1,0 +1,344 @@
+# id|background|wardrobe|cast|changes
+# Manual foreground direction. One row per manuscript scene. Changes: paragraph/background/cast; . means keep.
+# Names R Rin, N Nana, M Mio, A Aya, Y Yuki, K Kei, S Sota, J Jun, T Mori.
+# Emotion n neutral, f focused, h happy, a annoyed, s sad, b bashful. Optional third letter w coat, d default, a autumn, g default gesture.
+# Cast order is screen order. '-' means no foreground character.
+001|school_autumn|d|-|1/./Rf Sf;8/./Rn Sn;10/./Tn;12/./Tf;17/corridor_autumn/Tn
+002|school_autumn|d|Rn Sn|3/./Rh Sn Th;10/./Rh Sh Nh;15/./Rn Sh;19/./Yh;20/./Mn An
+003|school_autumn|d|Rn Sn|3/./Rf Sh Tf;4/./Rf Sf;5/./Rn Sf;6/./Rn Sh;8/./Rn Sn;11/./Tn
+004|school_autumn|d|Nh|2/./Nh Mf;6/./Nh Mf An;10/./Nh Mf Ah;12/./Mh
+005|school_autumn|d|Rf Kf|7/./Ra Kh;8/./Jhg Ma;11/./Yh;13/./Tn An;16/./Af Kn;19/./Af Tn
+006|school_autumn|d|Tn Yn|2/./Tn Nh;4/./Af Tn;6/./Af Sn;8/./Yn Tn;11/./Rn Tn;15/./Mn Ts;18/./Mn Nh;21/./Sn Nn
+007|school_autumn|d|Jf Af Mf|2/./Jh Af Mf;4/./Jf Af Mf;5/./Ja Af Mf;8/./Jfg Af Mf;12/./Jh Ah Mn;14/./Tn
+008|school_autumn|d|Tf Jn|1/./Jn An Mf;3/./Rf Mf;5/./Kf Rf;7/./Mn;9/./Mh
+009|school_autumn|d|Yf|1/./Yf Nn;2/./Yf;3/./Mn;5/./Yh
+010|school_autumn|d|Rh|3/./Sn;6/./Sb;7/./Sn An;9/./Sa An;10/./Ss
+011|school_autumn|d|Sa|4/./Sh;5/./Sb Nh;8/./Sn;13/./Sh Tn
+012|school_autumn|d|Sn|2/./Ss;6/./Sf Nh;12/./Sb Nb;14/./Sb
+013|school_autumn|d|An Tn|2/./Yn Tn;4/./Sn;5/./An;6/./Rf Mf;9/./Kn Rn;10/./Jh Kn;11/./Kn Sn
+014|school_autumn|d|Sb|5/./Sf;6/./Sh Nh Tn;8/./Sb;11/./Sf;12/./Sh;14/./Sn
+015|school_autumn|d|Kn Rn|2/./Kh;3/./Ss Nh;7/./Sb Nh;8/./Mh Jh;9/./Ab Rn;12/./Ah Rh;14/./Kf
+016|school_autumn|d|Tn An|3/./Tf;5/./Sn Tn;9/./Nh Th;11/./Jh Mf;14/./Jb Ma;15/./Nh Mf Jf;16/./Tf
+017|cafe_autumn|d|An Kn|1/./Ra Na;3/./Rh Kh;4/./Rf;6/./Nh;7/./Nf;10/./Nh
+018|cafe_autumn|d|Ab|5/./Sa An;9/./Yn Sn Ab;11/./As
+019|school_autumn|d|Jhg|2/./Jf;3/./Jb;6/./Js;7/./-
+020|school_autumn|d|Tn|1/./Rn Mf An;2/./-
+188|corridor_autumn|d|Tn|3/./Tf
+189|corridor_autumn|d|Tn|3/./Th
+190|corridor_autumn|d|Tn|3/./Tf
+236|corridor_autumn|d|An|9/./An Mn;10/./Mh An
+237|corridor_autumn|d|Tn An|2/./Sn Tn;4/./Th;5/./An;6/./Ah Mb
+021|school_autumn|d|Rf Kn|3/./Rb Kn;7/./Rn Kn;9/./Ra Kn;10/./Rf Kn;13/./Rn Kf
+022|school_autumn|d|Rf Kf|4/./Rh Kh;7/./Rn Kn;8/./Rf Kn;9/./Rf Kb
+023|school_autumn|d|Rf Kf|1/./Ra Kh;4/./Rh Ka;8/./Rf Ka;10/./Ra Ka;12/./Rb Ka;13/./Rs;17/./Rf
+024|school_autumn|d|Rn Kn|3/./Rn Ks;5/./Rf;6/./Rh;9/./Ra;12/./Rf;15/./Rn;18/./Rf Ka;22/./Rb
+025|cafe_autumn|d|Rn|3/./Rs;7/./Rb;8/./Rn;10/./Rf;14/./Rs;17/./Rh;18/./Ra;22/./Rs;25/./Rb;29/./Rh
+026|school_autumn|d|Rf Tf|1/./Rf;3/./Rn
+027|school_autumn|d|Rf|3/./Rf;6/./Rn;7/./Rn Kn;13/./Rf;16/./Rh;18/./Rb
+028|school_autumn|d|Rf|5/./Rf Tf;6/./Rs;10/./Rf;13/./Rn;16/./Rn Kn;19/./Rn
+029|school_autumn|d|Rf|1/./Sn Nh;5/./Sa Nb;7/./Sa Ns Rn;8/./Rn Sa;10/./Rb Sa;13/./Ns;14/./Rs;15/cafe_autumn/Rs
+030|school_autumn|d|Tn|2/./Ra Tn;6/./Kf;7/./Kn
+031|school_autumn|d|Ra|7/./Rb;10/./Rn;12/./Rb;14/./Ra
+032|school_autumn|d|Rf|4/./Rs;7/./Rb;9/./Rn;14/./Rh;16/./Rs;20/./Rn
+033|school_autumn|d|Ra|3/./Sn Ns;6/./Rf Kn;7/./Rs;10/./Rn
+034|school_autumn|a|Rs Kn|3/./Rs Kh;4/./Rb Kn;7/./Kn;8/./Rn;12/./Rb;15/./Rs
+035|school_autumn|a|Rb|5/./Rn;6/./Rb
+036|school_autumn|a|Rb|4/./Rh;7/./Rb;8/./Rh;9/./Rn;13/./Rh;15/cafe_autumn/Rh;21/./Rb;24/./Rh;27/./Rb;30/school_autumn/Rn Kn
+037|school_autumn|a|Rs|4/./Rn;5/./-;6/./Rf Kf;7/./Rn;11/./Rh;12/./Rf;13/./Rs
+038|school_autumn|a|Ra Nn|4/./Nn;7/cafe_autumn/Ra;15/./Rb;17/cafe_autumn/Rb;21/./Ra;24/./Rs;27/./Rh
+039|school_autumn|a|Kf Rf|4/./Kh Rh;7/./Rf Kn;8/./Rh;10/./Rh Sn
+040|school_empty_autumn|a|Rn Knw|2/./Rh;8/./Rf;10/./Rh;14/./Rn;20/./Rh Tn;22/./Rf;26/./Rh;27/school_closing_autumn/Rf
+196|school_autumn|d|Kf Rn|2/./Kf Rf;4/./Rs;7/./Ra Kn;9/./Ra Kf;12/./Rs
+191|school_autumn|d|Kn|1/./Kh;2/./Kn
+192|school_autumn|d|Ks|2/./Kn
+193|school_autumn|d|Kn|1/./Kb
+194|school_autumn|d|Kf|3/./Kn
+195|school_autumn|d|Kf|1/./Ks;3/./Kf
+215|school_winter|a|Raw|6/./Rsw;8/./Rbw
+216|school_winter|a|Rfw|3/./Rhw
+217|school_winter|a|Rfw|3/./Rbw;7/./Rhw
+041|cafe_autumn|d|Nh|4/./Ns;6/./Nh;12/./Nb;16/./Nh;17/./Nh Ss;18/./Nh
+042|cafe_autumn|d|Nh|3/./Nn;4/./Nn Sb;9/./Nf Sb;13/./Sb
+043|cafe_autumn|d|Ss|4/./Sn;8/./Sb;11/./Sb Nh;15/./Sb Nn;18/./Nb Sb
+044|cafe_autumn|d|Sb|5/./Nh Sb;8/./Nf Sb;9/./Nb Sb;13/./-;14/./Nn
+045|cafe_autumn|d|Nn|4/./Nb;7/./Nf;12/./Nh;14/./Ns;18/./Ns;20/./Nn;25/./Ns;27/./Nb
+046|school_autumn|d|Nh Sh|5/./Nh Sn;7/./Nh;9/./Nh
+047|school_autumn|d|Nh|2/./Nb;3/./Ns;4/./Tf;6/./Ns;9/./Nb;14/./Ns;15/./Ns Tn;17/./Ns
+048|school_autumn|d|Nh|2/cafe_autumn/Nb;4/./Na;9/./Na;11/./Ns;15/school_autumn/Ns Ta;17/./Nb;18/./Nh
+049|school_autumn|d|Sf Nn|1/./Sa Nn;4/./Sa Nn An;7/./Sa Ns As;12/./Sa Ns;14/./Sf Nn;17/cafe_autumn/Sn Ns;19/./Ns Sn
+050|cafe_autumn|a|Nn Sb|6/./Nf Sn;8/./Nb Sn;10/./Nb Sb;12/./Nn Sn
+051|cafe_autumn|a|Nn Sn|4/./Nn Ss;5/./Na Sa;6/./Ns Sn
+052|cafe_autumn|a|Nb Sn|3/./Ns Ss;8/./Ns;13/./Nb;16/./Nh;18/./Ns
+053|cafe_autumn|a|Nn Sn|2/./Ns Sb;5/./Nb Sb;7/./Nh;11/./Nh Sh;13/./Na Sh
+054|cafe_autumn|a|Nh|6/./Nb;11/./Ns;14/./Nb;15/school_autumn/Sf Tf;17/./Sf;21/./Ss;27/./Sf
+055|school_autumn|a|Tf Sn|1/./Sf
+056|school_autumn|a|Sf|2/./Sa;5/./Sf;8/./Sn
+057|school_autumn|a|Sf|5/./Sh;8/./Sn;10/./Sh;12/./Sf
+058|school_autumn|a|Ss|4/./Sn;6/./Ss;7/./Ns;10/./Sn;11/./-
+059|school_winter|a|Nf Sn|2/./Nf Tn;6/./Na Sf;9/./Nf Sf;11/./Nh;13/./Nf Mf Jf;14/./Na Tn;15/./Na Sf;18/./Ns Sn
+242|school_winter|a|Nh|2/./Ss;3/./Nb;8/./Ns;12/./Nn
+243|school_winter|a|Nf|4/cafe_winter/Ns
+244|school_winter|a|Ns|5/./Nn;6/cafe_winter/Ns
+060|cafe_empty_winter|a|Nh|7/./Ns;10/./Nb;15/./Nn Sn;17/./Nb
+218|cafe_winter|a|Nh|4/./Nb
+219|cafe_empty_winter|a|Ns|2/./Nh;3/./Nb;4/./Ns
+220|cafe_empty_winter|a|Nb|5/./Ns;7/./Nb;8/./Nh
+251|cafe_winter|a|Nb|3/./Ns Sn;4/cafe_empty_winter/Nb;7/./Ns
+252|cafe_winter|a|Nh|1/cafe_empty_winter/Ns;4/./Na;7/./Ns
+283|cafe_empty_winter|a|Ns|2/./Na;5/./Ns;6/./Nn;7/./-
+061|school_autumn|d|Mf|4/./Ma;6/./Mn;8/./Mn Jh
+062|school_autumn|d|Mf Jf|1/./Ma Jh;4/./Ma Jf;8/./Ma Js;10/./Mn Jf;11/./Mh Jh
+063|cafe_autumn|d|Mf Jf|3/./Ma Jh;5/./Ma Js;7/./Mf Jf;8/./Mh Jh
+064|school_autumn|d|Mn Jn|1/./Mb Jn;3/./Ms Js;4/./Ms;8/./Mf;9/./Mh;12/./Mb
+065|school_autumn|d|Mn|3/./Mh;6/./Mb;9/./Mf;12/./Ma;13/./Mf;15/cafe_autumn/Mn;16/./Ms
+066|hall_empty_autumn|d|Mf Jf|4/./Ms Jn;7/./Ms;8/./Ma Rf Kf;9/./Ma
+067|school_autumn|d|Mf|3/./Ms;5/./Ms;6/./Mf;9/./Mb;12/./Mb
+068|school_autumn|d|Mf|5/./Mf Jn;8/./Mf Jf;12/./Mb Jf
+069|school_autumn|d|Tn Sn Jh|2/./Sa Jh;6/./Ma Ja Sa;11/./Ma Ss;12/./Ms;13/./Ms Tn
+070|cafe_empty_autumn|d|Ms Ja|3/./Ma Ja;6/./Ms Js;8/./Ma Js;12/./Ms;13/./Ms
+071|cafe_autumn|d|Sf Ms|3/./Sa Ms;4/./Ms;7/./Mf
+072|cafe_autumn|d|Mf Jn Sn|2/./Ms Jn Sn;4/./Mf Jf Sn;5/./Mf Jh Sh;7/./Mn Jn;8/./Mf
+073|school_autumn|d|Mf|1/./Mn Jn;4/./Mn Js;7/./Mn Jn Sn;8/./Ms Js;9/corridor_autumn/Mn
+238|cafe_empty_autumn|d|Ms|4/./Mb;6/./-
+239|cafe_empty_autumn|d|-|3/street_autumn/Mnw
+240|cafe_empty_autumn|d|Mn|3/./Mb;6/./Ms;8/./Mb;12/./Mh
+074|cafe_autumn|a|Mn Jh|2/./Mn Js;3/./Mh;9/./Mb;12/./Mb
+075|cafe_autumn|a|Mb|4/./Ms;6/./Mb
+076|cafe_autumn|a|Mb|1/./Mh;2/./Mb;3/./Mh;4/./Mb Ja;8/./Ms;10/./Mb;12/./Mh;14/./Ms;18/./Mb;21/./Mh
+077|cafe_autumn|a|Ms|4/./Mf;5/school_autumn/Mf Jf;6/./Mn
+078|school_autumn|a|Mf Tn|1/./Mf;3/./Mf Tn
+241|school_winter|a|Mf|2/./Mn;4/./Mh;9/./Ms;14/./Mb;17/./Mh Jf
+079|school_autumn|a|Mf|2/./Mb;4/./Mf Jf Tf;5/./Mh Jn
+080|school_winter|a|Mh|1/cafe_empty_winter/Mh;7/./Mb;10/./Mh;13/./Mf;16/./Mb;18/./Mb;24/./Mh
+221|cafe_winter|a|Ms|2/./Ms;4/./Ma;5/./Ms
+222|cafe_winter|a|Mf|2/./Mh;6/./Mb;7/./Mh
+223|cafe_winter|a|Ms|2/./Mf;3/./Mh;4/./Mb;6/./Mh
+248|school_autumn|a|-|1/./Mf;4/./Ma;8/./Ms;11/./Ma;13/./Ms;14/./-
+249|school_autumn|a|-|1/./Mf;5/./Mn;7/./Ms;10/./Ms;11/./-
+250|school_winter|a|Ms|9/./Ms;12/./Mh;15/./Ms;19/./Mh
+282|school_winter|a|Mf|3/./Mn;8/./Ms
+081|cafe_autumn|d|Ah|7/./Af;10/./Ah;12/./An;14/./As;16/./Ah
+082|cafe_autumn|d|An Kn|3/./Af Kn;5/./An;7/./As;10/./Ah;12/./An
+083|cafe_autumn|d|Ah|3/./Af;5/./Ah;7/./An Kn;9/./Af Kf;10/school_autumn/Ab;12/./Ah
+084|cafe_autumn|d|Aa|5/./An;6/./Ah;7/./An Kn;8/./Aa Kb;9/./-;10/school_autumn/An;11/./As;14/./Ah
+085|school_autumn|d|Af|3/./Af Tn;5/./An;8/./Af;10/cafe_autumn/Ab;12/./Ah
+086|hall_empty_autumn|d|Af|3/./Af Kf;5/./Aa Kf;9/./As;10/./An
+087|hall_empty_autumn|d|Af|6/./Aa;8/./Af Kn;11/./An
+088|hall_empty_autumn|d|Af|2/./Ah;3/./Af;4/./Af Kn;6/./Af Kb;9/./An;10/./Af
+089|cafe_autumn|d|Af Sa|5/./Ab Sa;8/./Ab Sa Nh;9/./As;12/./As Tn
+090|school_autumn|d|Af Kf|3/./An Kn;8/./An Kn;10/./Ab Kb;14/./Ab
+091|school_autumn|d|Aa|3/./Ab;5/./Aa Tn;9/./As;11/./Ab;12/./Ab Kn
+092|school_autumn|d|An|4/./Af Tn;5/./Ah;6/./Tn;7/./Ab;12/./An
+093|school_autumn|d|Aa|4/./Af Tn;5/cafe_autumn/An;6/./Ab;9/./An
+094|cafe_autumn|a|An Kn|3/./As Kb;5/./Aa Kn;7/./An;12/./Ah
+095|cafe_autumn|a|An|4/./As;6/./Ab;8/./Ab
+096|cafe_autumn|a|Ab|5/./Ah;7/./An;8/corridor_autumn/An Kn;9/cafe_autumn/An;10/./Ah;11/corridor_autumn/Ab
+097|cafe_autumn|a|As|3/./As;4/school_autumn/Af Kf;5/./An;6/./Ah
+098|hall_cleared|a|-|1/./Ab;5/./Ah;7/./Af;10/./Ab;12/./An;13/./As;15/./Ab;16/./Ah
+099|school_winter|a|Af|2/./Af Kn;3/./Ab Tn;5/./An;6/./Af Tf;7/./Ah Kn
+100|cafe_winter|a|Ah|2/./Af;3/./An Kn;5/./Ab;7/./An Tn;9/./Ab Tnw;10/corridor/An;14/./Af;16/./Ab;18/./Ah;19/cafe_empty_winter/Ah;20/street_winter/Anw;24/./Abw;26/./Ahw
+224|school_winter|a|Af|2/./Ab;4/./As
+225|school_winter|a|Ab|3/./Af;5/./Aa;6/./Ab;9/./Ah
+226|school_winter|a|Ab|4/./As;7/./Ab;8/./Ah
+245|office_old|a|-|5/corridor/As;6/./Ab;8/./As;14/./As
+246|corridor|a|As|4/./Ab;5/./As;6/./-
+247|corridor|a|Ab|3/./Af;6/./As;9/./Ab;11/./As;12/./-
+253|corridor|a|As|2/./Ab;4/./As
+254|corridor|a|Ab|3/./Ab;5/./Ah
+255|corridor|a|As|3/./An;5/./Ab;6/cafe_empty_winter/An
+280|corridor|a|As|3/./As;6/./Ab;9/./As;10/cafe_empty_winter/As Tn;11/corridor/As
+101|school_autumn|d|-|2/./Yn;5/./-;6/./Tn;8/./-;9/school_empty_autumn/-
+102|school_autumn|d|-|2/./Tf;9/./-
+103|school_autumn|d|Kf|8/./Kn;12/./Ka;13/./Kb;15/./Kn
+104|school_autumn|d|-|1/./Sa An;6/./Jh Sa An;7/./Sa Mf;8/./-;9/./Mn;10/./-
+105|school_autumn|d|Tn|3/./Nh Th;5/./Jh;7/./Kf;8/./Sf;9/./Sn Tn;12/./Sa;13/./Ns;14/./Tn
+106|school_autumn|d|Tf|2/./Rf Af Mf;3/./Kf An;7/./Sn Nn;8/./Tn
+107|school_autumn|a|Tn An|2/./Sh;3/./Rf An;5/./Ra An;6/./Rn;7/./Rf Kn;9/./Sf;10/./Sn;11/./-
+108|school_autumn|a|Tn|1/./An;2/./Sh Rn;3/cafe_autumn/An Kn;4/./As Kf;8/school_autumn/-
+109|hall_empty_autumn|a|-|1/corridor_autumn/Ra Kf;3/./Ks;4/cafe_autumn/Nn Sn;5/./Nh
+110|cafe_winter|a|Tn|4/./An;6/./As Kn;9/school_winter/Tn;11/./Ah;12/./-
+111|hall_empty_winter|a|Tn|2/./Jn Sh Nh;5/school_empty_winter/An;6/./Kn;7/./-
+112|cafe_empty_winter|a|-|1/school_empty_winter/Tn;2/cafe_empty_winter/Sf;7/./Sh;8/./-;12/./-
+262|corridor|a|Ks|4/./Kn;7/school_autumn/Kf
+263|school_autumn|a|Kf|1/./Kn;2/./Kf;3/./Kb
+264|school_autumn|a|Kf|1/./Kn;3/./Kh;4/./Kf
+113|school_autumn|d|Ra|4/./Rs;7/./Ra;9/./Rs;11/./Rn
+114|cafe_autumn|a|Ns Sn|4/./Nn Sn;5/school_autumn/Nn;6/./Nh;7/./Ns;10/./Sn
+115|school_autumn|d|Ms|4/./Ma;8/./Ms;9/./Mf Jf Sn;10/./Ms;12/./Mn
+116|school_autumn|d|Af Tf|1/./An;3/./Ab;5/./As;8/./Aa;9/./As Tn;10/corridor_autumn/An
+117|cafe_autumn|a|As|3/./An;4/school_autumn/An Kn;5/cafe_autumn/An;7/./Af
+118|school_winter|a|Rf Kf|5/./Rh Kh;7/./Rh;8/./Rs;11/./Rn Kn
+119|cafe_winter|a|Mh Jf|2/./Mh Jh;5/./Mn;8/./Mh;9/./Mh Jf
+120|cafe_winter|a|Af|3/./An Kn;6/./Ah;7/./Af;8/./Af Kf
+121|cafe_winter|a|Na Sh|4/./Nh Sh;7/./Nh Sh;9/./Nh Sh Tn;11/./Nh Sh
+122|school_autumn|d|Tn|3/./Yh Tn;6/./Yn An Sn;10/./Tn;11/./Yf Tn
+123|cafe_empty_winter|a|Nb|5/./Nh;6/laundry/Nn;8/./Nh;9/./Nn;14/./Nf;17/./Nh
+124|cafe_empty_winter|a|Nb|6/./Nh;9/./Nb Sn;12/./Nh;13/museum/Nn;18/./Ns;19/./Nn;20/./Nh;21/street_winter/Nhw
+208|school_autumn|a|Ra Kf|3/./Ra Kn;6/./Ks;8/./Rn Kn
+205|school_empty_winter|a|-|1/./Kn;6/./Kn;10/./Tn;11/./Sn;14/./Sn
+125|school_autumn|d|Yf|1/./Yh;3/./Yn;5/./Yh;7/./Ya;8/./Yn;10/./Yn
+126|cafe_autumn|d|Yf|2/./Ys;5/./Ys;8/./Yh;10/./Yn;13/./Yf;15/./Yb;18/./Yb;20/./Yh
+127|cafe_autumn|d|Yn|2/./Yf;5/school_autumn/Yf Nh;8/./Yh;9/./Yn
+128|cafe_autumn|d|Yf|2/school_autumn/Yf;4/./Yb;5/./Ys;8/./Yh;9/./Ya;10/./Yh
+129|hall_empty_autumn|d|Tn|1/./Yn Kn;3/./Yh Kn;6/./Yn;7/school_autumn/Yf Tf;9/./Ya Tn;12/./Yf
+130|school_autumn|d|Sn Tn|2/./Sa Yh;4/./Sa Yb;6/./Yn An;9/./Ya An;11/./Ya;12/cafe_autumn/Yn;15/./Yn
+131|school_autumn|a|Yb|3/./Yf Tn;4/./Yf
+132|cafe_autumn|d|Yn|2/./Ys;3/school_autumn/Yf Rf;4/./Yh
+133|school_autumn|a|Yf Kf Rf|5/./Ya Kf Rn;9/./Yf Kb Rf;11/./Yh;12/cafe_autumn/Yh;15/./Yh;17/./Yh
+134|corridor_autumn|a|Yn|3/./Yh;5/./Ys;6/cafe_autumn/Yn;8/./Yh;10/./Yb
+135|cafe_autumn|a|Yb|3/./Yh;8/./Yn;11/./Ya;14/./Yh;23/./Yb;27/./Yb;31/./Yh
+136|cafe_autumn|a|Yn|3/school_winter/Yf;7/./Ys;10/./Yb;11/./Yf
+137|cafe_winter|a|-|1/school_winter/Yf Rf Kf;2/cafe_winter/Yh;5/./Ya;9/./Ys;13/corridor/-;14/./Ys
+138|school_winter|a|Yf|4/./Yn;5/cafe_winter/Yn Tn;6/./Yf Tn;8/./Yh
+139|cafe_winter|a|Yaw|6/./Ynw;9/./Ysw;12/./Ynw;17/./Yhw;21/./Ysw;25/./Yfw;26/./Ybw;30/./Yhw
+140|cafe_winter|a|Yh|6/./Yf;8/./Yn;10/./Yh;11/./Yf Tn;12/./Yh
+197|school_autumn|a|Ys|3/./Yn
+198|school_autumn|a|Yh|2/./Yh
+199|school_autumn|a|Yf|3/./Yh
+200|school_autumn|a|Yb|4/./Yh
+201|school_autumn|a|Ys|2/./Yn;4/./Yh
+202|school_autumn|a|Yf|2/./Yh;4/./Yb;5/./Yn
+227|corridor|a|Ya|4/./Ya;5/./Ys
+228|corridor|a|Ys|2/./Yn;3/./Yh;4/./Yn
+229|corridor|a|Ya|4/./Ys;6/./Ya
+281|corridor|a|Ys|3/./Ys;5/./Yn;7/./-;8/./-
+141|hall_empty_autumn|d|Sb Nn|3/./Tf Sn;9/./Ra Sb
+142|hall_pair_autumn|d|Yf|1/./Mf Jf;2/./Tn;3/./Mf Jf;7/./Th
+143|hall_empty_autumn|d|Rf|4/./Rf;5/./Tf
+144|hall_pair_autumn|d|Rf|1/./Ra;3/./Rf;5/./Rn
+145|hall_pair_autumn|d|Rf|2/./Rn;4/./Rh
+179|hall_pair_autumn|d|Rf|1/./Ra;3/./Rf
+180|hall_pair_autumn|d|Tn Rf|2/./Rn;6/./Rh
+181|hall_pair_autumn|d|Rf|2/./Tn
+209|hall_pair_autumn|d|Rs|4/./Rn
+210|hall_pair_autumn|d|Rs|2/./Rn;5/./Rf
+146|corridor_autumn|d|Nh An|3/./Sf Nh;6/./Sa Nb;8/school_autumn/Tn
+147|hall_empty_autumn|a|Af Sh Nh|4/./Mf Tn;5/./Tf
+148|hall_empty_autumn|a|Jf Mf Tf|1/./Jb Ma;4/./Jb Mf
+149|hall_pair_autumn|a|-|
+150|hall_pair_autumn|a|-|
+182|hall_pair_autumn|a|-|
+183|hall_pair_autumn|a|-|
+184|hall_pair_autumn|a|-|
+211|hall_pair_autumn|a|-|
+212|hall_pair_autumn|a|-|
+151|school_winter|a|Sf Nh|5/./Nf Sn;7/./Ns Sn;8/./-
+152|hall_pair_empty_night|a|Tn Jh|4/./Mh An Jh;7/./Tf
+153|hall_empty_winter|a|Mf Js|1/./Mh Jb;3/./Mf Jh Tf
+154|hall_pair_winter|a|Ms Js|2/./Ma Jb;4/./Mf Jn
+155|hall_pair_winter|a|Mh Jh|2/./Mh Jh;3/./Mf
+156|hall_empty_winter|a|Tn Sf|3/./Nh Sn;7/./Nn Sb;9/./Tf
+185|hall_pair_winter|a|Ja Mn|2/./Ja Mn Tn;4/./Mh Jb
+186|hall_pair_winter|a|Mn Jh|2/./Ma Jh;4/./Mh Jh
+187|hall_pair_winter|a|Jb Tn|1/./Jf
+213|hall_pair_winter|a|Jf Mf|1/./Mh Jh
+214|hall_pair_winter|a|Jh Mf|1/./Ma Jh;2/./Mn Jh
+206|school_review|a|Nh|3/./Nh Sf;5/./Nb Sf;6/./Nn Jf;8/./Mf Rf Kf;9/./Th;10/school_review_empty/Nh;13/./Nh
+256|cafe_autumn|d|-|1/./Tn;5/./Tf
+257|school_autumn|d|-|
+258|school_autumn|a|-|
+259|school_autumn|a|-|
+260|hall_pair_winter|a|Mf Jf|2/./Mf Jf;4/./Mf Jf Tf
+261|hall_pair_winter|a|Jf|
+157|cafe_winter|a|Af Sn|3/./As Sn;6/./As Yn;8/./Kf Rn;10/./Rn Mf;13/./Jn Tn;15/./Nh;17/./Rf Kf Jf;18/./Ns;19/./An Kn;20/./Tn An
+158|cafe_winter|a|Tn|3/./Sb;5/./Sn Tn;8/./An Nh Sh;9/./Tn;10/./Kf Rf;13/./Rs Kn
+159|cafe_winter|a|Sn Nh|6/./Sf Nh;9/./Sf;10/./Sf Tn;12/./Sh Tn;13/./Na Sn;17/./Sf Na;19/./Nh;20/./Sf An;22/./Rh Sh
+160|cafe_winter|a|-|2/./Ts Sh As;4/./Ns As;8/./Ns As;10/./Kf Sn Rf;12/./As
+161|office_old|a|-|1/school_autumn/Jn Mn;3/./Jn Ma;6/./Jf Mf
+162|corridor|a|Kn|1/school_winter/Tf
+163|school_winter|a|Th|1/./Rs Nh;3/./Rh Nh;5/./Ab;6/./Ah Sh;9/./Ah
+164|school_winter|a|Tn|1/./Ns Ss;2/./Tn Sn
+165|school_empty_winter|a|Ts|1/./Ns Ts;5/./Rn Ns Tn;8/./As;9/cafe_empty_winter/An;10/./Sn Yn Ks
+166|cafe_winter|a|Sf Tn|5/./Sh;6/./Sf Nh;9/./Sf Rn;11/./Sb Rn
+167|school_winter|a|Sn|3/cafe_winter/Sn;5/./Sf Tn;7/./Sh
+168|school_winter|a|Kn Rn|3/./Kf Rn;5/./Rn Kn;7/./Kh Rh;8/./Kf
+169|cafe_winter|a|Kf Rf|2/./Ra Kn;5/./Kf;7/./Kf Rf
+170|school_winter|a|Jh Mf|2/./Nh Jh;6/./Jb Mf;8/./Mh Jh;9/./Mf Jf
+171|school_winter|a|Jf|2/./Jf Mf;5/./Jh Mh;6/cafe_winter/Jf Sf;7/./Jb Sn
+172|school_closing|a|-|
+173|school_winter|a|Jh Mf|2/./Jh Mh;3/./Jh Tn;4/./Jh Sh
+174|school_winter|a|Js Mf|2/./Mf Js;4/hall_empty_autumn/Js;5/./Jn
+175|school_winter|a|Tn|4/corridor/-
+176|hall_empty_winter|a|Tn|1/hall_pair_winter/Yn
+177|hall_empty_winter|a|Tn Yn|1/./Yf
+178|school_winter|a|Tn Ks|3/./As Rn Jf;5/./Tn
+207|school_winter|a|Tn An Mf|1/./Rn Tn;3/./Rs;4/./Ra;5/./Kn Rs Mn;7/./Rn Kn An;8/./Yn;9/./Af;10/./Jn Mf
+203|school_winter|a|Tn|
+204|school_winter|a|Tn|1/./Tf
+265|cafe_winter_day|a|-|3/./Kn;6/./Kf;7/./Ks;9/./Kf
+266|cafe_winter_day|a|Ks|2/./Kf;3/./Ks;4/./Kb
+267|cafe_winter_day|a|Kn|3/./Kf
+268|school_winter|a|Tn|1/./-;5/./Asw;7/./Abw;10/./Asw;11/./Asw
+269|school_winter|a|Asw|3/./Abw;5/./Asw;6/./Anw
+270|school_winter|a|Asw|2/corridor/Ts;5/./Ts;6/school_winter/Asw
+271|school_winter|a|Abw|3/./Anw;4/corridor/Tn;7/./Tn
+272|school_winter|a|As|4/./As Ma;6/./As Ts;8/./As Ts
+273|school_winter|a|Ts|2/./Ts As;3/./Ts As Sn;4/./As Ts;6/./As Ts
+274|school_winter|a|Ts|3/./Ts Sn;4/./As Ts
+275|school_winter|a|Ts|3/./As Ts;5/./As Sa Ts;7/./Sa
+276|school_winter|a|As|1/./Sn Ts;4/./Ts Sn;5/./As
+277|school_winter|a|Sa|4/./Sa As;6/./Sa As Ns;9/./As;10/./Rs As
+278|corridor|a|Saw|3/./Ssw;5/./Saw;7/./Saw;10/school_winter/Sn
+279|school_winter|a|As|6/./As Ts;8/./As;9/./An Tn
+230|fair_market_day|w|Rn|2/./Rf;3/./Rb;5/./Rh;9/./Rs;10/./Rh
+231|fair_market_day|w|Nh|2/./Nb;4/./Nh;6/./Nh;11/./Nh
+232|fair_market_day|w|Mf|4/./Mh;6/./Mf;7/./Mb;10/./Mh
+233|fair_market_day|w|Ab|3/./Ab;5/./Ah;7/./Af;9/./Ab;10/./Ah
+234|fair_market_day|w|Ya|3/./Yn;7/./Ya;8/./Yf;10/./Yh
+235|fair_market_day|w|-|1/./Jh;2/./Jf Sf;3/./Sh Jn;7/./Sh Jh;11/./Sn Jn;13/./Ss Jn
+284|office_old|a|-|
+285|school_autumn|d|Jf|1/./-;4/./Tn
+286|school_autumn|d|Jn|2/./-
+287|school_autumn|d|Jn|2/./-
+288|office_old|a|-|
+289|office_old|a|-|
+290|office_old|a|-|
+291|entry_winter|w|Sn|2/corridor/Sn
+292|school_closing|a|-|1/./Tn;5/./Th;6/./-
+293|school_closing|a|-|2/./Sh;5/station_winter_night/-;8/train_winter/-
+294|office_new|a|-|
+# Repeat-reading and character-view variants: independent paragraph indexes.
+001@again|school_autumn|d|Rf Sf|2/./Rf Sh;3/./Tn;5/corridor_autumn/Tn
+001@eyes:0|school_autumn|d|Sf|2/./Sf;4/./Sn;5/./Tn
+001@eyes:1|school_autumn|d|Yn|1/./Sf Rf;3/./Rf;4/./Tn
+001@eyes:2|school_autumn|d|-|2/./Sf Rf;4/./Sh;6/./Tn
+001@eyes:3|school_autumn|d|Rf|2/./Rf;4/./Rn;7/./Tn
+001@eyes:4|school_autumn|d|Sf Rf|2/./-;3/corridor_autumn/-
+002@again|school_autumn|d|Rn Sn|2/./Nh Sh;3/./Yh Mf An;4/./Rn
+002@eyes:0|school_autumn|d|-|3/./Nh Sh An;4/./-
+002@eyes:1|school_autumn|d|Sh|2/./Rh Sn;4/./Mf Yh An;5/./-
+002@eyes:2|school_autumn|d|Mf|3/./Rn Yf;4/./-
+002@eyes:3|school_autumn|d|Nh|4/./An;5/./Rn
+005@again|school_autumn|d|Rf Kf|2/./Ra Kh;4/./Jh Mf Yn;5/./Tn An;6/./Af Tn;8/./Ab
+005@eyes:0|school_autumn|d|Kn|4/./Jh Mf Yn;5/./Tn As;9/./An
+005@eyes:1|school_autumn|d|Tn|3/./Kb;4/./Tn;6/./Rf Kf;7/./Tn
+005@eyes:2|school_autumn|d|-|3/./Rf Kf Jh;4/./Tn As
+005@eyes:3|school_autumn|d|Rf|2/./As Tn;3/./As Tn;6/./An
+006@again|school_autumn|d|Tn Yn|1/./Af;2/./Sn Yn;3/./Ts
+006@eyes:0|school_autumn|d|Tn Yn|2/./Sn Yn Rf;3/./-;4/./-
+006@eyes:1|school_autumn|d|Tn|2/./Af;3/./-;6/./-
+006@eyes:2|school_autumn|d|Tn|1/./An;2/./Sn;3/./-
+006@eyes:3|school_autumn|d|Af|2/./Mn;3/./-;6/./-
+007@again|school_autumn|d|Jf Af Mf|1/./Jh Af Mf;2/./Jf Af Mf;4/./Th
+007@eyes:0|school_autumn|d|Jf Af Mf|2/./Sh;3/./Jf Af Mf;5/./Sn
+007@eyes:1|school_autumn|d|Af Jf|1/./Af;3/./Jf;4/./Jh
+007@eyes:2|school_autumn|d|Jf Af Mf|3/./Jb Af Mf
+010@again|school_autumn|d|Rh|1/./Sn;2/./Sb;3/./An Sn;4/./Sa An;5/./Sn;6/./Ss
+010@eyes:0|school_autumn|d|-|2/./Sb;3/./Sn An;4/./Sa Ab;5/./Sn
+010@eyes:1|school_autumn|d|Sb|4/./Sb An;5/./Ss
+010@eyes:2|school_autumn|d|-|5/./An;6/./-
+013@again|school_autumn|d|An|1/./Rf;2/./Jh Rs;3/./Sn;4/./Kn
+013@eyes:0|school_autumn|d|-|1/./Rf Mf;2/./Jh Rn;3/./Sn Kn
+013@eyes:1|school_autumn|d|Tn|1/./-;3/./Rf;4/./Jh Rs;5/./Sn Kn
+013@eyes:2|school_autumn|d|Kn|3/./Rf Jh;4/./-
+016@again|school_autumn|d|Tn An|1/./Sn Tn;3/./Nh Sb;4/./Jf Ma Nh;5/./Tf
+016@eyes:0|school_autumn|d|Tf|1/./Nh Sb;2/./Jh;5/./Jb;8/./Tn
+016@eyes:1|school_autumn|d|Tn|4/./Jh Nh;5/./Tn;6/./Th
+017@again|cafe_autumn|d|Ra Na|1/./Rf Nh;3/./Rn Nn
+017@eyes:0|cafe_autumn|d|Ra|1/./Rf;2/./-;5/./An
+141@again|hall_empty_autumn|d|Tn|2/./Tn Sn;4/./Ra Sb Kb
+141@eyes:0|hall_empty_autumn|d|Tf|4/./Sb;5/./-
+141@eyes:1|hall_empty_autumn|d|Tf|4/./Sb Ra;5/./-
+157@again|cafe_winter|a|An|1/./An Sn Yn;2/./Jn Tn;3/./Nh;5/./Rn Kn Jn;6/./As
+157@eyes:0|cafe_winter|a|Af Sn Yn|1/./Jn;2/./Tn;5/./Rn Kn Jn;6/./As;7/./An
+157@eyes:1|cafe_winter|a|Jn Nh|2/./Sn An Yn;3/./Kf;4/./-;5/./An
