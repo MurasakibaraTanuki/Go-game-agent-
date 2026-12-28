@@ -106,7 +106,7 @@ final class Atmosphere {
     /** Shafts alone, for a picture that has its own shading. */
     static Bitmap shafts(SchoolDay day,int w,int h) {
         int light=day==SchoolDay.DAWN?0xffd9a8:day==SchoolDay.DAY?0xfff0c4:0xffa451;
-        return paint(w,h,(x,y)->level(shaft(x,y,w,h)*Math.max(0,1-.9f*y/h),x,y)*27<<24|light);
+        return paint(w,h,(x,y)->level(shaft(x,y,w,h)*Math.max(0,1-.9f*y/h),x,y)*22<<24|light);
     }
 
     /** Round glow of a lantern in dithered rings. */

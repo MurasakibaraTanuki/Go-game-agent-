@@ -61,6 +61,25 @@ final class MobileScreens {
             }));
     }
 
+    /** Built once for each picture. Only one scene is on the screen at a time. */
+    private final java.util.Map<Artwork,PixelFlow> flows=new java.util.EnumMap<>(Artwork.class);
+
+    PixelFlow flow(Artwork kind,Bitmap image) {
+        return flows.computeIfAbsent(kind,key->{
+            int w=PixelFlow.WIDTH,h=PixelFlow.HEIGHT;
+            int[] art=new int[w*h];
+            for(int y=0;y<h;y++)for(int x=0;x<w;x++)
+                art[y*w+x]=image.getPixel((2*x+1)*image.getWidth()/(2*w),(2*y+1)*image.getHeight()/(2*h));
+            int[] everywhere={0,0,w,h};
+            switch(key) {
+                case GARDEN:return new PixelFlow(art,new float[]{.09f,.40f,.14f,.52f,.42f,.505f,.55f,.80f,.62f,.665f},57,219,everywhere);
+                case FESTIVAL:return new PixelFlow(art,new float[]{.2f,.5f,.25f,.56f},0,0,everywhere);
+                // Behind the window of the classroom.
+                default:return new PixelFlow(art,new float[]{.62f,.31f,.52f,.33f},0,0,new int[]{48,52,200,135});
+            }
+        });
+    }
+
     int dp(int size) {return Math.round(size*activity.getResources().getDisplayMetrics().density);}
 
     LinearLayout column() {

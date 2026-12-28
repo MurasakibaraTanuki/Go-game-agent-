@@ -33,7 +33,7 @@ final class Goban extends View {
     private static final Xfermode MULTIPLY=new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY);
     // Dust moves over an unchanged picture, so the board is not painted again for it.
     private boolean changed=true;
-    private static final int DUST=22,DUST_MS=33;
+    private static final int DUST=22,DUST_MS=80;
     private final Runnable dust=()->super.invalidate();
     private boolean aiming;
     private final Runnable hold=this::startAiming;
@@ -158,8 +158,7 @@ final class Goban extends View {
             if(shine<.2f)continue;
             pen.setColor(0xfffff4d8);
             pen.setAlpha((int)(shine*(165+75*Math.sin(time*1.3+i*1.7))));
-            // The specks keep the pixel size of the scene, but glide between its pixels.
-            float left=Math.round(x*unit),top=Math.round(y*unit),speck=(1+i%2)*unit;
+            int left=(int)x*unit,top=(int)y*unit,speck=(1+i%2)*unit;
             canvas.drawRect(left,top,left+speck,top+speck,pen);
         }
         postDelayed(dust,DUST_MS);

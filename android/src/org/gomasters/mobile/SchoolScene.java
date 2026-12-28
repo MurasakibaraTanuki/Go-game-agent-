@@ -16,10 +16,15 @@ final class SchoolScene extends View {
     private final boolean garden, conversation, festival;
     private final SharedPreferences prefs;
     private static final Xfermode ADD=new PorterDuffXfermode(PorterDuff.Mode.ADD);
-    /** Side of a drawn pixel. Moving things keep this size, but glide over the finer pixels of the screen. */
+    /** Strength of the lantern flame along its cycle. */
+    private static final int[] FLAME={205,212,224,236,242,238,226,214,206,200,196,200,210,222,218,208};
     private final int pixel;
     private int weather;
     private Bitmap scene;
+    // Water, rain and leaves on the grid of the picture. Its colours change a few times per second.
+    private PixelFlow flow;
+    private Bitmap overlay;
+    private int painted=-1;
     private SchoolDay light;
     private Consumer<SchoolDay> greeting;
     private Shader fade;
@@ -56,8 +61,12 @@ final class SchoolScene extends View {
         pixel=Math.max(1,Math.round(1.4f*getResources().getDisplayMetrics().density));
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         setBackgroundColor(MobileScreens.BACKGROUND);
-        ui.load(festival?MobileScreens.Artwork.FESTIVAL:garden?MobileScreens.Artwork.GARDEN:MobileScreens.Artwork.ROOM,
-            image->{scene=image;invalidate();});
+        MobileScreens.Artwork kind=festival?MobileScreens.Artwork.FESTIVAL:garden?MobileScreens.Artwork.GARDEN:MobileScreens.Artwork.ROOM;
+        ui.load(kind,image->{
+            scene=image;flow=ui.flow(kind,image);
+            overlay=Bitmap.createBitmap(PixelFlow.WIDTH,PixelFlow.HEIGHT,Bitmap.Config.ARGB_8888);
+            invalidate();
+        });
     }
 
     void onLight(Consumer<SchoolDay> update) {
@@ -132,37 +141,35 @@ final class SchoolScene extends View {
         paint.setColorFilter(null);
 
         boolean moving=weather!=2 && visible && hasWindowFocus() && ValueAnimator.areAnimatorsEnabled();
-        double time=moving?(AnimationUtils.currentAnimationTimeMillis()%86400000L)/1000.0:0;
+        long now=AnimationUtils.currentAnimationTimeMillis();
+        int tick=moving?(int)(now/PixelFlow.TICK_MS&0x3fffffff):0;
         float rain=weather==3?SchoolDay.rain(System.currentTimeMillis()):weather==1?1:0;
         if(rain<1)sunlight(canvas,1-rain);
         if(rain>0&&garden)canvas.drawARGB(Math.round(30*rain),40,62,92);
         if(!festival&&(light==SchoolDay.NIGHT||light==SchoolDay.DUSK)) {
             if(garden) {
-                lantern(canvas,.302f,.28f,time);
-                lantern(canvas,.702f,.28f,time);
-            } else lantern(canvas,.906f,.175f,time);
+                lantern(canvas,.302f,.28f,tick);
+                lantern(canvas,.702f,.28f,tick+7);
+            } else lantern(canvas,.906f,.175f,tick);
         }
         if(moving) {
-            canvas.save();
-            if(!garden)canvas.clipRect(.19f*getWidth(),target.top+.14f*target.height(),
-                .78f*getWidth(),target.top+.35f*target.height());
-            if(!festival)water(canvas,time,rain);
-            if(rain<1)leaves(canvas,time,1-rain);
-            if(rain>0) {
-                splashes(canvas,time,rain);
-                rain(canvas,time,rain);
+            if(tick!=painted) {
+                painted=tick;
+                flow.paint(tick,rain,garden?170:60,garden?26:8);
+                overlay.setPixels(flow.pixels,0,PixelFlow.WIDTH,0,0,PixelFlow.WIDTH,PixelFlow.HEIGHT);
             }
-            canvas.restore();
-            postInvalidateOnAnimation();
+            paint.setColor(Color.WHITE);
+            paint.setColorFilter(festival?null:Atmosphere.outdoors(light));
+            canvas.drawBitmap(overlay,null,target,paint);
+            paint.setColorFilter(null);
+            // Sleep until the colours change again.
+            postInvalidateDelayed(PixelFlow.TICK_MS-now%PixelFlow.TICK_MS);
         }
         paint.setColor(Color.WHITE);
         paint.setShader(fade);
         canvas.drawRect(0,0,getWidth(),getHeight(),paint);
         paint.setShader(null);
     }
-
-    /** Changes little from frame to frame, but never repeats the same columns. */
-    private static float random(int a,int b) {return (PixelBoard.noise(a,b)&0xffff)/65536f;}
 
     private void sunlight(Canvas c,float strength) {
         if(festival||light==SchoolDay.NIGHT||Atmosphere.day(game.getInt(Atmosphere.KEY,0),12)==null)return;
@@ -180,131 +187,19 @@ final class SchoolScene extends View {
         paint.setAlpha(255);
     }
 
-    private void lantern(Canvas c,float x,float y,double t) {
+    private void lantern(Canvas c,float x,float y,int tick) {
         int cx=(int)(x*target.width()),cy=target.top+(int)(y*target.height());
         int r=Math.max(2,target.width()/32);
         if(glow==null)glow=Atmosphere.glow(Math.max(4,4*r/pixel));
-        // Added light keeps the painted lantern visible. The flame breathes slowly.
+        // Added light keeps the painted lantern visible.
         paint.setColor(Color.WHITE);
         paint.setXfermode(ADD);
-        paint.setAlpha((int)(205+28*Math.sin(t*2.3+x*9)+14*Math.sin(t*5.1+x*4)));
+        paint.setAlpha(FLAME[(tick/2&0x3fffffff)%FLAME.length]);
         c.save();
         c.translate(cx/pixel*pixel,cy/pixel*pixel);
         c.scale(pixel,pixel);
         c.drawBitmap(glow,-glow.getWidth()/2,-glow.getHeight()/2,paint);
         c.restore();
         paint.setXfermode(null);
-    }
-
-    private void water(Canvas c,double t,float rain) {
-        int w=target.width(),h=target.height();
-        // Reflections on the pool, between the banks of the stream or behind the shoji.
-        for(int i=0;i<16;i++) {
-            double wave=t*(1.6+i%3*.5)+i*4.16;
-            float x=(garden?.32f:.37f)+(i*17%31)*.009f;
-            float y=garden?.69f+(i*7%13)*.008f:.291f+(i*7%13)*.004f;
-            int left=(int)Math.round(x*w+Math.sin(wave)*pixel*2);
-            int top=target.top+Math.round(y*h/pixel)*pixel;
-            paint.setColor(0xffccfff0);
-            paint.setAlpha((int)((1+Math.sin(wave))*66));
-            int length=(2+i%5)*pixel;
-            c.drawRect(left,top,left+length,top+pixel,paint);
-            if(rain>.45f)c.drawRect(left+pixel,top+2*pixel,left+length-pixel,top+3*pixel,paint);
-        }
-        if(!garden)return;
-        for(int i=0;i<14;i++) {
-            int x=Math.round((.028f+i%6*.009f)*w);
-            double fall=(t*1.8+i*.31)%1;
-            int y=target.top+(int)((.343+fall*.106)*h);
-            paint.setColor(0xffdcffff);
-            paint.setAlpha((int)(170*Math.sin(Math.PI*fall)));
-            c.drawRect(x,y,x+pixel,y+(2+i%4)*pixel,paint);
-        }
-    }
-
-    /** Three depths: near drops are longer, brighter and faster. */
-    private void rain(Canvas c,double t,float intensity) {
-        float slant=(float)(.15+.025*Math.sin(t*.35));
-        float left=garden?0:.19f*getWidth(),top=garden?0:target.top+.14f*target.height();
-        float width=garden?target.width():.59f*getWidth(),height=garden?Math.min(getHeight(),target.bottom):.21f*target.height();
-        int count=garden?300:80;
-        for(int i=0;i<count;i++) {
-            float strength=Math.min(1,count*intensity-i);
-            if(strength<=0)break;
-            int depth=i%6==0?2:i%2==0?1:0;
-            int parts=garden?3+2*depth:2+depth;
-            float length=parts*2*pixel;
-            double run=t/((garden?1:.62)*(.98-.2*depth+.12*random(i,1)))+random(i,2);
-            float y=(float)((run-Math.floor(run))*(height+length));
-            float x=random(i,(int)((long)run%100000)+7)*(width+slant*height)-slant*height+slant*y;
-            // The streak follows the path of the drop and fades towards its tail.
-            for(int part=0;part<parts;part++) {
-                float py=top+y-part*2*pixel,px=left+x-slant*part*2*pixel;
-                if(py<top-2*pixel||px<left-pixel||px>left+width)continue;
-                paint.setColor(0xffd2ecff);
-                paint.setAlpha((int)(strength*(72+46*depth)*(parts-part)/parts));
-                c.drawRect(Math.round(px),Math.round(py)-2*pixel,Math.round(px)+pixel,Math.round(py),paint);
-            }
-        }
-    }
-
-    /** Rings on the water and small sprays on everything else. The picture itself tells where the water is. */
-    private void splashes(Canvas c,double t,float intensity) {
-        int count=garden?70:18;
-        for(int i=0;i<count*intensity;i++) {
-            double run=t/(.55+.35*random(i,3))+random(i,4);
-            float life=(float)(run-Math.floor(run));
-            int turn=(int)((long)run%100000);
-            float u=garden?.02f+.96f*random(i*7+1,turn):.22f+.54f*random(i*7+1,turn);
-            float v=garden?.47f+.52f*random(i*7+2,turn):.285f+.06f*random(i*7+2,turn);
-            int color=scene.getPixel((int)(u*scene.getWidth()),(int)(v*scene.getHeight()));
-            boolean water=Color.blue(color)>Color.red(color)+40&&Color.green(color)>Color.red(color)+25;
-            float x=target.left+u*target.width(),y=target.top+v*target.height();
-            // Things farther away are higher in the picture and smaller.
-            float size=pixel*(garden?1.5f+4*(v-.47f):1.4f);
-            paint.setColor(0xffd2ecff);
-            if(water) {
-                float radius=size*(1+3.4f*life);
-                paint.setAlpha((int)(170*(1-life)));
-                int dots=8+(int)(6*life);
-                for(int k=0;k<dots;k++) {
-                    double angle=2*Math.PI*k/dots;
-                    int px=Math.round(x+radius*(float)Math.cos(angle)),py=Math.round(y+radius*.42f*(float)Math.sin(angle));
-                    c.drawRect(px,py,px+pixel,py+Math.max(1,pixel/2),paint);
-                }
-            } else if(life<.6f) {
-                float jump=life/.6f;
-                paint.setAlpha((int)(150*(1-jump)));
-                for(int side=-1;side<=1;side++) {
-                    float height=(side==0?2.6f:1.7f)*size*4*jump*(1-jump);
-                    int px=Math.round(x+side*size*1.7f*jump),py=Math.round(y-height);
-                    c.drawRect(px,py,px+pixel,py+pixel,paint);
-                }
-            }
-        }
-    }
-
-    private void leaves(Canvas c,double t,float intensity) {
-        float left=garden?0:.19f*getWidth(),top=garden?target.top:target.top+.14f*target.height();
-        float width=garden?target.width():.59f*getWidth(),height=(garden?1:.21f)*target.height();
-        int count=garden?30:9;
-        for(int i=0;i<count;i++) {
-            float strength=Math.min(1,count*intensity-i);
-            if(strength<=0)break;
-            double run=t/((garden?1:.5)*(13+7*random(i,5)))+random(i,6);
-            float fall=(float)(run-Math.floor(run));
-            int turn=(int)((long)run%100000);
-            // A leaf glides from side to side: it slows down at the end of each swing and drops faster in between.
-            double swing=t*(1.1+.5*random(i,8))+i*2.4;
-            float reach=(garden?11:4)*pixel;
-            float x=left+random(i,turn+9)*width*1.1f-fall*width*.12f+(float)Math.sin(swing)*reach;
-            float y=top+fall*(height+8*pixel)-4*pixel-(float)Math.cos(2*swing)*reach*.22f;
-            paint.setColor(i%3==0?0xffffdb74:i%3==1?0xffff7547:0xfff59943);
-            paint.setAlpha((int)(255*strength*Math.min(1,Math.min(fall,1-fall)*12)));
-            // It turns with the swing, so its two halves slide past each other.
-            int px=Math.round(x),py=Math.round(y),shift=Math.round((float)Math.cos(swing)*pixel);
-            c.drawRect(px,py,px+2*pixel,py+pixel,paint);
-            c.drawRect(px+shift,py+pixel,px+shift+2*pixel,py+2*pixel,paint);
-        }
     }
 }
