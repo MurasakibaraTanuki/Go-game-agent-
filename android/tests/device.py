@@ -90,6 +90,29 @@ def open_home():
     label("Yuki Go")
 
 
+def check_drawing(area):
+    """The board must look like wood and reach the screen through the graphics processor."""
+    adb("shell", "dumpsys", "gfxinfo", PACKAGE, "reset")
+    time.sleep(5)
+    report = adb("shell", "dumpsys", "gfxinfo", PACKAGE)
+    for line in report.splitlines():
+        if line.startswith(("Total frames", "Janky frames:", "50th percentile", "90th percentile")):
+            print(line, flush=True)
+    raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True, check=True).stdout
+    width, height = (int.from_bytes(raw[i:i + 4], "little") for i in (0, 4))
+    header = len(raw) - width * height * 4
+    left, top, right, bottom = area
+    colours = []
+    for step in range(200):
+        x = left + (right - left) * (40 + step % 20) // 100
+        y = top + (bottom - top) * (40 + step // 10) // 100
+        at = header + (y * width + x) * 4
+        colours.append(tuple(raw[at:at + 3]))
+    wood = sum(r > 120 and r > g > b for r, g, b in colours)
+    print(f"Wood on {wood} of 200 board samples, for example {colours[0]}.", flush=True)
+    assert wood >= 120, colours[:20]
+
+
 def scroll_to_start(text="Начать партию"):
     for _ in range(7):
         nodes, _ = snapshot()
@@ -214,6 +237,7 @@ def main():
         board("Ходов: 2.")
         check_landscape()
         print("Passed landscape rotation.", flush=True)
+        check_drawing(bounds(board("Ходов: 2.")))
         print("Passed offline cold start, touch preview, adjustment, confirmation, real Human SL reply, focus and restore.", flush=True)
         menu("Сдаться")
         center(exact("Отмена"))
