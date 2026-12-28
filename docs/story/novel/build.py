@@ -149,7 +149,7 @@ def when(x):
     return '; '.join(out)
 # Who speaks. A paragraph `@Рин: «...»` or `@Рин (Девушка): «...»` (a label until the name is known) is a line of that person;
 # the mark leaves the text and goes to `voices`: {number of the paragraph: [person, label]}. In the game this is the name plate.
-CAST={'Я','Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори','Начальник','Хозяин','Смотритель','Мидори','Фудзита','Парень','Отец','Ито'}
+CAST={'Я','Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори','Начальник','Хозяин','Смотритель','Мидори','Фудзита','Парень','Отец','Ито','Напарник'}
 SPEECH=re.compile(r'@([А-ЯЁ][а-яё]*)(?: \((.+?)\))?: («.+»\.?)')
 def take_speakers(d,where,key='text',who='voices'):
     parts=re.split(r'\n\n+',d[key]);found={}
