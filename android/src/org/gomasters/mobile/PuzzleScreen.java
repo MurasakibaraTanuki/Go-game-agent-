@@ -83,9 +83,9 @@ final class PuzzleScreen {
         Button importButton=ui.button(!archive.isFile()?"Импортировать архив задач":"Заменить архив задач",
             false,()->{
                 if(!archive.isFile())picker.run();
-                else new android.app.AlertDialog.Builder(activity).setTitle("Заменить архив задач?")
-                    .setMessage("Решения сохранены для задач, которые снова появятся в архиве.")
-                    .setNegativeButton("Отмена",null).setPositiveButton("Выбрать файл",(d,w)->picker.run()).show();
+                else ui.dialog("Заменить архив задач?")
+                    .message("Решения сохранены для задач, которые снова появятся в архиве.")
+                    .button("Отмена",false,null).button("Выбрать файл",true,picker).show();
             });
         importButton.setEnabled(!busy);
         ui.add(root,importButton,-2,16);

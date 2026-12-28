@@ -124,6 +124,9 @@ final class MobileScreens {
 
     void pixelFont(TextView view) {view.setTypeface(pixelFont);}
 
+    /** Without a title it is a menu. */
+    GameDialog dialog(String title) {return new GameDialog(activity,this,title);}
+
     Drawable surface(boolean prominent) {
         return new SchoolFrame(dp(2),prominent);
     }
@@ -461,6 +464,30 @@ final class MobileScreens {
         row.addView(column,new LinearLayout.LayoutParams(0,-2,1));
     }
 
+    /** A row with arrows on both sides of the chosen value. Every step takes effect at once. */
+    void stepper(LinearLayout root,String label,List<String> values,int selection,java.util.function.IntConsumer changed) {
+        LinearLayout row=new LinearLayout(activity);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        add(root,text(label,15,MUTED,false),-2,6);
+        TextView value=text(values.get(selection),17,TEXT,true);
+        value.setGravity(Gravity.CENTER);
+        value.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        int[] at={selection};
+        for(int step=-1;step<=1;step+=2) {
+            int move=step;
+            Button arrow=button(step<0?"‹":"›",false,()->{
+                at[0]=Math.floorMod(at[0]+move,values.size());
+                value.setText(values.get(at[0]));
+                changed.accept(at[0]);
+            });
+            arrow.setTextSize(20);arrow.setPadding(0,0,0,0);
+            arrow.setContentDescription(label+(step<0?": назад":": дальше"));
+            row.addView(arrow,new LinearLayout.LayoutParams(dp(54),dp(48)));
+            if(step<0)row.addView(value,new LinearLayout.LayoutParams(0,-2,1));
+        }
+        add(root,row,-2,2);
+    }
+
     NumberPicker selection(LinearLayout root,String label,List<String> values,int selection) {
         LinearLayout row=new LinearLayout(activity);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -478,8 +505,7 @@ final class MobileScreens {
         LinearLayout box=column();
         box.setPadding(dp(12),0,dp(12),0);
         add(box,picker,156,5);
-        new android.app.AlertDialog.Builder(activity).setTitle(title).setView(box)
-            .setPositiveButton("Готово",(dialog,which)->onSelect.accept(picker.getValue()))
-            .setNegativeButton("Отмена",null).show();
+        dialog(title).content(box).button("Отмена",false,null)
+            .button("Готово",true,()->onSelect.accept(picker.getValue())).show();
     }
 }

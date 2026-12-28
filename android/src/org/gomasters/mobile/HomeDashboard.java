@@ -21,7 +21,7 @@ import java.util.Date;
 import java.util.function.Consumer;
 
 final class HomeDashboard {
-    enum Page {HOME, PLAY, NEW_GAME, PUZZLES, ARCHIVE, SETTINGS, PROFILE, SCHOOL, YUKI}
+    enum Page {HOME, STORY, PLAY, NEW_GAME, PUZZLES, ARCHIVE, SETTINGS, PROFILE, SCHOOL, YUKI}
     private static final int INK=MobileScreens.BACKGROUND, CREAM=MobileScreens.TEXT, GOLD=MobileScreens.GOLD, MUTED=0xffb6d3c8;
     private final Activity host;
     private final MobileScreens ui;
@@ -56,7 +56,7 @@ final class HomeDashboard {
         Button weather=ui.button(garden.seasonName(),false,()->{});
         weather.setTextSize(14);
         weather.setContentDescription("Погода и время, "+garden.seasonName());
-        weather.setOnClickListener(v->garden.choose(host,()->{
+        weather.setOnClickListener(v->garden.choose(()->{
             weather.setText(garden.seasonName());
             weather.setContentDescription("Погода и время, "+garden.seasonName());
         }));
@@ -233,9 +233,9 @@ final class HomeDashboard {
         LinearLayout rail=new LinearLayout(host);
         rail.setPadding(d(7),d(5),d(7),d(5));
         rail.setBackgroundColor(0xff12212c);
-        String[] labels={"Домой","Задачи","Партии","Профиль"};
-        String[] icons={"home","grid","stack","person"};
-        Page[] pages={Page.HOME,Page.PUZZLES,Page.ARCHIVE,Page.PROFILE};
+        String[] labels={"История","Задачи","Партии","Профиль"};
+        String[] icons={"book","grid","stack","person"};
+        Page[] pages={Page.STORY,Page.PUZZLES,Page.ARCHIVE,Page.PROFILE};
         for(int i=0;i<labels.length;i++) {
             Page page=pages[i];
             boolean selected=page==current;
@@ -267,7 +267,7 @@ final class HomeDashboard {
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             pen.setColor(color);
             switch(icon) {
-                case "home":pixels=new int[]{32,112,248,508,1022,2047,774,886,854,854,886};break;
+                case "book":pixels=new int[]{0,990,1503,1057,1503,1057,1503,1057,1503,2047,32};break;
                 case "grid":pixels=new int[]{990,990,990,990,0,0,990,990,990,990};break;
                 case "stack":pixels=new int[]{32,248,1022,2047,508,112,1543,508,112,1539,508};break;
                 case "person":pixels=new int[]{248,508,508,508,248,112,0,508,1022,1799,2047};break;

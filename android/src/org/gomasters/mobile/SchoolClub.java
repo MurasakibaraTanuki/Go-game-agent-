@@ -175,9 +175,9 @@ final class SchoolClub {
                     line.setText(story.evening(p));
                 });
                 ui.action(body,"Сыграть вдвоём",false,play);
-                ui.action(body,"Вернуться к дружбе",false,()->new android.app.AlertDialog.Builder(host)
-                    .setMessage("Закончить романтические отношения и остаться друзьями?")
-                    .setPositiveButton("Да",(d,w)->choose.accept(false)).setNegativeButton("Нет",null).show());
+                ui.action(body,"Вернуться к дружбе",false,()->ui.dialog("Вернуться к дружбе?")
+                    .message("Закончить романтические отношения и остаться друзьями?")
+                    .button("Нет",false,null).button("Да",true,()->choose.accept(false)).show());
                 break;
         }
         ui.action(body,"‹  В клуб",false,()->roster(dialog));

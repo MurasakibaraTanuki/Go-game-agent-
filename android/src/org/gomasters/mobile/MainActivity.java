@@ -72,7 +72,7 @@ public final class MainActivity extends Activity {
     private boolean gameOver, resigned;
     private boolean archivePending;
     private boolean reopenProfile;
-    private AlertDialog archivePrompt;
+    private GameDialog archivePrompt;
     private PositionAnalysis analysis;
     private final LinkedHashMap<String,Timeline> timelines=new LinkedHashMap<>(8,.75f,true);
     private LinearLayout balanceBox;
@@ -271,6 +271,7 @@ public final class MainActivity extends Activity {
         if(page!=HomeDashboard.Page.PUZZLES)puzzles.hide();
         switch(page) {
             case HOME:showHome();break;
+            case STORY:showStory();break;
             case PLAY:openGame();break;
             case NEW_GAME:newGameDialog();break;
             case PUZZLES:homeShown=false;puzzles.showLibrary();break;
@@ -280,6 +281,19 @@ public final class MainActivity extends Activity {
             case SCHOOL:club.show(null);break;
             case YUKI:club.show(SchoolStory.Person.YUKI);break;
         }
+    }
+
+    /** The visual novel has its place in the app before it is ready. */
+    private void showStory() {
+        homeShown=false;
+        LinearLayout page=screens.page("История",this::showHome);
+        LinearLayout card=screens.column();
+        card.setBackground(screens.surface(false));
+        card.setPadding(dp(18),dp(18),dp(18),dp(20));
+        screens.add(card,screens.text("Скоро",26,MobileScreens.GOLD,true),-2,0);
+        screens.add(card,screens.text("Здесь появится визуальная новелла о школе го. Мы над ней уже работаем.",17,MobileScreens.TEXT,false),-2,8);
+        screens.add(page,card,-2,16);
+        screens.action(page,"В школьный клуб",true,()->openPage(HomeDashboard.Page.SCHOOL));
     }
 
     private void showProfile() {
@@ -314,9 +328,9 @@ public final class MainActivity extends Activity {
         entry.setText(profiles.login());entry.selectAll();
         entry.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         entry.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(24)});
-        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Вход по логину").setView(entry)
-            .setNegativeButton("Отмена",null).setPositiveButton("Войти",null).create();
-        dialog.setOnShowListener(ignored->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+        entry.setTextColor(MobileScreens.TEXT);
+        GameDialog dialog=screens.dialog("Вход по логину").content(entry);
+        dialog.button("Отмена",false,null).check("Войти",true,()->{
             try {
                 boolean changed=profiles.select(entry.getText().toString());
                 dialog.dismiss();
@@ -328,7 +342,7 @@ public final class MainActivity extends Activity {
             } catch(IllegalArgumentException|IllegalStateException ex) {
                 entry.setError(ex.getMessage());
             }
-        }));
+        });
         dialog.show();
     }
 
@@ -376,11 +390,10 @@ public final class MainActivity extends Activity {
 
     private void offerArchive() {
         if(!started||!gameOver||!archivePending||!foreground||isFinishing()||archivePrompt!=null)return;
-        archivePrompt=new AlertDialog.Builder(this).setTitle("Сохранить партию в архив?")
-            .setMessage(outcomeLabel()+(gameResult()==null?"":" · "+gameResult()))
-            .setCancelable(false)
-            .setPositiveButton("Да",(d,w)->completeArchiveChoice(true))
-            .setNegativeButton("Нет",(d,w)->completeArchiveChoice(false)).create();
+        archivePrompt=screens.dialog("Сохранить партию в архив?")
+            .message(outcomeLabel()+(gameResult()==null?"":" · "+gameResult()))
+            .button("Нет",false,()->completeArchiveChoice(false)).button("Да",true,()->completeArchiveChoice(true));
+        archivePrompt.setCancelable(false);
         archivePrompt.setOnDismissListener(d->archivePrompt=null);
         archivePrompt.show();
     }
@@ -902,57 +915,34 @@ public final class MainActivity extends Activity {
 
     private void resignDialog() {
         if(!inGame||gameOver)return;
-        new AlertDialog.Builder(this).setTitle("Сдаться?")
-            .setMessage("Партия завершится. После этого можно разобрать ходы.")
-            .setNegativeButton("Отмена",null).setPositiveButton("Сдаться",(d,w)->{
+        screens.dialog("Сдаться?").message("Партия завершится. После этого можно разобрать ходы.")
+            .button("Отмена",false,null).button("Сдаться",true,()->{
                 if(inGame&&!gameOver)finishResignation();
             }).show();
     }
 
     private void menu() {
-        PopupMenu popup=new PopupMenu(this,gameMenu,Gravity.END);
-        android.view.Menu items=popup.getMenu();
-        items.add(0,1,0,"Подсчёт очков");
-        items.add(0,2,1,"Баланс позиции");
-        items.add(0,3,2,"Пас").setEnabled(!gameOver&&board.active&&humanTurn());
-        items.add(0,4,3,"Сдаться").setEnabled(!gameOver);
-        items.add(0,5,4,"Ввод и отображение");
-        items.add(0,6,5,focus?"Выйти из фокуса":"Режим фокуса");
-        items.add(0,7,6,"Отменить выбор / вся доска");
-        items.add(0,8,7,"Просмотр партии / SGF");
-        items.add(0,9,8,"Новая партия");
-        items.add(0,10,9,"На главный экран");
-        items.add(0,12,4,is3D()?"Перейти в 2D":"Перейти в 3D");
-        if(focus)items.add(0,11,4,"Часы партии");
-        popup.setOnMenuItemClickListener(item->{
-            switch(item.getItemId()) {
-                case 1:showEvaluation(false);break;
-                case 2:showEvaluation(true);break;
-                case 3:human(GameRecord.PASS);break;
-                case 4:resignDialog();break;
-                case 5:settings();break;
-                case 6:
-                    focus=!focus;
-                    prefs.edit().putBoolean("focus",focus).apply();
-                    setFocus();
-                    renderTime();
-                    break;
-                case 7:board.cancelSelection();break;
-                case 8:review();break;
-                case 9:newGameDialog();break;
-                case 10:showHome();break;
-                case 12:displaySetting(5,!is3D());break;
-                case 11:
-                    new AlertDialog.Builder(this).setTitle("Часы партии")
-                        .setMessage("Чёрные  "+clockText(0)+"\nБелые  "+clockText(1)+
-                            (gameOver?"":moves.size()%2==0?"\nХод чёрных":"\nХод белых"))
-                        .setPositiveButton("Закрыть",null).show();
-                    break;
-                default:return false;
-            }
-            return true;
-        });
-        popup.show();
+        List<GameDialog.Item> items=new ArrayList<>();
+        items.add(new GameDialog.Item("Подсчёт очков",true,()->showEvaluation(false)));
+        items.add(new GameDialog.Item("Баланс позиции",true,()->showEvaluation(true)));
+        items.add(new GameDialog.Item("Пас",!gameOver&&board.active&&humanTurn(),()->human(GameRecord.PASS)));
+        items.add(new GameDialog.Item("Сдаться",!gameOver,this::resignDialog));
+        items.add(new GameDialog.Item(is3D()?"Перейти в 2D":"Перейти в 3D",true,()->displaySetting(5,!is3D())));
+        items.add(new GameDialog.Item("Показать всю доску",true,()->board.cancelSelection()));
+        if(focus)items.add(new GameDialog.Item("Часы партии",true,()->
+            screens.dialog("Часы партии").message("Чёрные  "+clockText(0)+"\nБелые  "+clockText(1)+
+                (gameOver?"":moves.size()%2==0?"\nХод чёрных":"\nХод белых")).button("Закрыть",true,null).show()));
+        items.add(new GameDialog.Item(focus?"Выйти из фокуса":"Режим фокуса",true,()->{
+            focus=!focus;
+            prefs.edit().putBoolean("focus",focus).apply();
+            setFocus();
+            renderTime();
+        }));
+        items.add(new GameDialog.Item("Просмотр партии / SGF",true,this::review));
+        items.add(new GameDialog.Item("Ввод и отображение",true,this::settings));
+        items.add(new GameDialog.Item("Новая партия",true,this::newGameDialog));
+        items.add(new GameDialog.Item("На главный экран",true,this::showHome));
+        screens.dialog(null).items(widePanel,items.toArray(new GameDialog.Item[0])).corner().show();
     }
 
     private void hideBalance() {
@@ -964,9 +954,8 @@ public final class MainActivity extends Activity {
         String title=balance?"Баланс позиции":"Подсчёт очков";
         GoEngine current=engine;
         if(current==null||gameOver) {
-            new AlertDialog.Builder(this).setTitle(title)
-                .setMessage(gameOver?endMessage():opponent().name+" ещё готовит партию.")
-                .setPositiveButton("Закрыть",null).show();
+            screens.dialog(title).message(gameOver?endMessage():opponent().name+" ещё готовит партию.")
+                .button("Закрыть",true,null).show();
             return;
         }
         int id=epoch,ply=moves.size();
@@ -992,8 +981,8 @@ public final class MainActivity extends Activity {
             });
             return;
         }
-        AlertDialog panel=new AlertDialog.Builder(this).setTitle(title).setMessage("Секунду, считаю очки…")
-            .setPositiveButton("Закрыть",null).show();
+        GameDialog panel=screens.dialog(title).message("Секунду, считаю очки…").button("Закрыть",true,null);
+        panel.show();
         worker.execute(()->{
             String message;
             try {
@@ -1003,7 +992,7 @@ public final class MainActivity extends Activity {
             } catch(IOException ex) {message="Не удалось оценить позицию";}
             String result=message;
             ui.post(()->{
-                if(panel.isShowing())panel.setMessage(id==epoch&&ply==moves.size()?
+                if(panel.isShowing())panel.message(id==epoch&&ply==moves.size()?
                     result:"Позиция изменилась. Откройте оценку ещё раз.");
             });
         });
@@ -1227,9 +1216,9 @@ public final class MainActivity extends Activity {
                         ""+info.count[i][0],""+info.count[i][1],ReviewSummary.COLORS[i]);
                 TextView method=screens.text("Как считается точность?",14,MobileScreens.GOLD,false);
                 method.setMinHeight(dp(42));method.setGravity(Gravity.CENTER_VERTICAL);
-                method.setOnClickListener(v->new AlertDialog.Builder(this).setTitle("Точность Юки")
-                    .setMessage("Это средняя оценка ходов каждого цвета. Лучший ход по расчёту движка получает 100%. Для остальных каждый потерянный процентный пункт шанса на победу умножает оценку на 0,905. Категория также учитывает потерю очков. Ключевые моменты — самые большие изменения шансов.")
-                    .setPositiveButton("Понятно",null).show());
+                method.setOnClickListener(v->screens.dialog("Точность Юки")
+                    .message("Это средняя оценка ходов каждого цвета. Лучший ход по расчёту движка получает 100%. Для остальных каждый потерянный процентный пункт шанса на победу умножает оценку на 0,905. Категория также учитывает потерю очков. Ключевые моменты — самые большие изменения шансов.")
+                    .button("Понятно",true,null).show());
                 stats.addView(method);
                 if(showCharts)scroll.post(()->scroll.scrollTo(0,winrate.getTop()-dp(29)));
             } else if(!graph.ready())progress.setText(graph.failed?"Не удалось закончить разбор. Открой его ещё раз.":
@@ -1641,9 +1630,9 @@ public final class MainActivity extends Activity {
                     talk=new RivalTalk(pace,script);silence();speak(RivalTalk.Moment.START);
                 };
                 if(started&&!gameOver&&!moves.isEmpty())
-                    new AlertDialog.Builder(this).setTitle("Начать новую партию?")
-                        .setMessage("Текущая партия будет заменена. Её можно заранее сохранить в SGF.")
-                        .setNegativeButton("Отмена",null).setPositiveButton("Начать",(d,w)->begin.run()).show();
+                    screens.dialog("Начать новую партию?")
+                        .message("Текущая партия будет заменена. Её можно заранее сохранить в SGF.")
+                        .button("Отмена",false,null).button("Начать",true,begin).show();
                 else begin.run();
             });
     }

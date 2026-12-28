@@ -95,21 +95,17 @@ final class SchoolScene extends View {
     }
 
     /** Weather, season and time of day. Every change is visible at once. */
-    void choose(Activity host,Runnable changed) {
+    void choose(Runnable changed) {
         android.widget.LinearLayout page=ui.column();
-        page.setPadding(ui.dp(18),ui.dp(8),ui.dp(18),0);
-        ui.selection(page,"Погода",java.util.Arrays.asList("По сезону","Дождь","Штиль","Меняется сама"),weather)
-            .setOnValueChangedListener((picker,old,value)->{weather=value;prefs.edit().putInt("weather",value).apply();invalidate();changed.run();});
-        ui.selection(page,"Время года",java.util.Arrays.asList("По календарю","Весна","Лето","Осень","Зима"),prefs.getInt("season",0))
-            .setOnValueChangedListener((picker,old,value)->{prefs.edit().putInt("season",value).apply();repaint();changed.run();});
-        ui.selection(page,"Время суток",Atmosphere.CHOICES,game.getInt(Atmosphere.KEY,0))
-            .setOnValueChangedListener((picker,old,value)->{
-                game.edit().putInt(Atmosphere.KEY,value).apply();
-                removeCallbacks(clock);clock.run();changed.run();
-            });
-        android.widget.ScrollView scroll=new android.widget.ScrollView(host);
-        scroll.addView(page);
-        new android.app.AlertDialog.Builder(host).setTitle("Погода и время").setView(scroll).setPositiveButton("Готово",null).show();
+        ui.stepper(page,"Погода",java.util.Arrays.asList("По сезону","Дождь","Штиль","Меняется сама"),weather,
+            value->{weather=value;prefs.edit().putInt("weather",value).apply();invalidate();changed.run();});
+        ui.stepper(page,"Время года",java.util.Arrays.asList("По календарю","Весна","Лето","Осень","Зима"),prefs.getInt("season",0),
+            value->{prefs.edit().putInt("season",value).apply();repaint();changed.run();});
+        ui.stepper(page,"Время суток",Atmosphere.CHOICES,game.getInt(Atmosphere.KEY,0),value->{
+            game.edit().putInt(Atmosphere.KEY,value).apply();
+            removeCallbacks(clock);clock.run();changed.run();
+        });
+        ui.dialog("Погода и время").content(page).button("Готово",true,null).show();
     }
 
     String seasonName() {
