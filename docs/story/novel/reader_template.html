@@ -321,7 +321,7 @@ const seen=new Set(history),cup=cupState(seen);
 const outcome=['163','164','165'].find(x=>seen.has(x));const context=(s.historyInserts||[]).filter(x=>applies(x,seen,cup));
 /* voices: the speakers by the number of the paragraph; the name stands over the line and is not repeated while the same person goes on. */
 let lastLabel=null;const appendProse=(t,who,from=0)=>{let i=from;for(const paragraph of fill(t).split(/\n\s*\n/)){if(!paragraph)continue;const w=who&&who[i++];if(w&&w[1]!==lastLabel)make(el('story'),'div',w[0]==='Я'?'voice me':'voice',w[1]);lastLabel=w?w[1]:null;make(el('story'),'p',w?'said':'',paragraph)}return i};
-if(s.variants&&s.variants[outcome])appendProse(s.variants[outcome]);
+if(s.variants&&s.variants[outcome])appendProse(s.variants[outcome],s.variantVoices[outcome]);
 for(const x of context.filter(x=>x.position==='before'))appendProse(x.text,x.voices);
 const brief=shortOf(s),[head,tail]=(brief?brief.text:s.text).split(HERE);
 if(brief&&brief.who)make(el('story'),'p','eyes','Глазами '+brief.who);
@@ -329,7 +329,7 @@ const voices=brief?brief.voices:s.voices,cut=appendProse(head,voices);if(brief&&
 for(const x of context.filter(x=>x.position==='after'))appendProse(x.text,x.voices);
 if(id===book.card.scene)cardForm(el('story'));
 scoreTable(id,seen,cup);
-if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[])appendProse(cup.invited.includes(x.person)?x.invited:x.notInvited);
+if(cup.max===3&&seen.has('164'))for(const x of s.sportReactions||[]){const k=cup.invited.includes(x.person)?'invited':'notInvited';appendProse(x[k],x[k+'Voices'])}
 if(seasonEnds(id))seasonBox();
 if(!s.choices.length)remember();
 el('choices').replaceChildren();

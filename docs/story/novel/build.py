@@ -166,6 +166,8 @@ for sid,s in SCENES.items():
     take_speakers(s,sid)
     if 'again' in s: take_speakers(s,sid+' again',key='again',who='againVoices')
     for x in s.get('eyes',[])+s.get('historyInserts',[]): take_speakers(x,sid)
+    for x in s.get('sportReactions',[]):
+        for key in ('invited','notInvited'): take_speakers(x,sid+' sport',key=key,who=key+'Voices')
 def marked(text,who,form='{}: {}'):
     return '\n\n'.join(form.format((who or {})[str(i)][1],p) if str(i) in (who or {}) else p for i,p in enumerate(re.split(r'\n\n+',text)))
 def item_flags(x): return set(x.get('requires',[]))|set(x.get('forbids',[]))|set(x.get('any',[]))
@@ -252,8 +254,12 @@ print(json.dumps(stats,ensure_ascii=False,indent=2))
 variants=json.loads((ROOT/'epilogue_variants.json').read_text())
 groups={'rin':['040','118'],'nana':['060','121'],'mio':['080','119'],'aya':['100','120'],'yuki':['139','140'],'go':['112']}
 for group,ids in groups.items():
-    for sid in ids: SCENES[sid]['variants']=variants[group]
-data={'title':'Пока не убраны камни','version':'2.16-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+    voices={}
+    for outcome in variants[group]:
+        d=variants[group];keep=dict(text=d[outcome]);take_speakers(keep,(group,outcome));d[outcome]=keep['text']
+        if 'voices' in keep: voices[outcome]=keep['voices']
+    for sid in ids: SCENES[sid]['variants'],SCENES[sid]['variantVoices']=variants[group],voices
+data={'title':'Пока не убраны камни','version':'2.17-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.
@@ -269,7 +275,7 @@ for sid,s in SCENES.items():
     if 'again' in s: out.append('\nКороткая версия для повторного чтения:\n\n'+marked(s['again'],s.get('againVoices'),M)+'\n')
     for x in s.get('eyes',[]): out.append(f"\nГлазами {x['who']} (если раньше прочитана одна из сцен {', '.join(x['after'])}):\n\n{marked(x['text'],x.get('voices'),M)}\n")
     for condition,variant in s.get('variants',{}).items():
-        out.append(f'\nВставка после {condition}: {variant}\n')
+        out.append(f'\nВставка после {condition}: {marked(variant,s['variantVoices'].get(condition),M)}\n')
     for item in s.get('historyInserts',[]):
         if item['position']!='here': out.append(f"\nВставка ({item['position']}; {item['when']}): {plain(marked(item['text'],item.get('voices'),M))}\n")
     for item in s.get('sportReactions',[]):

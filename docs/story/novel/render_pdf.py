@@ -45,7 +45,7 @@ for x,y,col in [(222,500,INK),(252,470,INK),(282,500,HexColor('#fffffc')),(252,5
 c.setFillColor(PAPER);c.rect(34,210,410,152,fill=1,stroke=0)
 c.setFont('LoraBold',33);c.setFillColor(GREEN);c.drawString(42,304,'Пока не убраны камни')
 c.setFont('Lora',15);c.setFillColor(INK);c.drawString(44,266,'Двенадцать четвергов в школе го')
-c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.16, ЧЕРНОВИК')
+c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.17, ЧЕРНОВИК')
 c.showPage()
 y=page_start('КАК ЧИТАТЬ');y=paragraph('История, в которой ваш выбор имеет значение.',title,42,y,W-84)-18
 for t in ['Начните со сцены 001. В конце каждой сцены выберите один переход. В PDF нажмите на ссылку или найдите номер сцены. Собственные записи о пройденных сценах нужны только при чтении PDF: автономный HTML делает это автоматически.','Три тура кубка: в книге выберите исход по результату собственной партии или условно представьте его. В приложении результат передаст движок. Отношения не требуют победы.','Когда указано «только после», переход доступен, если соответствующая сцена пройдена. «Не после» означает, что переход закрыт при её наличии. Для варианта «иначе» выберите соответствующий номер.','События происходят в учебном зале, турнирном зале и кафе школы Кая, а одна суббота проходит на ярмарке го. Два финала заканчиваются в городе. Все основные персонажи взрослые. Ни одной действительной покупки, облачного режима или генерации текста.','Вы читаете многоветвевую книгу. Один проход короче всей рукописи; чтобы увидеть другие судьбы, начните заново.']:
@@ -62,7 +62,7 @@ for sid,s in data['scenes'].items():
     # Paragraphs stay together where possible; split long ones by reportlab.
     variant_text='';
     for condition,v in s.get('variants',{}).items():
-        variant_text+=f'После сцены {condition}: {v}\n\n'
+        variant_text+=f"После сцены {condition}: {marked(v,s['variantVoices'].get(condition))}\n\n"
     if variant_text: variant_text='Прочитайте только вставку, соответствующую исходу школы.\n\n'+variant_text+'Далее читайте общий текст.\n\n'
     def context_prose(pos):
         lines=[]
@@ -72,7 +72,7 @@ for sid,s in data['scenes'].items():
         return '\n\n'.join(lines)+('\n\n' if lines else '')
     sport_text=''
     for item in s.get('sportReactions',[]):
-        sport_text+=f"\n\nКогда определены первые четыре приглашения: {item['person']} в списке: {item['invited']}\n\n{item['person']} вне списка: {item['notInvited']}"
+        sport_text+=f"\n\nКогда определены первые четыре приглашения: {item['person']} в списке: {marked(item['invited'],item.get('invitedVoices'))}\n\n{item['person']} вне списка: {marked(item['notInvited'],item.get('notInvitedVoices'))}"
     manuscript=variant_text+context_prose('before')+marked(s['text'],s.get('voices')).replace('[тут]',context_prose('here').strip())+'\n\n'+context_prose('after')+sport_text
     for text in plain(manuscript).split('\n\n'):
         if not text.strip(): continue
