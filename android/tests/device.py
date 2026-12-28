@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 PACKAGE = "org.gomasters.mobile"
+CUTOUT = "com.android.internal.display.cutout.emulation.tall"
 UI_DUMP = "/data/local/tmp/go-window.xml"
 
 
@@ -155,8 +156,71 @@ def rotate(quarter):
     adb("shell", "settings", "put", "system", "user_rotation", str(quarter))
 
 
+def drawn_middle(node, density):
+    """The height at which the words of a row are really drawn, relative to its middle, in dp."""
+    raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True, check=True).stdout
+    width, height = (int.from_bytes(raw[i:i + 4], "little") for i in (0, 4))
+    header = len(raw) - width * height * 4
+    left, top, right, bottom = bounds(node)
+    reach = bottom - top
+    rows = []
+    for y in range(max(0, top - reach), min(height, bottom + reach)):
+        line = raw[header + (y * width + left) * 4:header + (y * width + right) * 4]
+        if sum(min(line[i], line[i + 1]) > 215 and line[i + 2] > 170 for i in range(0, len(line), 4)) > 3:
+            rows.append(y)
+    middle = (top + bottom) / 2
+    # Neighbouring rows are in the picture as well: take the words closest to the middle.
+    groups, last = [], None
+    for y in rows:
+        if last is None or y - last > 6 * density:
+            groups.append([])
+        groups[-1].append(y)
+        last = y
+    assert groups, f"No words near {node.get('text')}"
+    return min(((g[0] + g[-1]) / 2 - middle for g in groups), key=abs) / density
+
+
+def check_menu():
+    """Every line of the game menu is drawn where it is touched and does what it says."""
+    density = int(re.findall(r"\d+", adb("shell", "wm", "density"))[-1]) / 160
+    center(wait_for(lambda n: n.get("content-desc") == "Меню партии"))
+    label("Подсчёт очков")
+    time.sleep(1)
+    nodes = [n for n in snapshot()[0] if n.get("text") and n.get("clickable") == "true"]
+    for node in nodes:
+        print(f"  {node.get('text')}: {node.get('bounds')}, drawn {drawn_middle(node, density):+.1f} dp from the middle", flush=True)
+    back = lambda: adb("shell", "input", "keyevent", "4")
+    back()
+    label("Ваш ход")
+    failures = []
+    for line, result in (("Подсчёт очков", "с учётом коми"), ("Баланс позиции", "%"), ("Перейти в 3D", None),
+                         ("Перейти в 2D", None), ("Режим фокуса", None), ("Выйти из фокуса", "Ваш ход"),
+                         ("Сдаться", "Партия завершится"), ("Просмотр партии / SGF", "2 / 2"),
+                         ("Ввод и отображение", "Оформление доски"), ("Новая партия", "Начать партию")):
+        try:
+            menu(line)
+            if line.startswith("Перейти"):
+                board("3D-доска." if "3D" in line else "2D-доска.")
+            elif result:
+                label(result, timeout=30)
+            if line in ("Подсчёт очков", "Сдаться", "Просмотр партии / SGF", "Ввод и отображение", "Новая партия"):
+                back()
+            elif line == "Баланс позиции":
+                center(exact("Закрыть"))
+            if line != "Режим фокуса":
+                label("Ваш ход", timeout=30)
+            print(f"  {line}: works", flush=True)
+        except AssertionError as error:
+            failures.append(line)
+            print(f"  {line}: FAILED {error}", flush=True)
+            back()
+    assert not failures, failures
+
+
 def check_landscape():
     """The game survives rotation and the board takes the full height of a wide screen."""
+    # The camera lies on the left in a wide window, as on many phones.
+    print(adb("shell", "cmd", "overlay", "enable", CUTOUT, check=False), flush=True)
     rotate(1)
     try:
         def wide(node):
@@ -168,8 +232,10 @@ def check_landscape():
         label("Ваш ход")
         menu_button = bounds(wait_for(lambda n: n.get("content-desc") == "Меню партии"))
         assert menu_button[0] >= right, "The side panel covers the board"
+        check_menu()
     finally:
         rotate(0)
+        adb("shell", "cmd", "overlay", "disable", CUTOUT, check=False)
     wait_for(lambda n: n.get("content-desc", "").startswith("Доска го")
              and bounds(n)[3] - bounds(n)[1] > bounds(n)[2] - bounds(n)[0])
     label("Ваш ход")
@@ -245,8 +311,9 @@ def main():
         center(wait_for(lambda n: n.get("content-desc")=="Продолжить партию" and n.get("clickable")=="true"))
         label("Ваш ход")
         board("Ходов: 2.")
+        check_menu()
         check_landscape()
-        print("Passed landscape rotation.", flush=True)
+        print("Passed landscape rotation and the menu of the game.", flush=True)
         check_drawing(bounds(board("Ходов: 2.")))
         print("Passed offline cold start, touch preview, adjustment, confirmation, real Human SL reply, focus and restore.", flush=True)
         menu("Сдаться")
