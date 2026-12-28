@@ -87,7 +87,23 @@ def main():
                     nb, nc = changes[index]
                     bg = bg if nb=='.' else nb
                     actors = actors if nc=='.' else cast(nc, wardrobe)
-                out.append(frame(bg, actors))
+                f = frame(bg, [a.copy() for a in actors])
+                # Authored special poses, not a generic auto-placement rule.
+                # The original story and paragraph numbers remain pinned to 2.15.
+                if version == 'text':
+                    for actor in f['cast']:
+                        pose = None
+                        if (i, bg, actor['character']) == ('206', 'school_review', 'nana'):
+                            pose = ('nana_pointing_no_earrings', .66, .55, .87)
+                        elif (i, bg, actor['character']) == ('128', 'school_yuki_private', 'yuki'):
+                            pose = ('yuki_pointing', .66, .55, .87)
+                        elif i == '265' and index in (1, 2) and actor['character'] == 'kei':
+                            pose = ('kei_seated_back', .45, .42, .72)
+                        elif i == '291' and index < 2 and actor['character'] == 'sota':
+                            pose = ('sota_door', .66, .72, .97)
+                        if pose and pose[0] in manifest.get('poses', {}):
+                            actor.update(pose=pose[0], stageX=pose[1], stageHeight=pose[2], floorY=pose[3])
+                out.append(f)
             compiled[i][version] = out
             counts['manualFrames'] += len(out)
             counts['manualVariants'] += 1

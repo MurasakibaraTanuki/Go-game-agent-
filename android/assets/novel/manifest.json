@@ -1762,37 +1762,79 @@
   "backgrounds": {
     "school_rain": {
       "file": "backgrounds/school_rain.webp",
-      "source": "classroom-rain-corrected.png",
-      "panel": null
-    },
-    "school_empty_spring": {
-      "file": "backgrounds/school_empty_spring.webp",
-      "source": "classroom-seasons-draft.png",
+      "source": "novel-review/source/round10/school.png",
+      "sourceSha256": "b77c8ced29def70fa4d1871480bdd0279b99c272829af618abfe393b821d80e7",
       "panel": [
         0,
         0,
         2,
         2
-      ]
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "school",
+      "season": "autumn",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
+    },
+    "school_empty_spring": {
+      "file": "backgrounds/school_empty_spring.webp",
+      "source": "novel-review/source/round10/school-states.png",
+      "sourceSha256": "29385a955ca4656d4fed3e279cd2088650d1bb80cbb24fca54582aaa62d40946",
+      "panel": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        440
+      ],
+      "location": "school",
+      "season": "spring",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "school_empty_winter": {
       "file": "backgrounds/school_empty_winter.webp",
-      "source": "novel-review/source/school_variants.webp",
-      "sourceSha256": "524a71ab1b17a7f713cc2cbe8e6e523a3879aebdaae1d2bc66a2b904d2ced5c8",
+      "source": "novel-review/source/round10/school.png",
+      "sourceSha256": "b77c8ced29def70fa4d1871480bdd0279b99c272829af618abfe393b821d80e7",
       "panel": [
         1,
         0,
         2,
         2
       ],
+      "size": [
+        883,
+        439
+      ],
       "location": "school",
       "season": "winter",
-      "boardState": "empty"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "cafe_autumn": {
       "file": "backgrounds/cafe_autumn.webp",
-      "source": "cafe-autumn-corrected.png",
-      "panel": null
+      "source": "novel-review/source/round10/cafe.png",
+      "sourceSha256": "0ae83b651b47e5b4386a2172464d77f25b950b64da7463152035366147625415",
+      "panel": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "cafe",
+      "season": "autumn",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "cafe_empty_spring": {
       "file": "backgrounds/cafe_empty_spring.webp",
@@ -1802,66 +1844,109 @@
         0,
         2,
         2
-      ]
+      ],
+      "artStatus": "deprecated_reference_only"
     },
     "cafe_empty_winter": {
       "file": "backgrounds/cafe_empty_winter.webp",
-      "source": "novel-review/source/autumn_more.webp",
-      "sourceSha256": "2e3ceeb32822db94a1fd1cb791ba9b88d7f785d8459c0f6d36fc672d1d6970f3",
+      "source": "novel-review/source/round10/cafe.png",
+      "sourceSha256": "0ae83b651b47e5b4386a2172464d77f25b950b64da7463152035366147625415",
       "panel": [
         1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "cafe",
+      "season": "winter",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
+    },
+    "hall_empty_autumn": {
+      "file": "backgrounds/hall_empty_autumn.webp",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "tournament hall",
+      "season": "autumn",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
+    },
+    "hall_active_rain": {
+      "file": "backgrounds/hall_active_rain.webp",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "tournament hall",
+      "season": "autumn",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
+    },
+    "hall_active_snow": {
+      "file": "backgrounds/hall_active_snow.webp",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
+      "panel": [
+        0,
         1,
         2,
         2
       ],
-      "location": "cafe",
+      "size": [
+        883,
+        440
+      ],
+      "location": "tournament hall",
       "season": "winter",
-      "boardState": "empty"
-    },
-    "hall_empty_autumn": {
-      "file": "backgrounds/hall_empty_autumn.webp",
-      "source": "tournament-lighting.png",
-      "panel": [
-        0,
-        0,
-        2,
-        2
-      ]
-    },
-    "hall_active_rain": {
-      "file": "backgrounds/hall_active_rain.webp",
-      "source": "tournament-lighting.png",
-      "panel": [
-        1,
-        0,
-        2,
-        2
-      ]
-    },
-    "hall_active_snow": {
-      "file": "backgrounds/hall_active_snow.webp",
-      "source": "tournament-lighting.png",
-      "panel": [
-        0,
-        1,
-        2,
-        2
-      ]
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "hall_empty_winter": {
       "file": "backgrounds/hall_empty_winter.webp",
-      "source": "tournament-lighting.png",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
       "panel": [
-        1,
+        0,
         1,
         2,
         2
-      ]
+      ],
+      "size": [
+        883,
+        440
+      ],
+      "location": "tournament hall",
+      "season": "winter",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "fair_market": {
       "file": "backgrounds/fair_market.webp",
       "source": "festival-covered-market.png",
-      "panel": null
+      "panel": null,
+      "artStatus": "deprecated_reference_only"
     },
     "fair_tents_autumn": {
       "file": "backgrounds/fair_tents_autumn.webp",
@@ -1871,7 +1956,8 @@
         0,
         2,
         1
-      ]
+      ],
+      "artStatus": "deprecated_reference_only"
     },
     "fair_tents_winter": {
       "file": "backgrounds/fair_tents_winter.webp",
@@ -1881,27 +1967,46 @@
         0,
         2,
         1
-      ]
+      ],
+      "artStatus": "deprecated_reference_only"
     },
     "laundry": {
       "file": "backgrounds/laundry.webp",
-      "source": "festival-and-epilogues.png",
+      "source": "novel-review/source/round10/laundry.png",
+      "sourceSha256": "a9553bce0d1d2817d5ad65d2e3054ffa23a45b52ece1015044a960933ad45db3",
+      "panel": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "size": [
+        1774,
+        887
+      ],
+      "location": "laundry",
+      "season": "winter",
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
+    },
+    "museum": {
+      "file": "backgrounds/museum.webp",
+      "source": "novel-review/source/round10/details.png",
+      "sourceSha256": "89a6989a2474fabb195d017dc9bfc7d72cc339ad8c5a4e6e58175cac81fff3d3",
       "panel": [
         0,
         1,
         2,
         2
-      ]
-    },
-    "museum": {
-      "file": "backgrounds/museum.webp",
-      "source": "festival-and-epilogues.png",
-      "panel": [
-        1,
-        1,
-        2,
-        2
-      ]
+      ],
+      "size": [
+        883,
+        440
+      ],
+      "location": "museum",
+      "season": "winter",
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
     },
     "office_old": {
       "file": "backgrounds/office_old.webp",
@@ -1975,17 +2080,22 @@
     },
     "entry_winter": {
       "file": "backgrounds/entry_winter.webp",
-      "source": "novel-review/source/school_entry.webp",
-      "sourceSha256": "b87d7c5da53426eb513ff91bc63ec2e8568ba8664ee664f22cd768ac944add04",
+      "source": "novel-review/source/round10/market-entry.png",
+      "sourceSha256": "6b86f115bfed3e350aafdbab0510ba3befd28ff479a35d732d18d985e3125d83",
       "panel": [
         1,
-        0,
+        1,
         2,
         2
       ],
+      "size": [
+        883,
+        440
+      ],
       "location": "school entrance",
       "season": "winter",
-      "boardState": "none"
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
     },
     "street_winter": {
       "file": "backgrounds/street_winter.webp",
@@ -2003,87 +2113,117 @@
     },
     "cafe_winter_day": {
       "file": "backgrounds/cafe_winter_day.webp",
-      "source": "novel-review/source/school_entry.webp",
-      "sourceSha256": "b87d7c5da53426eb513ff91bc63ec2e8568ba8664ee664f22cd768ac944add04",
+      "source": "novel-review/source/round10/cafe.png",
+      "sourceSha256": "0ae83b651b47e5b4386a2172464d77f25b950b64da7463152035366147625415",
       "panel": [
-        1,
+        0,
         1,
         2,
         2
       ],
+      "size": [
+        883,
+        440
+      ],
       "location": "cafe",
       "season": "winter",
-      "boardState": "empty"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "school_empty_autumn": {
       "file": "backgrounds/school_empty_autumn.webp",
-      "source": "novel-review/source/school_variants.webp",
-      "sourceSha256": "524a71ab1b17a7f713cc2cbe8e6e523a3879aebdaae1d2bc66a2b904d2ced5c8",
+      "source": "novel-review/source/round10/school-states.png",
+      "sourceSha256": "29385a955ca4656d4fed3e279cd2088650d1bb80cbb24fca54582aaa62d40946",
       "panel": [
         0,
         0,
         2,
         2
       ],
+      "size": [
+        883,
+        439
+      ],
       "location": "school",
       "season": "autumn",
-      "boardState": "empty"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "cafe_winter": {
       "file": "backgrounds/cafe_winter.webp",
-      "source": "novel-review/source/school_variants.webp",
-      "sourceSha256": "524a71ab1b17a7f713cc2cbe8e6e523a3879aebdaae1d2bc66a2b904d2ced5c8",
+      "source": "novel-review/source/round10/cafe.png",
+      "sourceSha256": "0ae83b651b47e5b4386a2172464d77f25b950b64da7463152035366147625415",
       "panel": [
-        0,
         1,
+        0,
         2,
         2
       ],
+      "size": [
+        883,
+        439
+      ],
       "location": "cafe",
       "season": "winter",
-      "boardState": "active"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "school_winter": {
       "file": "backgrounds/school_winter.webp",
-      "source": "novel-review/source/school_variants.webp",
-      "sourceSha256": "524a71ab1b17a7f713cc2cbe8e6e523a3879aebdaae1d2bc66a2b904d2ced5c8",
+      "source": "novel-review/source/round10/school.png",
+      "sourceSha256": "b77c8ced29def70fa4d1871480bdd0279b99c272829af618abfe393b821d80e7",
       "panel": [
         1,
-        1,
+        0,
         2,
         2
+      ],
+      "size": [
+        883,
+        439
       ],
       "location": "school",
       "season": "winter",
-      "boardState": "active"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "school_autumn": {
       "file": "backgrounds/school_autumn.webp",
-      "source": "novel-review/source/autumn_more.webp",
-      "sourceSha256": "2e3ceeb32822db94a1fd1cb791ba9b88d7f785d8459c0f6d36fc672d1d6970f3",
+      "source": "novel-review/source/round10/school-states.png",
+      "sourceSha256": "29385a955ca4656d4fed3e279cd2088650d1bb80cbb24fca54582aaa62d40946",
       "panel": [
         0,
         0,
         2,
         2
+      ],
+      "size": [
+        883,
+        439
       ],
       "location": "school",
       "season": "autumn",
-      "boardState": "active"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "cafe_empty_autumn": {
       "file": "backgrounds/cafe_empty_autumn.webp",
-      "source": "novel-review/source/autumn_more.webp",
-      "sourceSha256": "2e3ceeb32822db94a1fd1cb791ba9b88d7f785d8459c0f6d36fc672d1d6970f3",
+      "source": "novel-review/source/round10/cafe.png",
+      "sourceSha256": "0ae83b651b47e5b4386a2172464d77f25b950b64da7463152035366147625415",
       "panel": [
-        1,
+        0,
         0,
         2,
         2
       ],
+      "size": [
+        883,
+        439
+      ],
       "location": "cafe",
       "season": "autumn",
-      "boardState": "empty"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "street_autumn": {
       "file": "backgrounds/street_autumn.webp",
@@ -2101,140 +2241,186 @@
     },
     "hall_cleared": {
       "file": "backgrounds/hall_cleared.webp",
-      "source": "novel-review/source/hall_review.webp",
-      "sourceSha256": "e22b5e17467601fb1b183c83880238a4926f03773377e0242da2c8bc8a74fae8",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
       "panel": [
-        0,
-        0,
+        1,
+        1,
         2,
         2
       ],
+      "size": [
+        883,
+        440
+      ],
       "location": "tournament hall",
       "season": "autumn",
-      "boardState": "empty"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "school_closing": {
       "file": "backgrounds/school_closing.webp",
-      "source": "novel-review/source/hall_review.webp",
-      "sourceSha256": "e22b5e17467601fb1b183c83880238a4926f03773377e0242da2c8bc8a74fae8",
+      "source": "novel-review/source/round10/school.png",
+      "sourceSha256": "b77c8ced29def70fa4d1871480bdd0279b99c272829af618abfe393b821d80e7",
       "panel": [
-        1,
         0,
+        1,
         2,
         2
       ],
+      "size": [
+        883,
+        440
+      ],
       "location": "school",
       "season": "winter",
-      "boardState": "empty"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "hall_pair_autumn": {
       "file": "backgrounds/hall_pair_autumn.webp",
-      "source": "novel-review/source/hall_review.webp",
-      "sourceSha256": "e22b5e17467601fb1b183c83880238a4926f03773377e0242da2c8bc8a74fae8",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
       "panel": [
-        0,
         1,
+        0,
         2,
         2
       ],
+      "size": [
+        883,
+        439
+      ],
       "location": "tournament hall",
       "season": "autumn",
-      "boardState": "active"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "hall_pair_winter": {
       "file": "backgrounds/hall_pair_winter.webp",
-      "source": "novel-review/source/hall_review.webp",
-      "sourceSha256": "e22b5e17467601fb1b183c83880238a4926f03773377e0242da2c8bc8a74fae8",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
       "panel": [
-        1,
+        0,
         1,
         2,
         2
       ],
+      "size": [
+        883,
+        440
+      ],
       "location": "tournament hall",
       "season": "winter",
-      "boardState": "active"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "corridor_autumn": {
       "file": "backgrounds/corridor_autumn.webp",
-      "source": "novel-review/source/review_details.webp",
-      "sourceSha256": "2fbb541684a1c4c1dfb9a411693a02a2394d155c8fcf36df1e582df986da776a",
+      "source": "novel-review/source/round10/rooms.png",
+      "sourceSha256": "dbbe6097007d86b6db0906f3346909d3e5088d3b313b76b71e1bc206685152c5",
       "panel": [
-        0,
-        0,
+        1,
+        1,
         2,
         2
+      ],
+      "size": [
+        883,
+        440
       ],
       "location": "school corridor",
       "season": "autumn",
-      "boardState": "none"
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
     },
     "fair_market_day": {
       "file": "backgrounds/fair_market_day.webp",
-      "source": "novel-review/source/review_details.webp",
-      "sourceSha256": "2fbb541684a1c4c1dfb9a411693a02a2394d155c8fcf36df1e582df986da776a",
+      "source": "novel-review/source/round10/market-corrected.png",
+      "sourceSha256": "e24946725ae8d06c66b615c785f430635a3d6169f841eee2e57991102234a338",
       "panel": [
-        1,
+        0,
         0,
         2,
         2
+      ],
+      "size": [
+        883,
+        439
       ],
       "location": "covered market",
       "season": "winter",
-      "boardState": "active"
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
     },
     "school_review": {
       "file": "backgrounds/school_review.webp",
-      "source": "novel-review/source/teaching_review.webp",
-      "sourceSha256": "a50d1d8a624624b77f2908df1a14479930a944b25017ce6cbfd58e297fbceeac",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
       "panel": [
-        1,
+        0,
         0,
         2,
         2
       ],
+      "size": [
+        883,
+        439
+      ],
       "location": "school",
-      "season": "autumn",
+      "season": "winter",
       "boardState": "empty",
+      "artRevision": "round10-clean-plate",
       "teachingBoard": {
         "position": "ko_capture",
         "rect": [
-          338,
-          47,
-          218,
-          216
+          329,
+          64,
+          183,
+          157
         ],
         "source": "teaching_positions.json"
       },
-      "presenter": "nana"
+      "presenter": "nana",
+      "presenterLayer": "separate"
     },
     "hall_pair_empty": {
       "file": "backgrounds/hall_pair_empty.webp",
-      "source": "novel-review/source/review_details.webp",
-      "sourceSha256": "2fbb541684a1c4c1dfb9a411693a02a2394d155c8fcf36df1e582df986da776a",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
       "panel": [
-        1,
+        0,
         1,
         2,
         2
       ],
+      "size": [
+        883,
+        440
+      ],
       "location": "tournament hall",
       "season": "winter",
-      "boardState": "empty"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "hall_pair_empty_night": {
       "file": "backgrounds/hall_pair_empty_night.webp",
-      "source": "novel-review/source/night_details.webp",
-      "sourceSha256": "ebea6d24232351b19d8d3efdb79a0a21964e69883d2ad72f3f6e5589103cf702",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
       "panel": [
         0,
-        0,
+        1,
         2,
         2
       ],
+      "size": [
+        883,
+        440
+      ],
       "location": "tournament hall",
       "season": "winter",
-      "boardState": "empty"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "station_winter_night": {
       "file": "backgrounds/station_winter_night.webp",
@@ -2252,92 +2438,368 @@
     },
     "school_review_empty": {
       "file": "backgrounds/school_review_empty.webp",
-      "source": "novel-review/source/teaching_review.webp",
-      "sourceSha256": "a50d1d8a624624b77f2908df1a14479930a944b25017ce6cbfd58e297fbceeac",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
       "panel": [
         0,
-        1,
+        0,
         2,
         2
       ],
+      "size": [
+        883,
+        439
+      ],
       "location": "school",
-      "season": "autumn",
+      "season": "winter",
       "boardState": "empty",
+      "artRevision": "round10-clean-plate",
       "teachingBoard": {
         "position": "ko_capture",
         "rect": [
-          338,
-          48,
-          218,
-          215
+          329,
+          64,
+          183,
+          157
         ],
         "source": "teaching_positions.json"
       },
-      "presenter": null
+      "presenter": null,
+      "presenterLayer": "separate"
     },
     "school_closing_autumn": {
       "file": "backgrounds/school_closing_autumn.webp",
-      "source": "novel-review/source/night_details.webp",
-      "sourceSha256": "ebea6d24232351b19d8d3efdb79a0a21964e69883d2ad72f3f6e5589103cf702",
+      "source": "novel-review/source/round10/school.png",
+      "sourceSha256": "b77c8ced29def70fa4d1871480bdd0279b99c272829af618abfe393b821d80e7",
       "panel": [
         1,
         1,
         2,
         2
       ],
+      "size": [
+        883,
+        440
+      ],
       "location": "school",
       "season": "autumn",
-      "boardState": "empty"
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
     },
     "school_yuki_lecture": {
       "file": "backgrounds/school_yuki_lecture.webp",
-      "source": "novel-review/source/teaching_review.webp",
-      "sourceSha256": "a50d1d8a624624b77f2908df1a14479930a944b25017ce6cbfd58e297fbceeac",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
       "panel": [
         0,
         0,
         2,
         2
       ],
+      "size": [
+        883,
+        439
+      ],
       "location": "school",
-      "season": "autumn",
+      "season": "winter",
       "boardState": "empty",
+      "artRevision": "round10-clean-plate",
       "teachingBoard": {
         "position": "alphago_lee_sedol_game4_move78",
         "rect": [
-          338,
-          47,
-          218,
-          216
+          329,
+          64,
+          183,
+          157
         ],
         "source": "teaching_positions.json"
       },
-      "presenter": "yuki"
+      "presenter": "yuki",
+      "presenterLayer": "separate"
     },
     "school_yuki_private": {
       "file": "backgrounds/school_yuki_private.webp",
-      "source": "novel-review/source/teaching_review.webp",
-      "sourceSha256": "a50d1d8a624624b77f2908df1a14479930a944b25017ce6cbfd58e297fbceeac",
+      "source": "novel-review/source/round10/room-corrected.png",
+      "sourceSha256": "0f28f9bca1bb92358f1d8effcd11728cdab0f971d2c94bbc67ddd92be174d88b",
+      "panel": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "school",
+      "season": "winter",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate",
+      "teachingBoard": {
+        "position": "local_review",
+        "rect": [
+          329,
+          64,
+          183,
+          157
+        ],
+        "source": "teaching_positions.json"
+      },
+      "presenter": "yuki",
+      "presenterLayer": "separate"
+    },
+    "school_half_lit": {
+      "file": "backgrounds/school_half_lit.webp",
+      "source": "novel-review/source/round10/school-states.png",
+      "sourceSha256": "29385a955ca4656d4fed3e279cd2088650d1bb80cbb24fca54582aaa62d40946",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "school",
+      "season": "winter",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
+    },
+    "school_saved": {
+      "file": "backgrounds/school_saved.webp",
+      "source": "novel-review/source/round10/school.png",
+      "sourceSha256": "b77c8ced29def70fa4d1871480bdd0279b99c272829af618abfe393b821d80e7",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "school",
+      "season": "winter",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
+    },
+    "school_dance": {
+      "file": "backgrounds/school_dance.webp",
+      "source": "novel-review/source/round10/school-states.png",
+      "sourceSha256": "29385a955ca4656d4fed3e279cd2088650d1bb80cbb24fca54582aaa62d40946",
+      "panel": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        440
+      ],
+      "location": "school",
+      "season": "winter",
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
+    },
+    "school_closed_door": {
+      "file": "backgrounds/school_closed_door.webp",
+      "source": "novel-review/source/round10/january.png",
+      "sourceSha256": "fde9ad7e89b12b92865ab6dfa97ed8f79d057b17678cac81cb795717c8173405",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "school corridor",
+      "season": "winter",
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
+    },
+    "school_closed_inside": {
+      "file": "backgrounds/school_closed_inside.webp",
+      "source": "novel-review/source/round10/january.png",
+      "sourceSha256": "fde9ad7e89b12b92865ab6dfa97ed8f79d057b17678cac81cb795717c8173405",
+      "panel": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        440
+      ],
+      "location": "school",
+      "season": "winter",
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
+    },
+    "cafe_after_close": {
+      "file": "backgrounds/cafe_after_close.webp",
+      "source": "novel-review/source/round10/cafe.png",
+      "sourceSha256": "0ae83b651b47e5b4386a2172464d77f25b950b64da7463152035366147625415",
       "panel": [
         1,
         1,
         2,
         2
       ],
-      "location": "school",
-      "season": "autumn",
+      "size": [
+        883,
+        440
+      ],
+      "location": "cafe",
+      "season": "winter",
       "boardState": "empty",
-      "teachingBoard": {
-        "position": "local_review",
-        "rect": [
-          338,
-          48,
-          218,
-          215
-        ],
-        "source": "teaching_positions.json"
-      },
-      "presenter": "yuki"
+      "artRevision": "round10-clean-plate"
+    },
+    "school_seventh_close": {
+      "file": "backgrounds/school_seventh_close.webp",
+      "source": "novel-review/source/round10/closeups.png",
+      "sourceSha256": "a31e584f156a1c4d7da8dffb36881b07f9e2abf6f7c73ce397a7e235281cc543",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "school",
+      "season": "winter",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
+    },
+    "hall_table_close": {
+      "file": "backgrounds/hall_table_close.webp",
+      "source": "novel-review/source/round10/closeups.png",
+      "sourceSha256": "a31e584f156a1c4d7da8dffb36881b07f9e2abf6f7c73ce397a7e235281cc543",
+      "panel": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        440
+      ],
+      "location": "tournament hall",
+      "season": "winter",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
+    },
+    "fair_market_booth": {
+      "file": "backgrounds/fair_market_booth.webp",
+      "source": "novel-review/source/round10/market-corrected.png",
+      "sourceSha256": "e24946725ae8d06c66b615c785f430635a3d6169f841eee2e57991102234a338",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "covered market",
+      "season": "winter",
+      "boardState": "empty",
+      "artRevision": "round10-clean-plate"
+    },
+    "fair_chestnut_booth": {
+      "file": "backgrounds/fair_chestnut_booth.webp",
+      "source": "novel-review/source/round10/market-corrected.png",
+      "sourceSha256": "e24946725ae8d06c66b615c785f430635a3d6169f841eee2e57991102234a338",
+      "panel": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        440
+      ],
+      "location": "covered market",
+      "season": "winter",
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
+    },
+    "fair_prize_booth": {
+      "file": "backgrounds/fair_prize_booth.webp",
+      "source": "novel-review/source/round10/market-corrected.png",
+      "sourceSha256": "e24946725ae8d06c66b615c785f430635a3d6169f841eee2e57991102234a338",
+      "panel": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        440
+      ],
+      "location": "covered market",
+      "season": "winter",
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
+    },
+    "museum_covered": {
+      "file": "backgrounds/museum_covered.webp",
+      "source": "novel-review/source/round10/details.png",
+      "sourceSha256": "89a6989a2474fabb195d017dc9bfc7d72cc339ad8c5a4e6e58175cac81fff3d3",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "museum",
+      "season": "winter",
+      "boardState": "none",
+      "artRevision": "round10-clean-plate"
+    },
+    "fair_puzzle_booth": {
+      "file": "backgrounds/fair_puzzle_booth.webp",
+      "source": "novel-review/source/round10/closeups.png",
+      "sourceSha256": "a31e584f156a1c4d7da8dffb36881b07f9e2abf6f7c73ce397a7e235281cc543",
+      "panel": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        883,
+        439
+      ],
+      "location": "covered market",
+      "season": "winter",
+      "boardState": "none",
+      "artRevision": "round10-clean-plate",
+      "puzzleIds": [
+        "pyramid",
+        "row4",
+        "notch"
+      ],
+      "puzzleSource": "novel-review/source/round10/puzzle-positions.json"
     }
   },
   "avatars": [
@@ -2390,5 +2852,793 @@
       "file": "avatars/blazer.webp"
     }
   ],
-  "artCommit": "8d7eda3812c3b04c1a8dc480ff07312732ab0db5"
+  "artCommit": "8d7eda3812c3b04c1a8dc480ff07312732ab0db5",
+  "portraits": {
+    "courier": {
+      "file": "portraits/courier.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "size": [
+        307,
+        307
+      ]
+    },
+    "ono": {
+      "file": "portraits/ono.webp",
+      "source": "novel-review/source/round10/portraits-corrected.png",
+      "sourceSha256": "ade0da2dc1686a0417d539a8b633aa0e00bc8ea8c2a2f48870b9157acbce023d",
+      "panel": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        623,
+        623
+      ]
+    },
+    "riku": {
+      "file": "portraits/riku.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        2,
+        0,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "fujita": {
+      "file": "portraits/fujita.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        3,
+        0,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "thomas": {
+      "file": "portraits/thomas.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        0,
+        1,
+        4,
+        4
+      ],
+      "size": [
+        307,
+        307
+      ]
+    },
+    "midori": {
+      "file": "portraits/midori.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "saki": {
+      "file": "portraits/saki.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "isikawa": {
+      "file": "portraits/isikawa.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        3,
+        1,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "candy": {
+      "file": "portraits/candy.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        0,
+        2,
+        4,
+        4
+      ],
+      "size": [
+        307,
+        307
+      ]
+    },
+    "twins": {
+      "file": "portraits/twins.webp",
+      "source": "novel-review/source/round10/portraits-corrected.png",
+      "sourceSha256": "ade0da2dc1686a0417d539a8b633aa0e00bc8ea8c2a2f48870b9157acbce023d",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        623,
+        623
+      ]
+    },
+    "chestnut": {
+      "file": "portraits/chestnut.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "student": {
+      "file": "portraits/student.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        3,
+        2,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "cafe_owner": {
+      "file": "portraits/cafe_owner.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        0,
+        3,
+        4,
+        4
+      ],
+      "size": [
+        307,
+        307
+      ]
+    },
+    "museum_keeper": {
+      "file": "portraits/museum_keeper.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        1,
+        3,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "supervisor": {
+      "file": "portraits/supervisor.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "invited_pro": {
+      "file": "portraits/invited_pro.webp",
+      "source": "novel-review/source/round10/portraits.png",
+      "sourceSha256": "d275f0b915b0508d923138ba2d19280808a07821654d4a1ddc2184df1886a6c7",
+      "panel": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "size": [
+        308,
+        308
+      ]
+    },
+    "courier_dayoff": {
+      "file": "portraits/courier_dayoff.webp",
+      "source": "novel-review/source/round10/portraits-corrected.png",
+      "sourceSha256": "ade0da2dc1686a0417d539a8b633aa0e00bc8ea8c2a2f48870b9157acbce023d",
+      "panel": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        623,
+        623
+      ]
+    },
+    "ono_with_husband": {
+      "file": "portraits/ono_with_husband.webp",
+      "source": "novel-review/source/round10/portraits-corrected.png",
+      "sourceSha256": "ade0da2dc1686a0417d539a8b633aa0e00bc8ea8c2a2f48870b9157acbce023d",
+      "panel": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        623,
+        623
+      ]
+    }
+  },
+  "props": {
+    "journal": {
+      "file": "props/journal.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "size": [
+        313,
+        313
+      ],
+      "transparent": true
+    },
+    "envelopes": {
+      "file": "props/envelopes.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        1,
+        0,
+        4,
+        4
+      ],
+      "size": [
+        314,
+        313
+      ],
+      "transparent": true
+    },
+    "registration_form": {
+      "file": "props/registration_form.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        2,
+        0,
+        4,
+        4
+      ],
+      "size": [
+        313,
+        313
+      ],
+      "transparent": true
+    },
+    "table_sign": {
+      "file": "props/table_sign.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        3,
+        0,
+        4,
+        4
+      ],
+      "size": [
+        314,
+        313
+      ],
+      "transparent": true
+    },
+    "pink_pen": {
+      "file": "props/pink_pen.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        0,
+        1,
+        4,
+        4
+      ],
+      "size": [
+        313,
+        314
+      ],
+      "transparent": true
+    },
+    "cookie_jar": {
+      "file": "props/cookie_jar.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "size": [
+        314,
+        314
+      ],
+      "transparent": true
+    },
+    "tea_cup": {
+      "file": "props/tea_cup.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "size": [
+        313,
+        314
+      ],
+      "transparent": true
+    },
+    "four_glasses": {
+      "file": "props/four_glasses.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        3,
+        1,
+        4,
+        4
+      ],
+      "size": [
+        314,
+        314
+      ],
+      "transparent": true
+    },
+    "phone": {
+      "file": "props/phone.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        0,
+        2,
+        4,
+        4
+      ],
+      "size": [
+        313,
+        313
+      ],
+      "transparent": true
+    },
+    "digital_clock": {
+      "file": "props/digital_clock.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "size": [
+        314,
+        313
+      ],
+      "transparent": true
+    },
+    "bowls": {
+      "file": "props/bowls.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "size": [
+        313,
+        313
+      ],
+      "transparent": true
+    },
+    "ticket": {
+      "file": "props/ticket.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        3,
+        2,
+        4,
+        4
+      ],
+      "size": [
+        314,
+        313
+      ],
+      "transparent": true
+    },
+    "problem_book": {
+      "file": "props/problem_book.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        0,
+        3,
+        4,
+        4
+      ],
+      "size": [
+        313,
+        314
+      ],
+      "transparent": true
+    },
+    "crumpled_paper": {
+      "file": "props/crumpled_paper.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        1,
+        3,
+        4,
+        4
+      ],
+      "size": [
+        314,
+        314
+      ],
+      "transparent": true
+    },
+    "earrings": {
+      "file": "props/earrings.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "size": [
+        313,
+        314
+      ],
+      "transparent": true
+    },
+    "keys": {
+      "file": "props/keys.webp",
+      "source": "novel-review/source/round10/props.png",
+      "sourceSha256": "4cfe8bf9976c3d706c7b548da2453acefa70d7a74bd0ffa1452073e9e7e59c5d",
+      "panel": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "size": [
+        314,
+        314
+      ],
+      "transparent": true
+    },
+    "bird_grumpy": {
+      "file": "props/bird_grumpy.webp",
+      "source": "novel-review/source/round10/author-icons/bird_grumpy.svg",
+      "sourceSha256": "8a89069b8340288cf362dad77939fa52e7e54b3eacd2833922517466fa481001",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "bird_scarf": {
+      "file": "props/bird_scarf.webp",
+      "source": "novel-review/source/round10/author-icons/bird_scarf.svg",
+      "sourceSha256": "bc9622bb1f811497f4092121bf49c759267a1953635308b301d066634f281cc0",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "bird_sleepy": {
+      "file": "props/bird_sleepy.webp",
+      "source": "novel-review/source/round10/author-icons/bird_sleepy.svg",
+      "sourceSha256": "86e4ad0d154d654d2885dfd4fb7ed591107c0ebd8a774ef9c9019f17d226161a",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "bird_startled": {
+      "file": "props/bird_startled.webp",
+      "source": "novel-review/source/round10/author-icons/bird_startled.svg",
+      "sourceSha256": "27a61d0511b47a6dc73e7c52323fc5e6f0ea31849d9a3d68ac0d7adccca51738",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "book": {
+      "file": "props/book.webp",
+      "source": "novel-review/source/round10/author-icons/book.svg",
+      "sourceSha256": "be7d9c6ce2d51f11fce9470792818060da6f9680fb920e9c78478c11ed5abbac",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "cinema": {
+      "file": "props/cinema.webp",
+      "source": "novel-review/source/round10/author-icons/cinema.svg",
+      "sourceSha256": "076819aa6e4682087fd64e256fa8e445957adeb25115f4d8eca306f9cc02638d",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "cushion": {
+      "file": "props/cushion.webp",
+      "source": "novel-review/source/round10/author-icons/cushion.svg",
+      "sourceSha256": "cbf3a18f2372f6f152d855a9baa0638fe6585f434e0e2865db0083ded4740746",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "fan": {
+      "file": "props/fan.webp",
+      "source": "novel-review/source/round10/author-icons/fan.svg",
+      "sourceSha256": "33d474f27be69e31fd2e2455eb351f57e086efaa23d53f89a9602d2044bf7c4b",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "mug": {
+      "file": "props/mug.webp",
+      "source": "novel-review/source/round10/author-icons/mug.svg",
+      "sourceSha256": "a085c4ba90c7e17dcf82e31cc03e172536a891b0f8b90f7e8c986ed0c59f6204",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "poster": {
+      "file": "props/poster.webp",
+      "source": "novel-review/source/round10/author-icons/poster.svg",
+      "sourceSha256": "bf3d5d302bb2306adf7a0bd7969688e511e68d17f6bf39dd012fdee53ceaef55",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "stone": {
+      "file": "props/stone.webp",
+      "source": "novel-review/source/round10/author-icons/stone.svg",
+      "sourceSha256": "8ee5a05dcafeaa225a0092a63c0173bcbf5adcb9b77cfb43849cbe80f5bc7ec4",
+      "panel": null,
+      "size": [
+        256,
+        256
+      ],
+      "transparent": true,
+      "authorIcon": true
+    },
+    "seven_memberships": {
+      "file": "props/seven_memberships.webp",
+      "source": "novel-review/source/round10/closeups.png",
+      "sourceSha256": "a31e584f156a1c4d7da8dffb36881b07f9e2abf6f7c73ce397a7e235281cc543",
+      "panel": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        327,
+        218
+      ],
+      "transparent": false,
+      "crop": [
+        1375,
+        503,
+        327,
+        218
+      ]
+    },
+    "board9_empty": {
+      "file": "props/board9_empty.webp",
+      "size": [
+        380,
+        380
+      ],
+      "transparent": false,
+      "proceduralBoard": 9
+    },
+    "board13_empty": {
+      "file": "props/board13_empty.webp",
+      "size": [
+        380,
+        380
+      ],
+      "transparent": false,
+      "proceduralBoard": 13
+    },
+    "board19_empty": {
+      "file": "props/board19_empty.webp",
+      "size": [
+        380,
+        380
+      ],
+      "transparent": false,
+      "proceduralBoard": 19
+    }
+  },
+  "poses": {
+    "yuki_pointing": {
+      "file": "poses/yuki_pointing.webp",
+      "source": "novel-review/source/round10/poses.png",
+      "sourceSha256": "4eab7c0fef911487fe646b1cbc585ff2e51fb4163414e9578e199b1bd5094a8d",
+      "panel": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        512,
+        768
+      ],
+      "transparent": true,
+      "character": "yuki"
+    },
+    "nana_pointing_no_earrings": {
+      "file": "poses/nana_pointing_no_earrings.webp",
+      "source": "novel-review/source/round10/poses.png",
+      "sourceSha256": "4eab7c0fef911487fe646b1cbc585ff2e51fb4163414e9578e199b1bd5094a8d",
+      "panel": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "size": [
+        512,
+        768
+      ],
+      "transparent": true,
+      "character": "nana"
+    },
+    "kei_seated_back": {
+      "file": "poses/kei_seated_back.webp",
+      "source": "novel-review/source/round10/poses.png",
+      "sourceSha256": "4eab7c0fef911487fe646b1cbc585ff2e51fb4163414e9578e199b1bd5094a8d",
+      "panel": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        512,
+        768
+      ],
+      "transparent": true,
+      "character": "kei"
+    },
+    "sota_door": {
+      "file": "poses/sota_door.webp",
+      "source": "novel-review/source/round10/poses.png",
+      "sourceSha256": "4eab7c0fef911487fe646b1cbc585ff2e51fb4163414e9578e199b1bd5094a8d",
+      "panel": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "size": [
+        512,
+        768
+      ],
+      "transparent": true,
+      "character": "sota"
+    }
+  },
+  "artRevision": {
+    "name": "round10",
+    "authorCommit": "a7de5ee5092eec58c35573b20e4e7ae210cf952d",
+    "editorCommit": "708fd7e9cda6b2e40d9a195c0305ce9c487051c5",
+    "storyVersion": "2.17-draft",
+    "note": "Art package only; existing manual preview is still 2.15."
+  }
 }

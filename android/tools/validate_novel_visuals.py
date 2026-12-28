@@ -45,6 +45,13 @@ for bg in m['backgrounds'].values():
         assert x>=0 and y>=0 and w>0 and h>0
         assert bg['presenter'] is None or bg['presenter'] in m['characters']
 for avatar in m['avatars']:image(avatar['file'])
+for group in ('portraits','props','poses'):
+    for id,asset in m.get(group,{}).items():
+        image(asset['file'],asset['size'],asset.get('transparent',False))
+        if 'sourceSha256' in asset:
+            src=ROOT.parents[1]/asset['source']
+            assert src.is_file() and hashlib.sha256(src.read_bytes()).hexdigest()==asset['sourceSha256'],src
+        if group=='poses':assert asset['character'] in m['characters'],id
 counts=collections.Counter(); outfits=collections.Counter(); emotions=collections.Counter()
 for i,scene in s['scenes'].items():
     versions=story_versions(scene)
@@ -69,6 +76,9 @@ for i,scene in s['scenes'].items():
             for a in cast:
                 ch=m['characters'][a['character']]
                 assert a['head'] in ch['heads'] and a['body'] in ch['bodies'],(i,v,a)
+                if 'pose' in a:
+                    assert m['poses'][a['pose']]['character']==a['character']
+                    assert all(0<a[k]<=1 for k in ('stageX','stageHeight','floorY'))
                 emotions[a['head']]+=1;outfits[ch['bodies'][a['body']]['outfit']]+=1
                 if i in ('230','231','232','233','234','235'):assert ch['bodies'][a['body']]['outfit']=='winter'
 # Verify exact cases requested by the editor.
@@ -76,18 +86,28 @@ assert c['scenes']['098']['text'][0]['background']=='hall_cleared'
 assert c['scenes']['265']['text'][0]['background']=='cafe_winter_day'
 assert c['scenes']['278']['text'][0]['cast'][0]['body']=='winter-bag'
 assert c['scenes']['284']['text'][0]['background']=='office_old'
-assert c['scenes']['152']['text'][-1]['background']=='hall_pair_empty_night'
+assert c['scenes']['152']['text'][-1]['background']=='hall_empty_winter'
 assert c['scenes']['206']['text'][0]['background']=='school_review'
 assert c['scenes']['206']['text'][10]['background']=='school_review_empty'
 assert m['backgrounds']['school_yuki_lecture']['presenter']=='yuki'
 assert m['backgrounds']['school_yuki_lecture']['teachingBoard']['position']=='alphago_lee_sedol_game4_move78'
 assert m['backgrounds']['school_review']['presenter']=='nana'
-assert all(not any(a['character']=='nana' for a in f['cast']) for f in c['scenes']['206']['text'][:10])
+assert all(any(a['character']=='nana' and a.get('pose')=='nana_pointing_no_earrings' for a in f['cast']) for f in c['scenes']['206']['text'][:10])
 assert c['scenes']['128']['text'][2]['background']=='school_yuki_private'
-assert not c['scenes']['128']['text'][2]['cast']
+assert c['scenes']['128']['text'][2]['cast'][0]['pose']=='yuki_pointing'
 assert c['scenes']['040']['text'][27]['background']=='school_closing_autumn'
 assert all(c['scenes'][i]['text'][0]['background']=='fair_market_day' for i in ('230','231','232','233','234','235'))
 assert c['scenes']['293']['text'][5]['background']=='station_winter_night'
+assert c['scenes']['001']['text'][0]['background']=='school_rain'
+assert c['scenes']['070']['text'][0]['background']=='cafe_after_close'
+assert c['scenes']['124']['text'][13]['background']=='museum_covered'
+assert c['scenes']['124']['text'][15]['background']=='museum'
+assert c['scenes']['265']['text'][1]['cast'][0]['pose']=='kei_seated_back'
+assert c['scenes']['291']['text'][0]['cast'][0]['pose']=='sota_door'
+assert c['scenes']['230']['text'][10]['background']=='fair_prize_booth'
+for id in ('courier','ono','riku','fujita','thomas','midori','saki','isikawa','candy','twins','chestnut','student'):
+    assert id in m['portraits'],id
+assert len(m['props'])==31 and len(m['poses'])==4
 assert c['scenes']['294']['text'][0]['background']=='office_new'
 assert counts['variants']==c['counts']['manualVariants']==338
 assert counts['frames']==c['counts']['manualFrames']==3535

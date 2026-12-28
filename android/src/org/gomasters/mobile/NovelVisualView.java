@@ -82,6 +82,22 @@ final class NovelVisualView extends View {
     }
 
     private void drawActor(Canvas c, RectF stage, JSONObject actor, int slot, int count) {
+        // A scene-specific transparent full pose can replace the modular body/head.
+        // Keep art geometry in normalized coordinates so the stage aspect ratio is stable.
+        JSONObject poses = catalog.manifest.optJSONObject("poses");
+        JSONObject pose = poses == null ? null : poses.optJSONObject(actor.optString("pose", ""));
+        if (pose != null && actor.optString("character").equals(pose.optString("character"))) {
+            Bitmap sprite = load(pose.optString("file"));
+            if (sprite != null) {
+                float height = stage.height() * (float) actor.optDouble("stageHeight", .75);
+                float width = height * sprite.getWidth() / sprite.getHeight();
+                float center = stage.left + stage.width() * (float) actor.optDouble("stageX", .5);
+                float bottom = stage.top + stage.height() * (float) actor.optDouble("floorY", .97);
+                paint.setFilterBitmap(false);
+                c.drawBitmap(sprite, null, new RectF(center-width/2, bottom-height, center+width/2, bottom), paint);
+                return;
+            }
+        }
         JSONObject ch = catalog.character(actor.optString("character"));
         if (ch == null) return;
         JSONObject body = ch.optJSONObject("bodies").optJSONObject(actor.optString("body"));

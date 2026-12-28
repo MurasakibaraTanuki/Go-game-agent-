@@ -132,6 +132,9 @@ def main():
                 })
     (ROOT/'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
     print(f"Prepared {sum(len(p) for p in SHEETS.values())} reviewed background panels; {len(manifest['backgrounds'])} total.")
+    if (SOURCE / "round10").is_dir():
+        from prepare_novel_round10_art import main as round10
+        round10()
 
 if __name__ == '__main__':
     main()

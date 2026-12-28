@@ -1,0 +1,203 @@
+{
+  "storyVersion": "2.17-draft",
+  "status": "direction_only_not_runtime",
+  "291": {
+    "opening": {
+      "background": "entry_winter",
+      "pose": "sota_door"
+    },
+    "cases": [
+      {
+        "visited": [
+          "163"
+        ],
+        "background": "school_saved",
+        "props": [
+          "seven_memberships"
+        ],
+        "cast": "resolve from history",
+        "sign": "Кто ждёт? if 107 or 108; otherwise Следующий"
+      },
+      {
+        "visited": [
+          "164"
+        ],
+        "notVisited": [
+          "203"
+        ],
+        "backgrounds": [
+          "school_closed_door",
+          "cafe_winter"
+        ],
+        "cast": "resolve actual eligible four from cup and withdrawals"
+      },
+      {
+        "visited": [
+          "164",
+          "203"
+        ],
+        "background": "school_closed_inside",
+        "cast": "pro and actual eligible players; hero inside"
+      },
+      {
+        "visited": [
+          "165"
+        ],
+        "backgrounds": [
+          "cafe_winter",
+          "school_dance"
+        ],
+        "cast": "resolve from history"
+      }
+    ]
+  },
+  "editorConstraints": {
+    "006": {
+      "backgrounds": [
+        "school_autumn"
+      ],
+      "note": "Групповая постановка: девять учеников включая героя; Мори отдельно, стенд четыре пары."
+    },
+    "034": {
+      "backgrounds": [
+        "school_autumn",
+        "school_seventh_close"
+      ],
+      "note": "Проверить говорящего; ручка и пустой бланк."
+    },
+    "060": {
+      "backgrounds": [
+        "cafe_after_close"
+      ],
+      "note": "Только вопрос о поцелуе; без поцелуя до выбора 123."
+    },
+    "123": {
+      "backgrounds": [
+        "cafe_after_close",
+        "laundry"
+      ],
+      "note": "Поцелуй только по этому пути; карточка с динамической надписью."
+    },
+    "124": {
+      "backgrounds": [
+        "cafe_after_close",
+        "museum_covered",
+        "museum",
+        "street_winter"
+      ],
+      "note": "Руки и раскрытие крана."
+    },
+    "128": {
+      "backgrounds": [
+        "cafe_autumn"
+      ],
+      "note": "Оставаться в кафе; отдельная точная настольная диаграмма, не переносить героев к стене."
+    },
+    "145": {
+      "backgrounds": [
+        "hall_pair_autumn",
+        "hall_table_close"
+      ],
+      "note": "Проверить говорящего; повернуть игровую доску."
+    },
+    "157": {
+      "backgrounds": [
+        "cafe_winter"
+      ],
+      "note": "Не показывать разговор у двери до соответствующей вставки; 10 человек, список и шесть подписей."
+    },
+    "163": {
+      "backgrounds": [
+        "school_winter"
+      ],
+      "note": "Договор: семь подписей, динамический текст."
+    },
+    "164": {
+      "backgrounds": [
+        "school_winter"
+      ],
+      "note": "Пять отметок за, четыре против."
+    },
+    "165": {
+      "backgrounds": [
+        "school_empty_winter",
+        "cafe_empty_winter"
+      ],
+      "note": "Переезд досок из зала в кафе."
+    },
+    "172": {
+      "backgrounds": [
+        "school_closing",
+        "school_seventh_close"
+      ],
+      "note": "Не показывать ложное воспоминание при 275+279; один чёрный камень динамически."
+    },
+    "206": {
+      "backgrounds": [
+        "school_review",
+        "school_review_empty"
+      ],
+      "note": "Спрайт Наны без серёг только после снятия; ведущие меняются."
+    },
+    "265": {
+      "backgrounds": [
+        "cafe_winter_day"
+      ],
+      "note": "Кэй со спины, часы 11:00, расписание."
+    },
+    "266": {
+      "backgrounds": [
+        "cafe_winter_day"
+      ],
+      "note": "Согласовать ремарку с редактором: то же школьное кафе."
+    },
+    "267": {
+      "backgrounds": [
+        "cafe_winter_day"
+      ],
+      "note": "То же кафе, что 266; расписание и часы по тексту."
+    },
+    "280": {
+      "backgrounds": [
+        "corridor",
+        "cafe_empty_winter"
+      ],
+      "note": "Без лестницы, у вешалки и двери."
+    },
+    "285": {
+      "backgrounds": [
+        "school_autumn"
+      ],
+      "note": "Телефон, герой за столом."
+    },
+    "286": {
+      "backgrounds": [
+        "school_autumn"
+      ],
+      "note": "Редактор: та же школа, не по дороге; телефон."
+    },
+    "287": {
+      "backgrounds": [
+        "school_autumn"
+      ],
+      "note": "Редактор: та же школа, не по дороге; телефон."
+    },
+    "291": {
+      "backgrounds": [
+        "entry_winter",
+        "school_saved",
+        "school_closed_door",
+        "school_closed_inside",
+        "cafe_winter",
+        "school_dance"
+      ],
+      "note": "Условная мизансцена: см. round10-routing.json."
+    },
+    "295": {
+      "backgrounds": [
+        "school_half_lit"
+      ],
+      "note": "Новая сцена, Ая с телефоном, герой в пальто, дистанция."
+    }
+  }
+}

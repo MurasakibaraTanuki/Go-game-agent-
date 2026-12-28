@@ -138,7 +138,15 @@ final class NovelVisualScreen {
         try {
             JSONObject frame=new JSONObject();
             frame.put("background","school_yuki_lecture");
-            frame.put("cast",new JSONArray());
+            JSONObject teacher=new JSONObject();
+            teacher.put("character","yuki");
+            teacher.put("head","focused");
+            teacher.put("body","default-wave");
+            teacher.put("pose","yuki_pointing");
+            teacher.put("stageX",.66);
+            teacher.put("stageHeight",.55);
+            teacher.put("floorY",.87);
+            frame.put("cast",new JSONArray().put(teacher));
             visual.setFrame(frame);
             prose.setText("Юки разбирает четвёртую партию AlphaGo против Ли Седоля, 13 марта 2016 года. Позиция после 78-го хода белых, L11.");
             status.setText("Учебный разбор · позиция по записи партии");

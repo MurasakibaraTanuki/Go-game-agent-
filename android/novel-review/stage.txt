@@ -3,7 +3,7 @@
 # Names R Rin, N Nana, M Mio, A Aya, Y Yuki, K Kei, S Sota, J Jun, T Mori.
 # Emotion n neutral, f focused, h happy, a annoyed, s sad, b bashful. Optional third letter w coat, d default, a autumn, g default gesture.
 # Cast order is screen order. '-' means no foreground character.
-001|school_autumn|d|-|1/./Rf Sf;8/./Rn Sn;10/./Tn;12/./Tf;17/corridor_autumn/Tn
+001|school_rain|d|-|1/./Rf Sf;8/./Rn Sn;10/./Tn;12/./Tf;17/corridor_autumn/Tn
 002|school_autumn|d|Rn Sn|3/./Rh Sn Th;10/./Rh Sh Nh;15/./Rn Sh;19/./Yh;20/./Mn An
 003|school_autumn|d|Rn Sn|3/./Rf Sh Tf;4/./Rf Sf;5/./Rn Sf;6/./Rn Sh;8/./Rn Sn;11/./Tn
 004|school_autumn|d|Nh|2/./Nh Mf;6/./Nh Mf An;10/./Nh Mf Ah;12/./Mh
@@ -95,7 +95,7 @@
 067|school_autumn|d|Mf|3/./Ms;5/./Ms;6/./Mf;9/./Mb;12/./Mb
 068|school_autumn|d|Mf|5/./Mf Jn;8/./Mf Jf;12/./Mb Jf
 069|school_autumn|d|Tn Sn Jh|2/./Sa Jh;6/./Ma Ja Sa;11/./Ma Ss;12/./Ms;13/./Ms Tn
-070|cafe_empty_autumn|d|Ms Ja|3/./Ma Ja;6/./Ms Js;8/./Ma Js;12/./Ms;13/./Ms
+070|cafe_after_close|d|Ms Ja|3/./Ma Ja;6/./Ms Js;8/./Ma Js;12/./Ms;13/./Ms
 071|cafe_autumn|d|Sf Ms|3/./Sa Ms;4/./Ms;7/./Mf
 072|cafe_autumn|d|Mf Jn Sn|2/./Ms Jn Sn;4/./Mf Jf Sn;5/./Mf Jh Sh;7/./Mn Jn;8/./Mf
 073|school_autumn|d|Mf|1/./Mn Jn;4/./Mn Js;7/./Mn Jn Sn;8/./Ms Js;9/corridor_autumn/Mn
@@ -173,13 +173,13 @@
 121|cafe_winter|a|Na Sh|4/./Nh Sh;7/./Nh Sh;9/./Nh Sh Tn;11/./Nh Sh
 122|school_autumn|d|Tn|3/./Yh Tn;6/./Yn An Sn;10/./Tn;11/./Yf Tn
 123|cafe_empty_winter|a|Nb|5/./Nh;6/laundry/Nn;8/./Nh;9/./Nn;14/./Nf;17/./Nh
-124|cafe_empty_winter|a|Nb|6/./Nh;9/./Nb Sn;12/./Nh;13/museum/Nn;18/./Ns;19/./Nn;20/./Nh;21/street_winter/Nhw
+124|cafe_empty_winter|a|Nb|6/./Nh;9/./Nb Sn;12/./Nh;13/museum_covered/Nn;15/museum/Nn;18/./Ns;19/./Nn;20/./Nh;21/street_winter/Nhw
 208|school_autumn|a|Ra Kf|3/./Ra Kn;6/./Ks;8/./Rn Kn
 205|school_empty_winter|a|-|1/./Kn;6/./Kn;10/./Tn;11/./Sn;14/./Sn
 125|school_autumn|d|Yf|1/./Yh;3/./Yn;5/./Yh;7/./Ya;8/./Yn;10/./Yn
 126|cafe_autumn|d|Yf|2/./Ys;5/./Ys;8/./Yh;10/./Yn;13/./Yf;15/./Yb;18/./Yb;20/./Yh
 127|cafe_autumn|d|Yn|2/./Yf;5/school_autumn/Yf Nh;8/./Yh;9/./Yn
-128|cafe_autumn|d|Yf|2/school_yuki_private/-;4/school_autumn/Yb;5/./Ys;8/./Yh;9/./Ya;10/./Yh
+128|cafe_autumn|d|Yf|2/school_yuki_private/Yfg;4/cafe_autumn/Yb;5/./Ys;8/./Yh;9/./Ya;10/./Yh
 129|hall_empty_autumn|d|Tn|1/./Yn Kn;3/./Yh Kn;6/./Yn;7/school_autumn/Yf Tf;9/./Ya Tn;12/./Yf
 130|school_autumn|d|Sn Tn|2/./Sa Yh;4/./Sa Yb;6/./Yn An;9/./Ya An;11/./Ya;12/cafe_autumn/Yn;15/./Yn
 131|school_autumn|a|Yb|3/./Yf Tn;4/./Yf
@@ -223,7 +223,7 @@
 211|hall_pair_autumn|a|-|
 212|hall_pair_autumn|a|-|
 151|school_winter|a|Sf Nh|5/./Nf Sn;7/./Ns Sn;8/./-
-152|hall_pair_empty_night|a|Tn Jh|4/./Mh An Jh;7/./Tf
+152|hall_empty_winter|a|Tn Jh|4/./Mh An Jh;7/./Tf
 153|hall_empty_winter|a|Mf Js|1/./Mh Jb;3/./Mf Jh Tf
 154|hall_pair_winter|a|Ms Js|2/./Ma Jb;4/./Mf Jn
 155|hall_pair_winter|a|Mh Jh|2/./Mh Jh;3/./Mf
@@ -233,7 +233,7 @@
 187|hall_pair_winter|a|Jb Tn|1/./Jf
 213|hall_pair_winter|a|Jf Mf|1/./Mh Jh
 214|hall_pair_winter|a|Jh Mf|1/./Ma Jh;2/./Mn Jh
-206|school_review|a|-|10/school_review_empty/Nh;13/./Nh
+206|school_review|a|Nfg|10/school_review_empty/Nh;13/./Nh
 256|cafe_autumn|d|-|1/./Tn;5/./Tf
 257|school_autumn|d|-|
 258|school_autumn|a|-|
@@ -265,7 +265,7 @@
 207|school_winter|a|Tn An Mf|1/./Rn Tn;3/./Rs;4/./Ra;5/./Kn Rs Mn;7/./Rn Kn An;8/./Yn;9/./Af;10/./Jn Mf
 203|school_winter|a|Tn|
 204|school_winter|a|Tn|1/./Tf
-265|cafe_winter_day|a|-|3/./Kn;6/./Kf;7/./Ks;9/./Kf
+265|cafe_winter_day|a|-|1/./Kf;3/./Kn;6/./Kf;7/./Ks;9/./Kf
 266|cafe_winter_day|a|Ks|2/./Kf;3/./Ks;4/./Kb
 267|cafe_winter_day|a|Kn|3/./Kf
 268|school_winter|a|Tn|1/./-;5/./Asw;7/./Abw;10/./Asw;11/./Asw
@@ -280,12 +280,12 @@
 277|school_winter|a|Sa|4/./Sa As;6/./Sa As Ns;9/./As;10/./Rs As
 278|corridor|a|Saw|3/./Ssw;5/./Saw;7/./Saw;10/school_winter/Sn
 279|school_winter|a|As|6/./As Ts;8/./As;9/./An Tn
-230|fair_market_day|w|Rn|2/./Rf;3/./Rb;5/./Rh;9/./Rs;10/./Rh
-231|fair_market_day|w|Nh|2/./Nb;4/./Nh;6/./Nh;11/./Nh
-232|fair_market_day|w|Mf|4/./Mh;6/./Mf;7/./Mb;10/./Mh
-233|fair_market_day|w|Ab|3/./Ab;5/./Ah;7/./Af;9/./Ab;10/./Ah
-234|fair_market_day|w|Ya|3/./Yn;7/./Ya;8/./Yf;10/./Yh
-235|fair_market_day|w|-|1/./Jh;2/./Jf Sf;3/./Sh Jn;7/./Sh Jh;11/./Sn Jn;13/./Ss Jn
+230|fair_market_day|w|Rn|2/fair_puzzle_booth/Rf;3/./Rb;5/./Rh;8/fair_market_booth/Rn;9/./Rs;10/fair_prize_booth/Rh
+231|fair_market_day|w|Nh|1/fair_market_booth/Nh;2/./Nb;4/./Nh;6/./Nh;8/fair_market_day/Nh;11/fair_chestnut_booth/Nh
+232|fair_market_day|w|Mf|1/fair_puzzle_booth/Mf;4/./Mh;6/./Mf;7/./Mb;10/./Mh;11/fair_chestnut_booth/Mh
+233|fair_market_day|w|Ab|3/./Ab;5/fair_prize_booth/Ah;6/fair_chestnut_booth/Ah;7/fair_market_day/Af;9/./Ab;10/./Ah
+234|fair_market_day|w|Ya|3/./Yn;7/./Ya;8/fair_market_booth/Yf;10/./Yh
+235|fair_market_day|w|-|1/./Jh;2/fair_puzzle_booth/Jf Sf;3/./Sh Jn;7/fair_market_booth/Sh Jh;11/./Sn Jn;13/fair_chestnut_booth/Ss Jn
 284|office_old|a|-|
 285|school_autumn|d|Jf|1/./-;4/./Tn
 286|school_autumn|d|Jn|2/./-
