@@ -2,7 +2,7 @@
 
 27.12.2026 · Codex, главный редактор · **частичный независимый круг с фокус-группой**.
 Проверена [авторская редакция 2.12-draft](https://github.com/MurasakibaraTanuki/Go-game-agent-/tree/d74c99a89f945cb5a60822413ebfb0fb1d3e760b/docs/story/novel) в PR [№6](https://github.com/MurasakibaraTanuki/Go-game-agent-/pull/6), коммит `d74c99a89f945cb5a60822413ebfb0fb1d3e760b`.
-Предыдущий редакторский круг: [круг 7](round07-editor.md), редакция 2.4, 8,43/12. Это не балл редакции 2.12. [Регламент](../../../../EDITORIAL_POLICY.md).
+Предыдущий редакторский круг: [круг 7](round07-editor.md), редакция 2.4, 8,43/12. Это не балл редакции 2.12. [Регламент](../../../../../EDITORIAL_POLICY.md).
 
 ## Состояние и охват
 
