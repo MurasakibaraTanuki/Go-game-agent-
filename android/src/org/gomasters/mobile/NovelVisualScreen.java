@@ -68,6 +68,7 @@ final class NovelVisualScreen {
             Spinner scenes=new Spinner(host);
             List<String> names=new ArrayList<>();
             for(String id:catalog.sceneIds) names.add(id+" · "+catalog.scene(id).getString("title"));
+            names.add("Учебный разбор · тренер Юки");
             fill(scenes,names);root.addView(scenes);
             variants=new Spinner(host);root.addView(variants);
             visual=new NovelVisualView(host,catalog);
@@ -107,7 +108,10 @@ final class NovelVisualScreen {
                     variant=variantIds.get(i);paragraph=0;refresh();
                 }
             }));
-            scenes.setOnItemSelectedListener(selection(i->selectScene(catalog.sceneIds.get(i))));
+            scenes.setOnItemSelectedListener(selection(i->{
+                if(i==catalog.sceneIds.size()) showTeachingPreview();
+                else if(i<catalog.sceneIds.size()) selectScene(catalog.sceneIds.get(i));
+            }));
             if(!catalog.sceneIds.isEmpty())selectScene(catalog.sceneIds.get(0));
         }catch(Exception e){root.addView(label("Не удалось открыть набор сцен: "+e.getMessage(),16));}
         host.setContentView(root);
@@ -121,6 +125,27 @@ final class NovelVisualScreen {
             for(String v:variantIds) labels.add(catalog.variantLabel(id,v));
             fill(variants,labels);variants.setSelection(0);refresh();
         }catch(Exception e){prose.setText(e.getMessage());}
+    }
+
+    // This is an illustration and a factual Go diagram, not a fabricated story scene.
+    private void showTeachingPreview() {
+        sceneId=null;
+        paragraph=0;
+        variantIds=new ArrayList<>();
+        List<String> labels=new ArrayList<>();
+        labels.add("Демонстрационная доска");
+        fill(variants,labels);
+        try {
+            JSONObject frame=new JSONObject();
+            frame.put("background","school_yuki_lecture");
+            frame.put("cast",new JSONArray());
+            visual.setFrame(frame);
+            prose.setText("Юки разбирает четвёртую партию AlphaGo против Ли Седоля, 13 марта 2016 года. Позиция после 78-го хода белых, L11.");
+            status.setText("Учебный разбор · позиция по записи партии");
+            previous.setEnabled(false);
+            next.setEnabled(false);
+            scroll.scrollTo(0,0);
+        } catch(Exception e) {prose.setText(e.getMessage());}
     }
 
     private void move(int d) {

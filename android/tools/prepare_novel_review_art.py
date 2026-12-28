@@ -3,6 +3,8 @@
 import hashlib
 import json
 import subprocess
+import tempfile
+from novel_teaching_board import positions, draw_board
 from pathlib import Path
 
 ANDROID = Path(__file__).resolve().parents[1]
@@ -52,7 +54,45 @@ SHEETS = {
         ('school_review_empty', 'school', 'autumn', 'empty'),
         ('school_closing_autumn', 'school', 'autumn', 'empty'),
     ],
+    'teaching_review': [
+        ('school_yuki_lecture', 'school', 'autumn', 'empty'),
+        ('school_review', 'school', 'autumn', 'empty'),
+        ('school_review_empty', 'school', 'autumn', 'empty'),
+        ('school_yuki_private', 'school', 'autumn', 'empty'),
+    ],
 }
+
+# Local board face measured on cropped 883 x 439/440 panels. Mask out
+# foreground heads/hands, keeping the generated figure in front of the board.
+# This is a game-diagram layer, not AI-invented stone placement.
+HEAD = 'polygon 177,216 180,211 187,206 194,203 202,201 211,204 218,207 218,216'
+TEACHING = {
+    'school_yuki_lecture': ('alphago_lee_sedol_game4_move78', 'yuki', [338,47,218,216], [HEAD]),
+    'school_review': ('ko_capture', 'nana', [338,47,218,216], [HEAD]),
+    'school_review_empty': ('ko_capture', None, [338,48,218,215], []),
+    'school_yuki_private': ('local_review', 'yuki', [338,48,218,215], [
+        'polygon 70,215 71,205 75,194 82,187 91,182 100,181 109,182 119,186 126,192 131,201 132,215',
+        'polygon 218,116 211,118 207,121 205,125 207,129 213,131 218,133',
+    ]),
+}
+
+def teaching_panel(src, crop, name, output):
+    position, presenter, rect, masks = TEACHING[name]
+    x, y, width, height = rect
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        base, board, mask, overlay = (tmp / (p+'.png') for p in ('base','board','mask','overlay'))
+        subprocess.run(['magick',str(src),'-crop',crop,'+repage',str(base)],check=True)
+        draw_board(positions()[position],board)
+        args=['magick','-size',f'{width}x{height}','xc:white','-fill','black','-stroke','none']
+        for occlusion in masks:
+            args.extend(['-draw',occlusion])
+        subprocess.run(args+[str(mask)],check=True)
+        subprocess.run(['magick',str(board),'-resize',f'{width}x{height}!',str(mask),
+                        '-alpha','off','-compose','CopyOpacity','-composite',str(overlay)],check=True)
+        subprocess.run(['magick',str(base),str(overlay),'-geometry',f'+{x}+{y}',
+                        '-compose','over','-composite','-strip','-quality','94',
+                        '-define','webp:method=6',str(output)],check=True)
 
 def main():
     manifest = json.loads((ROOT / 'manifest.json').read_text())
@@ -69,9 +109,12 @@ def main():
             left, right = w*x//2+2, w*(x+1)//2-2
             top, bottom = h*y//2+2, h*(y+1)//2-2
             file = f'backgrounds/{name}.webp'
-            subprocess.run(['magick', str(src), '-crop',
-                f'{right-left}x{bottom-top}+{left}+{top}', '+repage',
-                '-strip', '-quality', '94', '-define', 'webp:method=6', str(ROOT/file)], check=True)
+            crop=f'{right-left}x{bottom-top}+{left}+{top}'
+            if sheet == 'teaching_review':
+                teaching_panel(src,crop,name,ROOT/file)
+            else:
+                subprocess.run(['magick', str(src), '-crop', crop, '+repage',
+                    '-strip', '-quality', '94', '-define', 'webp:method=6', str(ROOT/file)], check=True)
             manifest['backgrounds'][name] = {
                 'file': file,
                 'source': str(src.relative_to(ANDROID)),
@@ -81,6 +124,12 @@ def main():
                 'season': season,
                 'boardState': state,
             }
+            if sheet == 'teaching_review':
+                pos,presenter,rect,_ = TEACHING[name]
+                manifest['backgrounds'][name].update({
+                    'teachingBoard': {'position':pos, 'rect':rect, 'source':'teaching_positions.json'},
+                    'presenter':presenter,
+                })
     (ROOT/'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
     print(f"Prepared {sum(len(p) for p in SHEETS.values())} reviewed background panels; {len(manifest['backgrounds'])} total.")
 

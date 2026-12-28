@@ -179,7 +179,7 @@
 125|school_autumn|d|Yf|1/./Yh;3/./Yn;5/./Yh;7/./Ya;8/./Yn;10/./Yn
 126|cafe_autumn|d|Yf|2/./Ys;5/./Ys;8/./Yh;10/./Yn;13/./Yf;15/./Yb;18/./Yb;20/./Yh
 127|cafe_autumn|d|Yn|2/./Yf;5/school_autumn/Yf Nh;8/./Yh;9/./Yn
-128|cafe_autumn|d|Yf|2/school_autumn/Yf;4/./Yb;5/./Ys;8/./Yh;9/./Ya;10/./Yh
+128|cafe_autumn|d|Yf|2/school_yuki_private/-;4/school_autumn/Yb;5/./Ys;8/./Yh;9/./Ya;10/./Yh
 129|hall_empty_autumn|d|Tn|1/./Yn Kn;3/./Yh Kn;6/./Yn;7/school_autumn/Yf Tf;9/./Ya Tn;12/./Yf
 130|school_autumn|d|Sn Tn|2/./Sa Yh;4/./Sa Yb;6/./Yn An;9/./Ya An;11/./Ya;12/cafe_autumn/Yn;15/./Yn
 131|school_autumn|a|Yb|3/./Yf Tn;4/./Yf
@@ -233,7 +233,7 @@
 187|hall_pair_winter|a|Jb Tn|1/./Jf
 213|hall_pair_winter|a|Jf Mf|1/./Mh Jh
 214|hall_pair_winter|a|Jh Mf|1/./Ma Jh;2/./Mn Jh
-206|school_review|a|Nh|3/./Nh Sf;5/./Nb Sf;6/./Nn Jf;8/./Mf Rf Kf;9/./Th;10/school_review_empty/Nh;13/./Nh
+206|school_review|a|-|10/school_review_empty/Nh;13/./Nh
 256|cafe_autumn|d|-|1/./Tn;5/./Tf
 257|school_autumn|d|-|
 258|school_autumn|a|-|

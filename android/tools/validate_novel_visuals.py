@@ -2,6 +2,7 @@
 """Check packaged visual references, paragraph counts, and image geometry."""
 import collections, hashlib, json, re, subprocess
 from compile_novel_review import story_versions, conditional_versions
+from novel_teaching_board import positions
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]/'assets/novel'
 m=json.loads((ROOT/'manifest.json').read_text());s=json.loads((ROOT/'story.json').read_text());c=json.loads((ROOT/'cues.json').read_text())
@@ -30,12 +31,19 @@ for n,ch in m['characters'].items():
         for head in ch['heads'].values():
             hx,hy=[a-b for a,b in zip(body['headAnchor'],head['anchor'])]
             hw,hh=head['size'];assert 0<=hx and 0<=hy and hx+hw<=512 and hy+hh<=800,(n,k)
+teaching=positions()
 for bg in m['backgrounds'].values():
     image(bg['file'])
     if 'sourceSha256' in bg:
         src=ROOT.parents[1]/bg['source']
         assert src.is_file() and hashlib.sha256(src.read_bytes()).hexdigest()==bg['sourceSha256'],src
         assert bg['boardState'] in ('empty','active','none')
+    if 'teachingBoard' in bg:
+        t=bg['teachingBoard']
+        assert t['position'] in teaching and t['source']=='teaching_positions.json'
+        x,y,w,h=t['rect']
+        assert x>=0 and y>=0 and w>0 and h>0
+        assert bg['presenter'] is None or bg['presenter'] in m['characters']
 for avatar in m['avatars']:image(avatar['file'])
 counts=collections.Counter(); outfits=collections.Counter(); emotions=collections.Counter()
 for i,scene in s['scenes'].items():
@@ -71,6 +79,12 @@ assert c['scenes']['284']['text'][0]['background']=='office_old'
 assert c['scenes']['152']['text'][-1]['background']=='hall_pair_empty_night'
 assert c['scenes']['206']['text'][0]['background']=='school_review'
 assert c['scenes']['206']['text'][10]['background']=='school_review_empty'
+assert m['backgrounds']['school_yuki_lecture']['presenter']=='yuki'
+assert m['backgrounds']['school_yuki_lecture']['teachingBoard']['position']=='alphago_lee_sedol_game4_move78'
+assert m['backgrounds']['school_review']['presenter']=='nana'
+assert all(not any(a['character']=='nana' for a in f['cast']) for f in c['scenes']['206']['text'][:10])
+assert c['scenes']['128']['text'][2]['background']=='school_yuki_private'
+assert not c['scenes']['128']['text'][2]['cast']
 assert c['scenes']['040']['text'][27]['background']=='school_closing_autumn'
 assert all(c['scenes'][i]['text'][0]['background']=='fair_market_day' for i in ('230','231','232','233','234','235'))
 assert c['scenes']['293']['text'][5]['background']=='station_winter_night'

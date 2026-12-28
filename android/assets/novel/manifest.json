@@ -2185,17 +2185,28 @@
     },
     "school_review": {
       "file": "backgrounds/school_review.webp",
-      "source": "novel-review/source/review_details.webp",
-      "sourceSha256": "2fbb541684a1c4c1dfb9a411693a02a2394d155c8fcf36df1e582df986da776a",
+      "source": "novel-review/source/teaching_review.webp",
+      "sourceSha256": "a50d1d8a624624b77f2908df1a14479930a944b25017ce6cbfd58e297fbceeac",
       "panel": [
-        0,
         1,
+        0,
         2,
         2
       ],
       "location": "school",
       "season": "autumn",
-      "boardState": "empty"
+      "boardState": "empty",
+      "teachingBoard": {
+        "position": "ko_capture",
+        "rect": [
+          338,
+          47,
+          218,
+          216
+        ],
+        "source": "teaching_positions.json"
+      },
+      "presenter": "nana"
     },
     "hall_pair_empty": {
       "file": "backgrounds/hall_pair_empty.webp",
@@ -2241,8 +2252,8 @@
     },
     "school_review_empty": {
       "file": "backgrounds/school_review_empty.webp",
-      "source": "novel-review/source/night_details.webp",
-      "sourceSha256": "ebea6d24232351b19d8d3efdb79a0a21964e69883d2ad72f3f6e5589103cf702",
+      "source": "novel-review/source/teaching_review.webp",
+      "sourceSha256": "a50d1d8a624624b77f2908df1a14479930a944b25017ce6cbfd58e297fbceeac",
       "panel": [
         0,
         1,
@@ -2251,7 +2262,18 @@
       ],
       "location": "school",
       "season": "autumn",
-      "boardState": "empty"
+      "boardState": "empty",
+      "teachingBoard": {
+        "position": "ko_capture",
+        "rect": [
+          338,
+          48,
+          218,
+          215
+        ],
+        "source": "teaching_positions.json"
+      },
+      "presenter": null
     },
     "school_closing_autumn": {
       "file": "backgrounds/school_closing_autumn.webp",
@@ -2266,6 +2288,56 @@
       "location": "school",
       "season": "autumn",
       "boardState": "empty"
+    },
+    "school_yuki_lecture": {
+      "file": "backgrounds/school_yuki_lecture.webp",
+      "source": "novel-review/source/teaching_review.webp",
+      "sourceSha256": "a50d1d8a624624b77f2908df1a14479930a944b25017ce6cbfd58e297fbceeac",
+      "panel": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "location": "school",
+      "season": "autumn",
+      "boardState": "empty",
+      "teachingBoard": {
+        "position": "alphago_lee_sedol_game4_move78",
+        "rect": [
+          338,
+          47,
+          218,
+          216
+        ],
+        "source": "teaching_positions.json"
+      },
+      "presenter": "yuki"
+    },
+    "school_yuki_private": {
+      "file": "backgrounds/school_yuki_private.webp",
+      "source": "novel-review/source/teaching_review.webp",
+      "sourceSha256": "a50d1d8a624624b77f2908df1a14479930a944b25017ce6cbfd58e297fbceeac",
+      "panel": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "location": "school",
+      "season": "autumn",
+      "boardState": "empty",
+      "teachingBoard": {
+        "position": "local_review",
+        "rect": [
+          338,
+          48,
+          218,
+          215
+        ],
+        "source": "teaching_positions.json"
+      },
+      "presenter": "yuki"
     }
   },
   "avatars": [

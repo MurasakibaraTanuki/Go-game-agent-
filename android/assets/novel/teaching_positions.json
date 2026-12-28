@@ -1,0 +1,647 @@
+{
+  "alphago_lee_sedol_game4_move78": {
+    "size": 19,
+    "black": "AlphaGo",
+    "white": "Lee Sedol",
+    "date": "2016-03-13",
+    "moves": [
+      "Q16",
+      "D4",
+      "C16",
+      "R4",
+      "P4",
+      "P3",
+      "O3",
+      "Q3",
+      "C6",
+      "F3",
+      "N4",
+      "Q5",
+      "J3",
+      "E17",
+      "H16",
+      "C13",
+      "E16",
+      "C10",
+      "D17",
+      "B4",
+      "O17",
+      "R11",
+      "E4",
+      "E5",
+      "D9",
+      "F4",
+      "C9",
+      "D10",
+      "E10",
+      "E11",
+      "F11",
+      "E12",
+      "F12",
+      "B10",
+      "F9",
+      "F13",
+      "G13",
+      "F14",
+      "G14",
+      "N17",
+      "N16",
+      "M17",
+      "O18",
+      "J16",
+      "H17",
+      "K13",
+      "Q10",
+      "Q11",
+      "P10",
+      "P11",
+      "O11",
+      "O12",
+      "N12",
+      "O13",
+      "N13",
+      "N11",
+      "O10",
+      "N14",
+      "M11",
+      "O15",
+      "O16",
+      "N10",
+      "M14",
+      "N9",
+      "N15",
+      "O14",
+      "M12",
+      "R10",
+      "L9",
+      "J9",
+      "K11",
+      "G12",
+      "H10",
+      "G15",
+      "H15",
+      "F16",
+      "F17",
+      "L11"
+    ],
+    "lastMove": "L11",
+    "recordSource": "https://onlinegames.net/go/games/alphago-lee-sedol-game-4-move-78/",
+    "officialContext": "https://deepmind.google/research/alphago/",
+    "stones": [
+      {
+        "x": 1,
+        "y": 9,
+        "color": "W"
+      },
+      {
+        "x": 1,
+        "y": 15,
+        "color": "W"
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "color": "B"
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "color": "W"
+      },
+      {
+        "x": 2,
+        "y": 9,
+        "color": "W"
+      },
+      {
+        "x": 2,
+        "y": 10,
+        "color": "B"
+      },
+      {
+        "x": 2,
+        "y": 13,
+        "color": "B"
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "color": "B"
+      },
+      {
+        "x": 3,
+        "y": 9,
+        "color": "W"
+      },
+      {
+        "x": 3,
+        "y": 10,
+        "color": "B"
+      },
+      {
+        "x": 3,
+        "y": 15,
+        "color": "W"
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "color": "W"
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "color": "B"
+      },
+      {
+        "x": 4,
+        "y": 7,
+        "color": "W"
+      },
+      {
+        "x": 4,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 4,
+        "y": 9,
+        "color": "B"
+      },
+      {
+        "x": 4,
+        "y": 14,
+        "color": "W"
+      },
+      {
+        "x": 4,
+        "y": 15,
+        "color": "B"
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "color": "B"
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "color": "W"
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "color": "W"
+      },
+      {
+        "x": 5,
+        "y": 6,
+        "color": "W"
+      },
+      {
+        "x": 5,
+        "y": 7,
+        "color": "B"
+      },
+      {
+        "x": 5,
+        "y": 8,
+        "color": "B"
+      },
+      {
+        "x": 5,
+        "y": 10,
+        "color": "B"
+      },
+      {
+        "x": 5,
+        "y": 15,
+        "color": "W"
+      },
+      {
+        "x": 5,
+        "y": 16,
+        "color": "W"
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "color": "W"
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "color": "B"
+      },
+      {
+        "x": 6,
+        "y": 6,
+        "color": "B"
+      },
+      {
+        "x": 6,
+        "y": 7,
+        "color": "W"
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "color": "B"
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "color": "B"
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "color": "B"
+      },
+      {
+        "x": 7,
+        "y": 9,
+        "color": "B"
+      },
+      {
+        "x": 8,
+        "y": 3,
+        "color": "W"
+      },
+      {
+        "x": 8,
+        "y": 10,
+        "color": "W"
+      },
+      {
+        "x": 8,
+        "y": 16,
+        "color": "B"
+      },
+      {
+        "x": 9,
+        "y": 6,
+        "color": "W"
+      },
+      {
+        "x": 9,
+        "y": 8,
+        "color": "B"
+      },
+      {
+        "x": 10,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 10,
+        "y": 10,
+        "color": "B"
+      },
+      {
+        "x": 11,
+        "y": 2,
+        "color": "W"
+      },
+      {
+        "x": 11,
+        "y": 5,
+        "color": "B"
+      },
+      {
+        "x": 11,
+        "y": 7,
+        "color": "B"
+      },
+      {
+        "x": 11,
+        "y": 8,
+        "color": "B"
+      },
+      {
+        "x": 12,
+        "y": 2,
+        "color": "W"
+      },
+      {
+        "x": 12,
+        "y": 3,
+        "color": "B"
+      },
+      {
+        "x": 12,
+        "y": 4,
+        "color": "B"
+      },
+      {
+        "x": 12,
+        "y": 5,
+        "color": "W"
+      },
+      {
+        "x": 12,
+        "y": 6,
+        "color": "B"
+      },
+      {
+        "x": 12,
+        "y": 7,
+        "color": "B"
+      },
+      {
+        "x": 12,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 12,
+        "y": 9,
+        "color": "W"
+      },
+      {
+        "x": 12,
+        "y": 10,
+        "color": "W"
+      },
+      {
+        "x": 12,
+        "y": 15,
+        "color": "B"
+      },
+      {
+        "x": 13,
+        "y": 1,
+        "color": "B"
+      },
+      {
+        "x": 13,
+        "y": 2,
+        "color": "B"
+      },
+      {
+        "x": 13,
+        "y": 3,
+        "color": "B"
+      },
+      {
+        "x": 13,
+        "y": 4,
+        "color": "W"
+      },
+      {
+        "x": 13,
+        "y": 5,
+        "color": "W"
+      },
+      {
+        "x": 13,
+        "y": 6,
+        "color": "W"
+      },
+      {
+        "x": 13,
+        "y": 7,
+        "color": "W"
+      },
+      {
+        "x": 13,
+        "y": 8,
+        "color": "B"
+      },
+      {
+        "x": 13,
+        "y": 9,
+        "color": "B"
+      },
+      {
+        "x": 13,
+        "y": 16,
+        "color": "B"
+      },
+      {
+        "x": 14,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 14,
+        "y": 9,
+        "color": "B"
+      },
+      {
+        "x": 14,
+        "y": 15,
+        "color": "B"
+      },
+      {
+        "x": 14,
+        "y": 16,
+        "color": "W"
+      },
+      {
+        "x": 15,
+        "y": 3,
+        "color": "B"
+      },
+      {
+        "x": 15,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 15,
+        "y": 9,
+        "color": "B"
+      },
+      {
+        "x": 15,
+        "y": 14,
+        "color": "W"
+      },
+      {
+        "x": 15,
+        "y": 16,
+        "color": "W"
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 16,
+        "y": 9,
+        "color": "W"
+      },
+      {
+        "x": 16,
+        "y": 15,
+        "color": "W"
+      }
+    ]
+  },
+  "ko_capture": {
+    "size": 19,
+    "description": "Original teaching example, black just captured one white stone; immediate recapture is prohibited.",
+    "stones": [
+      {
+        "x": 8,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 8,
+        "y": 9,
+        "color": "B"
+      },
+      {
+        "x": 9,
+        "y": 7,
+        "color": "W"
+      },
+      {
+        "x": 9,
+        "y": 8,
+        "color": "B"
+      },
+      {
+        "x": 9,
+        "y": 10,
+        "color": "B"
+      },
+      {
+        "x": 10,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 10,
+        "y": 9,
+        "color": "B"
+      }
+    ],
+    "lastMove": "K11"
+  },
+  "local_review": {
+    "size": 19,
+    "description": "Illustrative local excerpt near the right side, not the unspecified 27th move of Yuki’s fictional game.",
+    "derivedFrom": "alphago_lee_sedol_game4_move78",
+    "stones": [
+      {
+        "x": 12,
+        "y": 3,
+        "color": "B"
+      },
+      {
+        "x": 12,
+        "y": 4,
+        "color": "B"
+      },
+      {
+        "x": 12,
+        "y": 5,
+        "color": "W"
+      },
+      {
+        "x": 12,
+        "y": 6,
+        "color": "B"
+      },
+      {
+        "x": 12,
+        "y": 7,
+        "color": "B"
+      },
+      {
+        "x": 12,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 12,
+        "y": 9,
+        "color": "W"
+      },
+      {
+        "x": 12,
+        "y": 10,
+        "color": "W"
+      },
+      {
+        "x": 13,
+        "y": 3,
+        "color": "B"
+      },
+      {
+        "x": 13,
+        "y": 4,
+        "color": "W"
+      },
+      {
+        "x": 13,
+        "y": 5,
+        "color": "W"
+      },
+      {
+        "x": 13,
+        "y": 6,
+        "color": "W"
+      },
+      {
+        "x": 13,
+        "y": 7,
+        "color": "W"
+      },
+      {
+        "x": 13,
+        "y": 8,
+        "color": "B"
+      },
+      {
+        "x": 13,
+        "y": 9,
+        "color": "B"
+      },
+      {
+        "x": 14,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 14,
+        "y": 9,
+        "color": "B"
+      },
+      {
+        "x": 15,
+        "y": 3,
+        "color": "B"
+      },
+      {
+        "x": 15,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 15,
+        "y": 9,
+        "color": "B"
+      },
+      {
+        "x": 15,
+        "y": 14,
+        "color": "W"
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "color": "W"
+      },
+      {
+        "x": 16,
+        "y": 9,
+        "color": "W"
+      }
+    ]
+  }
+}
