@@ -7,7 +7,7 @@
 
 ## Общие требования
 
-- Квадрат, голова и плечи, лицо занимает примерно 60 % высоты. Исходник от 1024 × 1024, для приложения 168 × 168.
+- Рисуем героя по пояс, квадрат 2048 × 2048, над головой и по бокам свободное место. Из картинки вырезаются портрет 168 × 168 и фигура без фона для сцен.
 - Манга девяностых в мелких пикселях, примерно 150 клеток на сторону, как портреты соперников в приложении: большие блестящие глаза, крошечный нос, румянец, одна мягкая тень, тонкий тёмный контур. Без реализма и синих теней на коже.
 - Герои японцы, кроме Томаса. Современная повседневная одежда. Все главные герои взрослые.
 - Фон одноцветный, свой у каждого. Без надписей, рамок и доски го.
@@ -36,12 +36,12 @@
 
 Начало:
 
-> Cute 90s manga pixel art avatar for a cozy Japanese RPG. Clean anime face, large sparkling eyes with bright highlights, tiny simple nose, small mouth, soft pink blush marks on the cheeks. Thin dark pixel outline, glossy hair with fine separate strands, flat cel shading with one soft shadow, bright warm colours, very small fine even pixels, high detail, like a 160 by 160 pixel sprite. Head and shoulders in a medium close-up, the whole head and all of the hair fit inside the picture with free space above and on both sides.
+> Waist-up portrait seen from a few steps away, small head, wide empty background above the head and on both sides. Cute 90s manga pixel art for a cozy Japanese RPG, very small fine even pixels, high detail, thin dark outline, sparkling anime eyes, tiny nose, soft blush marks, flat cel shading, bright warm colours.
 
 Окончание:
 
 ```
---no realism, photo, dramatic lighting, blue shadows on skin, text, frame --ar 1:1 --s 100 --niji 8 --sref https://raw.githubusercontent.com/MurasakibaraTanuki/Go-game-agent-/fcba66a7991acca08da035b8a0f073878e05a938/docs/characters/style/portrait-1.png https://raw.githubusercontent.com/MurasakibaraTanuki/Go-game-agent-/fcba66a7991acca08da035b8a0f073878e05a938/docs/characters/style/portrait-2.png --sw 300
+--no close-up, cropped head, text, frame, realism, photo --ar 1:1 --s 100 --hd --niji 8 --sref https://raw.githubusercontent.com/MurasakibaraTanuki/Go-game-agent-/fcba66a7991acca08da035b8a0f073878e05a938/docs/characters/style/portrait-1.png https://raw.githubusercontent.com/MurasakibaraTanuki/Go-game-agent-/fcba66a7991acca08da035b8a0f073878e05a938/docs/characters/style/portrait-2.png --sw 300
 ```
 
 Если в описании внешности ниже упомянуты скулы, бледность, тени под глазами или вытертая ткань, это характер, а не рисунок: в манге их передают формой глаз и выражением.
@@ -66,7 +66,7 @@
 
 **Не надо.** Делать её похожей на парня, рисовать злодейкой или томной красавицей.
 
-> Rin, young woman, 23, bold and stubborn go player. Sharp cat-like dark eyes full of spark, straight thick eyebrows, confident playful half smile. Blue-black chin-length hair with choppy ends, upper half in a tiny messy top knot, two loose strands. Black turtleneck sweater. Leaning a little forward, ready for a challenge. Plain flat vermilion red background.
+> Rin, young woman, 23, bold and stubborn go player with a cheeky one-sided smirk. Forehead open, thick straight dark eyebrows fully visible and pulled down, sharp narrow cat-like dark eyes full of spark. Blue-black chin-length hair with choppy ends, the upper half pulled back into a small messy top knot, two loose strands in front. Plain black turtleneck sweater, arms crossed, ready for a challenge. Plain flat vermilion red background.
 
 **Другие эмоции.** Азарт: улыбка одной стороной, глаза блестят. Проигрыш: взгляд вниз, брови сведены, рука в волосах.
 
@@ -221,7 +221,7 @@
 
 **Не надо.** Спокойной усмешки красавца. Он весь в движении.
 
-> Jun, tall young man, 23, loud and full of ideas. Wide shining light-brown eyes, thick eyebrows flying up, a huge toothy grin. Spiky reddish-brown hair standing straight up, a smear of blue ink on his cheek. Big blue-and-white checked shirt. Bursting into the picture at an angle, one hand raising a pencil. Plain flat bright orange background.
+> Jun, tall young man, 23, loud and full of ideas. Wide shining light-brown eyes, thick eyebrows flying up, a huge toothy grin. Spiky reddish-brown hair standing straight up, a smear of blue ink on his cheek. Big blue-and-white checked shirt. Leaning forward with energy, one hand raising a pencil. Plain flat bright orange background.
 
 **Другие эмоции.** Нашёл дырку в своей задаче: рот буквой «О». Обижен: губы трубочкой, волосы чуть опали.
 
