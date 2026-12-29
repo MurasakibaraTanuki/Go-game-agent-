@@ -307,7 +307,7 @@ final class PuzzleScreen {
             LinearLayout top=ui.column(),content=ui.column();
             top.setPadding(ui.dp(14),ui.dp(7),ui.dp(14),ui.dp(6));
             content.setPadding(ui.dp(14),0,ui.dp(14),ui.dp(8));
-            TextView brand=ui.text("Yuki Go",23,MobileScreens.GOLD,true);
+            TextView brand=ui.text("Koyo Go",23,MobileScreens.GOLD,true);
             brand.setGravity(Gravity.CENTER);
             ui.add(top,brand,-2,0);
             LinearLayout header=new LinearLayout(activity);

@@ -226,7 +226,7 @@ final class MobileScreens {
         LinearLayout header=new LinearLayout(activity);
         header.setGravity(Gravity.CENTER_VERTICAL);
         if(back!=null)header.addView(button("‹  Назад",false,back));
-        TextView brand=text("Yuki Go",25,TEXT,true);
+        TextView brand=text("Koyo Go",25,TEXT,true);
         brand.setShadowLayer(dp(3),0,dp(2),0xff101520);
         brand.setGravity(back==null?Gravity.CENTER:Gravity.END);
         header.addView(brand,new LinearLayout.LayoutParams(0,-2,1));

@@ -88,7 +88,7 @@ def center(node):
 
 def open_home():
     adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
-    label("Yuki Go")
+    label("Koyo Go")
 
 
 def lowest_frame(picture):
@@ -159,7 +159,7 @@ def check_puzzles():
     board("Координаты показаны.")
     adb("shell", "input", "keyevent", "4")
     adb("shell", "input", "keyevent", "4")
-    label("Yuki Go")
+    label("Koyo Go")
 
 
 def rotate(quarter):
@@ -320,7 +320,7 @@ def check_wide_home():
         wait_for(lambda n: n.get("text") == "История" and bounds(n)[0] > 300)
         time.sleep(1)
         nodes = snapshot()[0]
-        for name in ("Yuki Go", "Сёко", "Новая партия", "Настройки", "История", "Профиль"):
+        for name in ("Koyo Go", "Сёко", "Новая партия", "Настройки", "История", "Профиль"):
             node = next((n for n in nodes if n.get("text") == name), None)
             assert node is not None, f"{name} is not visible on the wide home screen"
             print(f"  {name}: {node.get('bounds')}", flush=True)
@@ -442,7 +442,7 @@ def main():
         label("Завершённые партии")
         adb("shell", "input", "keyevent", "4")
         label("Новая партия")
-        label("Yuki Go")
+        label("Koyo Go")
         print("Passed resignation, restore, move review, native KataGo analysis, ownership and variation navigation.",flush=True)
         check_wide_home()
         update = args.apk.with_name("GoMasters-Update.apk")

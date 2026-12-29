@@ -680,7 +680,7 @@ public final class MainActivity extends Activity {
     private InputStream open(String bundled) throws IOException {
         try {return getAssets().open(bundled);}
         catch(java.io.FileNotFoundException missing) {
-            throw new IOException("нет нейросетей. Установите полную версию Yuki Go поверх этой, партии сохранятся.",missing);
+            throw new IOException("нет нейросетей. Установите полную версию Koyo Go поверх этой, партии сохранятся.",missing);
         }
     }
 

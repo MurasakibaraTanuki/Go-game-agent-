@@ -67,7 +67,7 @@ final class HomeDashboard {
         LinearLayout header=new LinearLayout(host);
         header.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout brand=ui.column();
-        TextView name=ui.text("Yuki Go",34,CREAM,true);
+        TextView name=ui.text("Koyo Go",34,CREAM,true);
         name.setShadowLayer(d(3),0,d(3),INK);
         brand.addView(name);
         TextView school=ui.text("ШКОЛА ГО",14,GOLD,true);

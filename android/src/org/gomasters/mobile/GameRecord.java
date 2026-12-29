@@ -113,7 +113,7 @@ final class GameRecord {
     String sgf(String result) {
         if(result!=null&&!result.matches("(?:[BW]\\+(?:[RT]|[0-9]+(?:\\.[0-9]+)?)|0)"))
             throw new IllegalArgumentException("Unsupported result");
-        StringBuilder out = new StringBuilder("(;GM[1]FF[4]CA[UTF-8]AP[Yuki Go:0.2]SZ[19]RU[").append(rules.sgf).append("]KM[")
+        StringBuilder out = new StringBuilder("(;GM[1]FF[4]CA[UTF-8]AP[Koyo Go:0.2]SZ[19]RU[").append(rules.sgf).append("]KM[")
             .append(komi).append(']');
         if(result!=null)out.append("RE[").append(result).append(']');
         for (int i = 0; i < moves.size(); i++) {
