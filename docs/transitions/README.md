@@ -19,6 +19,8 @@
 
 Первый кадр: [`source/school-door-start.png`](source/school-door-start.png).
 
+Дверь на нём исправлена. В исходном фоне `entry_winter.webp` ручка была у косяка, а петли на свободном краю. Теперь ручка на свободном краю, петли не видны. Новый фон: [`entry_winter.webp`](entry_winter.webp), им нужно заменить старый в `android/assets/novel/backgrounds/`.
+
 > The camera glides slowly and smoothly forward, straight towards the open door of the school, passes under the snowy roof and moves through the doorway into the warm golden light inside, until the glow of the room fills the whole picture. Light snow falls gently outside. The lanterns glow steadily, warm reflections shimmer on the wet stone path. The building, the door, the stone lantern and the bushes keep their shape. Detailed 16-bit pixel art, crisp square pixels, clean dark outlines, same colours as the first frame. No people, no text, no shaking. --motion low --raw
 
 ## Как делать новые
