@@ -1,0 +1,500 @@
+{
+  "scope": "art-only; not editorial approval. Corrected plates and provisional scene CGs.",
+  "plates": {
+    "hall_table_close_corrected": {
+      "source": "locations-fixes",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    "school_seventh_close_corrected": {
+      "source": "locations-fixes",
+      "cell": [
+        0,
+        1
+      ]
+    },
+    "hall_cleared_winter": {
+      "source": "hall-cleared-winter",
+      "cell": null
+    },
+    "school_closed_inside_corrected": {
+      "source": "school-glass-door-exact",
+      "cell": null
+    },
+    "cafe_window_autumn": {
+      "source": "cafe-window-two-boards",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    "cafe_window_winter": {
+      "source": "cafe-window-two-boards",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    "cafe_window_late": {
+      "source": "cafe-window-two-boards",
+      "cell": [
+        0,
+        1
+      ]
+    },
+    "cafe_window_day": {
+      "source": "cafe-window-two-boards",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    "school_winter_corrected": {
+      "source": "night-school-lighting",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    "school_empty_winter_corrected": {
+      "source": "night-school-lighting",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    "school_closing_corrected": {
+      "source": "night-school-lighting",
+      "cell": [
+        0,
+        1
+      ]
+    },
+    "school_half_lit_corrected": {
+      "source": "night-school-lighting",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    "cafe_window_9pm": {
+      "source": "cafe-window-nine-exact",
+      "cell": null
+    }
+  },
+  "sceneCG": {
+    "001": {
+      "file": "cg/001-opening-and-review-00.webp",
+      "quality": "concept_needs_review",
+      "note": "Opening, a first-game impression. Check actual board, cast and angle.",
+      "source": "opening-and-review",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    "006": {
+      "file": "cg/006-opening-and-review-10.webp",
+      "quality": "concept_needs_review",
+      "note": "Group staging concept, verify eight named students, Mori, hero and standings.",
+      "source": "opening-and-review",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    "157": {
+      "file": "cg/157-group-00.webp",
+      "quality": "concept_needs_review",
+      "note": "Crowded cafe. Verify all ten named attendees, six signatures and stained seventh line.",
+      "source": "group",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    "207": {
+      "file": "cg/207-group-10.webp",
+      "quality": "concept_needs_review",
+      "note": "Vote, not the preceding signature close-up. Check attendees and votes.",
+      "source": "group",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    "230": {
+      "file": "cg/230-fair-scenes-00.webp",
+      "quality": "concept_needs_review",
+      "note": "Rin at puzzle stand; diagrams and board not for gameplay.",
+      "source": "fair-scenes",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    "231": {
+      "file": "cg/231-fair-scenes-10.webp",
+      "quality": "concept_needs_review",
+      "note": "Nana in viewpoint companion’s hat; protagonist appearance is provisional.",
+      "source": "fair-scenes",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    "232": {
+      "file": "cg/232-fair-scenes-01.webp",
+      "quality": "concept_needs_review",
+      "note": "Mio counting chestnuts; second beat only.",
+      "source": "fair-scenes",
+      "cell": [
+        0,
+        1
+      ]
+    },
+    "234": {
+      "file": "cg/234-fair-scenes-11.webp",
+      "quality": "concept_needs_review",
+      "note": "Yuki at market with two bags; later 9x9 play separate.",
+      "source": "fair-scenes",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    "265": {
+      "file": "cg/265-finale-00.webp",
+      "quality": "concept_needs_review",
+      "note": "Kei from behind, school cafe during daylight. Clock and schedule still need precise insert.",
+      "source": "finale",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    "275": {
+      "file": "cg/275-group-11.webp",
+      "quality": "concept_needs_review",
+      "note": "Aya opens journal and Mori receives letter; exact cast subject to check.",
+      "source": "group",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    "293": {
+      "file": "cg/293-finale-01.webp",
+      "quality": "concept_needs_review",
+      "note": "Station image, ticket and phone; not exact nine return tickets insert.",
+      "source": "finale",
+      "cell": [
+        0,
+        1
+      ]
+    },
+    "294": {
+      "file": "cg/294-finale-11.webp",
+      "quality": "concept_needs_review",
+      "note": "New city with boxes, river and phone. Interface text is not final.",
+      "source": "finale",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    "295": {
+      "file": "cg/295-mio-aya-11.webp",
+      "quality": "concept_needs_review",
+      "note": "Aya with phone, protagonist as partial foreground; maintain distance.",
+      "source": "mio-aya",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    "260": {
+      "file": "cg/260-round11-corrected.webp",
+      "quality": "concept_needs_review",
+      "note": "Mio and Jun discuss the same place in winter tournament hall; hero and actual partner remain outside this close-up. The drawn position is decorative, not a playable diagram.",
+      "source": "round11-corrected-scenes",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    "137": {
+      "file": "cg/137-round11-corrected.webp",
+      "quality": "concept_needs_review",
+      "note": "Hero alone at the window table, before Yuki returns. Clock hands show 9, two Go boards in background, both left.",
+      "source": "cafe-window-nine-exact",
+      "cell": null
+    },
+    "098": {
+      "file": "cg/098-round11-corrected.webp",
+      "quality": "concept_needs_review",
+      "note": "Aya and hero dancing in cleared winter tournament hall. Bare wrist and bag visible. Phone is on edge table rather than sill, still review.",
+      "source": "round11-corrected-scenes",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    "135": {
+      "file": "cg/135-yuki-aya-mori.webp",
+      "quality": "concept_needs_review",
+      "note": "First kiss: two unequal pie pieces, two forks, tea spill, napkins, same side of table. Use only after this scene is selected.",
+      "source": "yuki-aya-mori",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    "139": {
+      "file": "cg/139-yuki-aya-mori.webp",
+      "quality": "concept_needs_review",
+      "note": "Yuki scarf and flour sleeve, clock, checkmark cards. Tea vessel differs from club cup; text insert still needed.",
+      "source": "yuki-aya-mori",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    "224": {
+      "file": "cg/224-yuki-aya-mori.webp",
+      "quality": "concept_needs_review",
+      "note": "Aya by school cabinet, letter and phone behind her. Exact final line is a separate text insert.",
+      "source": "yuki-aya-mori",
+      "cell": [
+        0,
+        1
+      ]
+    },
+    "175": {
+      "file": "cg/175-yuki-aya-mori.webp",
+      "quality": "concept_needs_review",
+      "note": "Main scene with Mori and crowded coat rack; the drawn bracket is decorative, actual schedule separate.",
+      "source": "yuki-aya-mori",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    "291": {
+      "file": "cg/291-main.webp",
+      "quality": "concept_needs_review",
+      "note": "Sota holds open the heavy front door with his foot, common to all branches.",
+      "source": "january-routes",
+      "cell": [
+        0,
+        0
+      ]
+    }
+  },
+  "conditionalCG": {
+    "175": {
+      "file": "cg/175-round11-corrected.webp",
+      "quality": "concept_needs_review",
+      "note": "Conditional prologue, only if 041 is absent; do not use for the main school scene.",
+      "source": "round11-corrected-scenes",
+      "cell": [
+        1,
+        0
+      ],
+      "forbids": [
+        "041"
+      ],
+      "position": "before"
+    }
+  },
+  "januaryCG": {
+    "163": {
+      "file": "cg/291-163.webp",
+      "quality": "concept_needs_review",
+      "note": "Seven membership cards in a frame above coat rack; blank names to avoid fixing the actual signatories.",
+      "source": "january-routes",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    "164": {
+      "file": "cg/291-164.webp",
+      "quality": "concept_needs_review",
+      "note": "View from cafe corridor: four non-identifiable backs behind glass with pro. Final dynamic cast not painted.",
+      "source": "january-routes",
+      "cell": [
+        0,
+        1
+      ]
+    },
+    "165": {
+      "file": "cg/291-165.webp",
+      "quality": "concept_needs_review",
+      "note": "Two boards, four seated players, others with cups, dancers visible beyond. Faceless placeholders are deliberate staging only; final group must be resolved.",
+      "source": "january-routes",
+      "cell": [
+        1,
+        1
+      ]
+    }
+  },
+  "portraits": {
+    "ono_with_husband_corrected": {
+      "file": "portraits/ono_with_husband_corrected.webp",
+      "source": "portrait-and-props",
+      "cell": [
+        0,
+        0
+      ],
+      "original": "ono_with_husband",
+      "clubPerson": "ono",
+      "variantLabel": "Госпожа Оно, сегодня с мужем"
+    }
+  },
+  "props": {
+    "pink_pen_capped": {
+      "file": "props/pink_pen_capped.webp",
+      "source": "portrait-and-props",
+      "cell": [
+        1,
+        0
+      ],
+      "original": "pink_pen",
+      "scenes": [
+        "034",
+        "157"
+      ]
+    },
+    "pink_pen_uncapped": {
+      "file": "props/pink_pen_uncapped.webp",
+      "source": "portrait-and-props",
+      "cell": [
+        0,
+        1
+      ],
+      "original": "pink_pen",
+      "scenes": [
+        "034",
+        "263"
+      ]
+    },
+    "red_envelope": {
+      "file": "props/red_envelope.webp",
+      "source": "portrait-and-props",
+      "cell": [
+        1,
+        1
+      ],
+      "scenes": [
+        "141",
+        "152",
+        "153",
+        "156",
+        "272"
+      ]
+    }
+  },
+  "rejected": [
+    {
+      "source": "cafe-window",
+      "cell": null,
+      "reason": "Original window-table atlas placed a third Go board by counter; replaced by cafe-window-two-boards."
+    },
+    {
+      "source": "round11-corrected-scenes",
+      "cell": [
+        0,
+        1
+      ],
+      "reason": "Go boards not both aligned left; replaced by cafe-window-nine-exact."
+    },
+    {
+      "source": "locations-fixes",
+      "cell": [
+        1,
+        0
+      ],
+      "reason": "Open doorway, missing glass."
+    },
+    {
+      "source": "school-glass-door",
+      "cell": null,
+      "reason": "Glass was added but only four tables remained; replaced by exact room edit with six visible tables."
+    },
+    {
+      "source": "locations-fixes",
+      "cell": [
+        1,
+        1
+      ],
+      "reason": "Tables absent despite stage 098; replaced with hall-cleared-winter."
+    },
+    {
+      "source": "group",
+      "cell": [
+        0,
+        1
+      ],
+      "reason": "Old stage 260 shows fingers pointing to separate positions; not used."
+    },
+    {
+      "source": "mio-aya",
+      "cell": [
+        1,
+        0
+      ],
+      "reason": "Scene 224 is at school cabinet, not the corridor; replaced with yuki-aya-mori lower left."
+    },
+    {
+      "source": "finale",
+      "cell": [
+        1,
+        0
+      ],
+      "reason": "Letter scene in wrong location; do not use."
+    },
+    {
+      "source": "round11-first-scene-study",
+      "cell": [
+        0,
+        0
+      ],
+      "reason": "Wrong cafe and autumn scenery in scene 260."
+    },
+    {
+      "source": "round11-first-scene-study",
+      "cell": [
+        1,
+        0
+      ],
+      "reason": "Wrong exterior entrance in scene 175."
+    },
+    {
+      "source": "round11-first-scene-study",
+      "cell": [
+        0,
+        1
+      ],
+      "reason": "Clock not nine in scene 137."
+    },
+    {
+      "source": "round11-first-scene-study",
+      "cell": [
+        1,
+        1
+      ],
+      "reason": "Aya wearing wristwatch contrary to scene 098."
+    },
+    {
+      "source": "romance-and-teaching",
+      "cell": [
+        1,
+        1
+      ],
+      "reason": "Illustrated board lacks verified position; use existing exact ko teaching artwork/board instructions."
+    }
+  ]
+}
