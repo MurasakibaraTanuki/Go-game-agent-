@@ -245,8 +245,8 @@
     "135": {
       "file": "cg/135-yuki-aya-mori.webp",
       "quality": "concept_needs_review",
-      "note": "First kiss: two unequal pie pieces, two forks, tea spill, napkins, same side of table. Use only after this scene is selected.",
-      "source": "yuki-aya-mori",
+      "note": "First kiss: two unequal pie pieces, two forks, a subtle absorbed tea mark instead of glossy droplets, napkins, same side of table. Use only after this scene is selected.",
+      "source": "yuki-sleeves-corrected",
       "cell": [
         0,
         0
@@ -255,8 +255,8 @@
     "139": {
       "file": "cg/139-yuki-aya-mori.webp",
       "quality": "concept_needs_review",
-      "note": "Yuki scarf and flour sleeve, clock, checkmark cards. Tea vessel differs from club cup; text insert still needed.",
-      "source": "yuki-aya-mori",
+      "note": "Yuki scarf, very discreet flour at cuff, matching ceramic tea cup, clock, checkmark cards. Exact card text still needed.",
+      "source": "yuki-sleeves-corrected",
       "cell": [
         1,
         0
@@ -398,6 +398,22 @@
     }
   },
   "rejected": [
+    {
+      "source": "yuki-aya-mori",
+      "cell": [
+        0,
+        0
+      ],
+      "reason": "Exaggerated shiny tea droplets looked like saliva; replaced with subtle fabric stain."
+    },
+    {
+      "source": "yuki-aya-mori",
+      "cell": [
+        1,
+        0
+      ],
+      "reason": "Large flour splashes looked like suspicious powder; replaced by discreet cuff trace and matching ceramic tea cup."
+    },
     {
       "source": "cafe-window",
       "cell": null,

@@ -84,14 +84,15 @@ if (HERE/'source/round11-corrected-scenes.png').exists():
         else:sceneCG[sid]=item
 if (HERE/'source/yuki-aya-mori.png').exists():
     for sid,cell,note in [
-      ('135',(0,0),'First kiss: two unequal pie pieces, two forks, tea spill, napkins, same side of table. Use only after this scene is selected.'),
-      ('139',(1,0),'Yuki scarf and flour sleeve, clock, checkmark cards. Tea vessel differs from club cup; text insert still needed.'),
+      ('135',(0,0),'First kiss: two unequal pie pieces, two forks, a subtle absorbed tea mark instead of glossy droplets, napkins, same side of table. Use only after this scene is selected.'),
+      ('139',(1,0),'Yuki scarf, very discreet flour at cuff, matching ceramic tea cup, clock, checkmark cards. Exact card text still needed.'),
       ('224',(0,1),'Aya by school cabinet, letter and phone behind her. Exact final line is a separate text insert.'),
       ('175',(1,1),'Main scene with Mori and crowded coat rack; the drawn bracket is decorative, actual schedule separate.'),
     ]:
         target=f'cg/{sid}-yuki-aya-mori.webp'
-        crop('yuki-aya-mori',target,cell)
-        sceneCG[sid]={'file':target,'quality':'concept_needs_review','note':note,'source':'yuki-aya-mori','cell':list(cell)}
+        src='yuki-sleeves-corrected' if sid in ('135','139') else 'yuki-aya-mori'
+        crop(src,target,cell)
+        sceneCG[sid]={'file':target,'quality':'concept_needs_review','note':note,'source':src,'cell':list(cell)}
 januaryCG={}
 if (HERE/'source/january-routes.png').exists():
     for route,cell,note in [
@@ -117,6 +118,8 @@ data={'scope':'art-only; not editorial approval. Corrected plates and provisiona
         'pink_pen_uncapped':{'file':'props/pink_pen_uncapped.webp','source':'portrait-and-props','cell':[0,1],'original':'pink_pen','scenes':['034','263']},
         'red_envelope':{'file':'props/red_envelope.webp','source':'portrait-and-props','cell':[1,1],'scenes':['141','152','153','156','272']}},
       'rejected':[
+      {'source':'yuki-aya-mori','cell':[0,0],'reason':'Exaggerated shiny tea droplets looked like saliva; replaced with subtle fabric stain.'},
+      {'source':'yuki-aya-mori','cell':[1,0],'reason':'Large flour splashes looked like suspicious powder; replaced by discreet cuff trace and matching ceramic tea cup.'},
       {'source':'cafe-window','cell':None,'reason':'Original window-table atlas placed a third Go board by counter; replaced by cafe-window-two-boards.'},
       {'source':'round11-corrected-scenes','cell':[0,1],'reason':'Go boards not both aligned left; replaced by cafe-window-nine-exact.'},
       {'source':'locations-fixes','cell':[1,0],'reason':'Open doorway, missing glass.'},
