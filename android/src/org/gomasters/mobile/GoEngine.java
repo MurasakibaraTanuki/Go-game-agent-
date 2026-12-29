@@ -53,7 +53,7 @@ final class GoEngine implements AutoCloseable {
         try {
             timeout = timer.schedule(process::destroyForcibly, 90, TimeUnit.SECONDS);
         } catch (RejectedExecutionException ex) {
-            throw new IOException("Сеанс Юки закрыт", ex);
+            throw new IOException("Сеанс Сёко закрыт", ex);
         }
         try {
             output.write(id + " " + cmd + "\n");
@@ -67,12 +67,12 @@ final class GoEngine implements AutoCloseable {
                     if (msg.equals(prefix)) return "";
                     if (msg.startsWith(prefix + " ") || msg.startsWith(prefix + "\n"))
                         return msg.substring(prefix.length()).trim();
-                    throw new IOException("Юки: " + msg.substring(0, Math.min(140, msg.length())));
+                    throw new IOException("Сёко: " + msg.substring(0, Math.min(140, msg.length())));
                 }
-                if (reply.length() + line.length() > 131072) throw new IOException("Слишком большой ответ Юки");
+                if (reply.length() + line.length() > 131072) throw new IOException("Слишком большой ответ Сёко");
                 reply.append(line).append('\n');
             }
-            throw new IOException("Связь с Юки прервалась");
+            throw new IOException("Связь с Сёко прервалась");
         } finally {
             timeout.cancel(false);
         }
@@ -86,7 +86,7 @@ final class GoEngine implements AutoCloseable {
 
     static int point(String vertex) throws IOException {
         if("pass".equalsIgnoreCase(vertex))return PASS;
-        if(!vertex.matches("[A-HJ-T](?:[1-9]|1[0-9])"))throw new IOException("Неизвестная координата Юки");
+        if(!vertex.matches("[A-HJ-T](?:[1-9]|1[0-9])"))throw new IOException("Неизвестная координата Сёко");
         return (19-Integer.parseInt(vertex.substring(1)))*19+COLS.indexOf(vertex.charAt(0));
     }
 
@@ -237,17 +237,17 @@ final class GoEngine implements AutoCloseable {
         static Evaluation parse(String response) throws IOException {
             List<String> fields=Arrays.asList(response.split("\\s+"));
             double win=value(fields,"whiteWin"),loss=value(fields,"whiteLoss");
-            if(win<0||win>1||loss<0||loss>1||win+loss>1.00001)throw new IOException("Некорректный баланс Юки");
+            if(win<0||win>1||loss<0||loss>1||win+loss>1.00001)throw new IOException("Некорректный баланс Сёко");
             return new Evaluation(value(fields,"whiteLead"),win,loss);
         }
         private static double value(List<String> fields,String name) throws IOException {
             int index=fields.indexOf(name);
-            if(index<0||index+1>=fields.size())throw new IOException("Неполная оценка Юки");
+            if(index<0||index+1>=fields.size())throw new IOException("Неполная оценка Сёко");
             try {
                 double parsed=Double.parseDouble(fields.get(index+1));
                 if(Double.isFinite(parsed))return parsed;
             } catch(NumberFormatException ignored) {}
-            throw new IOException("Некорректная оценка Юки");
+            throw new IOException("Некорректная оценка Сёко");
         }
     }
 

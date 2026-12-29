@@ -448,7 +448,7 @@ final class MobileScreens {
 
         List<String> levels=ranks();
         LinearLayout strength=card(root);
-        NumberPicker rankWheel=rival==null?selection(strength,"Сила Юки",levels,levels.indexOf(rank)):null;
+        NumberPicker rankWheel=rival==null?selection(strength,"Сила Сёко",levels,levels.indexOf(rank)):null;
         if(rival!=null) {
             LinearLayout match=new LinearLayout(activity);
             match.setGravity(Gravity.CENTER_VERTICAL);
@@ -460,7 +460,7 @@ final class MobileScreens {
         }
 
         LinearLayout rules=card(root);
-        detail(rules,(rival==null?"Юки":rival.name)+" · 19 × 19");
+        detail(rules,(rival==null?"Сёко":rival.name)+" · 19 × 19");
         add(rules,text("Правила подсчёта",16,TEXT,false),-2,6);
         LinearLayout ruleRow=new LinearLayout(activity);
         add(rules,ruleRow,-2,6);

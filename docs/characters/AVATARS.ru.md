@@ -173,15 +173,15 @@
 
 Женских вариантов нет, потому что рассказчик мужчина. Если в самом приложении игрок может быть любым, для него нужен ещё один набор.
 
-## Юки из приложения
+## Сёко, тренер из приложения
 
-Тренер, 30 лет. Портреты приложения автору нравятся, их не меняем, но Юки можно обновить: в `android/assets/school-portrait.png` клетка крупнее, чем у остальных. Кимоно, кленовый лист и характер сохраняются. Запрос для Midjourney, образец `style/portrait-1.png`:
+Тренер, 30 лет. Портреты приложения автору нравятся, их не меняем, но Сёко (раньше Юки) можно обновить: в `android/assets/school-portrait.png` клетка крупнее, чем у остальных. Кимоно, кленовый лист, очки в тёмно-красной оправе и характер сохраняются. Запрос для Midjourney, образец `style/portrait-1.png`:
 
 > Use the attached portrait only as a style reference: same drawing quality, same soft dark outlines, same rich hair shading with many tones, same warm skin, same small pixel size, same charm. Draw a NEW character with a different face, hairstyle and clothes. Single square 16-bit pixel art JRPG character portrait, uniform small pixels, limited cel-shaded colour clusters, expressive anime eyes. Large beautiful face, all of the hair inside the picture with free space above the head, shoulders visible, no hands in the picture.
 >
-> YUKI, elegant Japanese woman, 30, a warm and playful go coach. Three-quarter view, head turned slightly to the right, eyes looking at the viewer, a gentle knowing smile as if she has already seen your next move. Soft oval face, warm brown eyes with long lashes, light blush, soft coral lips. Dark indigo-black hair in a loose low bun, wispy bangs, two long wavy strands framing the face. A red maple leaf hairpin with a small golden dangling ornament. Deep teal kimono with cream plum blossoms and a cream inner collar. Plain dark teal background.
+> SHOKO, elegant Japanese woman, 30, a warm and playful go coach. Three-quarter view, head turned slightly to the right, eyes looking at the viewer, a gentle knowing smile as if she has already seen your next move. Soft oval face, warm brown eyes with long lashes behind thin dark red rounded-rectangle glasses, light blush, soft coral lips. Dark indigo-black hair in a loose low bun, wispy bangs, two long wavy strands framing the face. A red maple leaf hairpin with a small golden dangling ornament. Deep teal kimono with cream plum blossoms and a cream inner collar. Plain dark teal background.
 >
-> Graceful, kind, a little teasing, clearly an adult woman. Not a schoolgirl, not cold, not sad, no glasses, no scarf, no sparkles, no text, no signature, no frame.
+> Graceful, kind, a little teasing, clearly an adult woman. Not a schoolgirl, not cold, not sad, no scarf, no sparkles, no text, no signature, no frame.
 
 ## Посетители кафе
 

@@ -27,7 +27,7 @@ enum SchoolDay {
         if(solved>0)return greeting+"! Как задачи? Может, теперь партию?";
         switch(this) {
             case DAWN:return "Доброе утро! Сыграем или начнём с задачи?";
-            case DAY:return "Привет! Я Юки. Сыграем?";
+            case DAY:return "Привет! Я Сёко. Сыграем?";
             case DUSK:return "Добрый вечер! Есть время на партию?";
             default:return "Уже поздно. Может, одну задачу перед сном?";
         }

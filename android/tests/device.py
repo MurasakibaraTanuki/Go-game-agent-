@@ -280,7 +280,7 @@ def check_landscape():
 
 
 def ask_yuki(answer):
-    center(exact("Юки"))
+    center(exact("Сёко"))
     center(exact(answer))
 
 
@@ -288,7 +288,7 @@ def remember_game():
     """Yuki opens the archive, and the player chooses a game there."""
     ask_yuki("Давай вспомним партию")
     label("Завершённые партии")
-    center(label("Юки · "))
+    center(label("Сёко · "))
 
 
 def check_update(apk):
@@ -320,7 +320,7 @@ def check_wide_home():
         wait_for(lambda n: n.get("text") == "История" and bounds(n)[0] > 300)
         time.sleep(1)
         nodes = snapshot()[0]
-        for name in ("Yuki Go", "Юки", "Новая партия", "Настройки", "История", "Профиль"):
+        for name in ("Yuki Go", "Сёко", "Новая партия", "Настройки", "История", "Профиль"):
             node = next((n for n in nodes if n.get("text") == name), None)
             assert node is not None, f"{name} is not visible on the wide home screen"
             print(f"  {name}: {node.get('bounds')}", flush=True)

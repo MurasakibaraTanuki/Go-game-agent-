@@ -17,7 +17,7 @@ final class GameArchive {
         final List<Integer> moves;
 
         Entry(String id,String rank,String result,String label,long date,double komi,List<Integer> history) {
-            this(id,rank,result,label,date,komi,history,"Юки",GameRules.CHINESE);
+            this(id,rank,result,label,date,komi,history,"Сёко",GameRules.CHINESE);
         }
 
         Entry(String id,String rank,String result,String label,long date,double komi,List<Integer> history,String opponent,GameRules rules) {
@@ -29,9 +29,12 @@ final class GameArchive {
 
         Entry(JSONObject data) throws JSONException {
             this(data.getString("id"),data.getString("rank"),data.optString("result",null),data.getString("label"),
-                data.getLong("date"),data.getDouble("komi"),readMoves(data.getJSONArray("moves")),data.optString("opponent","Юки"),
+                data.getLong("date"),data.getDouble("komi"),readMoves(data.getJSONArray("moves")),coach(data.optString("opponent","Сёко")),
                 GameRules.find(data.optString("rules")));
         }
+
+        /** Games saved before the coach was renamed carry her old name. */
+        private static String coach(String name) {return "Юки".equals(name)?"Сёко":name;}
 
         JSONObject encode() throws JSONException {
             return new JSONObject().put("id",id).put("rank",rank).put("result",result).put("label",label)

@@ -102,7 +102,7 @@ final class PositionAnalysis implements AutoCloseable {
                 JSONObject response=read(p,in,id);
                 int ply=response.getInt("turnNumber");
                 if(ply<0||ply>record.size()||seen.get(ply)||saved[ply]!=null)
-                    throw new IOException("Неожиданный ход на графике Юки");
+                    throw new IOException("Неожиданный ход на графике Сёко");
                 TimelinePoint point=rootPoint(response,ply);
                 seen.set(ply);
                 emit.accept(point);
@@ -133,11 +133,11 @@ final class PositionAnalysis implements AutoCloseable {
             String line=in.readLine();
             if(line==null)throw new IOException("Время разбора истекло");
             JSONObject response=new JSONObject(line);
-            if(!id.equals(response.optString("id")))throw new IOException("Неожиданный ответ Юки");
+            if(!id.equals(response.optString("id")))throw new IOException("Неожиданный ответ Сёко");
             if(response.has("error"))throw new IOException(response.optString("error"));
-            // Fail closed on warnings: Юки may otherwise silently change rules or settings.
-            if(response.has("warning"))throw new IOException("Предупреждение Юки: "+response.optString("warning"));
-            if(response.optBoolean("isDuringSearch"))throw new IOException("Юки ещё не закончила разбор");
+            // Fail closed on warnings: Сёко may otherwise silently change rules or settings.
+            if(response.has("warning"))throw new IOException("Предупреждение Сёко: "+response.optString("warning"));
+            if(response.optBoolean("isDuringSearch"))throw new IOException("Сёко ещё не закончила разбор");
             return response;
         } finally {timeout.cancel(false);}
     }

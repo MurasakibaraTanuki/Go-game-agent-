@@ -1262,13 +1262,13 @@ public final class MainActivity extends Activity {
                 }
                 stats.addView(moments);
                 summaryRow(stats,"Сводка","Чёрные","Белые",MobileScreens.GOLD);
-                summaryRow(stats,"Точность Юки",info.accuracy(0),info.accuracy(1),MobileScreens.TEXT);
+                summaryRow(stats,"Точность Сёко",info.accuracy(0),info.accuracy(1),MobileScreens.TEXT);
                 for(int i=0;i<info.count.length;i++)
                     summaryRow(stats,ReviewSummary.SYMBOLS[i]+"   "+ReviewSummary.NAMES[i],
                         ""+info.count[i][0],""+info.count[i][1],ReviewSummary.COLORS[i]);
                 TextView method=screens.text("Как считается точность?",14,MobileScreens.GOLD,false);
                 method.setMinHeight(dp(42));method.setGravity(Gravity.CENTER_VERTICAL);
-                method.setOnClickListener(v->screens.dialog("Точность Юки")
+                method.setOnClickListener(v->screens.dialog("Точность Сёко")
                     .message("Это средняя оценка ходов каждого цвета. Лучший ход по расчёту движка получает 100%. Для остальных каждый потерянный процентный пункт шанса на победу умножает оценку на 0,905. Категория также учитывает потерю очков. Ключевые моменты — самые большие изменения шансов.")
                     .button("Понятно",true,null).show());
                 stats.addView(method);
@@ -1378,7 +1378,7 @@ public final class MainActivity extends Activity {
         LinearLayout root=screens.column();
         TextView header=screens.text("",18,MobileScreens.TEXT,true);header.setGravity(Gravity.CENTER);
         header.setPadding(dp(12),dp(8),dp(12),dp(8));
-        header.setText("Юки   ·   "+(selected==0?"Начальная позиция":"После хода "+selected));
+        header.setText("Сёко   ·   "+(selected==0?"Начальная позиция":"После хода "+selected));
         LinearLayout intro=new LinearLayout(this);
         intro.setGravity(Gravity.CENTER);
         ImageView portrait=screens.artwork();portrait.setBackground(screens.surface(false));portrait.setClipToOutline(true);
@@ -1441,7 +1441,7 @@ public final class MainActivity extends Activity {
         TextView title=screens.text("",17,MobileScreens.TEXT,true);title.setGravity(Gravity.CENTER);
         title.setMinHeight(dp(48));
         Goban replay=newBoard(p->{});
-        TextView note=screens.text("Вариант Юки",14,MobileScreens.TEXT,false);
+        TextView note=screens.text("Вариант Сёко",14,MobileScreens.TEXT,false);
         note.setGravity(Gravity.CENTER);root.addView(note);
         SeekBar slider=reviewSlider();slider.setMax(line.moves.size());root.addView(slider);
         LinearLayout controls=new LinearLayout(this);

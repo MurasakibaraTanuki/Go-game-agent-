@@ -102,7 +102,7 @@ final class HomeDashboard {
         TextView welcome=ui.text("",16,CREAM,false);
         garden.onLight(day->{
             light=day;
-            welcome.setText(running&&!"Юки".equals(last.opponent)?last.opponent+" ждёт тебя за доской. Продолжим партию?":day.welcome(running,last!=null,solved));
+            welcome.setText(running&&!"Сёко".equals(last.opponent)?last.opponent+" ждёт тебя за доской. Продолжим партию?":day.welcome(running,last!=null,solved));
         });
         View talk=speech(welcome,true);
         talk.setFocusable(true);
@@ -176,7 +176,7 @@ final class HomeDashboard {
         row.addView(ui.artwork(),new LinearLayout.LayoutParams(d(76),d(76)));
         LinearLayout words=ui.column();
         words.setPadding(d(11),0,d(4),0);
-        TextView who=ui.text("Юки",19,GOLD,true);
+        TextView who=ui.text("Сёко",19,GOLD,true);
         words.addView(who);
         words.addView(line);
         row.addView(words,new LinearLayout.LayoutParams(0,-2,1));
@@ -212,7 +212,7 @@ final class HomeDashboard {
                 ui.action(answers,"Помоги, пожалуйста, с тренировкой",!running,()->training());
                 if(archived||last!=null&&!running)ui.action(answers,"Давай вспомним партию",false,()->go.accept(choose));
                 ui.action(answers,"Расскажи о себе",false,()->answer(yuki.about(System.currentTimeMillis())));
-                if(SchoolClub.STORY)ui.action(answers,"Юки после занятий",false,()->go.accept(()->open.accept(Page.YUKI)));
+                if(SchoolClub.STORY)ui.action(answers,"Сёко после занятий",false,()->go.accept(()->open.accept(Page.YUKI)));
                 speak(line,box,greeting,answers);
             }
             /** An archived game to choose, or the last one when the archive is empty. */

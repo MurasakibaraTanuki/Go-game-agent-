@@ -16,6 +16,8 @@ Use case: stylized-concept. Portrait 2:3 original Japanese Go school clubroom, b
 
 Use case: illustration-story. Single square edge-to-edge retro Japanese 16-bit pixel RPG dialogue portrait sprite of Yuki, a warm 30-year-old Japanese woman professional Go teacher. Shoulder-length dark navy-black hair pinned up in a loose bun with a red maple hairpin and flowing side locks, warm chestnut eyes, gentle encouraging smile, teal traditional kimono with a pale cream inner collar and subtle flower details. Slightly turned to viewer's right. Close-up head and shoulders, face large, fill the square, no cropped head. Solid deep desaturated teal background with a few tiny gold pixel sparkles. Beautiful old-school anime character sprite made from CHUNKY crisp individual square pixels, as if drawn on a 72x72 grid then nearest neighbour scaled up. Hand-placed clusters with dark ink outlines, limited palette, high contrast, no antialiasing, no gradients. No text, no frame, no UI.
 
+Раньше тренера звали Юки, теперь она Сёко (祥子). Очки в тёмно-красной оправе дорисованы поверх этого портрета 29 декабря 2026, по его же пиксельной сетке.
+
 ## Доработка обоих фонов
 
 Refine this image as a slightly higher-resolution pixel game scene. Preserve the composition, the exact building, window, lamps, pond, trees and their positions and the colors. Use approximately 35% smaller individual square pixels all throughout, with more delicate intricate detailing of the foliage clusters, architecture, water ripples and grid on the goban. Uniform pixel art on a logical grid of about 210x315 crisp square pixels. Keep the visible chunky pixel art character, no blur or smooth gradients. No UI, no text, no people. Same 2:3 portrait aspect ratio.
