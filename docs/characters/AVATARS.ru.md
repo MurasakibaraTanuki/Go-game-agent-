@@ -8,7 +8,7 @@
 ## Общие требования
 
 - Квадрат, голова и плечи, лицо занимает примерно 60 % высоты. Исходник от 1024 × 1024, для приложения 168 × 168.
-- Манга девяностых в крупных пикселях, как портреты приложения: большие блестящие глаза, крошечный нос, румянец, одна мягкая тень, толстый тёмный контур. Без реализма и синих теней на коже.
+- Манга девяностых в мелких пикселях, примерно 150 клеток на сторону, как портреты соперников в приложении: большие блестящие глаза, крошечный нос, румянец, одна мягкая тень, тонкий тёмный контур. Без реализма и синих теней на коже.
 - Герои японцы, кроме Томаса. Современная повседневная одежда. Все главные герои взрослые.
 - Фон одноцветный, свой у каждого. Без надписей, рамок и доски го.
 - Свет тёплый, сверху слева, один для всех.
@@ -32,16 +32,16 @@
 
 ## Общая часть запроса
 
-Модель Midjourney Niji 8. Соберите запрос так: общее начало, описание персонажа из его раздела, окончание. Образец стиля — портрет из самого приложения.
+Модель Midjourney Niji 8. Соберите запрос так: общее начало, описание персонажа из его раздела, окончание. Образец стиля — два портрета из самого приложения, они лежат в папке `style`.
 
 Начало:
 
-> Cute 90s manga pixel art avatar for a cozy Japanese RPG. Clean anime face, large sparkling eyes with bright highlights, tiny simple nose, small mouth, soft pink blush marks on the cheeks. Thick dark pixel outline, big glossy shapes of hair, flat cel shading with one soft shadow, bright warm colours, chunky even pixels. Head and shoulders in a medium close-up, the whole head and all of the hair fit inside the picture with free space above and on both sides.
+> Cute 90s manga pixel art avatar for a cozy Japanese RPG. Clean anime face, large sparkling eyes with bright highlights, tiny simple nose, small mouth, soft pink blush marks on the cheeks. Thin dark pixel outline, glossy hair with fine separate strands, flat cel shading with one soft shadow, bright warm colours, very small fine even pixels, high detail, like a 160 by 160 pixel sprite. Head and shoulders in a medium close-up, the whole head and all of the hair fit inside the picture with free space above and on both sides.
 
 Окончание:
 
 ```
---no realism, photo, dramatic lighting, blue shadows on skin, text, frame --ar 1:1 --s 100 --niji 8 --sref https://raw.githubusercontent.com/MurasakibaraTanuki/Go-game-agent-/38dcf1ad59f1451c95f695a2f5d91c05511c2e34/android/assets/school-portrait.png --sw 300
+--no realism, photo, dramatic lighting, blue shadows on skin, text, frame --ar 1:1 --s 100 --niji 8 --sref https://raw.githubusercontent.com/MurasakibaraTanuki/Go-game-agent-/fcba66a7991acca08da035b8a0f073878e05a938/docs/characters/style/portrait-1.png https://raw.githubusercontent.com/MurasakibaraTanuki/Go-game-agent-/fcba66a7991acca08da035b8a0f073878e05a938/docs/characters/style/portrait-2.png --sw 300
 ```
 
 Если в описании внешности ниже упомянуты скулы, бледность, тени под глазами или вытертая ткань, это характер, а не рисунок: в манге их передают формой глаз и выражением.
