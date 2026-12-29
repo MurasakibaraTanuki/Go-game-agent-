@@ -1,24 +1,44 @@
-# Персонажи новеллы: базовые аватарки
+# Аватарки персонажей
 
-**Статус:** Рин и Сота утверждены автором 29.12.2026. Семь остальных базовых портретов подготовлены для художественной приёмки; новые эмоции и фигуры пока не создавались.
+**Решение автора от 29.12.2026:** Хана, Мио и Хару остаются такими, как сейчас в приложении. Остальные персонажи получают новый дизайн. Прежние наборы аватарок удалены из ветки.
+
+| Папка | Что в ней |
+|---|---|
+| [app/](app/) | Три портрета из приложения, без изменений |
+| [portraits/](portraits/) | Новые аватарки 168 × 168 |
+| [source/](source/) | Исходники новых аватарок |
+
+## Остаются из приложения
+
+| Хана | Мио | Хару |
+|---|---|---|
+| <img src="app/hana.png" width="168"> | <img src="app/mio.png" width="168"> | <img src="app/haru.png" width="168"> |
+
+Вырезаны без пересжатия из `android/assets/school-classmates.png` (ветка `claude/tatami-landscape-speed`, коммит `2a4e2c9`), каждый 627 × 627.
+
+## Новый дизайн
 
 Задание: [GPT_TASK.ru.md](https://github.com/MurasakibaraTanuki/Go-game-agent-/blob/fe3bd12309c8cdb29f5a0bdb9c95aa7d04c24d78/docs/characters/GPT_TASK.ru.md). Источник: ветка `claude/tatami-landscape-speed`, коммит `fe3bd12`, папка [визуальных референсов](https://github.com/MurasakibaraTanuki/Go-game-agent-/tree/fe3bd12309c8cdb29f5a0bdb9c95aa7d04c24d78/docs/characters/reference/). Все использованные референсы были открыты и просмотрены именно как изображения.
 
 ![Девять базовых аватарок](overview.png)
 
-## Каталог
+### Каталог
 
 | Персонаж | Референсы | Исходник | Аватар 168 × 168 | Статус |
 |---|---|---|---|---|
-| Рин | rin-smirk.png | [PNG](source/rin.png) | [PNG](portraits/rin.png) | Утверждён |
-| Нана | nana-wink.png | [PNG](source/nana.png) | [PNG](portraits/nana.png) | На приёмке |
-| Мио | mio-face.png, mio-sketchbook.png | [PNG](source/mio.png) | [PNG](portraits/mio.png) | На приёмке |
-| Ая | aya-smile.png | [PNG](source/aya.png) | [PNG](portraits/aya.png) | На приёмке |
-| Юки | yuki-smile.png, yuki-sleepy.png | [PNG](source/yuki.png) | [PNG](portraits/yuki.png) | На приёмке |
-| Кэй | kei-calm.png | [PNG](source/kei.png) | [PNG](portraits/kei.png) | На приёмке |
-| Сота | sota-shy.png | [PNG](source/sota.png) | [PNG](portraits/sota.png) | Утверждён |
-| Дзюн | dzun-idea.png | [PNG](source/jun.png) | [PNG](portraits/jun.png) | На приёмке |
-| Мори | mori-face.png, mori-jacket.png | [PNG](source/mori.png) | [PNG](portraits/mori.png) | На приёмке |
+| Рин | rin-smirk.png | [PNG](source/rin.png) | [PNG](portraits/rin.png) | Принят |
+| Нана | nana-wink.png | [PNG](source/nana.png) | [PNG](portraits/nana.png) | Принят |
+| Мио | mio-face.png, mio-sketchbook.png | [PNG](source/mio.png) | [PNG](portraits/mio.png) | Ждёт решения |
+| Ая | aya-smile.png | [PNG](source/aya.png) | [PNG](portraits/aya.png) | Принят |
+| Юки | yuki-smile.png, yuki-sleepy.png | [PNG](source/yuki.png) | [PNG](portraits/yuki.png) | Принят |
+| Кэй | kei-calm.png | [PNG](source/kei.png) | [PNG](portraits/kei.png) | Принят |
+| Сота | sota-shy.png | [PNG](source/sota.png) | [PNG](portraits/sota.png) | Принят |
+| Дзюн | dzun-idea.png | [PNG](source/jun.png) | [PNG](portraits/jun.png) | Принят |
+| Мори | mori-face.png, mori-jacket.png | [PNG](source/mori.png) | [PNG](portraits/mori.png) | Принят |
+
+Мио из новеллы и Мио из приложения в документах проекта два разных человека. Новый эскиз Мио сохранён, пока автор не решит, нужен ли он.
+
+У Рэна из приложения нового эскиза пока нет.
 
 ## Художественные решения
 
@@ -36,11 +56,11 @@
 
 Исходные квадраты 1254 × 1254; игровые PNG 168 × 168 получены ближайшим соседом, без сглаживания. Монтаж 504 × 504 содержит девять портретов в том же порядке, что и таблица. Для повторного экспорта используется `prepare.sh` (ImageMagick). Точная равномерность пиксельной сетки исходников не гарантирована; мелкие детали одежды и аксессуаров в размере 48 × 48 могут теряться. У части портретов небольшие отступы над волосами.
 
-Утверждённые исходники и аватарки Рин и Соты не изменены. Прежние аватарки, фоны, CG, сценарий и код приложения не изменялись. Интеграция в приложение и переход к следующему этапу только после приёмки.
+Фоны, CG, сценарий и код приложения не изменялись. В приложение новые аватарки пока не встроены.
 
 ## Дополнительная аватарка Юки: кимоно
 
 - [Исходник PNG](source/yuki-kimono.png) и [игровой вариант 168 × 168](portraits/yuki-kimono.png).
 - Референс позы и одежды: [старый портрет Юки](https://github.com/MurasakibaraTanuki/Go-game-agent-/blob/a655f818db60b70d901ecb805c4a8ca1e3dac387/android/assets/yuki.png). Новый портрет в бытовой одежде служит референсом внешности и пиксельной техники.
 - Сохранены тёмно-зелёное кимоно, светлый перекрёстный ворот, растительный узор на левом плече и собранная причёска. Цвет волос приведён к новой версии персонажа.
-- Дополнительный образ, ожидает художественной приёмки. Основной аватар Юки и общий лист девяти основных аватарок не изменены. Интеграция в Android не выполнялась.
+- Дополнительный образ. Основной аватар Юки и общий лист девяти основных аватарок не изменены. Интеграция в Android не выполнялась.
