@@ -2,7 +2,10 @@ package org.gomasters.mobile;
 
 import java.util.*;
 
-/** What Yuki says at home. The words come from assets/yuki-lines.txt. No Android dependencies. */
+/**
+ * What the coach says at home, and what everyone at the school tells about themselves. The words come from
+ * assets/*-lines.txt. No Android dependencies.
+ */
 final class YukiTalk {
     /** The first three come with a button, the rest are only words. */
     enum Topic {PLAY, REVIEW, PUZZLE, ADVICE, STORY, EXCUSE}
@@ -45,6 +48,19 @@ final class YukiTalk {
     }
 
     List<String> lines(Topic topic) {return lines.get(topic);}
+
+    /** Times of the last stories as one string, the way they are kept between launches. */
+    static List<Long> times(String saved) {
+        List<Long> times=new ArrayList<>();
+        for(String time:saved.split(","))if(!time.isEmpty())times.add(Long.parseLong(time));
+        return times;
+    }
+
+    String times() {
+        StringBuilder times=new StringBuilder();
+        for(long time:stories)times.append(time).append(',');
+        return times.toString();
+    }
 
     /** By day she offers one thing to do, in the evening she only gives advice. */
     Reply training(SchoolDay day,boolean canPlay,boolean canReview) {

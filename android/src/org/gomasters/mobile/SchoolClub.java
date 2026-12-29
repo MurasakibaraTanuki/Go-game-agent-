@@ -6,7 +6,11 @@ import android.content.SharedPreferences;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Random;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import org.gomasters.mobile.SchoolStory.Person;
 import org.gomasters.mobile.SchoolStory.Stage;
 
@@ -23,11 +27,12 @@ final class SchoolClub {
     private final Consumer<Person> challenge;
     private final ClubMember member;
     private final Runnable application;
+    private final Function<String,String> asset;
 
     SchoolClub(Activity host,MobileScreens ui,SharedPreferences prefs,Consumer<Person> challenge,
-               ClubMember member,Runnable application) {
+               ClubMember member,Runnable application,Function<String,String> asset) {
         this.host=host;this.ui=ui;this.prefs=prefs;this.challenge=challenge;
-        this.member=member;this.application=application;
+        this.member=member;this.application=application;this.asset=asset;
     }
 
     SchoolStory read(Person person) {
@@ -162,6 +167,7 @@ final class SchoolClub {
         Runnable play=()->{dialog.dismiss();challenge.accept(p);};
         if(!STORY) {
             ui.action(body,"Сыграть партию",true,play);
+            ui.action(body,"Расскажи о себе",false,()->line.setText(about(p)));
             ui.action(body,"‹  В школу",false,()->roster(dialog));
             return;
         }
@@ -197,6 +203,17 @@ final class SchoolClub {
                 break;
         }
         ui.action(body,"‹  В школу",false,()->roster(dialog));
+    }
+
+    /** A story or an excuse. The coach remembers here what she has already told at home. */
+    private String about(Person person) {
+        String key=person.name().toLowerCase(Locale.ROOT);
+        SharedPreferences memory=host.getSharedPreferences(key,0);
+        YukiTalk talk=new YukiTalk(new Random(),asset.apply(key+"-lines.txt"),
+            memory.getStringSet("told",new HashSet<>()),YukiTalk.times(memory.getString("stories","")));
+        String words=talk.about(System.currentTimeMillis()).words;
+        memory.edit().putStringSet("told",new HashSet<>(talk.told)).putString("stories",talk.times()).apply();
+        return words;
     }
 
     private void options(LinearLayout body,String first,String second,Consumer<Boolean> choose) {

@@ -17,6 +17,23 @@ public final class YukiTalkTest {
             for(String line:talk.lines(topic))check(keys.add(YukiTalk.key(line)),"two lines share a key: "+line);
         }
 
+        // Everyone at the school and in the novel has a life to tell about.
+        List<Path> files=new ArrayList<>();
+        for(SchoolStory.Person person:SchoolStory.Person.values())
+            files.add(Paths.get("android/assets/"+person.name().toLowerCase(Locale.ROOT)+"-lines.txt"));
+        try(DirectoryStream<Path> novel=Files.newDirectoryStream(Paths.get("docs/characters/stories"),"*-lines.txt")) {
+            for(Path file:novel)files.add(file);
+        }
+        check(files.size()==14,"five at the school and nine in the novel: "+files.size());
+        Set<String> all=new HashSet<>();
+        for(Path file:files) {
+            YukiTalk person=talk(new String(Files.readAllBytes(file),StandardCharsets.UTF_8),1);
+            check(person.problems.isEmpty(),file+": "+person.problems);
+            check(person.lines(Topic.STORY).size()>=35&&person.lines(Topic.EXCUSE).size()>=10,"few lines in "+file);
+            for(Topic topic:EnumSet.of(Topic.STORY,Topic.EXCUSE))
+                for(String line:person.lines(topic))check(all.add(YukiTalk.key(line)),"said twice: "+line);
+        }
+
         Set<Topic> day=EnumSet.noneOf(Topic.class),alone=EnumSet.noneOf(Topic.class);
         for(int i=0;i<200;i++) {
             day.add(talk.training(i%2==0?SchoolDay.DAY:SchoolDay.DAWN,true,true).topic);
@@ -44,6 +61,8 @@ public final class YukiTalkTest {
         check(stories>=2&&stories<=YukiTalk.PATIENCE,"tired after "+stories);
         check(talk.about(now+YukiTalk.REST_MS).topic==Topic.STORY,"rested");
         check(talk.about(5).topic==Topic.STORY,"the clock was set back");
+
+        check(YukiTalk.times("").isEmpty()&&YukiTalk.times(talk.times()).equals(talk.stories),"times are kept");
 
         talk=talk("[STORY]\nx\n[WHAT]\ny\n",1);
         check(talk.problems.equals(Arrays.asList("[WHAT]","y")),"mistakes are reported");

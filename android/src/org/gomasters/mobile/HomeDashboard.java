@@ -202,9 +202,8 @@ final class HomeDashboard {
         body.addView(answers);
         Consumer<Runnable> go=action->{dialog.dismiss();action.run();};
         SharedPreferences memory=host.getSharedPreferences("yuki",0);
-        List<Long> stories=new ArrayList<>();
-        for(String time:memory.getString("stories","").split(","))if(!time.isEmpty())stories.add(Long.parseLong(time));
-        YukiTalk yuki=new YukiTalk(new Random(),words,memory.getStringSet("told",new HashSet<>()),stories);
+        YukiTalk yuki=new YukiTalk(new Random(),words,memory.getStringSet("told",new HashSet<>()),
+            YukiTalk.times(memory.getString("stories","")));
         class Talk {
             void topics(String greeting) {
                 answers.removeAllViews();
@@ -220,9 +219,7 @@ final class HomeDashboard {
             // An unfinished game is not replaced by a new one from here.
             void training() {answer(yuki.training(light,!running,archived||last!=null&&!running));}
             void answer(YukiTalk.Reply reply) {
-                StringBuilder times=new StringBuilder();
-                for(long time:yuki.stories)times.append(time).append(',');
-                memory.edit().putStringSet("told",new HashSet<>(yuki.told)).putString("stories",times.toString()).apply();
+                memory.edit().putStringSet("told",new HashSet<>(yuki.told)).putString("stories",yuki.times()).apply();
                 answers.removeAllViews();
                 switch(reply.topic) {
                     case PLAY:ui.action(answers,"Сыграть",true,()->go.accept(()->open.accept(Page.NEW_GAME)));break;

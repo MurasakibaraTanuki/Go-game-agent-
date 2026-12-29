@@ -119,7 +119,7 @@ public final class MainActivity extends Activity {
         for(String problem:script.problems)android.util.Log.w("GoMasters","rival-lines.txt: "+problem);
         talk=new RivalTalk(pace,script);
         member=new ClubMember(profiles.data("club-member"),profiles.login());
-        club=new SchoolClub(this,screens,profiles.data("school-club"),this::schoolMatch,member,this::showApplication);
+        club=new SchoolClub(this,screens,profiles.data("school-club"),this::schoolMatch,member,this::showApplication,this::readLines);
         rival=SchoolStory.Person.find(gamePrefs.getString("rival",""));
         archive=new GameArchive(profiles.data("game-archive"));
         playerStats=new PlayerStats(profiles.data("player-stats"));
