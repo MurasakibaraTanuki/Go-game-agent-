@@ -1,6 +1,7 @@
 # Персонажи новеллы для приложения
 
-- **[GPT_TASK.ru.md](GPT_TASK.ru.md) — задание для GPT: перерисовать героев новеллы. Начинать с него.**
+- **[Действующее задание для художника](https://github.com/MurasakibaraTanuki/Go-game-agent-/blob/art/seventh-board-scenes/novel-art/artist-tasks/README.md).** Начинать с него.
+- [GPT_TASK.ru.md](GPT_TASK.ru.md) — описания девяти героев. Их портреты уже утверждены.
 - [reference/](reference/) — выбранные автором наброски.
 - [AVATARS.ru.md](AVATARS.ru.md) — характеры, эмоции, второстепенные лица, запрос для Сёко, тренера из приложения.
 - [stories/](stories/) — что нельзя раскрывать до новеллы. Сами истории встроены в приложение и лежат в `android/assets/`.
