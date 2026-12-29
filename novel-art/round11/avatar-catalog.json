@@ -1,18 +1,52 @@
 {
   "status": "art_candidate_not_integrated",
-  "source": "source/school-avatars.png",
-  "sourceSHA256": "8515f94dc0e512ac1ca8ad26970a30bf0b4183960f50f6835cc8b162de2cef95",
-  "sourceSize": [
-    1254,
-    1254
-  ],
-  "layout": {
-    "columns": 3,
-    "rows": 3,
-    "cellSize": [
-      418,
-      418
-    ]
+  "revision": 2,
+  "sources": {
+    "source/school-avatars.png": {
+      "sha256": "8515f94dc0e512ac1ca8ad26970a30bf0b4183960f50f6835cc8b162de2cef95",
+      "size": [
+        1254,
+        1254
+      ],
+      "layout": {
+        "columns": 3,
+        "rows": 3,
+        "cellSize": [
+          418,
+          418
+        ]
+      }
+    },
+    "source/school-avatars-distinct.png": {
+      "sha256": "365902031d02e4cd7529e3ba458625619a75bfba76be3f280f2b56ed2b783ae8",
+      "size": [
+        1254,
+        1254
+      ],
+      "layout": {
+        "columns": 3,
+        "rows": 3,
+        "cellSize": [
+          418,
+          418
+        ]
+      }
+    },
+    "source/rin-avatar-distinct.png": {
+      "sha256": "26d6ceeeb0ee65c4e8c2b5f7f7e4fb7dbf8a818cac004f90e92b276f25b535e7",
+      "size": [
+        1254,
+        1254
+      ],
+      "layout": {
+        "columns": 1,
+        "rows": 1,
+        "cellSize": [
+          1254,
+          1254
+        ]
+      }
+    }
   },
   "preview": "avatars-overview.webp",
   "avatars": [
@@ -21,6 +55,7 @@
       "name": "Рин",
       "role": "student",
       "file": "avatars/rin.webp",
+      "source": "source/rin-avatar-distinct.png",
       "sourceCell": [
         0,
         0
@@ -29,13 +64,14 @@
         150,
         150
       ],
-      "sha256": "de9857b4337d9386894f38ba20981e9b12facc8f6da7ffd63b1b0cedaa1374c3"
+      "sha256": "21b2f45ef1ef236ed1fb023a99b9eeca3b99d0d1eaa9280676bf54fb5b465fca"
     },
     {
       "id": "nana",
       "name": "Нана",
       "role": "student",
       "file": "avatars/nana.webp",
+      "source": "source/school-avatars-distinct.png",
       "sourceCell": [
         1,
         0
@@ -44,13 +80,14 @@
         150,
         150
       ],
-      "sha256": "301c570ea262c881efdf0e01d326a16bbe3d57d64e758ac788fe758ad32d542a"
+      "sha256": "44b3adfb58472d56ae942f902fe7420aeb25f994c0654bb1be09a473bed64b68"
     },
     {
       "id": "mio",
       "name": "Мио",
       "role": "student",
       "file": "avatars/mio.webp",
+      "source": "source/school-avatars-distinct.png",
       "sourceCell": [
         2,
         0
@@ -59,13 +96,14 @@
         150,
         150
       ],
-      "sha256": "99bfc5ed82c44deb1933ea6a2e4b37b591849a0c2144ce5434210d2d0f1c09cf"
+      "sha256": "98ad2be24bac2af8e1a92fabe4a5a134232c35f560d1da11f9af9385ec3e5468"
     },
     {
       "id": "aya",
       "name": "Ая",
       "role": "student",
       "file": "avatars/aya.webp",
+      "source": "source/school-avatars-distinct.png",
       "sourceCell": [
         0,
         1
@@ -74,13 +112,14 @@
         150,
         150
       ],
-      "sha256": "197253283a9a5ffaa5b4582efe558cc7a840cf90455bfac34af7495955bd7aac"
+      "sha256": "45807d476305827be8495190fca884439852018280b467a9ef8571aa314c4365"
     },
     {
       "id": "yuki",
       "name": "Юки",
       "role": "student",
       "file": "avatars/yuki.webp",
+      "source": "source/school-avatars-distinct.png",
       "sourceCell": [
         1,
         1
@@ -89,13 +128,14 @@
         150,
         150
       ],
-      "sha256": "8dda232ecc1e6de945366dec9be207ab777d4b3b23846b4578851e2e74f76dca"
+      "sha256": "7de608386ceb47ba71bab6a8ca24de2f565a3e4782e53f2606234625a54cf39c"
     },
     {
       "id": "kei",
       "name": "Кэй",
       "role": "student",
       "file": "avatars/kei.webp",
+      "source": "source/school-avatars.png",
       "sourceCell": [
         2,
         1
@@ -111,6 +151,7 @@
       "name": "Сота",
       "role": "student",
       "file": "avatars/sota.webp",
+      "source": "source/school-avatars.png",
       "sourceCell": [
         0,
         2
@@ -126,6 +167,7 @@
       "name": "Дзюн",
       "role": "student",
       "file": "avatars/jun.webp",
+      "source": "source/school-avatars.png",
       "sourceCell": [
         1,
         2
@@ -141,6 +183,7 @@
       "name": "Мори",
       "role": "teacher",
       "file": "avatars/mori.webp",
+      "source": "source/school-avatars.png",
       "sourceCell": [
         2,
         2
