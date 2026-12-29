@@ -420,10 +420,10 @@ final class MobileScreens {
     }
 
     interface Start {
-        void play(String rank,int color,double komi,int minutes,int periodSeconds,int periods,boolean[] display);
+        void play(String rank,int color,GameRules rules,double komi,int minutes,int periodSeconds,int periods,boolean[] display);
     }
 
-    void setup(SchoolStory.Person rival,String rank,int selectedColor,double komi,int minutes,int periodSeconds,int periods,boolean[] display,
+    void setup(SchoolStory.Person rival,String rank,int selectedColor,GameRules selectedRules,double komi,int minutes,int periodSeconds,int periods,boolean[] display,
                Runnable back,Start start) {
         LinearLayout root=page("Новая партия",back);
         LinearLayout color=card(root);
@@ -460,7 +460,12 @@ final class MobileScreens {
         }
 
         LinearLayout rules=card(root);
-        detail(rules,(rival==null?"Юки":rival.name)+" · 19 × 19 · китайские правила");
+        detail(rules,(rival==null?"Юки":rival.name)+" · 19 × 19");
+        add(rules,text("Правила подсчёта",16,TEXT,false),-2,6);
+        LinearLayout ruleRow=new LinearLayout(activity);
+        add(rules,ruleRow,-2,6);
+        TextView ruleHint=text(selectedRules.hint,14,MUTED,false);
+        add(rules,ruleHint,-2,6);
         LinearLayout komiRow=new LinearLayout(activity);
         komiRow.setGravity(Gravity.CENTER_VERTICAL);
         komiRow.addView(text("Коми",16,TEXT,false),new LinearLayout.LayoutParams(0,-2,1));
@@ -470,6 +475,23 @@ final class MobileScreens {
         NumberPicker komiWheel=wheel("Коми",0,58,(int)Math.round(komi*2)+19,values);
         komiRow.addView(komiWheel,new LinearLayout.LayoutParams(dp(116),dp(124)));
         add(rules,komiRow,-2,4);
+        GameRules[] counting={selectedRules};
+        Button[] ways=new Button[GameRules.values().length];
+        for(GameRules way:GameRules.values()) {
+            int index=way.ordinal();
+            ways[index]=button(way.title,way==selectedRules,()->{
+                if(counting[0]==way)return;
+                // A compensation of the player's own stays, the usual one follows the rules.
+                if(komiWheel.getValue()==(int)Math.round(counting[0].komi*2)+19)komiWheel.setValue((int)Math.round(way.komi*2)+19);
+                counting[0]=way;
+                ruleHint.setText(way.hint);
+                for(int j=0;j<ways.length;j++)styleButton(ways[j],j==index);
+            });
+            ways[index].setMaxLines(1);
+            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);
+            if(index>0)p.leftMargin=dp(5);
+            ruleRow.addView(ways[index],p);
+        }
         LinearLayout time=card(root);
         add(time,text("Время на игрока",16,TEXT,true),-2,0);
         LinearLayout clocks=new LinearLayout(activity);
@@ -498,7 +520,7 @@ final class MobileScreens {
             picker.setOnValueChangedListener((v,oldValue,newValue)->summarize.run());
         summarize.run();
         touchOptions(root,display,(index,on)->display[index]=on);
-        action(root,"Начать партию",true,()->start.play(rival==null?levels.get(rankWheel.getValue()):rival.rank,choice[0],
+        action(root,"Начать партию",true,()->start.play(rival==null?levels.get(rankWheel.getValue()):rival.rank,choice[0],counting[0],
             (komiWheel.getValue()-19)/2.0,mainWheel.getValue(),secondsWheel.getValue(),countWheel.getValue(),display));
     }
 

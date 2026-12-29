@@ -17,6 +17,13 @@ public final class GoEngineTest {
         if(GoEngine.tolerance("1d")!=8||GoEngine.tolerance("5k")!=12||GoEngine.tolerance("10k")!=18||
             GoEngine.tolerance("15k")!=30||!Double.isInfinite(GoEngine.tolerance("16k")))
             throw new AssertionError("Unexpected tolerance");
+        StringBuilder grid=new StringBuilder("policy");
+        for(int i=0;i<GoEngine.PASS;i++)grid.append(i==5?" 0.2":" NAN");
+        if(GoEngine.passIsBest(GoEngine.policy(java.util.Arrays.asList((grid+" policyPass 0.1").split(" "))))||
+            !GoEngine.passIsBest(GoEngine.policy(java.util.Arrays.asList((grid+" policyPass 0.3").split(" ")))))
+            throw new AssertionError("Unexpected end of the game");
+        if(GoEngine.point("A19")!=0||GoEngine.point("T1")!=360||GoEngine.point("pass")!=GoEngine.PASS)
+            throw new AssertionError("Unexpected point");
         System.out.println("GoEngine evaluation tests passed");
     }
 }

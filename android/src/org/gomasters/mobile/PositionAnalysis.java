@@ -114,7 +114,7 @@ final class PositionAnalysis implements AutoCloseable {
         JSONArray moves=new JSONArray();
         for(int ply=0;ply<turn;ply++)
             moves.put(new JSONArray().put((ply&1)==0?"B":"W").put(GoEngine.vertex(record.last(ply+1))));
-        return new JSONObject().put("id",id).put("moves",moves).put("rules","chinese")
+        return new JSONObject().put("id",id).put("moves",moves).put("rules",record.rules.engine)
             .put("komi",record.komi).put("boardXSize",19).put("boardYSize",19).put("maxVisits",visits);
     }
 
@@ -195,11 +195,7 @@ final class PositionAnalysis implements AutoCloseable {
         return search;
     }
 
-    static int point(String vertex) throws IOException {
-        if("pass".equalsIgnoreCase(vertex))return GoEngine.PASS;
-        if(!vertex.matches("[A-HJ-T](?:[1-9]|1[0-9])"))throw new IOException("Неизвестная координата Юки");
-        return (19-Integer.parseInt(vertex.substring(1)))*19+GoEngine.COLS.indexOf(vertex.charAt(0));
-    }
+    static int point(String vertex) throws IOException {return GoEngine.point(vertex);}
 
     @Override public synchronized void close() {
         closed=true;

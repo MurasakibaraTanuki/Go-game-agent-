@@ -17,6 +17,7 @@ final class GoEngine implements AutoCloseable {
     private int serial;
     private double[] cachedPolicy;
     private double tolerance;
+    private GameRules rules = GameRules.CHINESE;
 
     GoEngine(File executable, File dir, String config, String main, String human) throws IOException {
         process = new ProcessBuilder(executable.getAbsolutePath(), "gtp", "-config", config,
@@ -34,12 +35,13 @@ final class GoEngine implements AutoCloseable {
         command("protocol_version");
     }
 
-    void initialize(String rank,double komi) throws IOException {
+    void initialize(String rank,double komi,GameRules rules) throws IOException {
         if (!rank.matches("([1-9]|1[0-9]|20)k|[1-9]d")) throw new IOException("Недопустимый ранг");
         command("boardsize 19");
         command("clear_board");
         cachedPolicy=null;
-        command("kata-set-rules chinese");
+        this.rules = rules;
+        command("kata-set-rules " + rules.engine);
         command("komi " + komi);
         command("kata-set-param humanSLProfile rank_" + rank);
         tolerance = tolerance(rank);
@@ -82,25 +84,58 @@ final class GoEngine implements AutoCloseable {
         return COLS.substring(point % SIZE, point % SIZE + 1) + (SIZE - point / SIZE);
     }
 
+    static int point(String vertex) throws IOException {
+        if("pass".equalsIgnoreCase(vertex))return PASS;
+        if(!vertex.matches("[A-HJ-T](?:[1-9]|1[0-9])"))throw new IOException("Неизвестная координата Юки");
+        return (19-Integer.parseInt(vertex.substring(1)))*19+COLS.indexOf(vertex.charAt(0));
+    }
+
     private double[] policy() throws IOException {
         if (cachedPolicy != null) return cachedPolicy;
         List<String> fields = Arrays.asList(command("kata-raw-human-nn 0").split("\\s+"));
+        double[] values = policy(fields);
+        cachedPolicy = values;
+        return values;
+    }
+
+    /** All points and the pass. Points that are not allowed are negative. */
+    static double[] policy(List<String> fields) throws IOException {
         int grid = fields.indexOf("policy"), pass = fields.indexOf("policyPass");
         if (grid < 0 || pass < 0 || grid + PASS >= fields.size() || pass + 1 >= fields.size())
-            throw new IOException("Неполный humanPolicy");
+            throw new IOException("Неполный список ходов");
         double[] values = new double[PASS+1];
         for (int i = 0; i <= PASS; i++) {
             String field = fields.get(i == PASS ? pass+1 : grid+1+i);
             values[i] = field.equalsIgnoreCase("nan") ? -1 : Double.parseDouble(field);
-            if (Double.isInfinite(values[i])) throw new IOException("Некорректный humanPolicy");
+            if (Double.isInfinite(values[i])) throw new IOException("Некорректный список ходов");
         }
-        cachedPolicy = values;
         return values;
     }
 
     /** A move less likely than this part of the best one is noise of the network, not a habit of the rank. */
     static final double RARE = .05;
     private static final int TRIES = 4;
+
+    /** Before this move a game is not checked for its end. */
+    static final int ENDGAME = 100;
+
+    /**
+     * Nothing is left to play: neutral points are filled and no group needs a defence. Moves inside one's own
+     * territory cost nothing by the Chinese rules, so the human network goes on filling it. By the Japanese ones
+     * they lose a point, therefore the stronger network is always asked by them: a pass becomes its first choice
+     * as soon as the last neutral point is taken.
+     */
+    private boolean settled() throws IOException {
+        boolean change = rules != GameRules.JAPANESE;
+        if (change) command("kata-set-rules " + GameRules.JAPANESE.engine);
+        try { return passIsBest(policy(Arrays.asList(command("kata-raw-nn 0").split("\\s+")))); }
+        finally { if (change) command("kata-set-rules " + rules.engine); }
+    }
+
+    static boolean passIsBest(double[] policy) {
+        for (int i = 0; i < PASS; i++) if (policy[i] > policy[PASS]) return false;
+        return true;
+    }
 
     /** Points a player of the rank does not give away with one move. Beginners may lose anything. */
     static double tolerance(String rank) {
@@ -118,8 +153,14 @@ final class GoEngine implements AutoCloseable {
         double best = 0;
         for (double p : weights) best = Math.max(best, p);
         for (int i = 0; i <= PASS; i++) if (weights[i] < best * RARE) weights[i] = 0;
+        if ((ply >= ENDGAME || weights[PASS] > 0) && settled()) return PASS;
+        // An early pass would end a game with open borders.
+        weights[PASS] = 0;
+        double any = 0;
+        for (double p : weights) any = Math.max(any, p);
+        if (any == 0) return PASS;
         int move = sample(weights);
-        if (move == PASS || Double.isInfinite(tolerance)) return move;
+        if (Double.isInfinite(tolerance)) return move;
         double before = evaluate().whiteLead, least = Double.POSITIVE_INFINITY;
         int safest = move;
         for (int attempt = 0; attempt < TRIES; attempt++) {
@@ -128,7 +169,6 @@ final class GoEngine implements AutoCloseable {
                 for (double p : weights) left += Math.max(0, p);
                 if (left <= 0) break;
                 move = sample(weights);
-                if (move == PASS) break;
             }
             double after;
             command("play " + ((ply & 1) == 0 ? "B " : "W ") + vertex(move));
@@ -175,7 +215,17 @@ final class GoEngine implements AutoCloseable {
         cachedPolicy = null;
     }
 
-    String score() throws IOException { return command("final_score"); }
+    /** The network only tells which stones are dead, the points are counted exactly. */
+    String score(List<Integer> moves, double komi) throws IOException {
+        return Counting.result(new GameRecord(moves, komi, rules), stones("dead"), stones("seki"));
+    }
+
+    private Set<Integer> stones(String status) throws IOException {
+        Set<Integer> points = new HashSet<>();
+        for (String vertex : command("final_status_list " + status).split("\\s+"))
+            if (!vertex.isEmpty()) points.add(point(vertex));
+        return points;
+    }
 
     Evaluation evaluate() throws IOException {return Evaluation.parse(command("kata-raw-nn 0"));}
 

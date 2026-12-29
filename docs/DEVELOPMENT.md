@@ -13,7 +13,7 @@
 | Движок | `GoEngine` (ходы соперника), `PositionAnalysis` (разбор) |
 | Правила и запись | `GameRecord`, `ReviewTree`, `BoardInsights`, `GameTiming` |
 | Сводка и графики | `ReviewSummary`, `Timeline`, `GameChart`, `CoachText`, `BalanceBar` |
-| Соперники | `RivalTalk`, `YukiTalk`, `SeatView`, `SpeechBubble`, `SchoolClub`, `ClubMember` |
+| Соперники | `RivalTalk`, `YukiTalk`, `Counting`, `SeatView`, `SpeechBubble`, `SchoolClub`, `ClubMember` |
 | Сад и школа | `SchoolScene`, `PixelFlow`, `Season`, `SchoolDay`, `SchoolFrame` |
 | Задачи | `PuzzleScreen`, `PuzzleLibrary`, `PuzzleCatalog` |
 | Профиль и архив | `LocalProfiles`, `GameArchive`, `PlayerStats`, `PlayerRating`, `RatingChart` |

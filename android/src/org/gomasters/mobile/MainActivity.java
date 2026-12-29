@@ -66,6 +66,7 @@ public final class MainActivity extends Activity {
     private long gameStartedAt, gameEndedAt;
     private int clockPly = -1, pendingMove = -1, timedOut = -1;
     private double komi;
+    private GameRules rules=GameRules.CHINESE;
     private String gameId,scoreText;
     private String rank;
     private SchoolClub club;
@@ -220,6 +221,7 @@ public final class MainActivity extends Activity {
         clockPly=gamePrefs.getInt("clockPly",-1);
         timedOut=gamePrefs.getInt("timedOut",-1);
         komi=gamePrefs.getFloat("komi",7.5f);
+        rules=GameRules.find(gamePrefs.getString("rules",null));
         gameId=gamePrefs.getString("gameId",UUID.randomUUID().toString());
         gameStartedAt=gamePrefs.getLong("gameStartedAt",0);
         gameEndedAt=gamePrefs.getLong("gameEndedAt",0);
@@ -266,7 +268,7 @@ public final class MainActivity extends Activity {
         homeShown=true;
         List<GameArchive.Entry> history=archive.entries();
         GameArchive.Entry last=started?new GameArchive.Entry(gameId,rank,gameResult(),
-            gameOver?outcomeLabel():humanTurn()?"Ваш ход":"Ход · "+opponent().name,gameEndedAt,komi,moves,opponent().name):
+            gameOver?outcomeLabel():humanTurn()?"Ваш ход":"Ход · "+opponent().name,gameEndedAt,komi,moves,opponent().name,rules):
             history.isEmpty()?null:history.get(0);
         boolean running=started&&!gameOver;
         dashboard.show(last,running,!history.isEmpty(),puzzles.solvedCount(),this::openPage,()->{
@@ -395,7 +397,7 @@ public final class MainActivity extends Activity {
 
     private void archiveCurrent() {
         archive.save(new GameArchive.Entry(gameId,rank,gameResult(),outcomeLabel(),
-            gameEndedAt,komi,moves,opponent().name));
+            gameEndedAt,komi,moves,opponent().name,rules));
     }
 
     private void offerArchive() {
@@ -415,7 +417,7 @@ public final class MainActivity extends Activity {
         if(homeShown&&keep)showHome();
         try {
             playerBlack=botWhite;
-            GameRecord record=new GameRecord(moves,komi);
+            GameRecord record=new GameRecord(moves,komi,rules);
             showTimeline(record,gameResult(),record.size(),false,
                 turn->review(record,gameResult(),true,gameId,turn),rival);
         } catch(IllegalArgumentException ex) {
@@ -427,7 +429,7 @@ public final class MainActivity extends Activity {
         // An archived game keeps the outcome for the player and the winner, but not the player's colour.
         boolean lost=entry.label.startsWith("Поражение"),won=entry.label.startsWith("Победа");
         playerBlack=entry.id.equals(gameId)?botWhite:!(won||lost)||entry.result==null||entry.result.startsWith("B+")==won;
-        try {review(new GameRecord(entry.moves,entry.komi),entry.result,true,entry.id,entry.moves.size());}
+        try {review(new GameRecord(entry.moves,entry.komi,entry.rules),entry.result,true,entry.id,entry.moves.size());}
         catch(IllegalArgumentException ex) {
             Toast.makeText(this,"Не удалось открыть запись партии",Toast.LENGTH_LONG).show();
         }
@@ -651,7 +653,7 @@ public final class MainActivity extends Activity {
             .putString("rival",rival==null?"":rival.name()).putString("gameId",gameId).putString("scoreText",scoreText)
             .putLong("gameStartedAt",gameStartedAt).putLong("gameEndedAt",gameEndedAt)
             .putBoolean("archivePending",archivePending)
-            .putBoolean("started",started).putLong("mainTime",mainTime).putFloat("komi",(float)komi)
+            .putBoolean("started",started).putLong("mainTime",mainTime).putFloat("komi",(float)komi).putString("rules",rules.name())
             .putInt("periodSeconds",periodSeconds)
             .putInt("blackPeriods",periods[0]).putInt("whitePeriods",periods[1]).putInt("timedOut",timedOut)
             .putInt("clockPly",clockPly).putLong("turnBase",turnBase)
@@ -777,15 +779,16 @@ public final class MainActivity extends Activity {
         if(humanTurn()&&!over)nextTurn(null);
         final String selectedRank=rank;
         final double selectedKomi=komi;
+        final GameRules selectedRules=rules;
         worker.execute(()->{
             try {
                 if(id!=epoch) return;
                 GoEngine g=takeWarmedEngine();
                 if(g==null)g=createEngine();
                 if(!attach(id,g)) return;
-                g.initialize(selectedRank,selectedKomi);
+                g.initialize(selectedRank,selectedKomi,selectedRules);
                 for(int i=0;i<previous.size();i++) g.play(i,previous.get(i));
-                String score=over?g.score():null;
+                String score=over?g.score(previous,selectedKomi):null;
                 if(!over&&previous.size()%2==0==botWhite)estimate(id,g,previous.size(),false);
                 post(id,()->{
                     engineReady=true;
@@ -796,7 +799,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showPosition() {
-        GameRecord record=new GameRecord(moves,komi);
+        GameRecord record=new GameRecord(moves,komi,rules);
         int ply=record.size();
         board.stones=record.position(ply);
         previousPosition=ply>0?record.position(ply-1):null;
@@ -860,7 +863,7 @@ public final class MainActivity extends Activity {
         int id=epoch,ply=moves.size();
         boolean ends=ply>0 && point==361 && moves.get(ply-1)==361;
         char[] next;
-        // The same rules as the KataGo "chinese" preset: simple ko, no suicide.
+        // The same moves as in the engine: simple ko, no suicide.
         try {next=GameRecord.after(board.stones,previousPosition,point,(ply&1)==0?'X':'O');}
         catch(IllegalArgumentException ex) {
             if(!human) {error(id,ex);return;}
@@ -889,6 +892,7 @@ public final class MainActivity extends Activity {
         moves.add(point); board.moveCount=moves.size();
         if(human) board.committed(); else board.invalidate();
         board.describe();
+        final List<Integer> played=ends?new ArrayList<>(moves):null;
         worker.execute(()->{
             GoEngine g=engine;
             if(g==null||id!=epoch)return;
@@ -896,13 +900,23 @@ public final class MainActivity extends Activity {
                 g.play(ply,point);
                 if(!human&&!ends)estimate(id,g,ply+1,false);
                 if(ends) {
-                    String result=g.score();
+                    String result=g.score(played,komi);
                     post(id,()->{nextTurn(result);save();});
                 }
             } catch(Exception ex) {error(id,ex);}
         });
         if(ends)message("Считаем очки…");else nextTurn(null);
         save();
+        // Asked once: a player who goes on knows what a pass means.
+        if(!human&&!ends&&point==GameRecord.PASS&&!(ply>1&&moves.get(ply-2)==GameRecord.PASS))offerCounting();
+    }
+
+    private void offerCounting() {
+        int ply=moves.size(),id=epoch;
+        screens.dialog(opponent().name+" пасует").message("Спорных мест не осталось. Если вы согласны, спасуйте тоже, и мы посчитаем очки.")
+            .button("Играть дальше",false,null).button("Пас и подсчёт",true,()->{
+                if(id==epoch&&ply==moves.size()&&!gameOver)human(GameRecord.PASS);
+            }).show();
     }
 
     private void finishResignation() {
@@ -1036,7 +1050,7 @@ public final class MainActivity extends Activity {
     private void review() {
         playerBlack=botWhite;
         final GameRecord record;
-        try { record=new GameRecord(moves,komi); }
+        try { record=new GameRecord(moves,komi,rules); }
         catch(IllegalArgumentException ex) {
             Toast.makeText(this,"Ошибка записи: "+ex.getMessage(),Toast.LENGTH_LONG).show(); return;
         }
@@ -1195,7 +1209,7 @@ public final class MainActivity extends Activity {
         LinearLayout body=screens.column();scroll.addView(body);
         root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         body.setBackground(screens.surface(false));body.setPadding(dp(12),dp(10),dp(12),dp(12));
-        if(!showCharts)body.addView(screens.text("19 × 19   ·   Коми "+record.komi+"   ·   Китайские правила",13,MobileScreens.TEXT,false));
+        if(!showCharts)body.addView(screens.text("19 × 19   ·   Коми "+record.komi+"   ·   "+record.rules.title+" правила",13,MobileScreens.TEXT,false));
         TextView progress=screens.text("",15,MobileScreens.GOLD,false);
         screens.add(body,progress,-2,6);
         LinearLayout stats=screens.column();
@@ -1651,10 +1665,10 @@ public final class MainActivity extends Activity {
         leaveGame();
         homeShown=false;
         prepareEngine();
-        screens.setup(person,gamePrefs.getString("trainingRank",rival==null?rank:"5k"),prefs.getInt("colorChoice",botWhite?0:1),komi,
+        screens.setup(person,gamePrefs.getString("trainingRank",rival==null?rank:"5k"),prefs.getInt("colorChoice",botWhite?0:1),rules,komi,
             prefs.getInt("setupMinutes",30),prefs.getInt("setupPeriodSeconds",GameTiming.PERIOD_SECONDS),
             prefs.getInt("setupPeriods",GameTiming.PERIODS),displayOptions(),
-            returnToGame?this::openGame:this::showHome,(selectedRank,color,selectedKomi,minutes,seconds,periodCount,display)->{
+            returnToGame?this::openGame:this::showHome,(selectedRank,color,selectedRules,selectedKomi,minutes,seconds,periodCount,display)->{
                 Runnable begin=()->{
                     reuseIdleEngine();
                     if(person==null||rival==null)
@@ -1662,7 +1676,7 @@ public final class MainActivity extends Activity {
                     rival=person;
                     rank=selectedRank;
                     botWhite=color==0||(color==2&&pace.nextBoolean());
-                    komi=selectedKomi;
+                    komi=selectedKomi;rules=selectedRules;
                     mainTime=minutes*60_000L;
                     periodSeconds=seconds;
                     for(int i=0;i<display.length;i++)displaySetting(i,display[i]);

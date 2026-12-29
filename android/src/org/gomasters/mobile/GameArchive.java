@@ -13,13 +13,15 @@ final class GameArchive {
         final String id,rank,result,label,opponent;
         final long date;
         final double komi;
+        final GameRules rules;
         final List<Integer> moves;
 
         Entry(String id,String rank,String result,String label,long date,double komi,List<Integer> history) {
-            this(id,rank,result,label,date,komi,history,"Юки");
+            this(id,rank,result,label,date,komi,history,"Юки",GameRules.CHINESE);
         }
 
-        Entry(String id,String rank,String result,String label,long date,double komi,List<Integer> history,String opponent) {
+        Entry(String id,String rank,String result,String label,long date,double komi,List<Integer> history,String opponent,GameRules rules) {
+            this.rules=rules;
             this.opponent=opponent;
             this.id=id;this.rank=rank;this.result=result;this.label=label;this.date=date;this.komi=komi;
             this.moves=new ArrayList<>(history);
@@ -27,12 +29,13 @@ final class GameArchive {
 
         Entry(JSONObject data) throws JSONException {
             this(data.getString("id"),data.getString("rank"),data.optString("result",null),data.getString("label"),
-                data.getLong("date"),data.getDouble("komi"),readMoves(data.getJSONArray("moves")),data.optString("opponent","Юки"));
+                data.getLong("date"),data.getDouble("komi"),readMoves(data.getJSONArray("moves")),data.optString("opponent","Юки"),
+                GameRules.find(data.optString("rules")));
         }
 
         JSONObject encode() throws JSONException {
             return new JSONObject().put("id",id).put("rank",rank).put("result",result).put("label",label)
-                .put("opponent",opponent).put("date",date).put("komi",komi).put("moves",new JSONArray(moves));
+                .put("opponent",opponent).put("date",date).put("komi",komi).put("rules",rules.name()).put("moves",new JSONArray(moves));
         }
 
         private static List<Integer> readMoves(JSONArray data) throws JSONException {

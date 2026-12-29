@@ -7,14 +7,17 @@ final class GameRecord {
     static final int SIZE = 19, PASS = SIZE * SIZE;
     private final List<Integer> moves;
     final double komi;
+    final GameRules rules;
     private final List<char[]> positions = new ArrayList<>();
 
     GameRecord(List<Integer> history) {
         this(history,7.5);
     }
 
-    GameRecord(List<Integer> history,double komi) {
-        this.komi=komi;
+    GameRecord(List<Integer> history,double komi) {this(history,komi,GameRules.CHINESE);}
+
+    GameRecord(List<Integer> history,double komi,GameRules rules) {
+        this.komi=komi;this.rules=rules;
         moves = Collections.unmodifiableList(new ArrayList<>(history));
         char[] board = new char[PASS];
         Arrays.fill(board, '.');
@@ -34,14 +37,14 @@ final class GameRecord {
         if(turn<0||turn>size())throw new IllegalArgumentException("Invalid variation root");
         List<Integer> branch=new ArrayList<>(moves.subList(0,turn));
         branch.addAll(continuation);
-        return new GameRecord(branch,komi);
+        return new GameRecord(branch,komi,rules);
     }
 
     int size() { return moves.size(); }
     int last(int ply) { return ply == 0 ? -1 : moves.get(ply - 1); }
     char[] position(int ply) { return positions.get(ply).clone(); }
 
-    /** The KataGo "chinese" preset uses simple ko; passes are always legal. */
+    /** Both sets of rules use simple ko; passes are always legal. */
     GameRecord extend(int point) {
         GameRecord next=variation(size(),Collections.singletonList(point));
         if(point!=PASS&&size()>0&&Arrays.equals(next.positions.get(next.size()),positions.get(size()-1)))
@@ -75,7 +78,7 @@ final class GameRecord {
         }
     }
 
-    private static int[] neighbors(int p,int size) {
+    static int[] neighbors(int p,int size) {
         int[] result = new int[4];
         int n = 0;
         if (p % size > 0) result[n++] = p - 1;
@@ -110,7 +113,7 @@ final class GameRecord {
     String sgf(String result) {
         if(result!=null&&!result.matches("(?:[BW]\\+(?:[RT]|[0-9]+(?:\\.[0-9]+)?)|0)"))
             throw new IllegalArgumentException("Unsupported result");
-        StringBuilder out = new StringBuilder("(;GM[1]FF[4]CA[UTF-8]AP[Yuki Go:0.2]SZ[19]RU[Chinese]KM[")
+        StringBuilder out = new StringBuilder("(;GM[1]FF[4]CA[UTF-8]AP[Yuki Go:0.2]SZ[19]RU[").append(rules.sgf).append("]KM[")
             .append(komi).append(']');
         if(result!=null)out.append("RE[").append(result).append(']');
         for (int i = 0; i < moves.size(); i++) {
