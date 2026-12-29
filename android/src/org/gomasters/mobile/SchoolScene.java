@@ -36,6 +36,8 @@ final class SchoolScene extends View {
     private Bitmap shafts,glow;
     private SchoolDay shaftsLight;
     private boolean visible;
+    /** The garden lives on behind the window of the weather, so the choice is seen at once. */
+    private boolean choosing;
     private final Runnable clock=new Runnable() {
         @Override public void run() {
             if(!visible)return;
@@ -105,7 +107,11 @@ final class SchoolScene extends View {
             game.edit().putInt(Atmosphere.KEY,value).apply();
             removeCallbacks(clock);clock.run();changed.run();
         });
-        ui.dialog("Погода и время").content(page).button("Готово",true,null).show();
+        GameDialog window=ui.dialog("Погода и время").content(page).button("Готово",true,null);
+        window.setOnDismissListener(d->{choosing=false;invalidate();});
+        choosing=true;
+        invalidate();
+        window.show();
     }
 
     String seasonName() {
@@ -170,9 +176,9 @@ final class SchoolScene extends View {
         }
         paint.setColorFilter(null);
 
-        boolean moving=weather!=2 && visible && hasWindowFocus() && ValueAnimator.areAnimatorsEnabled();
+        boolean moving=visible && (choosing || hasWindowFocus()) && ValueAnimator.areAnimatorsEnabled();
         long now=AnimationUtils.currentAnimationTimeMillis();
-        int tick=moving?(int)(now/PixelFlow.TICK_MS&0x3fffffff):0;
+        int tick=moving?(int)(now/PixelFlow.TICK_MS&0x3fffffff):Math.max(0,painted);
         float rain=weather==3?SchoolDay.rain(System.currentTimeMillis()):weather==1?1:0;
         if(rain<1)sunlight(canvas,1-rain);
         if(rain>0&&garden&&season!=Season.WINTER)canvas.drawARGB(Math.round(30*rain),40,62,92);
@@ -182,10 +188,13 @@ final class SchoolScene extends View {
                 lantern(canvas,.702f,.28f,tick+7);
             } else lantern(canvas,.906f,.175f,tick);
         }
-        if(moving) {
+        // Under another window the picture stands still, nothing disappears from it.
+        if(moving||painted>=0) {
             if(tick!=painted) {
                 painted=tick;
-                flow.paint(tick,rain,garden?170:60,garden?26:8,festival?Season.AUTUMN:season,light==SchoolDay.NIGHT||light==SchoolDay.DUSK);
+                // In calm weather nothing falls through the air. The water runs always.
+                boolean calm=weather==2;
+                flow.paint(tick,rain,calm?0:garden?170:60,calm?0:garden?26:8,festival?Season.AUTUMN:season,light==SchoolDay.NIGHT||light==SchoolDay.DUSK);
                 overlay.setPixels(flow.pixels,0,PixelFlow.WIDTH,0,0,PixelFlow.WIDTH,PixelFlow.HEIGHT);
             }
             paint.setColor(Color.WHITE);
@@ -193,7 +202,7 @@ final class SchoolScene extends View {
             canvas.drawBitmap(overlay,null,target,paint);
             paint.setColorFilter(null);
             // Sleep until the colours change again.
-            postInvalidateDelayed(PixelFlow.TICK_MS-now%PixelFlow.TICK_MS);
+            if(moving)postInvalidateDelayed(PixelFlow.TICK_MS-now%PixelFlow.TICK_MS);
         }
         paint.setColor(Color.WHITE);
         paint.setShader(fade);

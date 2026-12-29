@@ -24,6 +24,19 @@ public final class PixelFlowTest {
         flow.paint(5+32,0,0,0,Season.AUTUMN,false);
         check(Arrays.equals(first,flow.pixels),"the cycle closes");
 
+        // Calm weather: the water runs in every season, by day and by night, and nothing is in the air.
+        for(Season season:Season.values())for(int dark=0;dark<2;dark++) {
+            flow.paint(40,0,0,0,season,dark==1);
+            int[] before=flow.pixels.clone();
+            flow.paint(41,0,0,0,season,dark==1);
+            int fall=0;
+            for(int i=0;i<W*H;i++)if(before[i]!=flow.pixels[i]) {
+                check(i%W>=10&&i%W<110&&i/W>=100&&i/W<250,"calm air is empty");
+                if(i/W<200)fall++;
+            }
+            check(fall>500,"the fall runs in calm weather");
+        }
+
         PixelFlow window=new PixelFlow(art,new float[0],0,0,new int[]{50,60,200,130});
         check(window.waterCells()==0,"no water without a seed");
         int lit=0;

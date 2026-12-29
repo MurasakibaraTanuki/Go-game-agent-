@@ -40,9 +40,13 @@ enum Season {
         float light=(.3f*r+.55f*g+.15f*b)/255,strong=max==0?0:(max-min)/(float)max;
         boolean green=g>=r-6&&g>b+14&&strong>.28f&&g>=b*1.15f;
         // Yellow-green tips of the leaves belong to the trees, gold lamps and wood do not.
-        if(r>g)green=false;
-        boolean crown=room?r>g+20&&r>b+25&&strong>.45f&&!(v>.30f&&u>.22f&&u<.62f)&&(v<.27f):
+        if(r>g)green=room&&r<=g+20&&strong>.7f;
+        // The trunk is a duller brown than the leaves. The stone lantern and the frame are to the right.
+        boolean crown=room?v<.27f&&u<.66f&&r>g+20&&r>b+25&&strong>(u>.46f||v>.225f&&u>.30f?.45f:.775f):
             v<.40f&&u>maple(v)&&r>g+60&&r>b+20&&strong>.42f;
+        // The pond behind the window mirrors the tree.
+        boolean mirrored=room&&v>(u<.38f?.315f:.295f)&&u>.33f&&u<.54f&&r>g+20&&r>b+15&&strong>.3f;
+        crown|=mirrored;
         boolean blossom=!room&&u>.78f&&v>.50f&&v<.68f&&r>g+20&&b>g+4;
         switch(this) {
             case SPRING:
