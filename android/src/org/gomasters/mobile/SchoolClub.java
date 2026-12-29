@@ -144,12 +144,21 @@ final class SchoolClub {
         own.setFocusable(true);
         own.setOnClickListener(v->{dialog.dismiss();application.run();});
         ui.add(body,own,-2,5);
-        for(Person p:Person.values()) {
+        LinearLayout pair=null;
+        for(Person p:Person.SCHOOL) {
             LinearLayout row=card(p,read(p),true);
             row.setFocusable(true);
             row.setOnClickListener(v->scene(dialog,p));
-            ui.add(body,row,-2,5);
+            if(!ui.wide()) {ui.add(body,row,-2,5);continue;}
+            // Two in a row on a wide screen.
+            boolean left=pair==null;
+            if(left) {pair=new LinearLayout(host);ui.add(body,pair,-2,5);}
+            LinearLayout.LayoutParams half=new LinearLayout.LayoutParams(0,-1,1);
+            if(!left)half.leftMargin=dp(6);
+            pair.addView(row,half);
+            if(!left)pair=null;
         }
+        if(pair!=null)pair.addView(new View(host),new LinearLayout.LayoutParams(0,1,1));
     }
 
     private void scene(Dialog dialog,Person p) {
@@ -160,14 +169,15 @@ final class SchoolClub {
         LinearLayout conversation=ui.column();
         conversation.setBackground(ui.surface(false));
         conversation.addView(card(p,story,false));
-        TextView line=ui.text(STORY?story.line(p):story.games==0?p.intro:"Сыграем ещё?",17,MobileScreens.TEXT,false);
+        TextView line=ui.text(STORY?story.line(p):"",17,MobileScreens.TEXT,false);
         line.setPadding(dp(16),0,dp(16),dp(18));
         conversation.addView(line);
         body.addView(conversation);
         Runnable play=()->{dialog.dismiss();challenge.accept(p);};
         if(!STORY) {
-            ui.action(body,"Сыграть партию",true,play);
-            ui.action(body,"Расскажи о себе",false,()->line.setText(about(p)));
+            LinearLayout answers=ui.column();
+            body.addView(answers);
+            talk(p,line,conversation,answers,play,story.games==0?p.intro:"Сыграем ещё?");
             ui.action(body,"‹  В школу",false,()->roster(dialog));
             return;
         }
@@ -205,11 +215,23 @@ final class SchoolClub {
         ui.action(body,"‹  В школу",false,()->roster(dialog));
     }
 
+    /** Two things to ask for: a game or a story. After a story only another question is offered. */
+    private void talk(Person p,TextView line,View panel,LinearLayout answers,Runnable play,String words) {
+        answers.removeAllViews();
+        ui.action(answers,"Давай сыграем",true,play);
+        ui.action(answers,"Расскажи о себе",false,()->{
+            answers.removeAllViews();
+            ui.action(answers,"Спросить о другом",false,()->talk(p,line,panel,answers,play,"Сыграем или ещё поговорим?"));
+            ui.speak(line,panel,about(p),answers);
+        });
+        ui.speak(line,panel,words,answers);
+    }
+
     /** A story or an excuse. The coach remembers here what she has already told at home. */
     private String about(Person person) {
         String key=person.name().toLowerCase(Locale.ROOT);
         SharedPreferences memory=host.getSharedPreferences(key,0);
-        YukiTalk talk=new YukiTalk(new Random(),asset.apply(key+"-lines.txt"),
+        YukiTalk talk=new YukiTalk(new Random(),asset.apply(person.file("","-lines.txt")),
             memory.getStringSet("told",new HashSet<>()),YukiTalk.times(memory.getString("stories","")));
         String words=talk.about(System.currentTimeMillis()).words;
         memory.edit().putStringSet("told",new HashSet<>(talk.told)).putString("stories",talk.times()).apply();

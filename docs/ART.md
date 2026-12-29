@@ -22,6 +22,10 @@ Use case: illustration-story. Single square edge-to-edge retro Japanese 16-bit p
 
 Refine this image as a slightly higher-resolution pixel game scene. Preserve the composition, the exact building, window, lamps, pond, trees and their positions and the colors. Use approximately 35% smaller individual square pixels all throughout, with more delicate intricate detailing of the foliage clusters, architecture, water ripples and grid on the goban. Uniform pixel art on a logical grid of about 210x315 crisp square pixels. Keep the visible chunky pixel art character, no blur or smooth gradients. No UI, no text, no people. Same 2:3 portrait aspect ratio.
 
+## android/assets/rival-*.png
+
+Портреты девяти героев новеллы, 168 × 168. Исходники и история правок: ветка `art/seventh-board-scenes`, папка `novel-art/characters`.
+
 ## android/assets/school-classmates.png
 
 Square 2x2 pixel art JRPG character select atlas for original Japanese Go school dating sim. Exactly FOUR equal SQUARE bust portraits on QUADRANTS, touching without gutters or borders. Image split precisely at center x=50%, y=50%, no text, no UI, no frames or separators. 16-bit pixel art with uniform distinct medium-small pixels, dark outlines, limited cel-shaded color clusters. Anime expressive eyes. All are mature adults aged 23–28, modern stylish casual clothes at an adult evening academy, NO uniforms. In each square center a large friendly face, fully include hair with small breathing space and shoulders. TOP LEFT: Hana, Japanese woman 24, sunny smile, chestnut side ponytail with small white flower, yellow cardigan, muted warm terracotta background. TOP RIGHT: Ren, Japanese man 26 short tousled blue-black undercut, green jacket over cream shirt, confident grin, pine teal background. BOTTOM LEFT: Mio, Japanese woman 25, dark plum bob and round glasses, lavender knit, shy smile, indigo background. BOTTOM RIGHT: Haru, Japanese man 28 handsome mature, swept medium silver ash hair, thoughtful amber eyes, dark blue kimono jacket, warm amber background. Premium game character sprites, head sizes consistent, no writing.

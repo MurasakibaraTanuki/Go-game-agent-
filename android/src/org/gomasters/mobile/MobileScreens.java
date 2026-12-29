@@ -246,11 +246,59 @@ final class MobileScreens {
         return root;
     }
 
+    /**
+     * The words appear letter by letter, as if she were speaking. The whole text has its place from the
+     * beginning, and so have the answers, so nothing jumps. A tap on the panel shows the rest at once.
+     */
+    void speak(TextView line,View panel,String text,View answers) {
+        answers.setVisibility(View.INVISIBLE);
+        // A shadow would give away the words that are not said yet.
+        line.setShadowLayer(0,0,0,0);
+        android.text.SpannableString shown=new android.text.SpannableString(text);
+        android.text.style.ForegroundColorSpan hidden=new android.text.style.ForegroundColorSpan(0);
+        Runnable[] step=new Runnable[1];
+        int[] said={android.animation.ValueAnimator.areAnimatorsEnabled()?0:text.length()};
+        // A new answer stops the previous one.
+        if(line.getTag() instanceof Runnable)line.removeCallbacks((Runnable)line.getTag());
+        step[0]=()->{
+            shown.removeSpan(hidden);
+            if(said[0]<text.length())shown.setSpan(hidden,said[0],text.length(),0);
+            line.setText(shown);
+            line.setContentDescription(text);
+            if(said[0]>=text.length()) {
+                panel.setOnClickListener(null);panel.setClickable(false);
+                line.setTag(null);
+                answers.setVisibility(View.VISIBLE);
+                return;
+            }
+            int wait=said[0]==0?200:YukiTalk.pause(text.charAt(said[0]-1));
+            said[0]++;
+            line.postDelayed(step[0],wait);
+        };
+        line.setTag(step[0]);
+        panel.setOnClickListener(v->{line.removeCallbacks(step[0]);said[0]=text.length();step[0].run();});
+        step[0].run();
+    }
+
     ImageView artwork() {return portrait(SchoolStory.Person.YUKI);}
 
     ImageView portrait(SchoolStory.Person person) {
         ImageView portrait=new ImageView(activity);
         int slot=person.portrait;
+        portrait.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        portrait.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        if(slot==SchoolStory.Person.OWN) {
+            faces.computeIfAbsent(person,key->CompletableFuture.supplyAsync(()->{
+                try(InputStream in=activity.getAssets().open(key.file("rival-",".png"))) {return BitmapFactory.decodeStream(in);}
+                catch(IOException ex) {android.util.Log.w("GoMasters","No portrait of "+key,ex);return null;}
+            })).thenAccept(image->activity.runOnUiThread(()->{
+                if(activity.isDestroyed()||image==null)return;
+                BitmapDrawable sprite=new BitmapDrawable(activity.getResources(),image);
+                sprite.setFilterBitmap(false);
+                portrait.setImageDrawable(sprite);
+            }));
+            return portrait;
+        }
         load(slot<0?Artwork.YUKI:Artwork.CLASS,image->{
             int side=image.getWidth()/2;
             Bitmap face=slot<0?image:Bitmap.createBitmap(image,slot%2*side,slot/2*side,side,side);
@@ -258,11 +306,10 @@ final class MobileScreens {
             sprite.setFilterBitmap(false);
             portrait.setImageDrawable(sprite);
         });
-        portrait.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        portrait.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return portrait;
     }
 
+    private final EnumMap<SchoolStory.Person,CompletableFuture<Bitmap>> faces=new EnumMap<>(SchoolStory.Person.class);
     private static final int[] TILES={0xff2f6f78,0xffa8623a,0xff4f7a4a,0xff54427e,0xff9a4a52,0xff3d5e8c,0xff9a7430,0xff3c7a72};
     private final java.util.Map<Integer,CompletableFuture<Bitmap>> avatars=new java.util.HashMap<>();
 

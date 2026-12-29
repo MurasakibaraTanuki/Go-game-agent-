@@ -14,10 +14,12 @@ def verify(path, require_x86_64=False, update=False):
             "AndroidManifest.xml", "classes.dex", "assets/game.cfg",
             "assets/analysis.cfg", "assets/go-problems.bin", "assets/notices/KataGo-networks.txt",
             "assets/rival-lines.txt", "assets/yuki-lines.txt", "assets/hana-lines.txt", "assets/ren-lines.txt",
-            "assets/mio-lines.txt", "assets/haru-lines.txt", "assets/school-classmates.png", "assets/school-date.png",
+            "assets/haru-lines.txt", "assets/school-classmates.png", "assets/school-date.png",
             "assets/school-portrait.png", "assets/school-garden.png", "assets/school-room.png",
             "assets/Handjet.ttf", "assets/Handjet-OFL.txt",
         }
+        for key in ("rin", "kei", "novel_yuki", "aya", "nana", "dzun", "sota", "novel_mio", "mori"):
+            required |= {f"assets/{key}-lines.txt", f"assets/rival-{key}.png"}
         engines = {"lib/arm64-v8a/libkatago.so": 183, "lib/x86_64/libkatago.so": 62}
         arm64, x86_64 = engines
         required.add(arm64)

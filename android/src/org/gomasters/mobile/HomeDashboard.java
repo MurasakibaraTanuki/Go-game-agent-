@@ -136,38 +136,6 @@ final class HomeDashboard {
         host.setContentView(shell);
     }
 
-    /**
-     * The words appear letter by letter, as if she were speaking. The whole text has its place from the
-     * beginning, and so have the answers, so nothing jumps. A tap on the panel shows the rest at once.
-     */
-    private void speak(TextView line,View panel,String text,View answers) {
-        answers.setVisibility(View.INVISIBLE);
-        android.text.SpannableString shown=new android.text.SpannableString(text);
-        android.text.style.ForegroundColorSpan hidden=new android.text.style.ForegroundColorSpan(0);
-        Runnable[] step=new Runnable[1];
-        int[] said={android.animation.ValueAnimator.areAnimatorsEnabled()?0:text.length()};
-        // A new answer stops the previous one.
-        if(line.getTag() instanceof Runnable)line.removeCallbacks((Runnable)line.getTag());
-        step[0]=()->{
-            shown.removeSpan(hidden);
-            if(said[0]<text.length())shown.setSpan(hidden,said[0],text.length(),0);
-            line.setText(shown);
-            line.setContentDescription(text);
-            if(said[0]>=text.length()) {
-                panel.setOnClickListener(null);panel.setClickable(false);
-                line.setTag(null);
-                answers.setVisibility(View.VISIBLE);
-                return;
-            }
-            int wait=said[0]==0?200:YukiTalk.pause(text.charAt(said[0]-1));
-            said[0]++;
-            line.postDelayed(step[0],wait);
-        };
-        line.setTag(step[0]);
-        panel.setOnClickListener(v->{line.removeCallbacks(step[0]);said[0]=text.length();step[0].run();});
-        step[0].run();
-    }
-
     private View speech(TextView line,boolean interactive) {
         LinearLayout row=new LinearLayout(host);
         row.setBackground(ui.surface(false));
@@ -194,8 +162,6 @@ final class HomeDashboard {
         scroll.addView(body);
         MobileScreens.besideCamera(scroll,true,true);
         TextView line=ui.text("",17,CREAM,false);
-        // A shadow would give away the words that are not said yet.
-        line.setShadowLayer(0,0,0,0);
         View box=speech(line,false);
         ui.add(body,box,-2,8);
         LinearLayout answers=ui.column();
@@ -212,7 +178,7 @@ final class HomeDashboard {
                 if(archived||last!=null&&!running)ui.action(answers,"Давай вспомним партию",false,()->go.accept(choose));
                 ui.action(answers,"Расскажи о себе",false,()->answer(yuki.about(System.currentTimeMillis())));
                 if(SchoolClub.STORY)ui.action(answers,"Сёко после занятий",false,()->go.accept(()->open.accept(Page.YUKI)));
-                speak(line,box,greeting,answers);
+                ui.speak(line,box,greeting,answers);
             }
             /** An archived game to choose, or the last one when the archive is empty. */
             final Runnable choose=()->{if(archived)open.accept(Page.ARCHIVE);else openLast.run();};
@@ -228,7 +194,7 @@ final class HomeDashboard {
                     default:
                 }
                 ui.action(answers,"Спросить о другом",false,()->topics("Конечно. О чём ещё поговорим?"));
-                speak(line,box,reply.words,answers);
+                ui.speak(line,box,reply.words,answers);
             }
         }
         new Talk().topics(running?"Ходов сыграно: "+last.moves.size()+". Доска ждёт тебя.":"Садись, чай ещё горячий. О чём поговорим?");

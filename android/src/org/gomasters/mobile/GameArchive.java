@@ -29,16 +29,16 @@ final class GameArchive {
 
         Entry(JSONObject data) throws JSONException {
             this(data.getString("id"),data.getString("rank"),data.optString("result",null),data.getString("label"),
-                data.getLong("date"),data.getDouble("komi"),readMoves(data.getJSONArray("moves")),coach(data.optString("opponent","Сёко")),
+                data.getLong("date"),data.getDouble("komi"),readMoves(data.getJSONArray("moves")),data.optInt("names")>0?data.getString("opponent"):coach(data.optString("opponent","Сёко")),
                 GameRules.find(data.optString("rules")));
         }
 
-        /** Games saved before the coach was renamed carry her old name. */
+        /** Games saved before the coach was renamed carry her old name. Now it belongs to a girl from the novel. */
         private static String coach(String name) {return "Юки".equals(name)?"Сёко":name;}
 
         JSONObject encode() throws JSONException {
             return new JSONObject().put("id",id).put("rank",rank).put("result",result).put("label",label)
-                .put("opponent",opponent).put("date",date).put("komi",komi).put("rules",rules.name()).put("moves",new JSONArray(moves));
+                .put("opponent",opponent).put("names",1).put("date",date).put("komi",komi).put("rules",rules.name()).put("moves",new JSONArray(moves));
         }
 
         private static List<Integer> readMoves(JSONArray data) throws JSONException {

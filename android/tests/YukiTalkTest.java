@@ -17,14 +17,14 @@ public final class YukiTalkTest {
             for(String line:talk.lines(topic))check(keys.add(YukiTalk.key(line)),"two lines share a key: "+line);
         }
 
-        // Everyone at the school and in the novel has a life to tell about.
+        // Everyone at the school has a life to tell about.
         List<Path> files=new ArrayList<>();
-        for(SchoolStory.Person person:SchoolStory.Person.values())
-            files.add(Paths.get("android/assets/"+person.name().toLowerCase(Locale.ROOT)+"-lines.txt"));
+        for(SchoolStory.Person person:SchoolStory.Person.SCHOOL)
+            files.add(Paths.get("android/assets/"+person.file("","-lines.txt")));
         try(DirectoryStream<Path> novel=Files.newDirectoryStream(Paths.get("docs/characters/stories"),"*-lines.txt")) {
             for(Path file:novel)files.add(file);
         }
-        check(files.size()==14,"five at the school and nine in the novel: "+files.size());
+        check(files.size()==14,"thirteen at the school and one who left: "+files.size());
         Set<String> all=new HashSet<>();
         for(Path file:files) {
             YukiTalk person=talk(new String(Files.readAllBytes(file),StandardCharsets.UTF_8),1);

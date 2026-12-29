@@ -52,7 +52,22 @@ final class SchoolStory {
             "Сегодня мы здесь вдвоём, без уроков и тетрадей. Давай напишем желания на бумажных лентах и повесим рядом?",
             "Пожелать нам больше таких вечеров", "Загадать поездку на турнир",
             "Хочу спросить тебя кое о чём личном. Мне дороги наши прогулки. Если ты тоже этого хочешь, давай будем парой. Занятия в любом случае останутся занятиями.",
-            "На следующий праздник Сёко приносит две ленты. На обеих одно желание — возвращаться сюда вместе каждую осень.");
+            "На следующий праздник Сёко приносит две ленты. На обеих одно желание — возвращаться сюда вместе каждую осень."),
+        // The people of the novel. YUKI above is the coach Shoko: her key is in saved games.
+        RIN("Рин","3d",23,"Лезет в драку с первого хода","Садись. Поддаваться не буду."),
+        KEI("Кэй","2d",24,"Всё пересчитывает по три раза","Рад знакомству. Сыграем? Торопить не буду."),
+        NOVEL_YUKI("Юки","2d",22,"Играет ради удовольствия","Привет! Место у окна свободно. Сыграем, пока чай не остыл?"),
+        AYA("Ая","1k",21,"Ведёт журнал и расписание","Привет! Журнал я отложила. Есть время на партию?"),
+        NANA("Нана","2k",22,"Шутит и приносит печенье","Дамы и господа, у нас гости! Печенье вот тут. Сыграем?"),
+        DZUN("Дзюн","2k",23,"Придумывает задачи","О, привет! Я как раз придумал задачу! Но сначала сыграем!"),
+        SOTA("Сота","3k",24,"Тихо начинает и собирает своё в конце","Привет. Извини, тут крошки, сейчас уберу… Сыграем?"),
+        NOVEL_MIO("Мио","3k",20,"Рисует птиц и составляет задачи","Привет. Сейчас дорисую птицу и освобожусь. Сыграем?"),
+        MORI("Мори","5d",0,"Преподаёт го двадцать лет","Садись, доска свободна. Сегодня я не учитель. Сыграем?");
+
+        /** Everyone who can be met at the school, from the weakest. MIO left it, her games are kept. */
+        static final Person[] SCHOOL={NOVEL_MIO,SOTA,NANA,DZUN,AYA,HANA,REN,KEI,NOVEL_YUKI,RIN,HARU,YUKI,MORI};
+        /** The portrait is a file of its own, not a part of the common picture. */
+        static final int OWN=-2;
 
         final String name,rank,bio,intro,first,second,win,loss,kind,study,date,close,curious,confess,ending;
         final int age,portrait;
@@ -66,11 +81,21 @@ final class SchoolStory {
             this.confess=confess;this.ending=ending;
         }
 
+        /** The novel tells their story itself. */
+        Person(String name,String rank,int age,String bio,String intro) {
+            this(name,rank,age,OWN,bio,intro,null,null,null,null,null,null,null,null,null,null,null);
+        }
+
+        String file(String prefix,String suffix) {return prefix+name().toLowerCase(java.util.Locale.ROOT)+suffix;}
+
         static Person find(String key) {
             for(Person person:values())if(person.name().equals(key))return person;
             return null;
         }
-        String title(){return name+"  ·  "+rank+"  ·  "+age+" "+(age==24?"года":"лет");}
+        String title() {
+            int last=age%10;
+            return name+"  ·  "+rank+(age==0?"":"  ·  "+age+" "+(last==1?"год":last>1&&last<5?"года":"лет"));
+        }
     }
 
     enum Stage { INTRO, PRACTICE, REPLY, WALK, INVITE, DATE, FINAL, CONFESSION, FRIENDS, COUPLE }

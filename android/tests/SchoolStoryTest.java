@@ -5,7 +5,7 @@ import org.gomasters.mobile.SchoolStory.Stage;
 
 public final class SchoolStoryTest {
     public static void main(String[] args) {
-        for(Person p:Person.values())for(int result=0;result<=2;result++) {
+        for(Person p:Person.values())if(p.portrait!=Person.OWN)for(int result=0;result<=2;result++) {
             SchoolStory s=new SchoolStory();
             require(Person.find(p.name())==p);
             require(s.stage==Stage.INTRO&&!s.line(p).isEmpty());
@@ -31,6 +31,10 @@ public final class SchoolStoryTest {
             require(s.stage==Stage.FRIENDS);
         }
         require(Person.find("")==null);
+        require(Person.RIN.title().endsWith("23 года")&&Person.AYA.title().endsWith("21 год")&&Person.HANA.title().endsWith("24 года"));
+        require(Person.MORI.title().endsWith("5d")&&Person.HARU.title().endsWith("28 лет"));
+        java.util.Set<Person> school=new java.util.HashSet<>(java.util.Arrays.asList(Person.SCHOOL));
+        require(school.size()==Person.SCHOOL.length&&school.size()==Person.values().length-1&&!school.contains(Person.MIO));
         System.out.println("Five school routes, outcomes and replay protection passed");
     }
     private static void require(boolean ok) {if(!ok)throw new AssertionError();}
