@@ -36,7 +36,7 @@
 
 Начало:
 
-> Cute 90s manga pixel art avatar for a cozy Japanese RPG. Clean anime face, large sparkling eyes with bright highlights, tiny simple nose, small mouth, soft pink blush marks on the cheeks. Thick dark pixel outline, big glossy shapes of hair, flat cel shading with one soft shadow, bright warm colours, chunky even pixels. Head and shoulders, large face.
+> Cute 90s manga pixel art avatar for a cozy Japanese RPG. Clean anime face, large sparkling eyes with bright highlights, tiny simple nose, small mouth, soft pink blush marks on the cheeks. Thick dark pixel outline, big glossy shapes of hair, flat cel shading with one soft shadow, bright warm colours, chunky even pixels. Head and shoulders in a medium close-up, the whole head and all of the hair fit inside the picture with free space above and on both sides.
 
 Окончание:
 
