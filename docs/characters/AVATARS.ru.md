@@ -8,7 +8,7 @@
 ## Общие требования
 
 - Квадрат, голова и плечи, лицо занимает примерно 60 % высоты. Исходник от 1024 × 1024, для приложения 168 × 168.
-- Пиксельная графика в духе 16-битных игр: чёткие квадратные пиксели, тёмный контур, мало цветов, без размытия.
+- Манга девяностых в крупных пикселях, как портреты приложения: большие блестящие глаза, крошечный нос, румянец, одна мягкая тень, толстый тёмный контур. Без реализма и синих теней на коже.
 - Герои японцы, кроме Томаса. Современная повседневная одежда. Все главные герои взрослые.
 - Фон одноцветный, свой у каждого. Без надписей, рамок и доски го.
 - Свет тёплый, сверху слева, один для всех.
@@ -20,7 +20,7 @@
 
 | Герой | Возраст | Лицо | Волосы | Главная деталь | Фон |
 |---|---:|---|---|---|---|
-| Рин | 23 | Квадратный подбородок, прямые густые брови | Чёрные, до подбородка, неровный срез, верх стянут в узелок | Красная резинка на запястье | Кирпично-красный |
+| Рин | 23 | Квадратный подбородок, прямые густые брови | Чёрные, до подбородка, неровный срез, верх стянут в узелок | Дерзкая полуулыбка | Кирпично-красный |
 | Нана | 22 | Круглое, веснушки, ямочки, щербинка | Медно-рыжие, короткое пышное облако кудрей | Большие разные серьги | Солнечно-жёлтый |
 | Мио | 20 | Маленькое, острый подбородок, большие глаза | Тёмно-каштановые, густая прямая чёлка, длинная коса | Карандаш за ухом | Сиреневый |
 | Ая | 21 | Длинный овал, высокий лоб, родинка под глазом | Чёрные, гладкие, тугой высокий пучок | Карандаш в пучке, часы | Чистый голубой |
@@ -32,13 +32,19 @@
 
 ## Общая часть запроса
 
-Добавляйте её перед описанием каждого персонажа.
+Модель Midjourney Niji 8. Соберите запрос так: общее начало, описание персонажа из его раздела, окончание. Образец стиля — портрет из самого приложения.
 
-> Square head-and-shoulders avatar, premium 16-bit JRPG character portrait, crisp uniform square pixels, dark ink outlines, limited cel-shaded palette, warm light from the upper left. Large expressive face with distinctive individual features, modern everyday clothes. Flat single-colour background. No text, no frame, no UI, no blur, no go board. The face must be unique and must not share a template with other characters in the set.
+Начало:
 
-Чего избегать:
+> Cute 90s manga pixel art avatar for a cozy Japanese RPG. Clean anime face, large sparkling eyes with bright highlights, tiny simple nose, small mouth, soft pink blush marks on the cheeks. Thick dark pixel outline, big glossy shapes of hair, flat cel shading with one soft shadow, bright warm colours, chunky even pixels. Head and shoulders, large face.
 
-> Avoid: identical anime faces, same eye shape on every character, glamour makeup, school uniform, kimono, fantasy hair colours, revealing clothes, extra fingers, lettering.
+Окончание:
+
+```
+--no realism, photo, dramatic lighting, blue shadows on skin, text, frame --ar 1:1 --s 100 --niji 8 --sref https://raw.githubusercontent.com/MurasakibaraTanuki/Go-game-agent-/38dcf1ad59f1451c95f695a2f5d91c05511c2e34/android/assets/school-portrait.png --sw 300
+```
+
+Если в описании внешности ниже упомянуты скулы, бледность, тени под глазами или вытертая ткань, это характер, а не рисунок: в манге их передают формой глаз и выражением.
 
 ---
 
@@ -51,16 +57,16 @@
 **Внешность**
 - Лицо: квадратный подбородок, чёткие скулы, прямой нос. Косметики нет.
 - Глаза: узкие, почти чёрные, смотрят прямо на зрителя. Брови прямые, густые, низко над глазами.
-- Губы: сжаты, один уголок чуть приподнят.
+- Губы: дерзкая полуулыбка.
 - Волосы: чёрные с синеватым отливом, до подбородка, срез неровный, будто стригла сама. Верхняя часть стянута назад в маленький узелок, лоб открыт, две пряди выбились.
-- Одежда: чёрный свитер крупной вязки, рукава подтянуты.
-- Поза: корпус подан вперёд, кулак у подбородка, на запястье красная резинка.
+- Одежда: чёрный свитер с высоким воротом.
+- Поза: корпус подан вперёд. Руки не видны: с ними Midjourney ошибается.
 
-**Выражение.** «Садись. Поддаваться не буду». Собранность, но не злость.
+**Выражение.** «Садись. Поддаваться не буду». Азарт и уверенность, не мрачность.
 
 **Не надо.** Делать её похожей на парня, рисовать злодейкой или томной красавицей.
 
-> Rin, Japanese woman, 23, strongest player in a go school. Square jaw, defined cheekbones, straight nose, thick straight low eyebrows, narrow near-black eyes looking directly at the viewer, lips pressed with one corner slightly raised. Blue-black chin-length hair with an uneven self-cut edge, upper half tied back into a tiny knot, open forehead, two loose strands. Chunky black knitted sweater with pushed-up sleeves, leaning forward, fist under her chin, a red hair elastic on her wrist. Clearly feminine, athletic, intense and focused, not angry. Brick-red background.
+> Rin, young woman, 23, bold and stubborn go player. Sharp cat-like dark eyes full of spark, straight thick eyebrows, confident playful half smile. Blue-black chin-length hair with choppy ends, upper half in a tiny messy top knot, two loose strands. Black turtleneck sweater. Leaning a little forward, ready for a challenge. Plain flat vermilion red background.
 
 **Другие эмоции.** Азарт: улыбка одной стороной, глаза блестят. Проигрыш: взгляд вниз, брови сведены, рука в волосах.
 
@@ -82,7 +88,7 @@
 
 **Не надо.** Кукольной красоты. Она живая и смешная, но не клоун.
 
-> Nana, Japanese woman, 22, the comedian of the group. Round face, soft cheeks, dimples, freckles across the nose, a small gap between her front teeth, wide open smile caught mid-sentence. Big round light-brown eyes, one eyebrow raised higher than the other, faint shadows under the eyes from night work. Dyed copper-red hair in a short fluffy cloud of tight curls down to the earlobes. Grass-green cardigan buttoned one hole off over a cream T-shirt, large mismatched earrings: a yellow lemon slice and a red ball. Head tilted, one open palm raised like a show host. Warm, funny, lively. Sunny yellow background.
+> Nana, young woman, 22, the funniest person in the room. Big round golden-brown eyes, one eyebrow up, freckles, wide open laughing mouth. Short fluffy cloud of copper-red curls. Grass-green cardigan over a cream T-shirt, big mismatched earrings: a lemon slice and a red ball. One open palm raised like a show host. Plain flat sunny yellow background.
 
 **Другие эмоции.** Обида: улыбка осталась, а брови поднялись домиком. Серьёзность: серёг нет, рот закрыт, взгляд прямой.
 
@@ -104,7 +110,7 @@
 
 **Не надо.** Грусти, слёз и детского вида. Ей двадцать.
 
-> Mio, Japanese woman, 20, adult, quiet puzzle maker who draws birds. Small face, pointed chin, slightly protruding ears, a graphite smudge on the side of her nose. Very large attentive grey-brown eyes, thin even eyebrows half hidden by the fringe, small lips slightly pursed as if counting. Dark chestnut hair, thick straight blunt fringe down to the eyebrows, one long heavy braid over the shoulder with a plain black tie. Loose dusty-blue shirt with a round collar and a tiny grumpy-bird pin, yellow pencil behind the ear, holding a sketchbook against her chest. Calm, precise, quietly amused, not sad. Lavender background.
+> Mio, young woman, 20, a quiet puzzle maker. Very big round grey eyes, attentive and curious, small shy smile. Dark chestnut hair, thick straight fringe, one long heavy braid over the shoulder. Loose dusty-blue shirt with a round collar and a tiny grumpy-bird pin, a yellow pencil behind her ear, a small smudge of graphite on her cheek. Plain flat lavender background.
 
 **Другие эмоции.** Нашла ошибку: глаза шире, карандаш уже в руке. Радость: закрытая улыбка, глаза-полумесяцы.
 
@@ -126,7 +132,7 @@
 
 **Не надо.** Строгой начальницы с холодным лицом.
 
-> Aya, Japanese woman, 21, keeps the school register and looks after everyone. Long oval face, high forehead, straight nose, a tiny mole under her left eye. Almond-shaped dark-brown eyes glancing slightly aside as if watching the whole room, thin eyebrows with raised inner ends, lips parted, about to remind someone of something. Smooth black hair with an exact centre parting, tight high bun with a pencil stuck through it, not a single stray strand. Ironed white shirt buttoned to the top, leather-strap wristwatch, a paper-covered register held at her shoulder, very straight posture. Kind, attentive, a little anxious, not cold. Clear light-blue background.
+> Aya, young woman, 21, the caring organiser. Almond-shaped dark-brown eyes, slightly worried raised eyebrows, kind small smile, a tiny mole under one eye. Smooth black hair with a neat centre parting and a high round bun with a pencil stuck through it. Crisp white shirt buttoned to the top, a notebook held at her shoulder. Plain flat clear light blue background.
 
 **Другие эмоции.** Спохватилась: ладонь у рта. Отдыхает: пучок распущен, прядь на щеке, взгляд удивлённый.
 
@@ -148,7 +154,7 @@
 
 **Не надо.** Кудрей и серёг: они принадлежат Нане. Не рисовать фартук, тесто и пироги.
 
-> Yuki, Japanese woman, 22, a strong player who pretends not to care about winning. Soft slightly wide face, upturned nose tip, cheeks pink from the warmth of the cup. Wide-set greenish-hazel eyes with heavy half-lowered sleepy lids, relaxed light eyebrows, one-sided half smile. Straight tousled shoulder-blade-length hair dyed milk-tea beige, partly tucked into the scarf, one strand stuck to her cheek. Oversized cream knitted scarf, loose navy shirt with a visible white powdery smudge on the cuff, both hands holding a plain steaming cup near her chin. Cosy, drowsy, secretly sharp. No curls, no earrings, no apron, no pastry. Soft peach dawn background.
+> Yuki, young woman, 22, dreamy and relaxed. Sleepy half-closed green eyes, soft one-sided smile, rosy cheeks. Long straight messy milk-tea beige hair tucked into a huge cream knitted scarf. Loose navy shirt, a white powdery smudge on the cuff. Holding a steaming teacup with both hands near her chin. Plain flat soft peach background.
 
 **Другие эмоции.** Проснулся интерес: глаза открылись полностью, чашка опущена. Задело: улыбка есть, а взгляд ушёл в чашку.
 
@@ -170,7 +176,7 @@
 
 **Не надо.** Высокомерия и прищура злодея.
 
-> Kei, Japanese man, 24, extremely polite and precise go player. Narrow elongated face, high cheekbones, thin nose with a slight bump, slightly pale skin. Long dark-brown eyes, tired but steady, thin straight eyebrows, closed thin lips with a barely visible courteous smile. Black hair combed with an exact side parting and one unruly strand at the crown. Spotless charcoal blazer with a faintly worn cuff, white shirt, thin navy tie, perfectly level shoulders, frontal symmetrical pose. A bright hot-pink pen in the breast pocket is the only vivid accent. Dignified, reserved, honest, not arrogant. Dark navy background.
+> Kei, young man, 24, very polite and precise. Narrow calm dark-brown eyes, thin straight eyebrows, a small courteous smile. Neat black hair with a side parting and one rebellious strand sticking up. Charcoal blazer, white shirt, thin navy tie, a bright hot-pink pen in the breast pocket. Facing straight ahead, perfectly tidy. Plain flat deep navy background.
 
 **Другие эмоции.** Обижен: улыбка вежливее, взгляд неподвижный. Рад: глаза теплеют, непослушных прядей уже две.
 
@@ -193,7 +199,7 @@
 
 **Не надо.** Рисовать неудачника или гения. Не показывать медицинскую форму: место работы раскрывается позже.
 
-> Sota, Japanese man, 24, gentle shift worker who apologises out of habit. Broad soft face, rounded nose, large slightly protruding ears. Warm dark-brown eyes behind slightly crooked rectangular black glasses, one temple repaired with a small white plaster, eyebrows slanted up in the middle, closed apologetic smile. Short dark-chestnut hair flattened on the left side as if he just woke up. Grey hoodie with a stretched collar and a few cookie crumbs on the shoulder, positioned slightly off-centre as if making room for someone, one hand on the back of his neck. Kind, tired, quietly observant. No medical uniform. Sea-green background.
+> Sota, young man, 24, gentle and apologetic. Warm brown eyes behind slightly crooked rectangular black glasses with a small white plaster on one side, eyebrows tilted up in the middle, shy sorry smile. Short dark-chestnut hair, flattened on one side from sleep. Soft grey hoodie, a couple of cookie crumbs on the shoulder. Plain flat sea green background.
 
 **Другие эмоции.** Считает: очки на кончике носа, губы шевелятся, вины нет совсем. Смех: глаза закрыты, очки съехали.
 
@@ -215,7 +221,7 @@
 
 **Не надо.** Спокойной усмешки красавца. Он весь в движении.
 
-> Jun, very tall Japanese man, 23, loud enthusiastic inventor of go problems. Long face, cleft chin, big nose, a smear of blue ink on his cheek. Wide-open light-brown eyes, one slightly larger than the other, thick eyebrows flying up, huge toothy grin. Thick reddish-brown hair standing straight up. Large blue-and-white checked shirt with rolled sleeves, folded doodled napkins sticking out of the breast pocket. Bursting diagonally into the frame, the top of his hair cropped by the edge, one hand raising a pencil. Energetic, excited, a little clumsy. Bright orange background.
+> Jun, tall young man, 23, loud and full of ideas. Wide shining light-brown eyes, thick eyebrows flying up, a huge toothy grin. Spiky reddish-brown hair standing straight up, a smear of blue ink on his cheek. Big blue-and-white checked shirt. Bursting into the picture at an angle, one hand raising a pencil. Plain flat bright orange background.
 
 **Другие эмоции.** Нашёл дырку в своей задаче: рот буквой «О». Обижен: губы трубочкой, волосы чуть опали.
 
@@ -237,7 +243,7 @@
 
 **Не надо.** Кимоно, длинной бороды и вида мудреца с горы.
 
-> Mori, Japanese man, about 58, go teacher for twenty years. Broad tanned face, deep wrinkles around the eyes and across the forehead, large nose. Small dark eyes under heavy lids, watching attentively, thick eyebrows still black, mouth almost straight while the eyes smile. Grey crew cut with receding temples, short grey beard. Old brown corduroy jacket with stretched pockets over a dark-green turtleneck, chalk smudge on the lapel, a wrapped candy peeking out of the breast pocket. Leaning slightly forward as if looking over a student's shoulder. Calm, dry-humoured, dependable. No kimono, no long beard. Dark olive background.
+> Mori, man of 58, a calm go teacher with dry humour. Small kind dark eyes under heavy lids, thick black eyebrows, a few simple lines around the eyes, almost straight mouth. Short grey hair, short grey beard. Old brown corduroy jacket over a dark-green turtleneck, a chalk smudge on the lapel, a wrapped candy in the breast pocket. Plain flat olive green background.
 
 **Другие эмоции.** Доволен: морщин у глаз больше, рот всё так же прямой. Недоволен: одна бровь выше.
 
