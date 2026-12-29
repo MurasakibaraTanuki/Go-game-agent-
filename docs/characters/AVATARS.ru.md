@@ -1,5 +1,7 @@
 # Внешность персонажей новеллы для аватарок
 
+> **Внешность девяти главных героев утверждена по рисункам.** Актуальное описание, правки и порядок работы: [задание для GPT](GPT_TASK.ru.md). Здесь остались характеры, детали из текста, эмоции и второстепенные лица.
+
 Описание для новых рисунков. Прежние портреты, спрайты и концепты не использованы. Источник: текст новеллы, редакция 2.19.
 
 - **Из текста** — это сказано в новелле, менять нельзя.
@@ -8,7 +10,7 @@
 ## Общие требования
 
 - Рисуем героя по пояс, квадрат 2048 × 2048, над головой и по бокам свободное место. Из картинки вырезаются портрет 168 × 168 и фигура без фона для сцен.
-- Манга девяностых в мелких пикселях, примерно 150 клеток на сторону, как портреты соперников в приложении: большие блестящие глаза, крошечный нос, румянец, одна мягкая тень, тонкий тёмный контур. Без реализма и синих теней на коже.
+- Манга девяностых в мелких пикселях, примерно 168 клеток на сторону, как портреты соперников в приложении: большие блестящие глаза, крошечный нос, румянец, одна мягкая тень, тонкий тёмный контур. Без реализма и синих теней на коже.
 - Герои японцы, кроме Томаса. Современная повседневная одежда. Все главные герои взрослые.
 - Фон одноцветный, свой у каждого. Без надписей, рамок и доски го.
 - Свет тёплый, сверху слева, один для всех.
@@ -20,15 +22,15 @@
 
 | Герой | Возраст | Лицо | Волосы | Главная деталь | Фон |
 |---|---:|---|---|---|---|
-| Рин | 23 | Квадратный подбородок, прямые густые брови | Чёрные, до подбородка, неровный срез, верх стянут в узелок | Подпёрла щёку, усмешка | Серо-бирюзовый |
-| Нана | 22 | Круглое, веснушки, ямочки, щербинка | Медно-рыжие, короткое пышное облако кудрей | Большие разные серьги | Солнечно-жёлтый |
-| Мио | 20 | Маленькое, острый подбородок, большие глаза | Тёмно-каштановые, густая прямая чёлка, длинная коса | Карандаш за ухом | Сиреневый |
-| Ая | 21 | Длинный овал, высокий лоб, родинка под глазом | Чёрные, гладкие, тугой высокий пучок | Карандаш в пучке, часы | Чистый голубой |
-| Юки | 22 | Мягкое, широко поставленные сонные глаза | Цвета чая с молоком, прямые, растрёпанные, до лопаток | Чашка и мука на рукаве | Персиковый, как рассвет |
-| Кэй | 24 | Узкое, высокие скулы, тонкий нос | Чёрные, ровный боковой пробор | Ярко-розовая ручка в кармане | Тёмно-синий |
-| Сота | 24 | Широкое, мягкое, большие уши | Тёмно-каштановые, с одной стороны примяты | Очки с заклеенной дужкой | Морской зелёный |
-| Дзюн | 23 | Длинное, крупный нос, широкая улыбка | Рыжевато-каштановые, стоят торчком | Чернила на щеке | Оранжевый |
-| Мори | около 58 | Широкое, глубокие морщины у глаз | Седой короткий ёжик, залысины, короткая борода | Мел на лацкане | Тёмно-оливковый |
+| Рин | 23 | Янтарные кошачьи глаза, усмешка | Иссиня-чёрные, до плеч, узелок с красной резинкой | Щека на ладони, красный свитер | Серо-бирюзовый |
+| Нана | 22 | Зелёные глаза, веснушки, щербинка | Рыжие короткие кудри | Подмигивание, серьги-лимоны | Сливовый |
+| Мио | 20 | Большие серебристые глаза | Тёмно-каштановые, прямая чёлка, толстая коса | Карандаш за ухом, значок с птицей | Сиреневый |
+| Ая | 21 | Бирюзовые глаза, родинка | Карамельные, косая чёлка, высокий пучок | Карандаш в пучке, открытая улыбка | Коралловый |
+| Юки | 22 | Полузакрытые серо-зелёные глаза, румянец | Цвета чая с молоком, длинные, прямые | Большой кремовый шарф | Светлый серо-зелёный |
+| Кэй | 24 | Узкое, тёмно-синие глаза | Чёрные, пробор, одна непослушная прядь | Ярко-розовая ручка в кармане | Охристый |
+| Сота | 24 | Мягкое, ореховые глаза, румянец | Шоколадные, лохматые | Очки набекрень, пластырь на дужке | Зелёный |
+| Дзюн | 23 | Длинное, золотисто-карие глаза, улыбка во весь рот | Песочные, торчат во все стороны | Чернила на щеке, салфетка в кармане | Бирюзовый |
+| Мори | около 58 | Широкое, морщинки, тёмные брови | Серебристо-седые, зачёсаны назад, короткая борода | Мел на лацкане, леденец | Терракотовый |
 
 ## Общая часть запроса
 
@@ -38,7 +40,9 @@
 
 В конце добавьте: `No text, no frame.`
 
-Утверждённый уровень: `reference/rin-smirk.png` и `reference/rin-smile.png`. Остальные герои должны быть не хуже.
+Начало должно стоять первым, до описания героя. Допишите к нему `no hands in the picture`: руки у генератора часто ломаются. Готовых героев к запросу не прикладывайте, иначе новый станет их копией. Лицо через Edit не правьте: оно становится старше и реалистичнее.
+
+Эти запросы пригодятся для второстепенных лиц. Девять главных героев уже нарисованы.
 
 ---
 
@@ -48,19 +52,9 @@
 
 **Из текста.** Свитер, резинка на запястье, след мела на большом пальце.
 
-**Внешность**
-- Лицо: квадратный подбородок, чёткие скулы, прямой нос. Косметики нет.
-- Глаза: узкие, почти чёрные, смотрят прямо на зрителя. Брови прямые, густые, низко над глазами.
-- Губы: дерзкая полуулыбка.
-- Волосы: чёрные с синеватым отливом, до подбородка, срез неровный, будто стригла сама. Верхняя часть стянута назад в маленький узелок, лоб открыт, две пряди выбились.
-- Одежда: чёрный свитер с высоким воротом.
-- Поза: корпус подан вперёд. Руки не видны: с ними Midjourney ошибается.
+**Внешность.** Утверждена: [задание, Рин](GPT_TASK.ru.md#рин-23-года-rin).
 
 **Выражение.** «Садись. Поддаваться не буду». Азарт и уверенность, не мрачность.
-
-**Не надо.** Делать её похожей на парня, рисовать злодейкой или томной красавицей.
-
-> RIN, Japanese woman, 23, the strongest and boldest player of a go school. Charming, athletic, full of energy. Head tilted to one side, cheek resting on her hand, a confident smirk as if she has just thought of a winning move, one eyebrow raised. Large lively amber-brown cat-like eyes, light blush. Glossy blue-black hair to the chin with soft layered strands, a small messy half-up knot with a red hair tie. Cosy crimson knitted sweater. Muted teal background. Feminine and cute, not angry, not masculine.
 
 **Другие эмоции.** Азарт: улыбка одной стороной, глаза блестят. Проигрыш: взгляд вниз, брови сведены, рука в волосах.
 
@@ -70,19 +64,9 @@
 
 **Из текста.** Зелёный кардиган, серьги, которые она снимает перед важной партией, банка печенья.
 
-**Внешность**
-- Лицо: круглое, щёки мягкие, ямочки, веснушки на носу. Между передними зубами щербинка.
-- Глаза: большие, круглые, светло-карие. Брови подвижные, одна выше другой. Под глазами лёгкие тени от ночной работы.
-- Губы: рот широкий, открыт на полуслове.
-- Волосы: крашеные, медно-рыжие, короткое облако мелких кудрей до мочек ушей.
-- Одежда: травянисто-зелёный кардиган поверх кремовой футболки, одна пуговица застёгнута не на ту петлю.
-- Поза: голова наклонена, ладонь раскрыта, будто она объявляет номер. Серьги большие и разные: жёлтая долька лимона и красный шарик.
+**Внешность.** Утверждена: [задание, Нана](GPT_TASK.ru.md#нана-22-года-nana).
 
 **Выражение.** «Дамы и господа, первый ход!»
-
-**Не надо.** Кукольной красоты. Она живая и смешная, но не клоун.
-
-> NANA, Japanese woman, 22, the comedian of a go school, always performing. Playful wink with one eye, the other eye big, round and bright green, mischievous open smile with a tiny gap between the front teeth, freckles across the nose, light blush. Short fluffy cloud of bright copper-orange curls down to the ears only. Grass-green knitted cardigan over a cream T-shirt, big earrings shaped like lemon slices. Head tilted, one finger raised next to her face as if she is about to tell a joke. Muted plum background. Feminine, warm and funny, not a clown. No ponytail, no long hair, no flower.
 
 **Другие эмоции.** Обида: улыбка осталась, а брови поднялись домиком. Серьёзность: серёг нет, рот закрыт, взгляд прямой.
 
@@ -92,19 +76,9 @@
 
 **Из текста.** Длинная коса, тетрадь, карандаш, птицы.
 
-**Внешность**
-- Лицо: маленькое, подбородок острый, уши чуть торчат. На крыле носа след графита.
-- Глаза: очень большие, серо-карие, внимательные. Брови тонкие и ровные, наполовину скрыты чёлкой.
-- Губы: маленькие, чуть поджаты, как при счёте.
-- Волосы: тёмно-каштановые, прямая густая чёлка до бровей, толстая коса через плечо, перехвачена простой чёрной резинкой.
-- Одежда: свободная серо-голубая рубашка с круглым воротником, на нём маленький значок в виде сердитой птицы.
-- Поза: плечи узкие, она прижимает к себе тетрадь. За ухом жёлтый карандаш.
+**Внешность.** Утверждена: [задание, Мио](GPT_TASK.ru.md#мио-20-лет-mio).
 
 **Выражение.** Смотрит на зрителя так, будто решает, какая он птица. Спокойная, с тихой улыбкой в глазах.
-
-**Не надо.** Грусти, слёз и детского вида. Ей двадцать.
-
-> MIO, Japanese woman, 20, a quiet puzzle maker who draws birds. Shy and observant: she peeks over the top edge of an open sketchbook held in both hands, chin slightly down, a small secret smile. Very large round silver-grey eyes with long lashes, soft blush. Dark chestnut hair with a thick straight fringe down to the eyebrows and one long heavy braid falling over the shoulder. Loose dusty-blue blouse with a round collar, a short yellow pencil tucked behind the ear, a tiny round bird badge on the collar. Muted lavender background. Gentle, clever, a little funny, adult. No glasses, no loose long hair.
 
 **Другие эмоции.** Нашла ошибку: глаза шире, карандаш уже в руке. Радость: закрытая улыбка, глаза-полумесяцы.
 
@@ -114,19 +88,9 @@
 
 **Из текста.** Белая рубашка, наручные часы с заедающей застёжкой, журнал, карандаш.
 
-**Внешность**
-- Лицо: вытянутый овал, высокий лоб, прямой нос. Маленькая родинка под левым глазом.
-- Глаза: миндалевидные, тёмно-карие, взгляд чуть в сторону, она следит за всем залом. Брови тонкие, внутренние концы подняты: беспокоится.
-- Губы: приоткрыты, она сейчас что-то напомнит.
-- Волосы: чёрные, гладкие, точный прямой пробор, высокий тугой пучок, проткнутый карандашом. Ни одной лишней пряди.
-- Одежда: белая рубашка, застёгнутая доверху, выглаженная.
-- Поза: спина прямая. Рука держит журнал у плеча, на запястье часы с кожаным ремешком.
+**Внешность.** Утверждена: [задание, Ая](GPT_TASK.ru.md#ая-21-год-aya).
 
 **Выражение.** «Можно совет? Нет. Молчу». Доброта и тревога, которую она прячет.
-
-**Не надо.** Строгой начальницы с холодным лицом.
-
-> AYA, Japanese woman, 21, the caring organiser of a go school. Caught in the middle of a busy evening: she looks up from a thick paper-covered register hugged to her chest, eyebrows slightly raised, a warm slightly embarrassed smile. Large almond-shaped violet-blue eyes, a tiny beauty mark under one eye, light blush. Smooth black hair with a neat centre parting, a high round bun held by a pencil, one single strand escaping beside her cheek. Crisp white shirt with a small navy ribbon tie, a slim wristwatch. Muted sky-blue background. Kind, elegant, tidy, not strict, not cold.
 
 **Другие эмоции.** Спохватилась: ладонь у рта. Отдыхает: пучок распущен, прядь на щеке, взгляд удивлённый.
 
@@ -136,19 +100,9 @@
 
 **Из текста.** Чашка чая, шарф, рукав в чём-то белом. Почему он белый, раскрывать нельзя: это тайна новеллы.
 
-**Внешность**
-- Лицо: мягкое, немного широкое, кончик носа вздёрнут, щёки розовые от тепла чашки.
-- Глаза: широко поставленные, зеленовато-карие, веки полуопущены. Брови светлые, расслабленные.
-- Губы: полуулыбка на одну сторону.
-- Волосы: крашеные, цвета чая с молоком, прямые, до лопаток, растрёпаны и частично спрятаны под шарф. Одна прядь прилипла к щеке.
-- Одежда: большой вязаный шарф цвета топлёного молока, свободная тёмно-синяя рубашка.
-- Поза: обеими руками держит у подбородка простую чашку с паром. На тёмной манжете заметный белый след.
+**Внешность.** Утверждена: [задание, Юки](GPT_TASK.ru.md#юки-22-года-yuki).
 
 **Выражение.** Почти заснула, но всё видит. «Мне всё равно, кто победит. Почти».
-
-**Не надо.** Кудрей и серёг: они принадлежат Нане. Не рисовать фартук, тесто и пироги.
-
-> YUKI, Japanese woman, 22, a dreamy player who pretends not to care about winning. Sleepy and cosy: she holds a warm teacup close to her chin with both hands, thin steam rising, head leaning to one side, a lazy sweet half smile. Large half-closed misty-green eyes with heavy lashes, rosy cheeks. Long straight silky hair in a pale milk-tea beige colour, slightly tousled, partly tucked into an oversized cream knitted scarf. Loose dark-navy shirt with a small smudge of white powder on the cuff. Muted warm peach background. Soft, charming, secretly clever. No curls, no earrings, no food.
 
 **Другие эмоции.** Проснулся интерес: глаза открылись полностью, чашка опущена. Задело: улыбка есть, а взгляд ушёл в чашку.
 
@@ -158,19 +112,9 @@
 
 **Из текста.** Аккуратный пиджак, ярко-розовая ручка, платок, чашка простого кипятка.
 
-**Внешность**
-- Лицо: узкое, вытянутое, скулы высокие, нос тонкий с небольшой горбинкой. Лёгкая бледность.
-- Глаза: длинные, тёмно-карие, усталые, взгляд ровный. Брови тонкие и прямые.
-- Губы: тонкие, закрыты, почти незаметная вежливая улыбка.
-- Волосы: чёрные, ровный боковой пробор, зачёсаны. На макушке одна непослушная прядь.
-- Одежда: графитовый пиджак, белая рубашка, тёмно-синий тонкий галстук. Пиджак безупречно чистый, но манжета чуть вытерта.
-- Поза: анфас, плечи ровные, самая симметричная из всех. В нагрудном кармане ярко-розовая ручка, единственное яркое пятно.
+**Внешность.** Утверждена: [задание, Кэй](GPT_TASK.ru.md#кэй-24-года-kei).
 
 **Выражение.** «Благодарю. Этого я не учёл».
-
-**Не надо.** Высокомерия и прищура злодея.
-
-> KEI, handsome Japanese man, 24, an extremely polite and precise go player. He turns slightly towards the viewer with a calm courteous smile and thoughtful eyes, lightly touching his chin with the end of a bright hot-pink pen. Long narrow dark-blue eyes, fine straight eyebrows. Neat black hair with a side parting and one rebellious strand sticking up at the crown. Charcoal blazer, crisp white shirt, slim dark-blue tie. Muted golden-ochre background. Elegant, gentle, a little shy behind his manners, clean-shaven, not arrogant. No glasses, no long hair.
 
 **Другие эмоции.** Обижен: улыбка вежливее, взгляд неподвижный. Рад: глаза теплеют, непослушных прядей уже две.
 
@@ -180,20 +124,9 @@
 
 **Из текста.** Очки, крошки на рукаве, телефон, который может зазвонить с работы.
 
-**Внешность**
-- Лицо: широкое, мягкое, нос картошкой, уши большие, чуть оттопырены.
-- Глаза: тёплые, тёмно-карие, за очками. Брови домиком.
-- Губы: виноватая улыбка, закрытая.
-- Очки: прямоугольные, в чёрной оправе, сидят чуть криво. Одна дужка заклеена белым пластырем.
-- Волосы: тёмно-каштановые, короткие, слева примяты, будто он только что спал.
-- Одежда: серая толстовка с растянутым воротом, на плече пара крошек.
-- Поза: сдвинут чуть в сторону от центра, как будто уступает место. Рука на затылке.
+**Внешность.** Утверждена: [задание, Сота](GPT_TASK.ru.md#сота-24-года-sota).
 
 **Выражение.** «Извини. То есть спасибо».
-
-**Не надо.** Рисовать неудачника или гения. Не показывать медицинскую форму: место работы раскрывается позже.
-
-> SOTA, Japanese man, 24, a kind and sleepy shift worker who apologises out of habit. He rubs the back of his neck with one hand and gives a warm sheepish smile, eyebrows tilted up in the middle. Big soft hazel eyes behind slightly crooked rectangular black glasses, light blush. Messy dark-brown hair, flattened on one side as if he has just woken up. Oversized soft grey hoodie, a white cord hanging unevenly, a few cookie crumbs on the sleeve. Muted sage-green background. Lovable, gentle, boyish charm, not weak, not sad.
 
 **Другие эмоции.** Считает: очки на кончике носа, губы шевелятся, вины нет совсем. Смех: глаза закрыты, очки съехали.
 
@@ -203,19 +136,9 @@
 
 **Из текста.** Высокий, с карандашом, рисует на всём подряд.
 
-**Внешность**
-- Лицо: длинное, подбородок с ямкой, крупный нос, на щеке мазок синих чернил.
-- Глаза: светло-карие, широко открыты, один чуть больше. Брови густые, взлетели вверх.
-- Губы: улыбка во весь рот, видны зубы.
-- Волосы: рыжевато-каштановые, густые, стоят торчком.
-- Одежда: рубашка в крупную сине-белую клетку, рукава закатаны, из кармана торчат сложенные салфетки с рисунками.
-- Поза: влетает в кадр по диагонали, макушка обрезана краем. Карандаш поднят вверх.
+**Внешность.** Утверждена: [задание, Дзюн](GPT_TASK.ru.md#дзюн-23-года-jun).
 
 **Выражение.** «У меня идея! Потом расскажу».
-
-**Не надо.** Спокойной усмешки красавца. Он весь в движении.
-
-> JUN, tall Japanese man, 23, a loud cheerful inventor of go problems. He leans towards the viewer and points a pencil at them with an enormous excited grin, as if shouting that he has an idea. Wide bright golden-brown eyes, thick lively eyebrows flying up, a smear of blue ink on his cheek. Thick spiky ginger-brown hair sticking out in all directions. Open blue-and-white checked shirt over a white T-shirt, a folded paper napkin with doodles in the breast pocket. Muted sky-turquoise background. Energetic, funny, sunny, a bit clumsy.
 
 **Другие эмоции.** Нашёл дырку в своей задаче: рот буквой «О». Обижен: губы трубочкой, волосы чуть опали.
 
@@ -225,19 +148,9 @@
 
 **Из текста.** Пиджак с карманами, в них мел и леденцы. Отвечает за ключи и лампы. Возраст в новелле не указан, 58 лет предложено здесь.
 
-**Внешность**
-- Лицо: широкое, загорелое, глубокие морщины у глаз и поперёк лба, нос крупный.
-- Глаза: небольшие, тёмные, под тяжёлыми веками, смотрят внимательно и чуть сверху. Брови густые, ещё чёрные.
-- Губы: почти не улыбается, улыбка в глазах.
-- Волосы: седой ёжик, залысины на висках. Борода короткая, седая.
-- Одежда: старый коричневый вельветовый пиджак, оттянутые карманы, тёмно-зелёная водолазка. На лацкане след мела, из нагрудного кармана торчит леденец в фантике.
-- Поза: слегка наклонился, будто смотрит на доску через плечо ученика.
+**Внешность.** Утверждена: [задание, Мори](GPT_TASK.ru.md#мори-около-58-лет-mori).
 
 **Выражение.** «Сначала сосчитай глаза, потом радуйся».
-
-**Не надо.** Кимоно, длинной бороды и вида мудреца с горы.
-
-> MORI, Japanese man, 58, a calm go teacher with a dry sense of humour. He offers the viewer a wrapped candy between two fingers, one eyebrow slightly raised, the smile is only in his eyes. Kind dark-brown eyes with laugh lines, thick dark eyebrows. Wavy silver-grey hair combed back, short neat grey beard. Old brown corduroy jacket over a dark-green turtleneck, a small chalk smudge on the lapel. Muted terracotta background. Wise, warm, slightly rumpled, handsome older man. No glasses, no kimono.
 
 **Другие эмоции.** Доволен: морщин у глаз больше, рот всё так же прямой. Недоволен: одна бровь выше.
 
@@ -259,6 +172,16 @@
 | 8 | Ранняя седина на висках, рубашка и ослабленный галстук |
 
 Женских вариантов нет, потому что рассказчик мужчина. Если в самом приложении игрок может быть любым, для него нужен ещё один набор.
+
+## Юки из приложения
+
+Тренер, 30 лет. Портреты приложения автору нравятся, их не меняем, но Юки можно обновить: в `android/assets/school-portrait.png` клетка крупнее, чем у остальных. Кимоно, кленовый лист и характер сохраняются. Запрос для Midjourney, образец `style/portrait-1.png`:
+
+> Use the attached portrait only as a style reference: same drawing quality, same soft dark outlines, same rich hair shading with many tones, same warm skin, same small pixel size, same charm. Draw a NEW character with a different face, hairstyle and clothes. Single square 16-bit pixel art JRPG character portrait, uniform small pixels, limited cel-shaded colour clusters, expressive anime eyes. Large beautiful face, all of the hair inside the picture with free space above the head, shoulders visible, no hands in the picture.
+>
+> YUKI, elegant Japanese woman, 30, a warm and playful go coach. Three-quarter view, head turned slightly to the right, eyes looking at the viewer, a gentle knowing smile as if she has already seen your next move. Soft oval face, warm brown eyes with long lashes, light blush, soft coral lips. Dark indigo-black hair in a loose low bun, wispy bangs, two long wavy strands framing the face. A red maple leaf hairpin with a small golden dangling ornament. Deep teal kimono with cream plum blossoms and a cream inner collar. Plain dark teal background.
+>
+> Graceful, kind, a little teasing, clearly an adult woman. Not a schoolgirl, not cold, not sad, no glasses, no scarf, no sparkles, no text, no signature, no frame.
 
 ## Посетители кафе
 
