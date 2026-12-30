@@ -329,7 +329,7 @@ const missed=ALL.filter(x=>!hits.has(x));
  for(const end of ['112','118','119','120','121','140','172','205'])for(const why of ['188','189','190'])assert(data.scenes[end].historyInserts.filter(x=>(x.requires||[]).includes(why)).some(x=>(r.open(['001',why,'036',end]),shown(r,x.text))),end+' '+why);
  for(const end of ['163','164','165'])assert(opts(['001','142','156',end]).split(',').includes('172'));
  /* Edition 2.14: Kei on Tuesday, and what he does with it before the vote. */
- for(const from of [['276'],['110','278'],['059','279'],['110','276','111'],['059','278','206']])assert.equal(opts(['001','014','143','154','260','156',...from]),{'110':'111','059':'206'}[from[0]]&&from.length===2?{'110':'111','059':'206'}[from[0]]:'265');
+ for(const from of [['276'],['110','278'],['059','279'],['110','276','111'],['059','278','206']])assert.equal(opts(['001','014','143','154','260','156',...from]),{'110':'111','059':'206'}[from[0]]&&from.length===2?{'110':'111','059':'206'}[from[0]]:'307');
  /* Round 9. The editor's own route: the hero and Sota give both places away. */
  {const h='001 190 002 003 236 237 005 006 007 009 010 012 013 014 016 017 018 019 285 287 020 101 102 103 141 143 144 257 146 105 106 107 161 174 147 148 149 258 151 109 262 263 110 157 160 175 268 269 152 153 154 260 156 272 277 278 111 265 266 162 207 164 204'.split(' ');
   const r=reader();r.setSeed(1);for(const skip of [[],['167']]){r.open([...h,...skip,'172','112','284','288','291']);const c=r.cup();
@@ -357,11 +357,34 @@ const missed=ALL.filter(x=>!hits.has(x));
  assert.equal(opts(['001','076','282','269']),'235,152');{const r=reader();let n=0;for(const id of Object.keys(data.scenes)){r.open([id]);n+=checkVoices(r,id)}assert.equal(n,Object.values(data.scenes).filter(s=>s.voices).length);console.log('Passed the speakers of '+n+' scenes.')}
  has(['001','253','271','280'],'И ещё конверт');has(['001','253','269','280'],'!И ещё конверт');
  for(const [h,part] of [[['015','143'],'на каком ходу он начинает нервничать'],[['014','143'],'счёт всех его партий'],[['122','142'],'десятки его партий'],[['015','143','176'],'десятки его партий']]){
-  r.open(['001',...h,'156','265']);assert.equal(data.scenes['265'].historyInserts.filter(x=>shown(r,x.text)&&r.run('applies('+JSON.stringify(x)+',new Set(history),cupState(new Set(history)))')).length,1);assert(text().includes(part));assert.equal(r.options().map(o=>o.to).join(),'266,267');
+  r.open(['001',...h,'156','265']);assert.equal(data.scenes['265'].historyInserts.filter(x=>x.position==='here'&&shown(r,x.text)&&r.run('applies('+JSON.stringify(x)+',new Set(history),cupState(new Set(history)))')).length,1);assert(text().includes(part));assert.equal(r.options().map(o=>o.to).join(),'266,267');
  }
  has(['001','156','265','266','162','207'],'Я с марта без работы');has(['001','156','265','267','162','207'],'Все успели после работы','!без работы');
  for(const end of ['163','164','165']){has(['001','156','265','266','162','207',end],'Ты с весны приходил ко мне в нём');has(['001','156','265','267','162','207',end],'заходи к часу')}
  console.log('Passed the routes of review 8 and editions 2.14 and 2.15.');
+ /* Edition 2.20: the case of the lost paper, the slips under the felt, the night in the snow. */
+ assert.equal(opts(['001','018','296']),'297,298,019');assert.equal(opts(['001','296','297']),'019');assert.equal(opts(['001','296','298']),'019');
+ assert.equal(opts(['001','299']),'300,301');for(const x of ['300','301'])assert.equal(opts(['001','299',x]),'141');
+ has(['001','298','268'],'прижимала обёртку ладонью');has(['001','268'],'!прижимала обёртку');
+ has(['001','297','156','265'],'на пятой неделе, в шутку');has(['001','276','156','265'],'Четырнадцатого сентября тоже был вторник','Значит, нас трое');has(['001','277','156','265'],'на Аю одну','!Значит, нас трое');
+ has(['001','277','156','265','266','162','207'],'я видел, как ты взяла письмо');for(const h of [['276','265','266'],['277','265','267']])has(['001','156',...h,'162','207'],'!я видел, как ты взяла письмо');
+ const CLUE={'036':'ревновать Рин умеет','052':'Два раза и с рисунком','076':'Я бы не удержалась','096':'Я бы поставила дату','131':'Ты меня с кем-то путаешь'};
+ for(const [who,part] of Object.entries(CLUE)){has(['001','300',who,'151'],'Будем знакомы',part);has(['001','301',who,'151'],'!Будем знакомы','!'+part)}
+ has(['001','300','175'],'Он в понедельник простудился');has(['001','301','175'],'!простудился');
+ /* Every pair has its own night; without a pair, and after a break, the hero spends it with Sota. */
+ for(const [who,cut,night,from] of [['036',null,'302',['276']],['076','282','304',['277','278']],['096',null,'305',['276']],['135','281','306',['277','279']],['052','283','303',['059','276','206']]]){
+  assert.equal(opts(['001',who,'156',...from]),night);if(cut)assert.equal(opts(['001',who,cut,'156',...from]),'307');
+  assert.equal(opts(['001',who,'156',...from,night]),'265');
+ }
+ for(const [h,part] of [[['275'],'Про это потом'],[['277'],'опять начал её понимать'],[['276'],'Мори жалко'],[['300'],'Болел. Я тебе чуть не проговорился'],[['301'],'Я сказал, что ты думаешь']])has(['001',...h,'156','307'],part);
+ has(['001','246','277','305'],'Про снег говорить можно','ждала, что кто-нибудь рассердится');has(['001','247','276','305'],'Снег я не устраивала','открываю рот');
+ /* Whoever left the slips is revealed once, and the last slip comes in January. */
+ for(const x of ['300','301']){
+  has(['001',x,'166'],'войлоком','!Хитрый');has(['001',x,'307','166'],'Хитрый','!войлоком');has(['001',x,'307','167'],'Хитрый');has(['001',x,'167'],'восемьдесят девять');
+  for(const k of ['166','167','307']){has(['001',x,k,'288','291'],'Кажется, мы уже играли');has(['001',x,k,'290','294'],'Кажется, мы уже играли')}
+  has(['001',x,'288','291'],'господин Такэда, с работы');
+ }
+ console.log('Passed the three moves of edition 2.20.');
 }
 /* Rereading: nothing is skipped on the first reading, later only unchanged text, and never a decision. */
 {
