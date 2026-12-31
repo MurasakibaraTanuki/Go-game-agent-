@@ -93,7 +93,8 @@ final class NovelClubScreen {
     private void stage(LinearLayout page,NovelClub.Person person) {
         Novel.Step meeting=novel.meeting(person.labels.get(0));
         if(meeting==null)return;
-        int height=screens.wide()?170:230;
+        // On a small screen the button to the board stays in sight.
+        int height=screens.wide()?150:Math.min(230,activity.getResources().getConfiguration().screenHeightDp/4);
         NovelScreen.Stage stage=new NovelScreen.Stage(activity);
         stage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         stage.addOnLayoutChangeListener((v,l,t,r,b,a,c,d,e)->stage.free(0,0,r-l,b-t));

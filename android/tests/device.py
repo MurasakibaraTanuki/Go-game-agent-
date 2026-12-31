@@ -421,7 +421,7 @@ def check_club():
     rotate(0)
     time.sleep(1)
     button("Сота")
-    exact("Сесть за доску")
+    label("Сила: 3 кю")
     picture("club-before")
     button("Сесть за доску")
     # The colour is drawn, so the first move may belong to the rival.
