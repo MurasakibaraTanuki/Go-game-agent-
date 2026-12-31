@@ -100,7 +100,7 @@
         "starts": "«Красиво. Жалко».",
         "bg": "novel-art/2.23/bg/inn-yard-v2.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": []
       },
@@ -116,7 +116,7 @@
         "starts": "«Завтра опять нападает».",
         "bg": "novel-art/2.23/bg/inn-yard-v2.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": []
       },
@@ -651,7 +651,7 @@
         "starts": "«Не двигайтесь».",
         "bg": "novel-art/2.23/bg/veranda-v2.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": []
       },
@@ -669,7 +669,7 @@
         "starts": "«Нет. Я рисовала. Когда ты",
         "bg": "novel-art/2.23/bg/veranda-v2.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": []
       },
@@ -694,7 +694,7 @@
         "starts": "«Ты просто не видела. Ты",
         "bg": "novel-art/2.23/bg/veranda-v2.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": []
       },
@@ -1028,7 +1028,7 @@
         "starts": "«Он нажимает».",
         "bg": "novel-art/2.23/bg/inn-yard-v2.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": []
       },
@@ -1160,7 +1160,7 @@
         "starts": "Подбежал Сота. Он был в",
         "bg": "novel-art/2.24/bg/snow.png",
         "people": [
-          "novel-art/characters/portraits/sota.png"
+          "novel-art/2.24/portraits/sota-shirt.png"
         ],
         "props": []
       },
@@ -1589,7 +1589,7 @@
         "starts": "«Я схожу сниму портреты с",
         "bg": "novel-art/2.23/bg/ito-night.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": []
       },
@@ -1630,7 +1630,7 @@
         "starts": "На рассвете расходились. Сота снял",
         "bg": "novel-art/2.23/bg/ito-night.png",
         "people": [
-          "novel-art/characters/portraits/sota.png"
+          "novel-art/2.24/portraits/sota-shirt.png"
         ],
         "props": []
       },
@@ -1648,7 +1648,7 @@
         "starts": "«Спасибо».",
         "bg": "novel-art/2.23/bg/ito-night.png",
         "people": [
-          "novel-art/characters/portraits/sota.png"
+          "novel-art/2.24/portraits/sota-shirt.png"
         ],
         "props": []
       },
@@ -1675,14 +1675,14 @@
       {
         "at": 1,
         "starts": "Вечером накануне голосования Мори попросил",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [],
         "props": []
       },
       {
         "at": 1,
         "starts": "Вечером накануне голосования Мори попросил",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [],
         "props": [
           "novel-art/2.23/props/blanket.png"
@@ -1696,7 +1696,7 @@
       {
         "at": 1,
         "starts": "Вечером накануне голосования Мори попросил",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [],
         "props": [
           "novel-art/2.23/props/warmer.png"
@@ -1710,7 +1710,7 @@
       {
         "at": 1,
         "starts": "Вечером накануне голосования Мори попросил",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [],
         "props": [
           "novel-art/2.23/props/heater.png"
@@ -1724,7 +1724,7 @@
       {
         "at": 1,
         "starts": "Вечером накануне голосования Мори попросил",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [],
         "props": [
           "novel-art/2.23/props/kettle.png"
@@ -1738,14 +1738,14 @@
       {
         "at": 2,
         "starts": "Шкаф стоял открытый. На столе",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [],
         "props": []
       },
       {
         "at": 4,
         "starts": "«Завтра решаем. Чем кончится, я",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
           "novel-art/characters/portraits/mori.png"
         ],
@@ -1754,7 +1754,7 @@
       {
         "at": 5,
         "starts": "«Это нечестно. Это как будто",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
           "novel-art/characters/portraits/rin.png"
         ],
@@ -1763,7 +1763,7 @@
       {
         "at": 6,
         "starts": "«Это как зонт. Берёшь, и",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
           "novel-art/characters/portraits/mori.png"
         ],
@@ -1772,14 +1772,14 @@
       {
         "at": 7,
         "starts": "Никто не двигался. Я смотрел",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [],
         "props": []
       },
       {
         "at": 8,
         "starts": "Первым вышел Кэй. Он снял",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
           "novel-art/characters/portraits/kei.png"
         ],
@@ -1788,7 +1788,7 @@
       {
         "at": 10,
         "starts": "Рин взяла чёрный камень с",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
           "novel-art/characters/portraits/rin.png"
         ],
@@ -1797,7 +1797,7 @@
       {
         "at": 11,
         "starts": "Дзюн унёс щепку от косяка.",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
           "novel-art/characters/portraits/jun.png"
         ],
@@ -1806,16 +1806,16 @@
       {
         "at": 12,
         "starts": "Мио открыла задачник на последней",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": []
       },
       {
         "at": 13,
         "starts": "«А мне можно звук? Когда",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
           "novel-art/characters/portraits/nana.png"
         ],
@@ -1824,7 +1824,7 @@
       {
         "at": 14,
         "starts": "Юки прошла вдоль стен. Остановилась",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
           "novel-art/characters/portraits/yuki.png"
         ],
@@ -1833,7 +1833,7 @@
       {
         "at": 16,
         "starts": "Ая стояла у шкафа последняя.",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [
           "novel-art/characters/portraits/aya.png"
         ],
@@ -1842,7 +1842,7 @@
       {
         "at": 18,
         "starts": "Осталась моя очередь. Я знал",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [],
         "props": []
       }
@@ -1851,7 +1851,7 @@
       {
         "at": 1,
         "starts": "Я взял крючок. Девятый. Отвёртку",
-        "bg": "novel-art/2.24/bg/class-evening.png",
+        "bg": "novel-art/2.24/bg/class-evening-v2.png",
         "people": [],
         "props": [
           "novel-art/2.23/props/hook-v2.png"
@@ -1876,7 +1876,7 @@
       {
         "at": 6,
         "starts": "Назавтра я вышел с работы",
-        "bg": "novel-art/2.24/bg/class-morning.png",
+        "bg": "novel-art/2.24/bg/class-morning-v2.png",
         "people": [
           "novel-art/characters/portraits/mori.png"
         ],
@@ -1885,14 +1885,14 @@
       {
         "at": 8,
         "starts": "Табличка «Не облокачиваться» висела на",
-        "bg": "novel-art/2.24/bg/class-morning.png",
+        "bg": "novel-art/2.24/bg/class-morning-v2.png",
         "people": [],
         "props": []
       },
       {
         "at": 10,
         "starts": "«Чего? Он всё равно не",
-        "bg": "novel-art/2.24/bg/class-morning.png",
+        "bg": "novel-art/2.24/bg/class-morning-v2.png",
         "people": [
           "novel-art/characters/portraits/rin.png"
         ],
@@ -1901,7 +1901,7 @@
       {
         "at": 11,
         "starts": "«Я эту коробку третий раз",
-        "bg": "novel-art/2.24/bg/class-morning.png",
+        "bg": "novel-art/2.24/bg/class-morning-v2.png",
         "people": [
           "novel-art/characters/portraits/mori.png"
         ],
@@ -1910,14 +1910,14 @@
       {
         "at": 12,
         "starts": "«И что получается?»",
-        "bg": "novel-art/2.24/bg/class-morning.png",
+        "bg": "novel-art/2.24/bg/class-morning-v2.png",
         "people": [],
         "props": []
       },
       {
         "at": 13,
         "starts": "«Пока всё».",
-        "bg": "novel-art/2.24/bg/class-morning.png",
+        "bg": "novel-art/2.24/bg/class-morning-v2.png",
         "people": [
           "novel-art/characters/portraits/mori.png"
         ],
@@ -1926,7 +1926,7 @@
       {
         "at": 14,
         "starts": "Последней пришла Ая. Она запыхалась.",
-        "bg": "novel-art/2.24/bg/class-morning.png",
+        "bg": "novel-art/2.24/bg/class-morning-v2.png",
         "people": [
           "novel-art/characters/portraits/aya.png"
         ],
@@ -1935,7 +1935,7 @@
       {
         "at": 15,
         "starts": "Отвёртка лежала на подоконнике. Кто-то",
-        "bg": "novel-art/2.24/bg/class-morning.png",
+        "bg": "novel-art/2.24/bg/class-morning-v2.png",
         "people": [],
         "props": [
           "novel-art/2.23/props/hook-v2.png"
@@ -2070,7 +2070,7 @@
         "starts": "«Я рисовала. Остальные две пустые».",
         "bg": "novel-art/2.23/bg/rail-hall-v2.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": [
           "novel-art/2.23/props/heater.png"
@@ -2481,7 +2481,7 @@
         "starts": "[тут]",
         "bg": "novel-art/2.23/bg/rail-hall-v2.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": [
           "novel-art/2.23/props/heater.png"
@@ -2949,7 +2949,7 @@
         "starts": "Мио подошла, посмотрела на мой",
         "bg": "novel-art/2.23/bg/wardrobe.png",
         "people": [
-          "novel-art/characters/app/mio.png"
+          "novel-art/characters/portraits/mio.png"
         ],
         "props": []
       },
@@ -3169,7 +3169,7 @@
       {
         "at": 9,
         "starts": "Мы попробовали. Прямо там, на",
-        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
         "people": [],
         "props": [
           "novel-art/2.23/props/blanket.png"
@@ -3178,7 +3178,7 @@
       {
         "at": 11,
         "starts": "«Начальник, вас подвезти? Всех. По",
-        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
         "people": [
           "novel-art/2.23/portraits/kudo.png"
         ],
@@ -3355,14 +3355,14 @@
       {
         "at": 1,
         "starts": "До обеда я был великим",
-        "bg": "novel-art/2.24/bg/buffet.png",
+        "bg": "novel-art/2.24/bg/buffet-v2.png",
         "people": [],
         "props": []
       },
       {
         "at": 2,
         "starts": "«В финале у тебя опять",
-        "bg": "novel-art/2.24/bg/buffet.png",
+        "bg": "novel-art/2.24/bg/buffet-v2.png",
         "people": [
           "novel-art/characters/portraits/rin.png"
         ],
@@ -3371,7 +3371,7 @@
       {
         "at": 3,
         "starts": "«Статистически теперь мы фавориты».",
-        "bg": "novel-art/2.24/bg/buffet.png",
+        "bg": "novel-art/2.24/bg/buffet-v2.png",
         "people": [
           "novel-art/characters/portraits/kei.png"
         ],
@@ -3380,7 +3380,7 @@
       {
         "at": 4,
         "starts": "«Я всегда знал. То есть",
-        "bg": "novel-art/2.24/bg/buffet.png",
+        "bg": "novel-art/2.24/bg/buffet-v2.png",
         "people": [
           "novel-art/characters/portraits/sota.png"
         ],
@@ -3389,7 +3389,7 @@
       {
         "at": 5,
         "starts": "Они смотрели на меня так,",
-        "bg": "novel-art/2.24/bg/buffet.png",
+        "bg": "novel-art/2.24/bg/buffet-v2.png",
         "people": [],
         "props": []
       },
