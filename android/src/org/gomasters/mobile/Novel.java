@@ -414,6 +414,15 @@ final class Novel {
 
     List<Step> steps() {return new Script().build();}
 
+    /** An earlier scene of the path as it was shown then: later scenes do not change it. */
+    List<Step> stepsAt(int position) {
+        List<String> path=new ArrayList<>(history);
+        history.subList(position+1,history.size()).clear();
+        try {return steps();}
+        finally {history.clear();history.addAll(path);}
+    }
+    String titleAt(int position) {return (String)scene(history.get(position)).get("title");}
+
     /** The choices that the reader may see now. A scene with a game has none: the board decides. */
     List<Choice> choices() {
         if(game()!=null)return Collections.emptyList();

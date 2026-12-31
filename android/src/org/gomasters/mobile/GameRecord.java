@@ -2,12 +2,15 @@ package org.gomasters.mobile;
 
 import java.util.*;
 
-/** Immutable snapshot of an already engine-validated, alternating 19x19 game. */
+/** Immutable snapshot of an already engine-validated, alternating game. The pass is the number after the last point. */
 final class GameRecord {
     static final int SIZE = 19, PASS = SIZE * SIZE;
     private final List<Integer> moves;
     final double komi;
     final GameRules rules;
+    /** Lines of the board: 19, or 9 in some games of the novel. */
+    final int lines;
+    final int pass;
     private final List<char[]> positions = new ArrayList<>();
 
     GameRecord(List<Integer> history) {
@@ -16,17 +19,19 @@ final class GameRecord {
 
     GameRecord(List<Integer> history,double komi) {this(history,komi,GameRules.CHINESE);}
 
-    GameRecord(List<Integer> history,double komi,GameRules rules) {
-        this.komi=komi;this.rules=rules;
+    GameRecord(List<Integer> history,double komi,GameRules rules) {this(history,komi,rules,SIZE);}
+
+    GameRecord(List<Integer> history,double komi,GameRules rules,int lines) {
+        this.komi=komi;this.rules=rules;this.lines=lines;pass=lines*lines;
         moves = Collections.unmodifiableList(new ArrayList<>(history));
-        char[] board = new char[PASS];
+        char[] board = new char[pass];
         Arrays.fill(board, '.');
         positions.add(board.clone());
         for (int ply = 0; ply < moves.size(); ply++) {
             int point = moves.get(ply);
-            if (point != PASS) {
+            if (point != pass) {
                 char color = (ply & 1) == 0 ? 'X' : 'O';
-                applyStone(board,SIZE,point,color);
+                applyStone(board,lines,point,color);
             }
             positions.add(board.clone());
         }
@@ -37,7 +42,7 @@ final class GameRecord {
         if(turn<0||turn>size())throw new IllegalArgumentException("Invalid variation root");
         List<Integer> branch=new ArrayList<>(moves.subList(0,turn));
         branch.addAll(continuation);
-        return new GameRecord(branch,komi,rules);
+        return new GameRecord(branch,komi,rules,lines);
     }
 
     int size() { return moves.size(); }
@@ -47,7 +52,7 @@ final class GameRecord {
     /** Both sets of rules use simple ko; passes are always legal. */
     GameRecord extend(int point) {
         GameRecord next=variation(size(),Collections.singletonList(point));
-        if(point!=PASS&&size()>0&&Arrays.equals(next.positions.get(next.size()),positions.get(size()-1)))
+        if(point!=pass&&size()>0&&Arrays.equals(next.positions.get(next.size()),positions.get(size()-1)))
             throw new IllegalArgumentException("Повтор позиции (ко)");
         return next;
     }
@@ -55,9 +60,9 @@ final class GameRecord {
     /** Position after a move, or an exception for an occupied point, suicide or simple ko.
      * "before" is the position one ply earlier. Neither argument is modified. */
     static char[] after(char[] position,char[] before,int point,char color) {
-        if(point==PASS)return position;
+        if(point==position.length)return position;
         char[] next=position.clone();
-        applyStone(next,SIZE,point,color);
+        applyStone(next,(int)Math.sqrt(position.length),point,color);
         if(before!=null&&Arrays.equals(next,before))throw new IllegalArgumentException("Повтор позиции (ко)");
         return next;
     }
@@ -113,13 +118,13 @@ final class GameRecord {
     String sgf(String result) {
         if(result!=null&&!result.matches("(?:[BW]\\+(?:[RT]|[0-9]+(?:\\.[0-9]+)?)|0)"))
             throw new IllegalArgumentException("Unsupported result");
-        StringBuilder out = new StringBuilder("(;GM[1]FF[4]CA[UTF-8]AP[Koyo Go:0.2]SZ[19]RU[").append(rules.sgf).append("]KM[")
+        StringBuilder out = new StringBuilder("(;GM[1]FF[4]CA[UTF-8]AP[Koyo Go:0.2]SZ[").append(lines).append("]RU[").append(rules.sgf).append("]KM[")
             .append(komi).append(']');
         if(result!=null)out.append("RE[").append(result).append(']');
         for (int i = 0; i < moves.size(); i++) {
             int p = moves.get(i);
             out.append((i & 1) == 0 ? ";B[" : ";W[");
-            if (p != PASS) out.append((char)('a' + p % SIZE)).append((char)('a' + p / SIZE));
+            if (p != pass) out.append((char)('a' + p % lines)).append((char)('a' + p / lines));
             out.append(']');
         }
         return out.append(")\n").toString();

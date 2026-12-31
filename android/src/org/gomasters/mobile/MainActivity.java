@@ -87,6 +87,8 @@ public final class MainActivity extends Activity {
     private int balanceVersion;
     private final Map<String,List<ReviewBranch>> reviewBranches=new HashMap<>();
     private PuzzleScreen puzzles;
+    private NovelScreen novel;
+    private NovelMatch storyGame;
     private final Runnable ticker = new Runnable() {
         public void run() {
             updateClock();
@@ -127,6 +129,10 @@ public final class MainActivity extends Activity {
         puzzles=new PuzzleScreen(this,screens,this::showHome,this::pickPuzzleArchive,
             ()->dashboard.bottom(HomeDashboard.Page.PUZZLES,this::openPage),this::applyAppearance,
             profiles.data("puzzle-progress"),profiles.data("puzzle-attempts"));
+        novel=new NovelScreen(this,screens,profiles.data("novel"),()->readLines("novel/book.json"),member,new NovelScreen.Host() {
+            @Override public void play(StoryGame game,Novel book,NovelArt art) {playStory(game,book,art);}
+            @Override public void home() {showHome();}
+        });
         getWindow().setStatusBarColor(MobileScreens.BACKGROUND);
         getWindow().setNavigationBarColor(MobileScreens.BACKGROUND);
         board=newBoard(this::human);
@@ -264,7 +270,7 @@ public final class MainActivity extends Activity {
     private void showHome() {
         cancelWarmup();
         leaveGame();
-        puzzles.hide();
+        puzzles.hide();novel.hide();
         homeShown=true;
         List<GameArchive.Entry> history=archive.entries();
         GameArchive.Entry last=started?new GameArchive.Entry(gameId,rank,gameResult(),
@@ -282,6 +288,7 @@ public final class MainActivity extends Activity {
 
     private void openPage(HomeDashboard.Page page) {
         if(page!=HomeDashboard.Page.PUZZLES)puzzles.hide();
+        novel.hide();
         switch(page) {
             case HOME:showHome();break;
             case STORY:showStory();break;
@@ -296,16 +303,57 @@ public final class MainActivity extends Activity {
         }
     }
 
-    /** The visual novel has its place in the app before it is ready. */
     private void showStory() {
         homeShown=false;
-        LinearLayout page=screens.page("История",this::showHome);
-        LinearLayout card=screens.column();
-        card.setBackground(screens.surface(false));
-        card.setPadding(dp(18),dp(18),dp(18),dp(20));
-        screens.add(card,screens.text("Скоро",26,MobileScreens.GOLD,true),-2,0);
-        screens.add(card,screens.text("Здесь появится визуальная новелла о школе го «Кая». Мы над ней уже работаем.",17,MobileScreens.TEXT,false),-2,8);
-        screens.add(page,card,-2,16);
+        setFocus();
+        novel.show();
+    }
+
+    /** The engines of the usual game and of the novel never work at the same time: a phone has memory for one. */
+    private void playStory(StoryGame game,Novel book,NovelArt art) {
+        cancelWarmup();
+        stopEngine();
+        turnClock(-1);
+        // The usual game starts again from its record.
+        sessionStarted=false;engineReady=false;
+        novel.hide();
+        storyGame=new NovelMatch(this,screens,new NovelMatch.Host() {
+            @Override public GoEngine engine(int size) throws IOException {return createEngine(size);}
+            @Override public Goban board(int size,java.util.function.IntConsumer action) {
+                Goban result=new Goban(MainActivity.this,size,action);
+                applyAppearance(result);
+                result.precision=board.precision;result.autoOut=board.autoOut;
+                // The points of a small board are large enough for a finger.
+                result.autoZoom=size==GameRecord.SIZE&&board.autoZoom;
+                return result;
+            }
+            @Override public boolean flat() {return !is3D();}
+            @Override public void setFlat(boolean flat) {displaySetting(5,!flat);}
+            @Override public long delay() {
+                return prefs.getBoolean("adaptivePace",true)?-1:GameTiming.manualDelay(prefs.getInt("manualPace",0));
+            }
+            @Override public void save(StoryGame match) {novel.save(match);}
+            @Override public void finished(StoryGame match,String result) {novel.finished(match,result);}
+            @Override public void archive(StoryGame match,String result) {
+                boolean won=Novel.outcome(result,match.black).won();
+                List<Integer> played=new ArrayList<>();
+                for(int i=1;i<=match.ply();i++)played.add(match.record.last(i));
+                String shown=match.game.shown.get(match.game.rivals.get(0));
+                archive.save(new GameArchive.Entry(UUID.randomUUID().toString(),
+                    shown.replace(" кю","k").replace(" дан","d"),result,won?"Победа":"Поражение",System.currentTimeMillis(),
+                    StoryGame.RULES.komi,played,String.join(" и ",match.game.rivals),StoryGame.RULES));
+            }
+            @Override public void leave() {closeStoryGame();showStory();}
+        },game,book,art,member,script);
+        setFocus();
+        storyGame.open();
+    }
+
+    private void closeStoryGame() {
+        if(storyGame==null)return;
+        storyGame.pause();
+        storyGame.close();
+        storyGame=null;
     }
 
     private void showProfile() {
@@ -560,7 +608,7 @@ public final class MainActivity extends Activity {
         board.setMenuClearance(focus?dp(54):0);
         updatePanel();
         // Nothing but the board stays on the screen.
-        MobileScreens.fullScreen(getWindow(),inGame||puzzles.solving()||screens.wide());
+        MobileScreens.fullScreen(getWindow(),inGame||storyGame!=null||puzzles.solving()||screens.wide());
     }
     @Override public void onConfigurationChanged(android.content.res.Configuration shape) {
         super.onConfigurationChanged(shape);
@@ -641,9 +689,11 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onResume() {
         super.onResume(); since=SystemClock.elapsedRealtime(); foreground=true; ui.post(ticker);
+        if(storyGame!=null)storyGame.resume();
         offerArchive();
     }
     @Override protected void onPause() {
+        if(storyGame!=null)storyGame.pause();
         turnClock(ticking); foreground=false; ui.removeCallbacks(ticker); save(); super.onPause();
     }
     private void save() {
@@ -690,10 +740,12 @@ public final class MainActivity extends Activity {
         if(engine!=null) { engine.close(); engine=null; }
     }
 
-    private GoEngine createEngine() throws IOException {
+    private GoEngine createEngine() throws IOException {return createEngine(GameRecord.SIZE);}
+
+    private GoEngine createEngine(int size) throws IOException {
         File main=asset(MAIN),human=asset(HUMAN),cfg=asset("game.cfg");
         return new GoEngine(analysisExecutable(),getFilesDir(),
-            cfg.getAbsolutePath(),main.getAbsolutePath(),human.getAbsolutePath());
+            cfg.getAbsolutePath(),main.getAbsolutePath(),human.getAbsolutePath(),size);
     }
 
     private synchronized void prepareEngine() {
@@ -1700,6 +1752,10 @@ public final class MainActivity extends Activity {
     }
     @Override public void onBackPressed() {
         if(puzzles.backToFilters())return;
+        if(storyGame!=null) {
+            if(!storyGame.cancelSelection()) {closeStoryGame();showStory();}
+            return;
+        }
         if(inGame&&board.cancelSelection()) return;
         if(inGame&&focus){ focus=false;setFocus();return;}
         if(!homeShown){if(inGame||!screens.goBack())showHome();return;}
@@ -1711,6 +1767,7 @@ public final class MainActivity extends Activity {
         timelines.clear();
         analysisWorker.shutdownNow();timelineWorker.shutdownNow();documentWorker.shutdownNow();
         puzzles.close();
+        closeStoryGame();novel.close();
         cancelWarmup(); stopEngine(); worker.shutdownNow(); ui.removeCallbacksAndMessages(null); super.onDestroy();
     }
 }

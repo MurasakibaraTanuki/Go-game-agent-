@@ -110,11 +110,13 @@ final class GameDialog extends Dialog {
     void refresh() {for(Runnable line:lines)line.run();}
 
     /** Lines of a menu, in two columns when the window is low. */
-    GameDialog items(boolean wide,Item... items) {
+    GameDialog items(boolean wide,Item... items) {return items("Меню партии",wide,items);}
+
+    GameDialog items(String heading,boolean wide,Item... items) {
         width=wide?560:300;
         LinearLayout top=new LinearLayout(getContext());
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView name=ui.text("Меню партии",17,MobileScreens.GOLD,true);
+        TextView name=ui.text(heading,17,MobileScreens.GOLD,true);
         name.setPadding(ui.dp(4),0,0,0);
         top.addView(name,new LinearLayout.LayoutParams(0,-2,1));
         // It takes the place of the button that opens the menu: a second tap there only closes it.

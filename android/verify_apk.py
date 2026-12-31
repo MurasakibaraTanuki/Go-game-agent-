@@ -1,6 +1,7 @@
 """Verify that a Go Masters APK contains its complete offline runtime."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 from zipfile import BadZipFile, ZIP_STORED, ZipFile
 
@@ -16,10 +17,18 @@ def verify(path, require_x86_64=False, update=False):
             "assets/rival-lines.txt", "assets/yuki-lines.txt", "assets/hana-lines.txt", "assets/ren-lines.txt",
             "assets/haru-lines.txt", "assets/school-classmates.png", "assets/school-date.png",
             "assets/school-portrait.png", "assets/school-garden.png", "assets/school-room.png",
-            "assets/Handjet.ttf", "assets/Handjet-OFL.txt",
+            "assets/Handjet.ttf", "assets/Handjet-OFL.txt", "assets/novel/book.json",
         }
         for key in ("rin", "kei", "novel_yuki", "aya", "nana", "dzun", "sota", "novel_mio", "mori"):
             required |= {f"assets/{key}-lines.txt", f"assets/rival-{key}.png"}
+        # Every picture that the packed novel mentions.
+        if "assets/novel/book.json" in names:
+            book = json.loads(apk.read("assets/novel/book.json"))
+            pictures = set(book["faces"].values()) | {f"bird-{bird}" for bird, _ in book["card"]["birds"]}
+            for scene in book["scenes"].values():
+                for frame in scene["frames"] + [i["frame"] for i in scene.get("inserts", []) if "frame" in i]:
+                    pictures |= {frame["bg"], *frame.get("people", []), *frame.get("props", [])}
+            required |= {f"assets/novel/art/{picture}.webp" for picture in pictures if picture}
         engines = {"lib/arm64-v8a/libkatago.so": 183, "lib/x86_64/libkatago.so": 62}
         arm64, x86_64 = engines
         required.add(arm64)

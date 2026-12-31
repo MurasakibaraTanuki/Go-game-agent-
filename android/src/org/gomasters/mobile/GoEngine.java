@@ -18,11 +18,19 @@ final class GoEngine implements AutoCloseable {
     private double[] cachedPolicy;
     private double tolerance;
     private GameRules rules = GameRules.CHINESE;
+    private final int size, pass;
 
     GoEngine(File executable, File dir, String config, String main, String human) throws IOException {
+        this(executable, dir, config, main, human, SIZE);
+    }
+
+    /** The networks are loaded for one size of the board, so a session keeps it. */
+    GoEngine(File executable, File dir, String config, String main, String human, int size) throws IOException {
+        this.size = size; pass = size * size;
         process = new ProcessBuilder(executable.getAbsolutePath(), "gtp", "-config", config,
                 "-model", main, "-human-model", human,
-                "-override-config", "numEigenThreadsPerModel=" + threads(Runtime.getRuntime().availableProcessors())).directory(dir)
+                "-override-config", "numEigenThreadsPerModel=" + threads(Runtime.getRuntime().availableProcessors()) +
+                (size == SIZE ? "" : ",defaultBoardSize=" + size)).directory(dir)
                 .redirectError(new File(dir, "engine.log")).start();
         input = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8));
         output = new BufferedWriter(new OutputStreamWriter(process.getOutputStream(), StandardCharsets.US_ASCII));
@@ -36,14 +44,24 @@ final class GoEngine implements AutoCloseable {
     }
 
     void initialize(String rank,double komi,GameRules rules) throws IOException {
-        if (!rank.matches("([1-9]|1[0-9]|20)k|[1-9]d")) throw new IOException("Недопустимый ранг");
-        command("boardsize 19");
+        command("boardsize " + size);
         command("clear_board");
-        cachedPolicy=null;
+        cachedPolicy = null;
         this.rules = rules;
         command("kata-set-rules " + rules.engine);
         command("komi " + komi);
+        strength(rank);
+    }
+
+    private String strength = "";
+
+    /** Players of different ranks take turns in a pair game. */
+    void strength(String rank) throws IOException {
+        if (rank.equals(strength)) return;
+        if (!rank.matches("([1-9]|1[0-9]|20)k|[1-9]d")) throw new IOException("Недопустимый ранг");
         command("kata-set-param humanSLProfile rank_" + rank);
+        strength = rank;
+        cachedPolicy = null;
         tolerance = tolerance(rank);
     }
 
@@ -78,34 +96,43 @@ final class GoEngine implements AutoCloseable {
         }
     }
 
-    static String vertex(int point) {
-        if (point == PASS) return "pass";
-        if (point < 0 || point >= PASS) throw new IllegalArgumentException("Invalid point");
-        return COLS.substring(point % SIZE, point % SIZE + 1) + (SIZE - point / SIZE);
+    static String vertex(int point) {return vertex(point, SIZE);}
+
+    static String vertex(int point, int size) {
+        if (point == size * size) return "pass";
+        if (point < 0 || point > size * size) throw new IllegalArgumentException("Invalid point");
+        return COLS.charAt(point % size) + Integer.toString(size - point / size);
     }
 
-    static int point(String vertex) throws IOException {
-        if("pass".equalsIgnoreCase(vertex))return PASS;
-        if(!vertex.matches("[A-HJ-T](?:[1-9]|1[0-9])"))throw new IOException("Неизвестная координата Сёко");
-        return (19-Integer.parseInt(vertex.substring(1)))*19+COLS.indexOf(vertex.charAt(0));
+    static int point(String vertex) throws IOException {return point(vertex, SIZE);}
+
+    static int point(String vertex, int size) throws IOException {
+        if ("pass".equalsIgnoreCase(vertex)) return size * size;
+        if (vertex.matches("[A-HJ-T](?:[1-9]|1[0-9])")) {
+            int column = COLS.indexOf(vertex.charAt(0)), row = size - Integer.parseInt(vertex.substring(1));
+            if (column < size && row >= 0) return row * size + column;
+        }
+        throw new IOException("Неизвестная координата Сёко");
     }
 
     private double[] policy() throws IOException {
         if (cachedPolicy != null) return cachedPolicy;
         List<String> fields = Arrays.asList(command("kata-raw-human-nn 0").split("\\s+"));
-        double[] values = policy(fields);
+        double[] values = policy(fields, pass);
         cachedPolicy = values;
         return values;
     }
 
     /** All points and the pass. Points that are not allowed are negative. */
-    static double[] policy(List<String> fields) throws IOException {
+    static double[] policy(List<String> fields) throws IOException {return policy(fields, PASS);}
+
+    static double[] policy(List<String> fields, int points) throws IOException {
         int grid = fields.indexOf("policy"), pass = fields.indexOf("policyPass");
-        if (grid < 0 || pass < 0 || grid + PASS >= fields.size() || pass + 1 >= fields.size())
+        if (grid < 0 || pass < 0 || grid + points >= fields.size() || pass + 1 >= fields.size())
             throw new IOException("Неполный список ходов");
-        double[] values = new double[PASS+1];
-        for (int i = 0; i <= PASS; i++) {
-            String field = fields.get(i == PASS ? pass+1 : grid+1+i);
+        double[] values = new double[points+1];
+        for (int i = 0; i <= points; i++) {
+            String field = fields.get(i == points ? pass+1 : grid+1+i);
             values[i] = field.equalsIgnoreCase("nan") ? -1 : Double.parseDouble(field);
             if (Double.isInfinite(values[i])) throw new IOException("Некорректный список ходов");
         }
@@ -116,7 +143,7 @@ final class GoEngine implements AutoCloseable {
     static final double RARE = .05;
     private static final int TRIES = 4;
 
-    /** Before this move a game is not checked for its end. */
+    /** Before this move a game is not checked for its end. A smaller board is filled sooner. */
     static final int ENDGAME = 100;
 
     /**
@@ -128,12 +155,12 @@ final class GoEngine implements AutoCloseable {
     private boolean settled() throws IOException {
         boolean change = rules != GameRules.JAPANESE;
         if (change) command("kata-set-rules " + GameRules.JAPANESE.engine);
-        try { return passIsBest(policy(Arrays.asList(command("kata-raw-nn 0").split("\\s+")))); }
+        try { return passIsBest(policy(Arrays.asList(command("kata-raw-nn 0").split("\\s+")), pass)); }
         finally { if (change) command("kata-set-rules " + rules.engine); }
     }
 
     static boolean passIsBest(double[] policy) {
-        for (int i = 0; i < PASS; i++) if (policy[i] > policy[PASS]) return false;
+        for (double other : policy) if (other > policy[policy.length - 1]) return false;
         return true;
     }
 
@@ -152,13 +179,13 @@ final class GoEngine implements AutoCloseable {
         double[] weights = policy().clone();
         double best = 0;
         for (double p : weights) best = Math.max(best, p);
-        for (int i = 0; i <= PASS; i++) if (weights[i] < best * RARE) weights[i] = 0;
-        if ((ply >= ENDGAME || weights[PASS] > 0) && settled()) return PASS;
+        for (int i = 0; i <= pass; i++) if (weights[i] < best * RARE) weights[i] = 0;
+        if ((ply >= ENDGAME * pass / PASS || weights[pass] > 0) && settled()) return pass;
         // An early pass would end a game with open borders.
-        weights[PASS] = 0;
+        weights[pass] = 0;
         double any = 0;
         for (double p : weights) any = Math.max(any, p);
-        if (any == 0) return PASS;
+        if (any == 0) return pass;
         int move = sample(weights);
         if (Double.isInfinite(tolerance)) return move;
         double before = evaluate().whiteLead, least = Double.POSITIVE_INFINITY;
@@ -171,7 +198,7 @@ final class GoEngine implements AutoCloseable {
                 move = sample(weights);
             }
             double after;
-            command("play " + ((ply & 1) == 0 ? "B " : "W ") + vertex(move));
+            command("play " + ((ply & 1) == 0 ? "B " : "W ") + vertex(move, size));
             try { after = evaluate().whiteLead; }
             finally { command("undo"); }
             double loss = (ply & 1) == 0 ? after - before : before - after;
@@ -187,8 +214,8 @@ final class GoEngine implements AutoCloseable {
         for (double p : weights) if (p > 0) total += p;
         if (!(total > 0)) throw new IOException("Модель не предложила ход");
         double threshold = random.nextDouble() * total;
-        int last = PASS;
-        for (int i = 0; i <= PASS; i++) {
+        int last = pass;
+        for (int i = 0; i <= pass; i++) {
             if (weights[i] <= 0) continue;
             last = i;
             threshold -= weights[i];
@@ -211,19 +238,19 @@ final class GoEngine implements AutoCloseable {
     }
 
     void play(int ply, int point) throws IOException {
-        command("play " + ((ply & 1) == 0 ? "B " : "W ") + vertex(point));
+        command("play " + ((ply & 1) == 0 ? "B " : "W ") + vertex(point, size));
         cachedPolicy = null;
     }
 
     /** The network only tells which stones are dead, the points are counted exactly. */
     String score(List<Integer> moves, double komi) throws IOException {
-        return Counting.result(new GameRecord(moves, komi, rules), stones("dead"), stones("seki"));
+        return Counting.result(new GameRecord(moves, komi, rules, size), stones("dead"), stones("seki"));
     }
 
     private Set<Integer> stones(String status) throws IOException {
         Set<Integer> points = new HashSet<>();
         for (String vertex : command("final_status_list " + status).split("\\s+"))
-            if (!vertex.isEmpty()) points.add(point(vertex));
+            if (!vertex.isEmpty()) points.add(point(vertex, size));
         return points;
     }
 

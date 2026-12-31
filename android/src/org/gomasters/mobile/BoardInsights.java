@@ -14,23 +14,24 @@ final class BoardInsights {
         return Arrays.copyOf(a,n);
     }
     static final class Atari {
-        final boolean[] stones=new boolean[N];
-        final boolean[] liberties=new boolean[N];
+        final boolean[] stones,liberties;
         int blackGroups,whiteGroups;
+        Atari(int points) {stones=new boolean[points];liberties=new boolean[points];}
         String summary() {
             if(blackGroups+whiteGroups==0)return "Групп с одним дыханием нет. Это не исключает другие слабости.";
             return "Группы в атари: чёрные "+blackGroups+", белые "+whiteGroups+". Оранжевым отмечены камни, жёлтым — единственные дыхания.";
         }
     }
     static Atari atari(char[] board) {
-        if(board.length!=N)throw new IllegalArgumentException("Board size");
-        Atari result=new Atari(); boolean[] seen=new boolean[N];
-        for(int p=0;p<N;p++) {
+        int n=board.length,size=(int)Math.sqrt(n);
+        if(n==0||size*size!=n)throw new IllegalArgumentException("Board size");
+        Atari result=new Atari(n); boolean[] seen=new boolean[n];
+        for(int p=0;p<n;p++) {
             char color=board[p];
             if(seen[p]||(color!='X'&&color!='O'))continue;
             List<Integer> group=new ArrayList<>(); Set<Integer> liberties=new HashSet<>();
             group.add(p);seen[p]=true;
-            for(int i=0;i<group.size();i++)for(int q:neighbors(group.get(i))) {
+            for(int i=0;i<group.size();i++)for(int q:GameRecord.neighbors(group.get(i),size)) {
                 if(board[q]=='.')liberties.add(q);
                 else if(board[q]==color&&!seen[q]){seen[q]=true;group.add(q);}
             }

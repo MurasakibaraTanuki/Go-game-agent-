@@ -214,6 +214,9 @@ final class MobileScreens {
         return true;
     }
 
+    /** For screens with a layout of their own. */
+    void backTo(Runnable back) {this.back=back;}
+
     LinearLayout page(String title,Runnable back) {
         this.back=back;
         ScrollView scroll=new ScrollView(activity);

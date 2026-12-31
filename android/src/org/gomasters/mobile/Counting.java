@@ -37,7 +37,7 @@ final class Counting {
             boolean[] touches=new boolean[2];
             boolean shared=false;
             region.add(start);seen[start]=true;
-            for(int i=0;i<region.size();i++)for(int q:GameRecord.neighbors(region.get(i),GameRecord.SIZE)) {
+            for(int i=0;i<region.size();i++)for(int q:GameRecord.neighbors(region.get(i),game.lines)) {
                 if(board[q]=='.') {if(!seen[q]) {seen[q]=true;region.add(q);}}
                 else {touches[board[q]=='X'?0:1]=true;shared|=seki.contains(q);}
             }
@@ -51,7 +51,7 @@ final class Counting {
         int[] taken=new int[2];
         for(int ply=1;ply<=game.size();ply++) {
             char mover=(ply&1)==1?'X':'O';
-            if(game.last(ply)!=GameRecord.PASS)taken[(ply+1)&1]+=RivalTalk.captured(game.position(ply-1),game.position(ply),mover);
+            if(game.last(ply)!=game.pass)taken[(ply+1)&1]+=RivalTalk.captured(game.position(ply-1),game.position(ply),mover);
         }
         return taken;
     }

@@ -1,0 +1,573 @@
+package org.gomasters.mobile;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.*;
+import android.os.SystemClock;
+import android.text.InputType;
+import android.view.*;
+import android.view.inputmethod.EditorInfo;
+import android.widget.*;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
+
+/** Reads the novel: a picture, one paragraph at a time, choices, the form of the school, tables and the way to the board. */
+final class NovelScreen {
+    interface Host {
+        /** Opens the board. Everything else on the screen is replaced. */
+        void play(StoryGame game,Novel novel,NovelArt art);
+        void home();
+    }
+
+    /** A finger that hurries through the text must not choose what appears under it. */
+    private static final long GUARD_MS=350;
+    private static final int LOG_SCENES=6;
+
+    private final Activity activity;
+    private final MobileScreens screens;
+    private final SharedPreferences prefs;
+    private final Supplier<String> source;
+    private final ClubMember member;
+    private final Host host;
+    private final NovelArt art;
+    private CompletableFuture<Novel> loading;
+    private Novel novel;
+    private Layout root;
+    private Stage stage;
+    private LinearLayout card;
+    private ScrollView scroll;
+    private TextView title;
+    private List<Novel.Step> steps;
+    private long shownAt;
+    private boolean visible;
+
+    NovelScreen(Activity activity,MobileScreens screens,SharedPreferences prefs,Supplier<String> source,ClubMember member,Host host) {
+        this.activity=activity;this.screens=screens;this.prefs=prefs;this.source=source;this.member=member;this.host=host;
+        art=new NovelArt(activity);
+    }
+
+    // ---- The saved reading ----
+
+    private void restore(Novel book) {
+        Novel.Card form=book.card;
+        boolean asked=prefs.contains("name");
+        form.name=prefs.getString("name",member.joined()?member.name():"");
+        form.rank=asked?prefs.getString("rank",""):member.joined()?member.rank():"";
+        if(Novel.rankStep(form.rank)==null)form.rank="";
+        form.style=prefs.getString("style","none");form.bird=prefs.getString("bird","");
+        String path=prefs.getString("path","");
+        if(path.isEmpty())return;
+        if(!book.restore(Arrays.asList(path.split(",")),prefs.getInt("seed",0),prefs.getInt("step",0))) {
+            // Keep what cannot be read instead of writing over it.
+            prefs.edit().putString("unread",path).apply();
+            android.util.Log.w("GoMasters","The saved path does not fit the book");
+            return;
+        }
+        for(String result:prefs.getString("played","").split(",")) {
+            String[] part=result.split(":");
+            if(part.length<2||!book.history.contains(part[0]))continue;
+            try {book.played.put(part[0],Novel.Outcome.valueOf(part[1]));}
+            catch(IllegalArgumentException ignored) {}
+        }
+    }
+
+    private SharedPreferences.Editor saved() {
+        StringBuilder played=new StringBuilder();
+        for(Map.Entry<String,Novel.Outcome> game:novel.played.entrySet())
+            played.append(played.length()>0?",":"").append(game.getKey()).append(':').append(game.getValue().name());
+        return prefs.edit().putString("path",String.join(",",novel.history)).putInt("seed",novel.seed).putInt("step",novel.step)
+            .putString("played",played.toString()).putString("book",novel.version());
+    }
+
+    void save(StoryGame game) {prefs.edit().putString("match",game.encode()).apply();}
+
+    /** The result and the next scene are written together with the end of the game, so it cannot be played twice. */
+    void finished(StoryGame game,String result) {
+        novel.finish(Novel.outcome(result,game.black));
+        saved().remove("match").commit();
+    }
+
+    // ---- Showing ----
+
+    void show() {
+        visible=true;
+        if(novel!=null) {build();return;}
+        LinearLayout page=screens.page("История",this::leave);
+        screens.detail(page,"Открываем книгу…");
+        if(loading==null)loading=CompletableFuture.supplyAsync(()->new Novel(source.get()));
+        loading.whenComplete((book,error)->activity.runOnUiThread(()->{
+            if(activity.isDestroyed())return;
+            if(error!=null) {
+                android.util.Log.e("GoMasters","The novel does not open",error);
+                loading=null;
+                if(visible)screens.detail(page,"Не удалось открыть книгу. Переустановите приложение, прочитанное сохранится.");
+                return;
+            }
+            if(novel==null) {novel=book;restore(novel);}
+            if(visible)build();
+        }));
+    }
+
+    void hide() {visible=false;}
+    void close() {art.close();}
+
+    private void leave() {
+        visible=false;
+        host.home();
+    }
+
+    private void build() {
+        root=new Layout(activity);
+        stage=new Stage(activity);
+        stage.setOnClickListener(v->next());
+        stage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        root.addView(stage);
+        card=screens.column();
+        scroll=new ScrollView(activity);
+        scroll.setFillViewport(true);
+        scroll.setVerticalScrollBarEnabled(false);
+        FrameLayout fill=new FrameLayout(activity);
+        fill.addView(card,new FrameLayout.LayoutParams(-1,-2));
+        fill.setOnClickListener(v->next());
+        scroll.addView(fill);
+        FrameLayout panel=new FrameLayout(activity);
+        panel.setBackground(screens.surface(false));
+        int side=screens.dp(14);
+        panel.setPadding(side,screens.dp(10),side,screens.dp(10));
+        panel.addView(scroll,new FrameLayout.LayoutParams(-1,-1));
+        root.addView(panel);
+        LinearLayout top=new LinearLayout(activity);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setPadding(screens.dp(6),screens.dp(4),screens.dp(6),0);
+        top.addView(corner("‹","На шаг назад",this::back),new LinearLayout.LayoutParams(screens.dp(48),screens.dp(48)));
+        title=screens.text("",18,MobileScreens.TEXT,true);
+        title.setGravity(Gravity.CENTER);title.setMaxLines(2);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        top.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+        top.addView(corner("⋮","Меню новеллы",this::menu),new LinearLayout.LayoutParams(screens.dp(48),screens.dp(48)));
+        root.addView(top);
+        activity.setContentView(root);
+        // The place in the book is always saved, so the button of the phone may simply leave.
+        screens.backTo(this::leave);
+        steps=novel.steps();
+        render();
+    }
+
+    private TextView corner(String sign,String name,Runnable action) {
+        TextView view=screens.text(sign,27,MobileScreens.TEXT,true);
+        view.setGravity(Gravity.CENTER);
+        view.setBackground(screens.surface(false));
+        view.setContentDescription(name);
+        view.setOnClickListener(v->action.run());
+        return view;
+    }
+
+    private boolean last() {return novel.step>=steps.size()-1;}
+
+    private void next() {
+        if(last())return;
+        novel.step++;
+        saved().apply();
+        render();
+    }
+
+    private void go(String to) {
+        novel.go(to);
+        steps=novel.steps();
+        saved().apply();
+        render();
+    }
+
+    private void back() {
+        if(!novel.back()) {leave();return;}
+        steps=novel.steps();
+        saved().apply();
+        render();
+    }
+
+    private void render() {
+        shownAt=SystemClock.uptimeMillis();
+        novel.step=Math.max(0,Math.min(novel.step,steps.size()-1));
+        Novel.Step step=steps.get(novel.step);
+        title.setText(novel.title());
+        List<String> names=pictures(step);
+        art.load(names,images->{
+            if(steps!=null&&novel.step<steps.size()&&steps.get(novel.step)==step)stage.show(step,images);
+        });
+        if(!last())art.prepare(pictures(steps.get(novel.step+1)));
+        card.removeAllViews();
+        switch(step.kind) {
+            case TEXT:text(step);break;
+            case CARD:form();break;
+            case CUP:cup();break;
+            case SEASON:season();break;
+        }
+        if(last())ending();
+        else if(step.kind!=Novel.Kind.TEXT)button("Дальше",step.kind!=Novel.Kind.CARD,this::next);
+        scroll.scrollTo(0,0);
+    }
+
+    private static List<String> pictures(Novel.Step step) {
+        List<String> names=new ArrayList<>(step.props);
+        names.addAll(step.people);
+        if(step.bg!=null)names.add(step.bg);
+        return names;
+    }
+
+    private static boolean pose(String name) {return name.contains("-poses-");}
+
+    private void text(Novel.Step step) {
+        LinearLayout row=new LinearLayout(activity);
+        String face=step.people.isEmpty()||pose(step.people.get(0))?null:step.people.get(0);
+        if(face!=null) {
+            FrameLayout frame=new FrameLayout(activity);
+            frame.setBackgroundColor(MobileScreens.GOLD);
+            int rim=screens.dp(2);
+            frame.setPadding(rim,rim,rim,rim);
+            frame.addView(art.view(face),new FrameLayout.LayoutParams(-1,-1));
+            LinearLayout.LayoutParams place=new LinearLayout.LayoutParams(screens.dp(84),screens.dp(84));
+            place.rightMargin=screens.dp(12);
+            row.addView(frame,place);
+        }
+        LinearLayout words=screens.column();
+        if(step.label!=null)
+            screens.add(words,screens.text(step.label.equals(Novel.ME)?novel.called(Novel.ME):step.label,19,MobileScreens.GOLD,true),-2,0);
+        TextView line=screens.text(step.text,18,MobileScreens.TEXT,false);
+        line.setLineSpacing(0,1.12f);
+        screens.add(words,line,-2,step.label==null?0:2);
+        row.addView(words,new LinearLayout.LayoutParams(0,-2,1));
+        screens.add(card,row,-2,0);
+        if(last())return;
+        TextView more=screens.text("▾",20,MobileScreens.GOLD,true);
+        more.setGravity(Gravity.END);
+        more.setContentDescription("Дальше");
+        more.setOnClickListener(v->next());
+        screens.add(card,more,-2,0);
+    }
+
+    private void button(String label,boolean primary,Runnable action) {
+        screens.action(card,label,primary,()->{
+            if(SystemClock.uptimeMillis()-shownAt>=GUARD_MS)action.run();
+        });
+    }
+
+    private void note(String text) {screens.detail(card,text);}
+
+    private void ending() {
+        Novel.Game game=novel.game();
+        if(game!=null) {
+            Novel.Outcome played=novel.played.get(game.scene);
+            if(played!=null) {
+                note("Эта партия уже сыграна: "+(played.won()?"победа.":"поражение."));
+                button("Дальше",true,()->{novel.finish(played);steps=novel.steps();saved().apply();render();});
+                return;
+            }
+            StoryGame unfinished=StoryGame.decode(prefs.getString("match",""),game);
+            StringBuilder about=new StringBuilder();
+            for(String rival:game.rivals)about.append(about.length()>0?" и ":"").append(rival).append(" · ").append(game.shown.get(rival));
+            if(game.partner!=null)about.append("\nС вами играет ").append(game.partner).append(" · ").append(game.shown.get(game.partner));
+            about.append("\nДоска ").append(game.size).append("×").append(game.size)
+                .append(novel.card.rank.isEmpty()?"":". Сила соперников подстроена под ваш ранг.");
+            note(about.toString());
+            button(unfinished!=null&&unfinished.ply()>0?"Продолжить партию":"Сесть за доску",true,()->{
+                StoryGame match=unfinished!=null?unfinished:new StoryGame(game,new Random().nextBoolean());
+                save(match);
+                host.play(match,novel,art);
+            });
+            return;
+        }
+        List<Novel.Choice> choices=novel.choices();
+        for(Novel.Choice choice:choices)button(choice.label,choices.size()==1,()->go(choice.to));
+        if(!choices.isEmpty())return;
+        button("Начать другую историю",true,this::restartDialog);
+        button("На главный экран",false,this::leave);
+    }
+
+    // ---- Tables ----
+
+    private TextView cell(TableRow row,String text,int color) {
+        TextView view=screens.text(text,15,color,false);
+        view.setPadding(0,screens.dp(3),screens.dp(10),screens.dp(3));
+        row.addView(view);
+        return view;
+    }
+
+    private void line(TableLayout table,int color,String... cells) {
+        TableRow row=new TableRow(activity);
+        for(String text:cells)cell(row,text,color);
+        table.addView(row);
+    }
+
+    private String pair(List<String> team) {return novel.called(team.get(0))+" / "+novel.called(team.get(1));}
+
+    private void cup() {
+        Novel.Cup cup=novel.cup();
+        int round=novel.tableRound();
+        List<List<String>> teams=Novel.pairsFor(round,new HashSet<>(novel.history));
+        screens.add(card,screens.text(cup.max==0?"Составы пар":"Таблица школьного кубка",20,MobileScreens.GOLD,true),-2,0);
+        TableLayout table=new TableLayout(activity);
+        table.setColumnShrinkable(0,true);table.setColumnStretchable(0,true);
+        line(table,MobileScreens.GOLD,"Пара","I","II","III","Очки");
+        List<Integer> order=new ArrayList<>(Arrays.asList(0,1,2,3));
+        order.sort((a,b)->cup.points[b]-cup.points[a]);
+        for(int team:order) {
+            List<Boolean> results=cup.results.get(team);
+            String[] cells={pair(teams.get(team)),"·","·","·",String.valueOf(cup.points[team])};
+            for(int i=0;i<results.size();i++)cells[i+1]=results.get(i)?"1":"0";
+            line(table,MobileScreens.TEXT,cells);
+        }
+        screens.add(card,table,-2,4);
+        if(novel.beforeRound()) {
+            StringBuilder matches=new StringBuilder("Матчи тура: ");
+            for(int[] match:Novel.ROUNDS[round-1])matches.append(match==Novel.ROUNDS[round-1][0]?"":"; ")
+                .append(pair(teams.get(match[0]))).append(" — ").append(pair(teams.get(match[1])));
+            note(matches.append('.').toString());
+        }
+        if(novel.here().equals("162")) {
+            List<String> invited=new ArrayList<>();
+            for(String name:cup.invited)invited.add(novel.called(name));
+            note("Первые приглашения: "+String.join(", ",invited)+". При отказе — очередь следующих участников.");
+        }
+    }
+
+    private void season() {
+        screens.add(card,screens.text("Ваши партии в этой истории",20,MobileScreens.GOLD,true),-2,0);
+        TableLayout table=new TableLayout(activity);
+        table.setColumnStretchable(0,true);
+        line(table,MobileScreens.GOLD,"Соперник","Победы","Поражения");
+        for(Map.Entry<String,int[]> row:novel.season().entrySet())
+            line(table,MobileScreens.TEXT,row.getKey(),String.valueOf(row.getValue()[0]),String.valueOf(row.getValue()[1]));
+        screens.add(card,table,-2,4);
+    }
+
+    // ---- The form of the school ----
+
+    private void form() {
+        screens.add(card,screens.text("Анкета школы го «Кая»",20,MobileScreens.GOLD,true),-2,0);
+        Novel.Card form=novel.card;
+        note((form.name.trim().isEmpty()?"Имя не указано":form.name.trim())+" · "+
+            (form.rank.isEmpty()?"ранг не указан":Novel.rankName(form.rank))+
+            ". От ранга зависит сила соперников в партиях истории.");
+        button("Заполнить анкету",true,this::editForm);
+    }
+
+    private void editForm() {
+        Novel.Card form=novel.card;
+        LinearLayout page=screens.page("Анкета",this::build);
+        String reason=novel.reason();
+        if(reason!=null)screens.detail(page,"Почему решили играть: "+reason);
+        screens.section(page,"Имя");
+        EditText name=new EditText(activity);
+        name.setSingleLine(true);name.setTextColor(MobileScreens.TEXT);name.setHintTextColor(0xff8ea39c);
+        name.setHint("Можно не указывать");name.setContentDescription("Имя");
+        name.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PERSON_NAME|InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        name.setImeOptions(EditorInfo.IME_ACTION_DONE|EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        name.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(20)});
+        name.setText(form.name);
+        screens.add(page,name,-2,2);
+        List<String> codes=new ArrayList<>(MobileScreens.ranks()),ranks=new ArrayList<>();
+        for(String code:codes)ranks.add(Novel.rankName(code));
+        codes.add(0,"");ranks.add(0,"Не указан");
+        NumberPicker rank=screens.selection(page,"Ранг",ranks,Math.max(0,codes.indexOf(form.rank)));
+        List<String> styles=new ArrayList<>();
+        int style=0;
+        for(List<String> known:novel.styles()) {
+            if(known.get(0).equals(form.style))style=styles.size();
+            styles.add(known.get(1));
+        }
+        NumberPicker manner=screens.selection(page,"Как вы играете",styles,style);
+        screens.section(page,"Птица на полях");
+        String[] bird={form.bird};
+        LinearLayout row=new LinearLayout(activity);
+        row.setGravity(Gravity.CENTER);
+        List<View> cells=new ArrayList<>();
+        Runnable mark=()->{
+            for(int i=0;i<cells.size();i++) {
+                boolean chosen=novel.birds().get(i).get(0).equals(bird[0]);
+                cells.get(i).setBackgroundColor(chosen?MobileScreens.GOLD:0xff38505a);
+                cells.get(i).setSelected(chosen);
+            }
+        };
+        for(List<String> known:novel.birds()) {
+            FrameLayout cell=new FrameLayout(activity);
+            int rim=screens.dp(3);
+            cell.setPadding(rim,rim,rim,rim);
+            ImageView picture=art.view("bird-"+known.get(0));
+            picture.setBackgroundColor(0xffe9dfc6);
+            cell.addView(picture,new FrameLayout.LayoutParams(-1,-1));
+            cell.setContentDescription(known.get(1));
+            cell.setOnClickListener(v->{bird[0]=bird[0].equals(known.get(0))?"":known.get(0);mark.run();});
+            LinearLayout.LayoutParams place=new LinearLayout.LayoutParams(0,screens.dp(82),1);
+            place.setMargins(screens.dp(3),0,screens.dp(3),0);
+            row.addView(cell,place);
+            cells.add(cell);
+        }
+        mark.run();
+        screens.add(page,row,-2,8);
+        screens.action(page,"Сохранить",true,()->{
+            form.name=name.getText().toString().trim();
+            form.rank=codes.get(rank.getValue());
+            form.style=novel.styles().get(manner.getValue()).get(0);
+            form.bird=bird[0];
+            saved().putString("name",form.name).putString("rank",form.rank)
+                .putString("style",form.style).putString("bird",form.bird).apply();
+            activity.getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(name.getWindowToken(),0);
+            build();
+        });
+    }
+
+    // ---- The menu ----
+
+    private void menu() {
+        screens.dialog(null).items("Меню новеллы",screens.wide(),
+            new GameDialog.Item("Прочитанное",this::log),
+            new GameDialog.Item("Анкета",this::editForm),
+            new GameDialog.Item("Слова го",this::glossary),
+            new GameDialog.Item("Начать заново",()->novel.history.size()>1||novel.step>0,this::restartDialog),
+            new GameDialog.Item("На главный экран",this::leave)).corner().show();
+    }
+
+    private void restartDialog() {
+        screens.dialog("Начать историю заново?").message("Текущее прохождение будет сброшено. Анкета останется.")
+            .button("Отмена",false,null).button("Начать",true,()->{
+                novel.restart(new Random().nextInt());
+                steps=novel.steps();
+                saved().remove("match").apply();
+                render();
+            }).show();
+    }
+
+    /** The last scenes up to the current line, the way they were shown. */
+    private void log() {
+        LinearLayout page=screens.page("Прочитанное",this::build);
+        int current=novel.history.size()-1;
+        for(int i=Math.max(0,current-LOG_SCENES+1);i<=current;i++) {
+            screens.section(page,novel.titleAt(i));
+            List<Novel.Step> shown=novel.stepsAt(i);
+            String speaker=null;
+            for(int k=0;k<shown.size()&&(i<current||k<=novel.step);k++) {
+                Novel.Step step=shown.get(k);
+                if(step.kind!=Novel.Kind.TEXT)continue;
+                if(step.label!=null&&!step.label.equals(speaker))
+                    screens.add(page,screens.text(step.label.equals(Novel.ME)?novel.called(Novel.ME):step.label,16,MobileScreens.GOLD,true),-2,10);
+                speaker=step.label;
+                screens.add(page,screens.text(step.text,16,MobileScreens.TEXT,false),-2,6);
+            }
+        }
+        View end=page.getChildAt(page.getChildCount()-1);
+        end.post(()->end.requestRectangleOnScreen(new Rect(0,0,end.getWidth(),end.getHeight()),true));
+    }
+
+    private void glossary() {
+        LinearLayout page=screens.page("Слова го",this::build);
+        for(List<String> word:novel.glossary()) {
+            screens.add(page,screens.text(word.get(0),18,MobileScreens.GOLD,true),-2,12);
+            screens.detail(page,word.get(1));
+        }
+    }
+
+    // ---- Layout and picture ----
+
+    /** Upright the text has its own place under the picture. In a wide window it lies over the lower part. */
+    private static final class Layout extends ViewGroup {
+        private int left,top,right,bottom;
+        Layout(Context context) {super(context);setBackgroundColor(MobileScreens.BACKGROUND);}
+
+        @Override public WindowInsets onApplyWindowInsets(WindowInsets insets) {
+            DisplayCutout cutout=android.os.Build.VERSION.SDK_INT<28?null:insets.getDisplayCutout();
+            left=cutout==null?0:cutout.getSafeInsetLeft();top=cutout==null?0:cutout.getSafeInsetTop();
+            right=cutout==null?0:cutout.getSafeInsetRight();bottom=cutout==null?0:cutout.getSafeInsetBottom();
+            requestLayout();
+            return insets;
+        }
+
+        private static int exactly(int size) {return MeasureSpec.makeMeasureSpec(Math.max(0,size),MeasureSpec.EXACTLY);}
+
+        @Override protected void onMeasure(int widthSpec,int heightSpec) {
+            int w=MeasureSpec.getSize(widthSpec),h=MeasureSpec.getSize(heightSpec);
+            setMeasuredDimension(w,h);
+            boolean wide=w>h;
+            float dp=getResources().getDisplayMetrics().density;
+            int picture=wide?h:Math.round(h*.46f);
+            int panel=wide?Math.round(Math.max(h*.46f,Math.min(170*dp,h*.6f))):h-picture;
+            Stage stage=(Stage)getChildAt(0);
+            stage.free(wide?h-panel:picture,top+Math.round(52*dp));
+            stage.measure(exactly(w),exactly(picture));
+            getChildAt(1).measure(exactly(wide?Math.min(w-left-right-Math.round(16*dp),Math.round(820*dp)):w-left-right),
+                exactly(panel-bottom-(wide?Math.round(6*dp):0)));
+            getChildAt(2).measure(exactly(w-left-right),MeasureSpec.makeMeasureSpec(h,MeasureSpec.AT_MOST));
+        }
+
+        @Override protected void onLayout(boolean changed,int l,int t,int r,int b) {
+            int w=r-l,h=b-t;
+            View stage=getChildAt(0),panel=getChildAt(1),bar=getChildAt(2);
+            stage.layout(0,0,w,stage.getMeasuredHeight());
+            int x=left+(w-left-right-panel.getMeasuredWidth())/2;
+            int y=w>h?h-bottom-panel.getMeasuredHeight()-Math.round(6*getResources().getDisplayMetrics().density):stage.getMeasuredHeight();
+            panel.layout(x,y,x+panel.getMeasuredWidth(),y+panel.getMeasuredHeight());
+            bar.layout(left,top,left+bar.getMeasuredWidth(),top+bar.getMeasuredHeight());
+        }
+    }
+
+    /** The background fills the view. Things and full figures stand in the part that the text leaves free. */
+    private static final class Stage extends View {
+        /** Size of the painted original that the clock was placed on, and its place there. */
+        private static final float CLOCK_BASE=1664,CLOCK_X=1508,CLOCK_Y=24,CLOCK=110;
+        private final Paint pen=new Paint(Paint.FILTER_BITMAP_FLAG);
+        private final RectF place=new RectF();
+        private Novel.Step step;
+        private Map<String,Bitmap> images=Collections.emptyMap();
+        private int free,header;
+
+        Stage(Context context) {super(context);}
+
+        void free(int height,int header) {
+            if(free==height&&this.header==header)return;
+            free=height;this.header=header;invalidate();
+        }
+
+        void show(Novel.Step step,Map<String,Bitmap> images) {this.step=step;this.images=images;invalidate();}
+
+        private void fit(Bitmap image,float left,float top,float right,float bottom) {
+            float scale=Math.min((right-left)/image.getWidth(),(bottom-top)/image.getHeight());
+            float w=image.getWidth()*scale,h=image.getHeight()*scale,x=(left+right-w)/2,y=(top+bottom-h)/2;
+            place.set(x,y,x+w,y+h);
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            if(step==null)return;
+            int w=getWidth(),h=getHeight();
+            Bitmap back=images.get(step.bg);
+            float scale=1,x=0,y=0;
+            if(back!=null) {
+                // In a wide window the free part is above the text, so the upper part of the room matters more.
+                scale=Math.max((float)w/back.getWidth(),(float)h/back.getHeight());
+                x=(w-back.getWidth()*scale)/2;y=(h-back.getHeight()*scale)*(free<h?.3f:.5f);
+                place.set(x,y,x+back.getWidth()*scale,y+back.getHeight()*scale);
+                canvas.drawBitmap(back,null,place,pen);
+            }
+            float gap=8*getResources().getDisplayMetrics().density;
+            for(String name:step.props) {
+                Bitmap thing=images.get(name);
+                if(thing==null)continue;
+                if(name.contains("-clock-")&&back!=null) {
+                    float unit=back.getWidth()*scale/CLOCK_BASE,size=Math.max(CLOCK*unit,48*gap/8);
+                    float left=Math.max(gap,Math.min(x+CLOCK_X*unit,w-size-gap)),top=Math.max(header+gap,y+CLOCK_Y*unit);
+                    place.set(left,top,left+size,top+size);
+                } else fit(thing,gap,header+gap,w-gap,free-gap);
+                canvas.drawBitmap(thing,null,place,pen);
+            }
+            for(String name:step.people) {
+                Bitmap figure=images.get(name);
+                if(!pose(name)||figure==null)continue;
+                fit(figure,gap,header+gap/2,w-gap,free);
+                pen.setColor(0xd9131b26);
+                canvas.drawRect(place.left-gap,place.top-gap/2,place.right+gap,free,pen);
+                pen.setColor(0xff000000);
+                canvas.drawBitmap(figure,null,place,pen);
+            }
+        }
+    }
+}
