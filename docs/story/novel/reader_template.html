@@ -46,6 +46,7 @@ function fill(t){return t.replace(/\[\[(.*?)\|(.*?)\]\]/g,(_,a,b)=>cardName()?b:
    inside the range that Human SL knows: 20 kyu to 9 dan. The prose keeps the original ranks. */
 function rankStep(code){const m=/^(\d+)([kd])$/.exec(code);if(!m)return null;const n=Number(m[1]);return m[2]==='k'?(n>=1&&n<=20?1-n:null):(n>=1&&n<=9?n:null);}
 const rankCode=s=>s>0?s+'d':(1-s)+'k',rankName=code=>code.slice(0,-1)+(code.endsWith('k')?' кю':' дан');
+const codeOf=name=>name.replace(' кю','k').replace(' дан','d');
 function engineRank(code){return card.rank?rankCode(Math.max(-19,Math.min(9,rankStep(code)+rankStep(card.rank)-rankStep(book.club.hero)))):code;}
 /* Optional games, solved problems and gifts. "at" is the length of the history, so going back removes later entries. */
 const emptyPlay=()=>({games:[],solved:[],gifts:[]});
@@ -74,7 +75,7 @@ function lastRound(cup,n){return cup.results[teamOf(cup,n)][2];}
 function drawFor(cup){const s=[...cup.points].sort((a,b)=>b-a);return s[1]!==s[2]?'none':s[0]>s[1]?'one':'two';}
 function byLot(cup,n){const s=[...cup.points].sort((a,b)=>b-a);return drawFor(cup)!=='none'&&cup.points[teamOf(cup,n)]===s[1];}
 /* Scenes where the reader plays a real game and then reports the result. */
-const PLAY=new Set(['030','131','143','148','153','262']);
+const PLAY=new Set(Object.keys(book.games));
 const ranks={'Рин':5,'Кэй':4,'Юки':4,'Ая':2,'Нана':1,'Дзюн':1,'Мио':0,'Сота':0,'Я':1,'Мори':3};
 function randomFor(key){let x=(seed^key)>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return (x/4294967296)}}
 function pairsFor(round,seen){
@@ -216,7 +217,9 @@ const rankByName=n=>club.people.find(p=>p.labels[0]===n).kata;
 /* Who to set up on the board for the games that belong to the story. */
 function storyStrength(id){
  const s=n=>n+' '+rankName(engineRank(rankByName(n)));
- if(id==='030'||id==='262')return s('Кэй');if(id==='131')return s('Юки');
+ const g=book.games[id];if(!g)return '';
+ /* hiddenRank stays out of sight: only the app gives it to the engine. */
+ if(!g.pairs)return g.opponent+' '+rankName(engineRank(codeOf(g.rank)))+(g.size===9?', доска 9×9':'');
  const round=['143','148','153'].indexOf(id)+1;if(!round)return '';
  const t=pairsFor(round,new Set(history));return 'напарник '+s(t[0][1])+', соперники '+t[round].map(s).join(' и ');
 }
@@ -312,7 +315,7 @@ function renderPlay(){
 }
 /* Shown on the last page: the games of this season, those of the story included. */
 function seasonBox(){
- const seen=new Set(history),own=[['Кэй',['191','192','263'],['193','194','195','264']],['Юки',['197','198'],['199','200','201']],['Кубок',['144','179','149','182','154','185'],['145','180','181','150','183','184','155','186','187']]];
+ const seen=new Set(history),own=Object.values(book.games).map(g=>[g.opponent,g.win,g.loss]);
  const rows=new Map(),add=(k,a,b,c=0)=>{const r=rows.get(k)||[0,0,0];r[0]+=a;r[1]+=b;r[2]+=c;rows.set(k,r)};
  for(const [k,w,l] of own){const a=w.filter(x=>seen.has(x)).length,b=l.filter(x=>seen.has(x)).length;if(a+b)add(k,a,b)}
  for(const g of play.games.filter(g=>g.week!==FREE)){const p=personById(g.who);add(p.kind==='member'?p.labels[0]:g.week?'Незнакомцы в кафе':'Ярмарка',isWin(g.out)?1:0,isLoss(g.out)?1:0,g.out==='stop'?1:0)}

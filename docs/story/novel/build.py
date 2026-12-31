@@ -111,6 +111,10 @@ for p in json.loads((ROOT/'problems/problems.json').read_text(encoding='utf-8'))
     PROBLEMS.append(dict(id=p['id'],place=p['place'],task=p['task'],solved=p['solved'],board=board,answer=good,replies={str(a):q for a,q in bad.items()},marks=list(solver.parse(p['rows'])[2]) if p.get('mark') else []))
 # The membership form of scene 236: the reader's name, rank, style and a bird instead of a photo.
 CARD=json.loads((ROOT/'card.json').read_text(encoding='utf-8'))
+GAMES=json.loads((ROOT/'story_games.json').read_text(encoding='utf-8'))
+# Every game of the story continues after a win and after a loss, and nothing else leaves its scene.
+for sid,g in GAMES.items():
+    assert g['win'] and g['loss'] and sorted(g['win']+g['loss'])==sorted(c['to'] for c in SCENES[sid]['choices']),('game outcomes',sid)
 assert CARD['scene'] in SCENES and set(CARD['reasons'])<=SCENES.keys()
 CARD['birds']=[dict(id=k,name=n,art=(ROOT/'art'/f'bird_{k}.svg').read_text(encoding='utf-8').strip()) for k,n in CARD['birds']]
 BANDS={'none':'сила не указана','weak':'20–10 кю','middle':'9–2 кю','strong':'1 кю и сильнее'}
@@ -150,7 +154,7 @@ def when(x):
     return '; '.join(out)
 # Who speaks. A paragraph `@Рин: «...»` or `@Рин (Девушка): «...»` (a label until the name is known) is a line of that person;
 # the mark leaves the text and goes to `voices`: {number of the paragraph: [person, label]}. In the game this is the name plate.
-CAST={'Я','Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори','Начальник','Хозяин','Смотритель','Мидори','Фудзита','Парень','Отец','Ито','Хара','Окада','Мальчик','Старик','Мама','Соседка','Судзуки','Тору','Канэда','Исида','Танабэ','Все','Врач','Медсестра','Мидзуно','Мать','Девочка','Мацуи','Диспетчер','Старушка','Кита','Аоки'}
+CAST={'Я','Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори','Начальник','Хозяин','Смотритель','Мидори','Фудзита','Парень','Отец','Ито','Хара','Окада','Мальчик','Старик','Мама','Соседка','Судзуки','Тору','Канэда','Исида','Танабэ','Все','Врач','Медсестра','Мидзуно','Мать','Девочка','Мацуи','Диспетчер','Старушка','Кита','Аоки','Сакаки','Кудо','Мики'}
 SPEECH=re.compile(r'@([А-ЯЁ][а-яё]*)(?: \((.+?)\))?: («.+»\.?)')
 def take_speakers(d,where,key='text',who='voices'):
     parts=re.split(r'\n\n+',d[key]);found={}
@@ -260,7 +264,7 @@ for group,ids in groups.items():
         d=variants[group];keep=dict(text=d[outcome]);take_speakers(keep,(group,outcome));d[outcome]=keep['text']
         if 'voices' in keep: voices[outcome]=keep['voices']
     for sid in ids: SCENES[sid]['variants'],SCENES[sid]['variantVoices']=variants[group],voices
-data={'title':'Пока не убраны камни','version':'2.23-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.23','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'games':GAMES,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.
