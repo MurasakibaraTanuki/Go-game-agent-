@@ -330,6 +330,125 @@ def check_wide_home():
     print("Passed the wide home screen.", flush=True)
 
 
+NOVEL = f"/data/data/{PACKAGE}/shared_prefs/novel.xml"
+SHOTS = Path("android/out/novel")
+
+
+def picture(name):
+    """Kept with the results of the run: the words of a dump do not show how a page looks."""
+    SHOTS.mkdir(parents=True, exist_ok=True)
+    with (SHOTS / f"{name}.png").open("wb") as file:
+        subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=file, check=True)
+
+
+def open_novel(path, step, match="", rank="5k"):
+    """Opens the book at a place that would take hours to read to. Needs a root shell, as on a plain emulator."""
+    adb("shell", "am", "force-stop", PACKAGE)
+    owner = adb("shell", "stat", "-c", "%u:%g", f"/data/data/{PACKAGE}").strip()
+    strings = {"path": path, "name": "Tester", "rank": rank, "match": match}
+    lines = [f'<string name="{key}">{value}</string>' for key, value in strings.items() if value]
+    lines += ['<int name="seed" value="7" />', f'<int name="step" value="{step}" />']
+    file = Path("android/out/novel.xml")
+    file.write_text("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>" + "".join(lines) + "</map>\n", encoding="utf-8")
+    adb("push", str(file), NOVEL)
+    adb("shell", "chown", owner, NOVEL)
+    adb("shell", "chmod", "660", NOVEL)
+    adb("shell", "restorecon", NOVEL)
+    file.unlink()
+    open_home()
+    center(exact("История"))
+    exact("Меню новеллы")
+    time.sleep(1.5)
+
+
+def place_stone(expected):
+    """The middle of an empty small or large board, then the replies of everybody else."""
+    label("Ваш ход")
+    left, top, right, bottom = bounds(board("Ходов: 0."))
+    x, y = (left + right) / 2, (top + bottom) / 2
+    tap(x, y)
+    board("Выбран пункт")
+    tap(x, y)
+    board(f"Ходов: {expected}.")
+
+
+def check_novel():
+    center(exact("История"))
+    exact("Меню новеллы")
+    first = snapshot()[0]
+    words = [n.get("text") for n in first if len(n.get("text", "")) > 30]
+    assert words, "The first scene has no text"
+    center(exact("Дальше"))
+    time.sleep(.5)
+    center(exact("Дальше"))
+    time.sleep(.5)
+    later = max((n.get("text", "") for n in snapshot()[0]), key=len)
+    assert later not in words, "A tap does not turn the page"
+    adb("shell", "am", "force-stop", PACKAGE)
+    open_home()
+    center(exact("История"))
+    label(later)
+    picture("start")
+    adb("root")
+    time.sleep(2)
+    adb("wait-for-device")
+    if adb("shell", "id", "-u").strip() != "0":
+        print("No root shell: the games of the novel are not checked.", flush=True)
+        adb("shell", "input", "keyevent", "4")
+        return
+    places = {"speaker": ("001", 4), "form": ("001,188,236", 99), "teams": ("001,014,141", 99),
+              "table": ("001,014,143,144,146,148,150,151,153,154,156,157,162", 99),
+              "certificate": ("001,496,498,503,504,507,508,510", 2), "note": ("001,299", 1), "clock": ("001,306", 10),
+              "pose": ("001,468", 0), "choices": ("001", 99), "game": ("001,030", 99)}
+    for name, (path, step) in places.items():
+        open_novel(path, step)
+        picture(name)
+        rotate(1)
+        time.sleep(1.5)
+        picture(name + "-wide")
+        rotate(0)
+        time.sleep(1)
+    # A small board: one move, a pause in the text, the same position again, resignation.
+    open_novel("001,318", 99, "318:null:Дзюн;true;0,0,5,5,0,-1;")
+    center(exact("Сесть за доску"))
+    board("9 на 9")
+    place_stone(2)
+    picture("small-board")
+    adb("shell", "am", "force-stop", PACKAGE)
+    open_home()
+    center(exact("История"))
+    center(exact("Продолжить партию"))
+    label("Ваш ход")
+    board("Ходов: 2.")
+    menu("К тексту новеллы")
+    center(exact("Продолжить партию"))
+    board("Ходов: 2.")
+    label("Ваш ход")
+    menu("Сдаться")
+    center(wait_for(lambda n: n.get("text", "").casefold() == "сдаться" and n.get("clickable") == "true"))
+    label("Поражение")
+    picture("small-board-end")
+    center(exact("Дальше"))
+    exact("Меню новеллы")
+    assert not any("за доску" in n.get("text", "") for n in snapshot()[0]), "The finished game is offered again"
+    print("Passed the 9x9 game of the novel.", flush=True)
+    # Four players: two rivals and the partner answer one move.
+    open_novel("001,014,143", 99, "143:Сота:Рин,Нана;true;0,0,5,5,0,-1;")
+    center(exact("Сесть за доску"))
+    place_stone(4)
+    label("Ваш ход")
+    picture("pairs")
+    rotate(1)
+    time.sleep(2)
+    picture("pairs-wide")
+    rotate(0)
+    menu("К тексту новеллы")
+    exact("Продолжить партию")
+    adb("shell", "input", "keyevent", "4")
+    label("Новая партия")
+    print("Passed the novel: reading, restore, pages in both orientations and a pair game.", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apk", type=Path, default=Path("android/out/GoMasters-Android.apk"))
@@ -445,6 +564,7 @@ def main():
         label("Koyo Go")
         print("Passed resignation, restore, move review, native KataGo analysis, ownership and variation navigation.",flush=True)
         check_wide_home()
+        check_novel()
         update = args.apk.with_name("GoMasters-Update.apk")
         if update.is_file():
             check_update(update)

@@ -115,6 +115,12 @@ jobs:
           path: android/out/GoMasters-Update.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Novel-screens
+          path: android/out/novel/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: Android-test-diagnostics
