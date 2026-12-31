@@ -595,10 +595,13 @@ final class NovelScreen {
     private static final class Layout extends ViewGroup {
         /** Corners and the smallest height of the window with the text, in dp. */
         static final int ROUND=20,LOW=92;
+        private static final long SLIDE_MS=240;
         /** Upright, the part of the height that the text never covers. */
         static final float OPEN=.47f;
         private int left,top,right,bottom;
         private boolean beside;
+        /** The window with the text comes to its new height, it does not jump. */
+        private android.animation.ValueAnimator slide;
         Layout(Context context) {super(context);setBackgroundColor(MobileScreens.BACKGROUND);}
 
         void beside(boolean value) {
@@ -640,13 +643,29 @@ final class NovelScreen {
             stage.measure(exactly(w),exactly(h));
         }
 
+        private void slide(float offset) {
+            getChildAt(1).setTranslationY(offset);
+            ((Stage)getChildAt(0)).follow(offset);
+        }
+
         @Override protected void onLayout(boolean changed,int l,int t,int r,int b) {
             int w=r-l,h=b-t;
             View stage=getChildAt(0),panel=getChildAt(1),bar=getChildAt(2);
             stage.layout(0,0,w,stage.getMeasuredHeight());
             int x=w>h&&beside?w-right-panel.getMeasuredWidth()-Math.round(4*getResources().getDisplayMetrics().density):left+(w-left-right-panel.getMeasuredWidth())/2;
             int y=h-bottom-panel.getMeasuredHeight()-Math.round((w>h?6:8)*getResources().getDisplayMetrics().density);
+            int before=panel.getTop(),wide=panel.getWidth(),from=panel.getLeft();
+            float offset=panel.getTranslationY();
             panel.layout(x,y,x+panel.getMeasuredWidth(),y+panel.getMeasuredHeight());
+            if(wide==panel.getWidth()&&from==x&&before==y)return;
+            if(slide!=null)slide.cancel();
+            boolean same=!changed&&wide==panel.getWidth()&&from==x;
+            slide(same?before+offset-y:0);
+            if(!same)return;
+            slide=android.animation.ValueAnimator.ofFloat(before+offset-y,0);
+            slide.setDuration(SLIDE_MS);
+            slide.addUpdateListener(a->slide((float)a.getAnimatedValue()));
+            slide.start();
             bar.layout(left,top,left+bar.getMeasuredWidth(),top+bar.getMeasuredHeight());
         }
     }
@@ -658,16 +677,31 @@ final class NovelScreen {
         /** A painted scene goes on a little behind the corners of the longest text, in gaps. */
         private static final int ROOM=3;
         private static final int SHADE=0x40101820;
-        private final ColorFilter listening=new LightingColorFilter(0xff9a9aa6,0);
         /** Size of the painted original that the clock was placed on, and its place there. */
         private static final float CLOCK_BASE=1664,CLOCK_X=1508,CLOCK_Y=24,CLOCK=110;
+        private static final long FADE_MS=420;
         private final Paint pen=new Paint(Paint.FILTER_BITMAP_FLAG);
         private final RectF place=new RectF();
-        private Novel.Step step;
-        private Map<String,Bitmap> images=Collections.emptyMap();
-        private Bitmap soft,softOf;
         /** The part of the picture that nothing covers. */
         private final Rect free=new Rect();
+        /** Somebody or something on the stage. It stays in the list until it has faded away. */
+        private static final class Item {
+            final String name;final Bitmap image;final boolean person;
+            float alpha,from,to;
+            Item(String name,Bitmap image,boolean person) {this.name=name;this.image=image;this.person=person;}
+        }
+        /** Values that go from one paragraph to the next: a person is there, things are there, the person listens. */
+        private static final int PERSON=0,THINGS=1,LISTENS=2;
+        private final float[] now=new float[3],from=new float[3],to=new float[3];
+        private final List<Item> items=new ArrayList<>();
+        private String bg="",pastBg="";
+        private Bitmap back,past,soft,softOf;
+        /** How much of the new place is seen over the past one. */
+        private float arrived=1;
+        /** How far the window with the text is from its place. */
+        private float slide;
+        private boolean empty=true;
+        private android.animation.ValueAnimator change;
 
         Stage(Context context) {super(context);}
 
@@ -676,7 +710,63 @@ final class NovelScreen {
             free.set(left,top,right,bottom);invalidate();
         }
 
-        void show(Novel.Step step,Map<String,Bitmap> images) {this.step=step;this.images=images;invalidate();}
+        void follow(float offset) {if(slide!=offset) {slide=offset;invalidate();}}
+
+        /** What stays keeps its place, the rest comes and goes softly. The first picture is there at once. */
+        void show(Novel.Step step,Map<String,Bitmap> images) {
+            if(change!=null)change.cancel();
+            Bitmap place=images.get(step.bg);
+            if(!Objects.equals(bg,step.bg)) {
+                past=back;pastBg=bg;back=place;bg=step.bg==null?"":step.bg;
+                arrived=0;
+            }
+            for(Item item:items) {item.from=item.alpha;item.to=0;}
+            boolean things=false;
+            for(String name:step.props) {
+                things|=!name.contains("-clock-");
+                enter(name,images.get(name),false);
+            }
+            enter(step.seen,step.seen==null?null:images.get(step.seen),true);
+            boolean person=step.seen!=null;
+            System.arraycopy(now,0,from,0,now.length);
+            to[PERSON]=person?1:0;
+            to[THINGS]=things?1:0;
+            to[LISTENS]=step.silent?1:0;
+            // Whoever comes to an empty stage comes to the right place, and whoever leaves does not move.
+            if(from[PERSON]==0) {from[THINGS]=to[THINGS];from[LISTENS]=to[LISTENS];}
+            if(!person) {to[THINGS]=from[THINGS];to[LISTENS]=from[LISTENS];}
+            float arrival=arrived;
+            if(empty) {empty=false;move(1,arrival);return;}
+            move(0,arrival);
+            change=android.animation.ValueAnimator.ofFloat(0,1);
+            change.setDuration(FADE_MS);
+            change.addUpdateListener(a->move((float)a.getAnimatedValue(),arrival));
+            change.start();
+        }
+
+        private void enter(String name,Bitmap image,boolean person) {
+            if(image==null)return;
+            for(Item item:items)if(item.name.equals(name)) {item.to=1;return;}
+            Item item=new Item(name,image,person);
+            item.to=1;
+            items.add(item);
+        }
+
+        private void move(float part,float arrival) {
+            arrived=arrival+(1-arrival)*part;
+            for(int i=0;i<now.length;i++)now[i]=from[i]+(to[i]-from[i])*part;
+            for(Item item:items)item.alpha=item.from+(item.to-item.from)*part;
+            if(part==1) {
+                items.removeIf(item->item.to==0);
+                past=null;
+            }
+            invalidate();
+        }
+
+        @Override protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if(change!=null)change.end();
+        }
 
         private void fit(Bitmap image,float left,float top,float right,float bottom) {
             float scale=Math.min((right-left)/image.getWidth(),(bottom-top)/image.getHeight());
@@ -684,69 +774,84 @@ final class NovelScreen {
             place.set(x,y,x+w,y+h);
         }
 
-        @Override protected void onDraw(Canvas canvas) {
-            if(step==null)return;
+        private static int shade(int color,float part) {return Math.round((color>>>24)*part)<<24|color&0xffffff;}
+
+        /** Leaves the area of the place, without the crop, in {@link #place}. */
+        private void room(Canvas canvas,Bitmap image,String name,float part) {
             int w=getWidth(),h=getHeight();
-            Bitmap back=images.get(step.bg);
             boolean upright=h>w;
-            float scale=1,x=0,y=0;
-            if(back!=null) {
-                // A painted scene keeps its middle and stands between the edge and the words, a soft copy of it fills the rest.
-                boolean scene=upright&&(step.bg.contains("-scenes-")||step.bg.startsWith("2-21-"));
-                if(scene) {
-                    if(softOf!=back) {soft=Bitmap.createScaledBitmap(back,24,14,true);softOf=back;}
-                    cover(soft,w,h,.5f);
-                    canvas.drawBitmap(soft,null,place,pen);
-                    canvas.drawColor(0x99101820);
-                }
-                // In a wide window the free part is above the text, so the upper part of the room matters more.
-                scale=cover(back,w,scene?h*Layout.OPEN+ROOM*gap():h,upright?.5f:.3f);
-                x=place.left;y=place.top;
-                canvas.save();
-                if(scene)canvas.translate(0,Math.max(0,(free.bottom-h*Layout.OPEN-ROOM*gap())/2));
-                canvas.clipRect(0,0,w,scene?h*Layout.OPEN+ROOM*gap():h);
-                canvas.drawBitmap(back,null,place,pen);
-                canvas.restore();
+            float height=h,down=0;
+            // A painted scene keeps its middle and stands between the edge and the words, a soft copy of it fills the rest.
+            if(upright&&(name.contains("-scenes-")||name.startsWith("2-21-"))) {
+                Bitmap blur=softOf==image?soft:Bitmap.createScaledBitmap(image,24,14,true);
+                soft=blur;softOf=image;
+                cover(blur,w,h,.5f);
+                pen.setAlpha(Math.round(255*part));
+                canvas.drawBitmap(blur,null,place,pen);
+                canvas.drawColor(shade(0x99101820,part));
+                height=h*Layout.OPEN+ROOM*gap();
+                down=Math.max(0,(free.bottom+slide-height)/2);
             }
-            float gap=gap();
-            Bitmap figure=step.seen==null?null:images.get(step.seen);
+            // In a wide window the free part is above the text, so the upper part of the room matters more.
+            cover(image,w,height,upright?.5f:.3f);
+            canvas.save();
+            canvas.translate(0,down);
+            canvas.clipRect(0,0,w,height);
+            pen.setAlpha(Math.round(255*part));
+            canvas.drawBitmap(image,null,place,pen);
+            canvas.restore();
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            if(empty)return;
+            int w=getWidth(),h=getHeight();
+            boolean upright=h>w;
+            float scale=1,x=0,y=0,gap=gap();
+            if(past!=null)room(canvas,past,pastBg,1);
+            if(back!=null) {
+                room(canvas,back,bg,arrived);
+                scale=place.width()/back.getWidth();x=place.left;y=place.top;
+            }
             // The room steps back a little behind a person.
-            if(figure!=null)canvas.drawColor(SHADE);
+            canvas.drawColor(shade(SHADE,now[PERSON]));
             // A thing and a person share the free part.
-            float middle=figure==null?free.right:free.left+free.width()*.42f;
+            float middle=free.right-free.width()*.58f*now[PERSON];
             // Things do not change their size with every paragraph.
             float low=upright?Math.min(free.bottom,h*Layout.OPEN):free.bottom;
-            if(figure!=null)person(canvas,figure,upright);
-            for(String name:step.props) {
-                Bitmap thing=images.get(name);
-                if(thing==null)continue;
-                if(name.contains("-clock-")&&back!=null) {
+            for(Item item:items)if(item.person)person(canvas,item,upright);
+            for(Item item:items) {
+                if(item.person)continue;
+                if(item.name.contains("-clock-")&&back!=null) {
                     float unit=back.getWidth()*scale/CLOCK_BASE,size=Math.max(CLOCK*unit,48*gap/8);
                     float left=Math.max(gap,Math.min(x+CLOCK_X*unit,free.right-size-gap)),top=Math.max(free.top+gap,y+CLOCK_Y*unit);
                     place.set(left,top,left+size,top+size);
-                } else fit(thing,free.left+gap,free.top+gap,middle-gap,low-gap);
-                canvas.drawBitmap(thing,null,place,pen);
+                } else fit(item.image,free.left+gap,free.top+gap,middle-gap,low-gap);
+                pen.setAlpha(Math.round(255*item.alpha));
+                canvas.drawBitmap(item.image,null,place,pen);
             }
+            pen.setAlpha(255);
         }
 
         /** One person has the same place at every paragraph, so nothing jumps when the text is longer. */
-        private void person(Canvas canvas,Bitmap figure,boolean upright) {
-            boolean things=false;
-            for(String name:step.props)things|=!name.contains("-clock-");
+        private void person(Canvas canvas,Item item,boolean upright) {
+            Bitmap figure=item.image;
             // Drawn to the hips. The others are cut out of portraits and stand right on the text.
-            boolean whole=!step.seen.startsWith("cut-");
+            boolean whole=!item.name.startsWith("cut-");
             float gap=gap(),room=free.width()-2*gap,floor=free.bottom,size;
             if(upright) {
                 if(whole)floor=getHeight()-Layout.LOW*gap/10;
-                else floor+=gap/2;
+                else floor+=slide+gap/2;
                 size=Math.min(room/figure.getWidth(),(floor-free.top-gap/2)/figure.getHeight());
-            } else size=Math.min(room/figure.getWidth(),(free.height()-gap/2)*(step.seen.contains("-figures-")?CLOSER:1)/figure.getHeight());
+            } else size=Math.min(room/figure.getWidth(),(free.height()-gap/2)*(item.name.contains("-figures-")?CLOSER:1)/figure.getHeight());
             float wide=figure.getWidth()*size,tall=figure.getHeight()*size;
             float left=free.left+(free.width()-wide)/2;
-            if(things)left=upright?left+free.width()*.2f:Math.min(free.left+free.width()*.42f,free.right-wide);
+            float aside=upright?left+free.width()*.2f:Math.min(free.left+free.width()*.42f,free.right-wide);
+            left+=(aside-left)*now[THINGS];
             float head=upright?floor-tall:Math.max(free.top+gap/2,free.bottom-tall);
             place.set(left,head,left+wide,head+tall);
-            pen.setColorFilter(step.silent?listening:null);
+            int light=Math.round(255-101*now[LISTENS]),blue=Math.round(255-89*now[LISTENS]);
+            pen.setColorFilter(light==255?null:new LightingColorFilter(0xff000000|light<<16|light<<8|blue,0));
+            pen.setAlpha(Math.round(255*item.alpha));
             canvas.drawBitmap(figure,null,place,pen);
             pen.setColorFilter(null);
         }

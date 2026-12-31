@@ -581,6 +581,14 @@ def check_novel():
         picture(name + "-wide")
         rotate(0)
         time.sleep(1)
+    # The tests run without animations. Here they are slow, to see things and people come softly.
+    adb("shell", "settings", "put", "global", "animator_duration_scale", "10")
+    for name, (path, step) in {"fade-person": ("001", 3), "fade-place": ("001", 0)}.items():
+        open_novel(path, step)
+        time.sleep(4)
+        center(exact("Дальше"))
+        picture(name)
+    adb("shell", "settings", "put", "global", "animator_duration_scale", "0")
     # A small board: one move, a pause in the text, the same position again, resignation.
     open_novel("001,318", 99, "318:null:Дзюн;true;0,0,5,5,0,-1;")
     center(exact("Сесть за доску"))
