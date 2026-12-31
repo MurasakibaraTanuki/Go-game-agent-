@@ -17,8 +17,10 @@ for (const [id,g] of Object.entries(games)) {
 }
 const paths = new Set()
 let count=0
-for (let i=481;i<=510;i++) {
-  const scene=book.scenes[i], frames=plan.scenes[i]
+assert.equal(Object.keys(plan.scenes).length,510)
+for (let i=1;i<=510;i++) {
+  const id=String(i).padStart(3,'0')
+  const scene=book.scenes[id], frames=plan.scenes[id]
   const paragraphs=scene.text.split(/\n\s*\n/)
   assert.equal(frames[0].at,1)
   assert(!frames[0].if)
@@ -39,7 +41,7 @@ for (let i=481;i<=510;i++) {
   }
 }
 for(const p of paths) assert(fs.existsSync(path.resolve(__dirname,'../..',p)),p)
-const frame=(i,n,seen=[])=>plan.scenes[i].filter(f=>f.at<=n && (!f.if || f.if.requires.every(r=>seen.includes(r)))).at(-1)
+const frame=(i,n,seen=[])=>plan.scenes[String(i).padStart(3,"0")].filter(f=>f.at<=n && (!f.if || (f.if.requires||[]).every(r=>seen.includes(r)) && !(f.if.forbids||[]).some(r=>seen.includes(r)))).at(-1)
 for(const [id,item] of Object.entries({504:'blanket',505:'warmer',508:'heater',509:'kettle'}))
   assert(frame(492,1,[id]).props[0].endsWith('/'+item+'.png'))
 assert(!frame(492,1).props.length)
@@ -50,4 +52,23 @@ assert(frame(502,6).bg.endsWith('/hall-steps-v2.png'))
 assert(frame(502,7).bg.endsWith('/wardrobe.png'))
 assert(frame(502,26).starts==='[тут]')
 for(const id of ['500','501']) assert.equal(book.scenes['502'].historyInserts.filter(x=>x.position==='here' && x.requires.includes(id)).length,1)
+assert(![...paths].some(p=>p.endsWith('/app/mio.png')))
+for(const [i,n] of [[488,13],[491,21],[491,23]])assert(frame(i,n).people[0].endsWith('/sota-shirt.png'))
+for(let n=9;n<12;n++) assert(frame(504,n).bg.endsWith('/hall-steps-v2.png'))
+assert(frame(492,1).bg.endsWith('/class-evening-v2.png'))
+assert(frame(493,6).bg.endsWith('/class-morning-v2.png'))
+assert(frame(506,1).bg.endsWith('/buffet-v2.png'))
+assert(frame(291,3,['164','203']).bg.endsWith('/school_closed_inside_corrected.webp'))
+assert(frame(291,3,['164']).bg.endsWith('/school_closed_door.webp'))
+assert(frame(291,3,['165']).bg.endsWith('/291-cafe-v4.png'))
+assert(frame(307,11,['300']).props.at(-1).endsWith('/307-later-v2.png'))
+assert(frame(307,11,['301']).props.at(-1).endsWith('/299-intro-v2.png'))
+assert(!frame(340,3).people.length)
+assert(!frame(342,2).people.length)
+assert(!frame(442,25).people.length)
+assert(frame(268,3).bg.endsWith('/268-letter.webp'))
+assert(frame(293,9).bg.endsWith('/293-return.webp'))
+const cut = read(path.join(__dirname,'inserts.json')).scenes['175'][0]
+assert(book.scenes['175'].historyInserts.some(h=>h.position===cut.position && h.text.startsWith(cut.starts) && JSON.stringify(h.forbids)===JSON.stringify(cut.if.forbids)))
+assert(fs.existsSync(path.resolve(__dirname,'../..',cut.bg)))
 console.log(count+' frames, '+paths.size+' assets, 15 games')

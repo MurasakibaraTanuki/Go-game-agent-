@@ -1,0 +1,19 @@
+{
+  "text": "d9a6d547",
+  "scenes": {
+    "175": [
+      {
+        "position": "before",
+        "if": {
+          "forbids": [
+            "041"
+          ]
+        },
+        "starts": "Из кафе все понемногу расходились.",
+        "bg": "novel-art/characters/scenes/175-sota.png",
+        "people": [],
+        "props": []
+      }
+    ]
+  }
+}
