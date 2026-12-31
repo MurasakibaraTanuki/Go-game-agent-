@@ -1,0 +1,3972 @@
+{
+  "text": "d9a6d547",
+  "scenes": {
+    "481": [
+      {
+        "at": 1,
+        "starts": "Дом стоял на склоне, старый,",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "«Восьмая под листьями. Кто найдёт,",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "Мори стоял у калитки и",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "«А вы, я смотрю, поседели».",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«Вы путаете».",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "«Может, и путаю».",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "Больше они об этом не",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "Дзюн построил кучу выше себя,",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "«Чем?»",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«Коленом».",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "Его вынули, отряхнули и посадили",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "«Красиво. Жалко».",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 17,
+        "starts": "«Что жалко?»",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "«Завтра опять нападает».",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«Конечно, нападает. Я их сорок",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "Она вынесла чай. Мы сидели",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "482": [
+      {
+        "at": 1,
+        "starts": "Баня была из двух половин,",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "«ГОРЯЧО!»",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "«Это баня, Рин!»",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "«Я ей сейчас покажу баню!»",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "У нас было тише. Пять",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«Сота, сними. Ты же ничего",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "«Без них я тоже ничего",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "Мори положил на голову сложенное",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "«Это кто придумал?»",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "«Я. Сейчас».",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "Вода капала с потолка. Мы",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "«Я в сметах ошибся. На",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«Я иногда на работе говорю,",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "«Какая порода?»",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 15,
+        "starts": "«Я не решил. Большая».",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "Кэй снял с головы полотенце,",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "Мы подождали. Мори приоткрыл один",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«Это всё. Это правда. Просто",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "«Неполная годится. Вода ещё не",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 21,
+        "starts": "Все посмотрели на меня. Я",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 24,
+        "starts": "«Это ты к чему?»",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 25,
+        "starts": "«К тому, что вы подслушиваете».",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 26,
+        "starts": "«Мы тут просто сидим! Стенка",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 27,
+        "starts": "Плеснула вода. Потом раздался голос",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 28,
+        "starts": "«Если с нами будешь ужинать",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 29,
+        "starts": "Мори засмеялся и ушёл под",
+        "bg": "novel-art/2.24/bg/bath.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "483": [
+      {
+        "at": 1,
+        "starts": "Нас положили в две комнаты,",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "В конце коридора гудел автомат",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "«Не хватает?»",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "«Хватает. Я прикинул, что это",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "Он сразу понял, что сказал",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«Я верну».",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "«Я знаю».",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "«В четверг».",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "«Кэй. Можно, ты мне это",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "«Я попробую. Не обещаю».",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "Мы выпили кофе, сидя на",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "На обратном пути я увидел",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "«Два часа ночи».",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 15,
+        "starts": "«Я только посмотреть. Все ли",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "«А куда мы денемся?»",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 17,
+        "starts": "«Не знаю. Куда люди деваются?",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "Она поправила ботинки Мио, маленькие,",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«Мне было двенадцать. Я Сё",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "Я посмотрел. Правда, липучки. Я",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 21,
+        "starts": "«Ты иди. Я досчитаю».",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 22,
+        "starts": "Я сел рядом и подал",
+        "bg": "novel-art/2.24/bg/corridor.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "484": [
+      {
+        "at": 1,
+        "starts": "Туман ушёл, и оказалось, что",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "На верхней ступеньке сидела Рин",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "Я сел через ступеньку. На",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "«Я поставила доску. Думаю, сейчас",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«Ты устала. Ты сегодня гору",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "«А если я завтра проснусь,",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "«Кэнта говорит, ты лучше всех",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "«Это он льстит. Ему мел",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "Она засунула руки в рукава.",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "«Расскажи что-нибудь. Не про го».",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "Я стал перебирать. Оказалось, что",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«Дурак».",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "«Да».",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 15,
+        "starts": "«Я в шестнадцать лет в",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "Она рассмеялась первая, фыркнула, зажала",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 17,
+        "starts": "«Не двигайтесь».",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«Ты всё слышала?!»",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "«Нет. Я рисовала. Когда ты",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 21,
+        "starts": "Рин схватилась за уши. Мио",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 22,
+        "starts": "«Это я?»",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 23,
+        "starts": "«Ты просто не видела. Ты",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 24,
+        "starts": "Пустую доску Рин сложила. Рисунок",
+        "bg": "novel-art/2.23/bg/veranda-v2.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "485": [
+      {
+        "at": 1,
+        "starts": "На кухне горел свет. Было",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "У стола стояла Юки. В",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/2.23/poses/yuki-flour-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "«Где вы её взяли? Отдайте",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "«Я просто рядом стояла. Оно",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/2.23/poses/yuki-flour-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "Тесто я запомнил. Но мало",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "Нана сидела у печки на",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "И всё. Мы чистили каштаны.",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "«Знаешь, почему хорошо? Она меня",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "Стена над столом была вся",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "«А этот приезжал каждую весну.",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "На снимке был худой парень",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«Что с ним стало?»",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "«Не знаю. Перестал. Я каждую",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 15,
+        "starts": "Она сняла с печи рис.",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "«Он боком стоит. А руку,",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 17,
+        "starts": "Парень на снимке хлопал себя",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "Юки накрыла тесто полотенцем. Подошла,",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [
+          "novel-art/2.23/poses/yuki-flour-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "Нана повесила. Поправила, чтобы было",
+        "bg": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "486": [
+      {
+        "at": 1,
+        "starts": "К завтраку вышли все, помятые,",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "Кита поставила перед каждым рис,",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "Мори посмотрел на рис. На",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«Вы калитку на себя тянете.",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "Он засмеялся. Негромко, в кулак,",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "«Вкусно».",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "«Двадцать лет назад тоже было",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "«Верю».",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "Он съел всё. Последнее зёрнышко",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "«А что было двадцать лет",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "Нана под столом наступила ему",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "«Ай! Я просто спросил!»",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 15,
+        "starts": "«Был завтрак. Я опоздал. Сливу",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "Больше он ничего не сказал,",
+        "bg": "novel-art/2.23/bg/inn-dining-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 17,
+        "starts": "После завтрака мы вымыли посуду.",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«Вчерашнее вы убрали. А это",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "Рин постояла. Потом взяла грабли,",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "487": [
+      {
+        "at": 1,
+        "starts": "Перед отъездом Кита достала древний",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kita.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "Они расселись. Рин с граблями,",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "«Девять! Кого нет? Кого нет-то?!»",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "«Он нажимает».",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "Аппарат тикал десять секунд. До",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«БЕГИ!»",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "Я побежал. Поскользнулся на мху,",
+        "bg": "novel-art/2.23/bg/inn-yard-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "В автобусе разговаривали минут десять.",
+        "bg": "novel-art/2.24/bg/bus.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "488": [
+      {
+        "at": 1,
+        "starts": "С концерта Сота поехал на",
+        "bg": "novel-art/2.24/bg/wall.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "«У меня пропал человек. Она",
+        "bg": "novel-art/2.24/bg/wall.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "Было без десяти час. Через",
+        "bg": "novel-art/2.24/bg/wall.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "«Где ты».",
+        "bg": "novel-art/2.24/bg/wall.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "«Скинь адрес, во сколько видели",
+        "bg": "novel-art/2.24/bg/wall.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«Полицию вызвал?»",
+        "bg": "novel-art/2.24/bg/wall.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "«Да. Они едут. Она маленькая.",
+        "bg": "novel-art/2.24/bg/wall.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "Я уже надевал ботинки. Поезда",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "«Скорость у неё километра два",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "«Я беру реку».",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "Она уже сидела в седле.",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "Подбежал Сота. Он был в",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 15,
+        "starts": "Горящие лампочки в коридоре. Я",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "Нана сняла с себя красное",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/2.23/poses/sota-red-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 17,
+        "starts": "«Сота. Посмотри на меня. Куда",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "«Домой. Они все хотят домой».",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/2.23/poses/sota-red-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«А где дом?»",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "«Его нет. Снесли. Там теперь",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/2.23/poses/sota-red-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 21,
+        "starts": "«Хорошо. Ты со мной, на",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      }
+    ],
+    "489": [
+      {
+        "at": 1,
+        "starts": "Мне достались четыре квартала за",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "«Принято. За вокзалом пусто. Рин",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "«Чувствую».",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "«Врёшь. Руки в карманы».",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "В половине второго позвонил Ито.",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "«Последний. Она каждый вечер спрашивает,",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "Вокзал был закрыт с полуночи,",
+        "bg": "novel-art/2.24/bg/snow.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "Я побежал вдоль путей. Снег",
+        "bg": "novel-art/2.23/bg/freight.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "490": [
+      {
+        "at": 1,
+        "starts": "На скамейке под единственным фонарём",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "Госпожа Аоки была совсем крошечная.",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/portraits/aoki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "В косынке. В фартуке. До",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/poses/yuki-flour-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "Я открыл рот, закрыл, набрал",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«Объявили?»",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/portraits/aoki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "«Пока нет. Ешьте. Он горячий».",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/poses/yuki-flour-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "В пакете был пирог с",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "«Мне надо успеть. Дети одни.",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/portraits/aoki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "«Сколько их у вас?»",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/poses/yuki-flour-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "«Двое. Мальчик плохо спит без",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/portraits/aoki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "Я снял шарф и обмотал",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«А вы куда едете?»",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/portraits/aoki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "Я сел на корточки, чтобы",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "«Это хорошо. Это редко бывает».",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/portraits/aoki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 17,
+        "starts": "По платформе бежал Сота. Полы",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/poses/sota-red-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«Точно?»",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/portraits/aoki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "«Я сам проверял. Дверь он",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/poses/sota-red-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 21,
+        "starts": "Она долго на него смотрела.",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 22,
+        "starts": "«Вы замёрзли, молодой человек. Вам",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/portraits/aoki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 23,
+        "starts": "Тут он и заплакал. Беззвучно,",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 24,
+        "starts": "Я отвернулся. Подъехала Рин, бросила",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 26,
+        "starts": "«Медленно шла».",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [
+          "novel-art/2.23/poses/yuki-flour-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 27,
+        "starts": "Она отряхнула руки. Муку сразу",
+        "bg": "novel-art/2.23/bg/freight-bench.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "491": [
+      {
+        "at": 1,
+        "starts": "Врач сказал, что она почти",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "Сота сел на ящик. Пальто",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/2.23/poses/sota-red-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "Никто не сказал, что он",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«Сколько у тебя человек ночью?»",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "«Сорок. Нас двое. Второй заболел».",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/2.23/poses/sota-red-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "«То есть один».",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "«Ну да».",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/2.23/poses/sota-red-v2.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "Рин поставила чашку. Очень аккуратно,",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "«Ты один держишь сорок групп.",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "Он помотал головой. Кэй достал",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«Нужен колокольчик на дверь. Самый",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "«У меня в сметах есть",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 15,
+        "starts": "«Я схожу сниму портреты с",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "Ая не сидела. Она стояла",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "«Ему было страшно».",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«Вот именно. Ему было страшно,",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "Она прижалась лбом к стеклу.",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 21,
+        "starts": "На рассвете расходились. Сота снял",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 22,
+        "starts": "«Если ты сейчас извинишься, я",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 23,
+        "starts": "«Спасибо».",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 24,
+        "starts": "«Вот. Другое дело».",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 25,
+        "starts": "Он улыбнулся. А потом спросил",
+        "bg": "novel-art/2.23/bg/ito-night.png",
+        "people": [
+          "novel-art/2.23/portraits/ito.png"
+        ],
+        "props": []
+      }
+    ],
+    "492": [
+      {
+        "at": 1,
+        "starts": "Вечером накануне голосования Мори попросил",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 1,
+        "starts": "Вечером накануне голосования Мори попросил",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/blanket.png"
+        ],
+        "if": {
+          "requires": [
+            "504"
+          ]
+        }
+      },
+      {
+        "at": 1,
+        "starts": "Вечером накануне голосования Мори попросил",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/warmer.png"
+        ],
+        "if": {
+          "requires": [
+            "505"
+          ]
+        }
+      },
+      {
+        "at": 1,
+        "starts": "Вечером накануне голосования Мори попросил",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ],
+        "if": {
+          "requires": [
+            "508"
+          ]
+        }
+      },
+      {
+        "at": 1,
+        "starts": "Вечером накануне голосования Мори попросил",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/kettle.png"
+        ],
+        "if": {
+          "requires": [
+            "509"
+          ]
+        }
+      },
+      {
+        "at": 2,
+        "starts": "Шкаф стоял открытый. На столе",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "«Завтра решаем. Чем кончится, я",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "«Это нечестно. Это как будто",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "«Это как зонт. Берёшь, и",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "Никто не двигался. Я смотрел",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "Первым вышел Кэй. Он снял",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "Рин взяла чёрный камень с",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "Дзюн унёс щепку от косяка.",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "Мио открыла задачник на последней",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«А мне можно звук? Когда",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "Юки прошла вдоль стен. Остановилась",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/portraits/yuki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "Ая стояла у шкафа последняя.",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "Осталась моя очередь. Я знал",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "493": [
+      {
+        "at": 1,
+        "starts": "Я взял крючок. Девятый. Отвёртку",
+        "bg": "novel-art/2.24/bg/class-evening.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/hook-v2.png"
+        ]
+      },
+      {
+        "at": 2,
+        "starts": "Дома я долго искал, куда",
+        "bg": "novel-art/2.24/bg/wall.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/hook-v2.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "В половине двенадцатого я отвинтил",
+        "bg": "novel-art/2.24/bg/wall.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "Назавтра я вышел с работы",
+        "bg": "novel-art/2.24/bg/class-morning.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "Табличка «Не облокачиваться» висела на",
+        "bg": "novel-art/2.24/bg/class-morning.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "«Чего? Он всё равно не",
+        "bg": "novel-art/2.24/bg/class-morning.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "«Я эту коробку третий раз",
+        "bg": "novel-art/2.24/bg/class-morning.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "«И что получается?»",
+        "bg": "novel-art/2.24/bg/class-morning.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«Пока всё».",
+        "bg": "novel-art/2.24/bg/class-morning.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "Последней пришла Ая. Она запыхалась.",
+        "bg": "novel-art/2.24/bg/class-morning.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 15,
+        "starts": "Отвёртка лежала на подоконнике. Кто-то",
+        "bg": "novel-art/2.24/bg/class-morning.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/hook-v2.png"
+        ]
+      }
+    ],
+    "494": [
+      {
+        "at": 1,
+        "starts": "В субботу мы поехали на",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "А на сцене, на стуле,",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 4,
+        "starts": "«Какой красивый».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "«Десять секций. На колёсиках!»",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "У нас в учебном зале",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 7,
+        "starts": "«Мы его берём».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 8,
+        "starts": "«Мы приехали поздороваться».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 9,
+        "starts": "«Поздороваемся и берём».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "На каждой доске играли люди",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 11,
+        "starts": "«Я при чужих начинаю шутить.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 12,
+        "starts": "«Я при чужих начинаю рисковать!",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 13,
+        "starts": "Мори достал шапку. В шапке",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 14,
+        "starts": "«Я рисовала. Остальные две пустые».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 15,
+        "starts": "Мори вписал мою фамилию в",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 16,
+        "starts": "«Ты не волнуйся. От одной",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 17,
+        "starts": "Я поверил. Она же администратор,",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      }
+    ],
+    "495": [
+      {
+        "at": 1,
+        "starts": "Против нас вышел «Северный класс».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 2,
+        "starts": "За четвёртой доской меня ждал",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/sakaki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 4,
+        "starts": "«За что?»",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "«Я давно не играл».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/sakaki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "«Я тоже долго не играл.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "[тут]",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ],
+        "if": {
+          "requires": [
+            "036"
+          ]
+        }
+      },
+      {
+        "at": 10,
+        "starts": "[тут]",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ],
+        "if": {
+          "requires": [
+            "052"
+          ]
+        }
+      },
+      {
+        "at": 10,
+        "starts": "[тут]",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ],
+        "if": {
+          "requires": [
+            "076"
+          ]
+        }
+      },
+      {
+        "at": 10,
+        "starts": "[тут]",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ],
+        "if": {
+          "requires": [
+            "096"
+          ]
+        }
+      },
+      {
+        "at": 11,
+        "starts": "Судья объявил начало. Первые ходов",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 12,
+        "starts": "Слева что-то стукнуло. Рин выиграла:",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 13,
+        "starts": "Один к двум. Ая играла,",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 14,
+        "starts": "Мелом на стене написали: «2:2».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      }
+    ],
+    "496": [
+      {
+        "at": 1,
+        "starts": "Сакаки снял перчатки. Сначала одну,",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/sakaki-v2.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 2,
+        "starts": "Следующий камень он поставил иначе.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 3,
+        "starts": "«Извините. Меня попросили постараться».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/sakaki-v2.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 4,
+        "starts": "Я посмотрел на доску и",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      }
+    ],
+    "497": [
+      {
+        "at": 1,
+        "starts": "Судья пересчитал. Потом пересчитал ещё",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 3,
+        "starts": "Сакаки всё ещё сидел. Он",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/sakaki-v2.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "«Нет».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "«И всё равно пошли».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/sakaki-v2.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 7,
+        "starts": "«Мне больше некуда было».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 9,
+        "starts": "«Спасибо. Я семь лет думал,",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/sakaki-v2.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "Я хотел спросить, что кончилось.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 11,
+        "starts": "«Второй кю, значит».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 12,
+        "starts": "«Что?»",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 13,
+        "starts": "«Ничего. Ешь. В три финал».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      }
+    ],
+    "498": [
+      {
+        "at": 1,
+        "starts": "Я понял раньше, чем все",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/sakaki-v2.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 2,
+        "starts": "Потом понял Кэй. Я услышал,",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 3,
+        "starts": "На стене стёрли двойку и",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/sakaki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "Я сказал, что всё в",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "[тут]",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ],
+        "if": {
+          "requires": [
+            "036"
+          ]
+        }
+      },
+      {
+        "at": 6,
+        "starts": "[тут]",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ],
+        "if": {
+          "requires": [
+            "052"
+          ]
+        }
+      },
+      {
+        "at": 6,
+        "starts": "[тут]",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ],
+        "if": {
+          "requires": [
+            "076"
+          ]
+        }
+      },
+      {
+        "at": 6,
+        "starts": "[тут]",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ],
+        "if": {
+          "requires": [
+            "096"
+          ]
+        }
+      },
+      {
+        "at": 7,
+        "starts": "Мори подошёл последним. Он смотрел",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 9,
+        "starts": "Я не стал спрашивать, что",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "«Ну, зато мы теперь...»",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 11,
+        "starts": "Она не договорила. Не придумала,",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 12,
+        "starts": "«Ничего страшного. В три часа",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 13,
+        "starts": "«Пусть сыграет Юки».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 14,
+        "starts": "«Нельзя. Состав на весь день.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 15,
+        "starts": "То есть в три часа",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 17,
+        "starts": "Никто меня не остановил. Я",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      }
+    ],
+    "499": [
+      {
+        "at": 1,
+        "starts": "Дышал я минут пять. Потом",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "500": [
+      {
+        "at": 1,
+        "starts": "Двери закрылись. Было тепло, пусто,",
+        "bg": "novel-art/2.23/bg/train.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "На следующей станции обратного поезда",
+        "bg": "novel-art/2.24/bg/road.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "У Дома культуры на ступеньках",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "501": [
+      {
+        "at": 1,
+        "starts": "Поезд ушёл без меня. За",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "Через час рядом сел Кэй.",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "Мы пили и смотрели, как",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "«Я тоже проиграл. Если ты",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 7,
+        "starts": "Я не заметил. То есть",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 8,
+        "starts": "«Сота проиграл. Я проиграл. Ты",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 9,
+        "starts": "«На тебя не смотрели».",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "«На меня не смотрели. Да.",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 11,
+        "starts": "Он поставил пустую банку точно",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 12,
+        "starts": "«Ты посмотрел, как ходят поезда?»",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 13,
+        "starts": "«Все пять».",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 14,
+        "starts": "«Следующий в тринадцать сорок. Если",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/coffee.png"
+        ]
+      },
+      {
+        "at": 15,
+        "starts": "Поезд в тринадцать сорок пришёл",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 17,
+        "starts": "«Пошли. У тебя, кстати, с",
+        "bg": "novel-art/2.23/bg/platform.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "На ступеньках Дома культуры кто-то",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "502": [
+      {
+        "at": 1,
+        "starts": "На ступеньках сидел Сота. Рядом",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "«Ты ел?»",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "«Что?»",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "«Ел, спрашиваю? Он без тебя",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "Сота встал. Ступенька вокруг была",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "Обедали мы в костюмерной, потому",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 8,
+        "starts": "Я ждал. Сейчас кто-нибудь скажет:",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "«Дзюн, отдай редьку».",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "«Это моя редька!»",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "«Ты на неё дышал».",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 12,
+        "starts": "Никто ничего не говорил. Они",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«Я из-за этой партии вас",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "«Да».",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 15,
+        "starts": "Стало слышно, как капает с",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "«Что? Он же спросил. Да,",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "«Есть ещё одно. Я три",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«Не надо меня утешать».",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "«Я не умею утешать. Я",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 21,
+        "starts": "Я решил, что он всё-таки",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 22,
+        "starts": "«Можно не выигрывать. Правда. Мне",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/yuki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 23,
+        "starts": "Мио подошла, посмотрела на мой",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/app/mio.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 25,
+        "starts": "Я посмотрел на них. На",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 26,
+        "starts": "[тут]",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 27,
+        "starts": "«Встречаю, наверное».",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 28,
+        "starts": "«Тогда ешь быстрее! В три",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 29,
+        "starts": "«Не вылетать!»",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 30,
+        "starts": "«Я и говорю!»",
+        "bg": "novel-art/2.23/bg/wardrobe.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": []
+      }
+    ],
+    "503": [
+      {
+        "at": 1,
+        "starts": "Стыковой матч мы играли с",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 2,
+        "starts": "«Начальник, мы вам не конкуренты.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kudo.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 3,
+        "starts": "«Это не мой. Моё сохнет».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 4,
+        "starts": "«А. Ну тогда садись. Второй",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kudo.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "«Второй».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "«И я. Двадцать шесть лет",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kudo.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 8,
+        "starts": "Я слышал, как играют рядом.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 13,
+        "starts": "«Играй, играй. Мы просто сидим».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 14,
+        "starts": "«Хорошие у тебя пассажиры, начальник».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kudo.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 15,
+        "starts": "Он поставил камень и пустил",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      }
+    ],
+    "504": [
+      {
+        "at": 1,
+        "starts": "«Ну вот. Опять второй кю».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kudo.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 3,
+        "starts": "Я обернулся. Они всё ещё",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "Обогреватель уехал с «Северным классом».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/blanket.png"
+        ]
+      },
+      {
+        "at": 7,
+        "starts": "«На девять человек это по",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/blanket.png"
+        ]
+      },
+      {
+        "at": 8,
+        "starts": "«Если сесть плотно, то больше!»",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/blanket.png"
+        ]
+      },
+      {
+        "at": 9,
+        "starts": "Мы попробовали. Прямо там, на",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/blanket.png"
+        ]
+      },
+      {
+        "at": 11,
+        "starts": "«Начальник, вас подвезти? Всех. По",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kudo.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/blanket.png"
+        ]
+      },
+      {
+        "at": 12,
+        "starts": "В две машины мы набились",
+        "bg": "novel-art/2.24/bg/taxi.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/blanket.png"
+        ]
+      }
+    ],
+    "505": [
+      {
+        "at": 1,
+        "starts": "Кудо снял фуражку.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/kudo.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 3,
+        "starts": "Я смотрел на доску и",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 4,
+        "starts": "Ноги стояли на месте. Рядом",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "«Мы вылетели».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "«Ага».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 7,
+        "starts": "«Из-за меня. Два раза за",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/poses/hero-station.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 8,
+        "starts": "«Ага. Рекорд».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 9,
+        "starts": "Она смотрела на меня снизу,",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "«Начальник станции! Он сидит в",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 11,
+        "starts": "Засмеялась Нана, за ней Дзюн.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 12,
+        "starts": "Нас вызвали на сцену. Последнему",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/warmer.png"
+        ]
+      },
+      {
+        "at": 14,
+        "starts": "В городском списке нашу строчку",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/warmer.png"
+        ]
+      },
+      {
+        "at": 15,
+        "starts": "Я ждал, что кто-нибудь отодвинется.",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/warmer.png"
+        ]
+      },
+      {
+        "at": 16,
+        "starts": "«Ты же промок утром. Ой.",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/warmer.png"
+        ]
+      },
+      {
+        "at": 17,
+        "starts": "«Я знаю».",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/warmer.png"
+        ]
+      }
+    ],
+    "506": [
+      {
+        "at": 1,
+        "starts": "До обеда я был великим",
+        "bg": "novel-art/2.24/bg/buffet.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 2,
+        "starts": "«В финале у тебя опять",
+        "bg": "novel-art/2.24/bg/buffet.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "«Статистически теперь мы фавориты».",
+        "bg": "novel-art/2.24/bg/buffet.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 4,
+        "starts": "«Я всегда знал. То есть",
+        "bg": "novel-art/2.24/bg/buffet.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 5,
+        "starts": "Они смотрели на меня так,",
+        "bg": "novel-art/2.24/bg/buffet.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 6,
+        "starts": "Я ушёл искать туалет и",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 7,
+        "starts": "«Занято».",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [
+          "novel-art/characters/portraits/yuki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 9,
+        "starts": "«Ты тоже прячешься?»",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 10,
+        "starts": "«Я сплю. А ты прячешься».",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [
+          "novel-art/characters/portraits/yuki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 11,
+        "starts": "Я прислонился к вешалке. Она",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 13,
+        "starts": "«Один раз. Конечно. Всё один",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [
+          "novel-art/characters/portraits/yuki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 14,
+        "starts": "«Ты умеешь утешить».",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 16,
+        "starts": "«Мне в семнадцать сказали: „Ты",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [
+          "novel-art/characters/portraits/yuki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 17,
+        "starts": "Она помолчала и зевнула.",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 18,
+        "starts": "«Они тебя не за это",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [
+          "novel-art/characters/portraits/yuki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 19,
+        "starts": "«Это такой совет перед финалом?»",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 20,
+        "starts": "«Это не совет. Это разрешение».",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [
+          "novel-art/characters/portraits/yuki.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 21,
+        "starts": "Она выписала его пальцем в",
+        "bg": "novel-art/2.23/bg/wardrobe-dark.png",
+        "people": [],
+        "props": []
+      }
+    ],
+    "507": [
+      {
+        "at": 1,
+        "starts": "В финале против нас вышла",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/miki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 3,
+        "starts": "«Ему лет тридцать».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 4,
+        "starts": "«Ну да».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/miki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "Она достала из кармана пять",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "«У нас в классе холодно.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/miki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 7,
+        "starts": "Я посмотрел на обогреватель. Потом",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 8,
+        "starts": "«Нечестный приём».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 9,
+        "starts": "«Это не приём. Это окно».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/miki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "Мы начали. Я играл и",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      }
+    ],
+    "508": [
+      {
+        "at": 1,
+        "starts": "Мики пересчитала сама, загибая пальцы.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/miki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 3,
+        "starts": "Нас вызвали на сцену. Дзюн",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 4,
+        "starts": "Внизу Мики застёгивала портфель. Одна",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/miki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "Рин посмотрела на неё. На",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 7,
+        "starts": "«Конечно».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 8,
+        "starts": "«Что „конечно“?! Почему ты так",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 9,
+        "starts": "«Я ничего».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "«...А починить окно сколько стоит?»",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 11,
+        "starts": "«Я посмотрю! Это же смета!",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 12,
+        "starts": "Рин выдохнула так, словно ей",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 13,
+        "starts": "«Эй! Коса! Какой у вас",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 14,
+        "starts": "Окно они потом действительно починили.",
+        "bg": "novel-art/2.23/bg/train.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      }
+    ],
+    "509": [
+      {
+        "at": 1,
+        "starts": "Мики пересчитала три раза. Потом",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/miki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 3,
+        "starts": "«Ты».",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 7,
+        "starts": "«Ты на неё дышал!»",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/nana.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 8,
+        "starts": "«Я дышал в сторону!»",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/jun.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 9,
+        "starts": "«Ты будешь? Тут осталось. Я",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/sota.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "Вот так, значит. Проверка была",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 11,
+        "starts": "«Второе место! Мы никогда не",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/rin.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/heater.png"
+        ]
+      },
+      {
+        "at": 12,
+        "starts": "Второму месту полагался электрический чайник.",
+        "bg": "novel-art/2.23/bg/rail-hall-v2.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/kettle.png"
+        ]
+      },
+      {
+        "at": 13,
+        "starts": "Мики догнала нас на лестнице.",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [
+          "novel-art/2.23/portraits/miki.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/kettle.png"
+        ]
+      },
+      {
+        "at": 15,
+        "starts": "Лучшего отзыва о своей игре",
+        "bg": "novel-art/2.23/bg/hall-steps-v2.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/kettle.png"
+        ]
+      }
+    ],
+    "510": [
+      {
+        "at": 1,
+        "starts": "У касс стоял Сакаки. Один,",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/2.24/portraits/sakaki-face.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 3,
+        "starts": "Он протянул бумагу. Старую, протёртую",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 5,
+        "starts": "«Одиннадцать. Это последняя бумага, которая",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/2.24/portraits/sakaki-face.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 6,
+        "starts": "Кэй, который изучал расписание метрах",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/characters/portraits/kei.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 7,
+        "starts": "«Десять лет, каждый день, с",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 8,
+        "starts": "«Я не нарочно. Меня спросили",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/2.24/portraits/sakaki-face.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 10,
+        "starts": "Кэй беззвучно выдохнул. По-моему, у",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 14,
+        "starts": "«Не хватило одной партии. А",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/2.24/portraits/sakaki-face.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 15,
+        "starts": "Я оглянулся на Мори. Он",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 17,
+        "starts": "«Что?»",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/2.24/portraits/sakaki-face.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 18,
+        "starts": "«Понятно. По четвергам, с шести.",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/characters/portraits/mori.png"
+        ],
+        "props": [
+          "novel-art/2.23/props/certificate.png"
+        ]
+      },
+      {
+        "at": 19,
+        "starts": "Сакаки моргнул. Сложил листок по",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/2.24/portraits/sakaki-face.png"
+        ],
+        "props": []
+      },
+      {
+        "at": 21,
+        "starts": "Это я сказал. Утром. Я",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [],
+        "props": []
+      },
+      {
+        "at": 22,
+        "starts": "Подошёл наш поезд. Я посмотрел",
+        "bg": "novel-art/2.23/bg/station.png",
+        "people": [
+          "novel-art/characters/portraits/aya.png"
+        ],
+        "props": []
+      }
+    ]
+  }
+}
