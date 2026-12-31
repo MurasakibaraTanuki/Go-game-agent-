@@ -71,4 +71,195 @@ assert(frame(293,9).bg.endsWith('/293-return.webp'))
 const cut = read(path.join(__dirname,'inserts.json')).scenes['175'][0]
 assert(book.scenes['175'].historyInserts.some(h=>h.position===cut.position && h.text.startsWith(cut.starts) && JSON.stringify(h.forbids)===JSON.stringify(cut.if.forbids)))
 assert(fs.existsSync(path.resolve(__dirname,'../..',cut.bg)))
+// Background changes approved for review 2, including boundaries inside narration.
+const cues = {
+  "110": {
+    "10": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "113": {
+    "1": "novel-art/2.24/legacy/cafe_autumn.webp",
+    "10": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "116": {
+    "1": "novel-art/2.24/legacy/school_autumn.webp",
+    "3": "novel-art/2.24/legacy/cafe_autumn.webp",
+    "5": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "132": {
+    "4": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "146": {
+    "1": "novel-art/2.24/legacy/corridor_autumn.webp",
+    "9": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "176": {
+    "1": "novel-art/2.24/legacy/hall_empty_autumn.webp"
+  },
+  "238": {
+    "1": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "239": {
+    "1": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "240": {
+    "1": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "245": {
+    "8": "novel-art/2.24/bg/corridor.png"
+  },
+  "258": {
+    "1": "novel-art/2.24/legacy/cafe_autumn.webp"
+  },
+  "259": {
+    "1": "novel-art/2.24/legacy/cafe_autumn.webp"
+  },
+  "290": {
+    "4": "novel-art/2.23/bg/apartment.png"
+  },
+  "314": {
+    "1": "novel-art/2.24/bg/storage-dark.webp"
+  },
+  "317": {
+    "1": "novel-art/2.24/bg/storage-dark.webp",
+    "17": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "349": {
+    "5": "novel-art/2.24/bg/hero-kitchen.webp"
+  },
+  "355": {
+    "14": "novel-art/2.24/bg/yuki-mother-kitchen.webp"
+  },
+  "356": {
+    "1": "novel-art/2.24/bg/yuki-mother-kitchen.webp"
+  },
+  "357": {
+    "1": "novel-art/2.24/bg/yuki-mother-kitchen.webp"
+  },
+  "364": {
+    "1": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "365": {
+    "1": "novel-art/2.24/bg/corridor.png",
+    "7": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "366": {
+    "1": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "367": {
+    "1": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "369": {
+    "1": "novel-art/2.24/bg/corridor.png",
+    "11": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "370": {
+    "1": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "371": {
+    "1": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "373": {
+    "1": "novel-art/2.24/bg/corridor.png",
+    "14": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "374": {
+    "1": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "375": {
+    "1": "novel-art/round11/plates/school_winter_corrected.webp"
+  },
+  "398": {
+    "1": "novel-art/2.24/bg/market-dawn.webp"
+  },
+  "400": {
+    "1": "novel-art/2.24/legacy/school_closing_autumn.webp"
+  },
+  "413": {
+    "1": "novel-art/2.24/bg/hospital-december-am.webp"
+  },
+  "422": {
+    "8": "novel-art/2.23/bg/ito-shop-v2.png"
+  },
+  "424": {
+    "1": "novel-art/2.24/legacy/cafe_autumn.webp"
+  },
+  "425": {
+    "1": "novel-art/2.24/legacy/cafe_autumn.webp"
+  },
+  "426": {
+    "1": "novel-art/2.23/bg/office-v2.png",
+    "7": "novel-art/2.24/bg/bureau-entrance.webp"
+  },
+  "432": {
+    "9": "novel-art/2.24/bg/aya-kitchen-autumn.webp"
+  },
+  "433": {
+    "1": "novel-art/2.24/bg/aya-kitchen-autumn.webp"
+  },
+  "446": {
+    "8": "novel-art/2.24/bg/market-autumn.webp",
+    "11": "novel-art/2.24/bg/river-bench.webp"
+  },
+  "449": {
+    "1": "novel-art/2.24/bg/gallery-go.webp"
+  },
+  "450": {
+    "1": "novel-art/2.24/legacy/school_autumn.webp",
+    "17": "novel-art/2.24/bg/concourse-evening.webp"
+  },
+  "455": {
+    "1": "novel-art/2.24/bg/aya-kitchen-winter.webp"
+  },
+  "456": {
+    "1": "novel-art/2.24/bg/aya-kitchen-winter.webp"
+  },
+  "458": {
+    "1": "novel-art/2.24/bg/terminus.webp",
+    "12": "novel-art/2.24/bg/night-road.webp",
+    "22": "novel-art/2.24/bg/mail-van.webp"
+  },
+  "459": {
+    "1": "novel-art/2.24/bg/bakery-night.webp"
+  },
+  "465": {
+    "1": "novel-art/2.24/legacy/school_closing_autumn.webp"
+  },
+  "466": {
+    "1": "novel-art/2.24/legacy/school_closing_autumn.webp"
+  },
+  "471": {
+    "1": "novel-art/2.24/legacy/school_closing_autumn.webp"
+  },
+  "477": {
+    "1": "novel-art/2.24/legacy/school_closing_autumn.webp"
+  },
+  "478": {
+    "1": "novel-art/2.24/legacy/school_closing_autumn.webp"
+  },
+  "040": {
+    "1": "novel-art/round11/plates/school_closing_corrected.webp"
+  },
+  "036": {
+    "14": "novel-art/2.24/legacy/cafe_autumn.webp",
+    "33": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "038": {
+    "17": "novel-art/2.24/legacy/cafe_autumn.webp"
+  },
+  "054": {
+    "1": "novel-art/2.24/legacy/cafe_autumn.webp",
+    "15": "novel-art/2.24/legacy/school_autumn.webp"
+  },
+  "085": {
+    "12": "novel-art/2.24/legacy/cafe_autumn.webp"
+  }
+}
+for(const [id,starts] of Object.entries(cues)){
+  let expected
+  const paragraphs=book.scenes[id].text.split(/\n\s*\n/)
+  for(let at=1; at<=paragraphs.length; at++){
+    expected=starts[at] || expected
+    if(expected) assert.equal(frame(id,at).bg,expected,id+' / '+at)
+  }
+}
 console.log(count+' frames, '+paths.size+' assets, 15 games')
