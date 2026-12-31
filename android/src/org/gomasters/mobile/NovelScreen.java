@@ -652,6 +652,7 @@ final class NovelScreen {
             int w=r-l,h=b-t;
             View stage=getChildAt(0),panel=getChildAt(1),bar=getChildAt(2);
             stage.layout(0,0,w,stage.getMeasuredHeight());
+            bar.layout(left,top,left+bar.getMeasuredWidth(),top+bar.getMeasuredHeight());
             int x=w>h&&beside?w-right-panel.getMeasuredWidth()-Math.round(4*getResources().getDisplayMetrics().density):left+(w-left-right-panel.getMeasuredWidth())/2;
             int y=h-bottom-panel.getMeasuredHeight()-Math.round((w>h?6:8)*getResources().getDisplayMetrics().density);
             int before=panel.getTop(),wide=panel.getWidth(),from=panel.getLeft();
@@ -666,7 +667,6 @@ final class NovelScreen {
             slide.setDuration(SLIDE_MS);
             slide.addUpdateListener(a->slide((float)a.getAnimatedValue()));
             slide.start();
-            bar.layout(left,top,left+bar.getMeasuredWidth(),top+bar.getMeasuredHeight());
         }
     }
 
