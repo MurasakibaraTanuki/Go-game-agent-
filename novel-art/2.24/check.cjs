@@ -26,6 +26,8 @@ for (let i=1;i<=510;i++) {
   assert(!frames[0].if)
   let prev=0
   for (const f of frames) {
+    if (f.bg === "novel-art/2.24/bg/corridor.png") assert.equal(i,483)
+    if (i === 483) assert.equal(f.bg,"novel-art/2.24/bg/corridor.png")
     count++
     assert(Number.isInteger(f.at) && f.at>=prev && (f.at>prev || f.if))
     prev=f.at
@@ -105,7 +107,7 @@ const cues = {
     "1": "novel-art/2.24/legacy/school_autumn.webp"
   },
   "245": {
-    "8": "novel-art/2.24/bg/corridor.png"
+    "8": "novel-art/2.24/legacy/corridor.webp"
   },
   "258": {
     "1": "novel-art/2.24/legacy/cafe_autumn.webp"
@@ -139,7 +141,7 @@ const cues = {
     "1": "novel-art/round11/plates/school_winter_corrected.webp"
   },
   "365": {
-    "1": "novel-art/2.24/bg/corridor.png",
+    "1": "novel-art/2.24/legacy/corridor.webp",
     "7": "novel-art/round11/plates/school_winter_corrected.webp"
   },
   "366": {
@@ -149,7 +151,7 @@ const cues = {
     "1": "novel-art/round11/plates/school_winter_corrected.webp"
   },
   "369": {
-    "1": "novel-art/2.24/bg/corridor.png",
+    "1": "novel-art/2.24/legacy/corridor.webp",
     "11": "novel-art/round11/plates/school_winter_corrected.webp"
   },
   "370": {
@@ -159,7 +161,7 @@ const cues = {
     "1": "novel-art/round11/plates/school_winter_corrected.webp"
   },
   "373": {
-    "1": "novel-art/2.24/bg/corridor.png",
+    "1": "novel-art/2.24/legacy/corridor.webp",
     "14": "novel-art/round11/plates/school_winter_corrected.webp"
   },
   "374": {
