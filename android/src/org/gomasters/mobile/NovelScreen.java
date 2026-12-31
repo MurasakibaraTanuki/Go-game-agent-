@@ -333,7 +333,26 @@ final class NovelScreen {
         screens.action(card,label,primary,()->{
             if(SystemClock.uptimeMillis()-shownAt>=GUARD_MS)action.run();
         });
-        card.getChildAt(card.getChildCount()-1).setBackground(new android.graphics.drawable.RippleDrawable(
+        soft(card.getChildAt(card.getChildCount()-1),primary);
+    }
+
+    /** The time that was agreed last on such a board. Games where nobody thinks of a clock begin without one. */
+    static int[] time(SharedPreferences prefs,Novel.Game game) {
+        int[] time=StoryGame.usual(game);
+        if(!StoryGame.agreed(game))return time;
+        String[] saved=prefs.getString(timeKey(game),"").split(",");
+        if(saved.length==time.length)for(int i=0;i<time.length;i++)time[i]=Integer.parseInt(saved[i]);
+        return time;
+    }
+
+    static void agree(SharedPreferences prefs,Novel.Game game,int[] time) {
+        prefs.edit().putString(timeKey(game),time[0]+","+time[1]+","+time[2]).apply();
+    }
+
+    private static String timeKey(Novel.Game game) {return "time"+game.size+(StoryGame.usual(game)[0]==0?"free":"");}
+
+    private void soft(View view,boolean primary) {
+        view.setBackground(new android.graphics.drawable.RippleDrawable(
             android.content.res.ColorStateList.valueOf(primary?0x33241608:0x44e9ac58),
             primary?screens.soft(0xffffd691,0xfff0b765,0x66fff1cf,14):screens.soft(0xff3a4d5c,0xff324350,0x55ffe0b0,14),null));
     }
@@ -374,10 +393,15 @@ final class NovelScreen {
             for(String rival:game.rivals)about.append(about.length()>0?" и ":"").append(rival).append(" · ").append(game.shown.get(rival));
             if(game.partner!=null)about.append("\nС вами играет ").append(game.partner).append(" · ").append(game.shown.get(game.partner));
             about.append("\nДоска ").append(game.size).append("×").append(game.size)
-                .append(novel.card.rank.isEmpty()?"":". Сила соперников подстроена под ваш ранг.");
+                .append(novel.card.rank.isEmpty()?".":". Сила соперников подстроена под ваш ранг.");
+            boolean waiting=unfinished!=null&&unfinished.ply()>0;
+            int[] time=time(prefs,game);
+            if(!StoryGame.agreed(game))about.append("\nВремя по регламенту: ").append(MobileScreens.clockText(time[0],time[1],time[2])).append('.');
             note(about.toString());
-            button(unfinished!=null&&unfinished.ply()>0?"Продолжить партию":"Сесть за доску",true,()->{
-                StoryGame match=unfinished!=null?unfinished:new StoryGame(game,new Random().nextBoolean());
+            if(!waiting&&StoryGame.agreed(game))soft(screens.clockChoice(card,time,()->agree(prefs,game,time)),false);
+            button(waiting?"Продолжить партию":"Сесть за доску",true,()->{
+                // The colour is drawn once, going back to the text does not change it.
+                StoryGame match=waiting?unfinished:new StoryGame(game,unfinished!=null?unfinished.black:new Random().nextBoolean(),time);
                 save(match);
                 host.play(match,novel,art);
             });

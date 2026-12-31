@@ -81,6 +81,11 @@ public final class StoryGameTest {
         match.clock.start(0,0);match.clock.press(5000);
         StoryGame again=StoryGame.decode(match.encode(),match.game);
         check(again!=null&&!again.black&&again.ply()==2&&again.record.last(2)==300&&again.clock.used(0,9999)==5000,"a saved game");
+        StoryGame quick=StoryGame.decode(new StoryGame(match.game,true,new int[]{5,20,3}).encode(),match.game);
+        check(quick.clock.main==300_000&&quick.clock.period==20_000&&quick.clock.left(0)==3,"the agreed time is saved");
+        check(StoryGame.decode(new StoryGame(match.game,true,new int[]{0,30,5}).encode(),match.game).clock.main==0,"agreed without a clock");
+        StoryGame old=StoryGame.decode(match.encode().replaceAll(",\\d+,\\d+;60,300$",";60,300"),match.game);
+        check(old!=null&&old.clock.main==1_800_000&&old.clock.period==30_000,"a game saved before the agreement");
         check(StoryGame.decode(match.encode(),game(19,"Кэй","Рин","Ая"))==null,"other people");
         check(StoryGame.decode(match.encode(),game(9,null,"Дзюн"))==null,"another scene");
         for(String damaged:new String[]{"","a;b;c;d",match.encode().replace("300","999"),match.encode().replace("60,","60,60,")})

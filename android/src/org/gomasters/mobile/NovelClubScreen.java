@@ -170,7 +170,9 @@ final class NovelClubScreen {
         talk(page,club.before(person,week));
         screens.detail(page,(club.known(person)?"Сила: "+person.rank:"Силу незнакомца узнаете после партии")+". Доска "+game.size+"×"+game.size+
             (novel.card.rank.isEmpty()?".":". Сила соперника подстроена под ваш ранг."));
-        screens.action(page,"Сесть за доску",true,()->play(new StoryGame(game,new Random().nextBoolean())));
+        int[] time=NovelScreen.time(prefs,game);
+        screens.clockChoice(page,time,()->NovelScreen.agree(prefs,game,time));
+        screens.action(page,"Сесть за доску",true,()->play(new StoryGame(game,new Random().nextBoolean(),time)));
     }
 
     private void after(NovelClub.Person person,int week,String text,String talk) {

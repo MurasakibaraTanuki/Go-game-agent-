@@ -423,6 +423,11 @@ def check_club():
     button("Сота")
     label("Сила: 3 кю")
     picture("club-before")
+    button("Время: 30 мин")
+    label("Время на игрока")
+    picture("club-time")
+    center(exact("Готово"))
+    label("Время: 30 мин")
     button("Сесть за доску")
     # The colour is drawn, so the first move may belong to the rival.
     label("Ваш ход")

@@ -589,6 +589,18 @@ final class MobileScreens {
         }
         LinearLayout time=card(root);
         add(time,text("Время на игрока",16,TEXT,true),-2,0);
+        java.util.function.Supplier<int[]> clock=clockWheels(time,minutes,periodSeconds,periods);
+        touchOptions(root,display,(index,on)->display[index]=on);
+        action(root,"Начать партию",true,()->start.play(rival==null?levels.get(rankWheel.getValue()):rival.rank,choice[0],counting[0],
+            (komiWheel.getValue()-19)/2.0,clock.get()[0],clock.get()[1],clock.get()[2],display));
+    }
+
+    /** Main time in minutes, seconds of a period, number of periods. No minutes mean no clock. */
+    static String clockText(int minutes,int seconds,int periods) {
+        return minutes==0?"Без ограничения времени":periods==0?minutes+" мин · без бёёми":minutes+" мин + "+seconds+" с × "+periods;
+    }
+
+    private java.util.function.Supplier<int[]> clockWheels(LinearLayout time,int minutes,int periodSeconds,int periods) {
         LinearLayout clocks=new LinearLayout(activity);
         String[] minuteLabels=new String[121];
         minuteLabels[0]="∞";
@@ -607,16 +619,30 @@ final class MobileScreens {
             boolean overtime=timed&&countWheel.getValue()>0;
             countWheel.setEnabled(timed);countWheel.setAlpha(timed?1f:.4f);
             secondsWheel.setEnabled(overtime);secondsWheel.setAlpha(overtime?1f:.4f);
-            timingSummary.setText(!timed?"Без ограничения времени":
-                !overtime?mainWheel.getValue()+" мин · без бёёми":
-                mainWheel.getValue()+" мин + "+secondsWheel.getValue()+" с × "+countWheel.getValue());
+            timingSummary.setText(clockText(mainWheel.getValue(),secondsWheel.getValue(),countWheel.getValue()));
         };
         for(NumberPicker picker:new NumberPicker[]{mainWheel,secondsWheel,countWheel})
             picker.setOnValueChangedListener((v,oldValue,newValue)->summarize.run());
         summarize.run();
-        touchOptions(root,display,(index,on)->display[index]=on);
-        action(root,"Начать партию",true,()->start.play(rival==null?levels.get(rankWheel.getValue()):rival.rank,choice[0],counting[0],
-            (komiWheel.getValue()-19)/2.0,mainWheel.getValue(),secondsWheel.getValue(),countWheel.getValue(),display));
+        return ()->new int[]{mainWheel.getValue(),secondsWheel.getValue(),countWheel.getValue()};
+    }
+
+    /** A button with the agreed time. It opens the wheels, the chosen time is written into the array. */
+    Button clockChoice(LinearLayout root,int[] time,Runnable changed) {
+        Button[] view=new Button[1];
+        Runnable name=()->view[0].setText("Время: "+clockText(time[0],time[1],time[2]).replace("Без ограничения времени","без часов"));
+        view[0]=button("",false,()->{
+            LinearLayout box=column();
+            box.setPadding(dp(12),0,dp(12),0);
+            java.util.function.Supplier<int[]> chosen=clockWheels(box,time[0],time[1],time[2]);
+            dialog("Время на игрока").content(box).button("Отмена",false,null).button("Готово",true,()->{
+                System.arraycopy(chosen.get(),0,time,0,time.length);
+                name.run();changed.run();
+            }).show();
+        });
+        name.run();
+        add(root,view[0],-2,7);
+        return view[0];
     }
 
     private NumberPicker wheel(String label,int min,int max,int value,String[] displayed) {
