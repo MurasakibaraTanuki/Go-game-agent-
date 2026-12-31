@@ -206,6 +206,8 @@ final class NovelScreen {
         }
         if(last())ending();
         else if(step.kind!=Novel.Kind.TEXT)button("Дальше",step.kind!=Novel.Kind.CARD,this::next);
+        boolean things=!step.props.isEmpty()||!step.people.isEmpty()&&pose(step.people.get(0));
+        root.beside(things||step.kind!=Novel.Kind.TEXT||last()&&(novel.game()!=null||novel.choices().size()>1));
         scroll.scrollTo(0,0);
     }
 
@@ -350,7 +352,7 @@ final class NovelScreen {
         note((form.name.trim().isEmpty()?"Имя не указано":form.name.trim())+" · "+
             (form.rank.isEmpty()?"ранг не указан":Novel.rankName(form.rank))+
             ". От ранга зависит сила соперников в партиях истории.");
-        button("Заполнить анкету",true,this::editForm);
+        button("Заполнить анкету",false,this::editForm);
     }
 
     private void editForm() {
@@ -470,10 +472,19 @@ final class NovelScreen {
 
     // ---- Layout and picture ----
 
-    /** Upright the text has its own place under the picture. In a wide window it lies over the lower part. */
+    /**
+     * Upright the text has its own place under the picture. In a wide window it lies over the lower part, or takes
+     * the right half when there is a thing to look at or a list that needs the height.
+     */
     private static final class Layout extends ViewGroup {
         private int left,top,right,bottom;
+        private boolean beside;
         Layout(Context context) {super(context);setBackgroundColor(MobileScreens.BACKGROUND);}
+
+        void beside(boolean value) {
+            if(beside==value)return;
+            beside=value;requestLayout();
+        }
 
         @Override public WindowInsets onApplyWindowInsets(WindowInsets insets) {
             DisplayCutout cutout=android.os.Build.VERSION.SDK_INT<28?null:insets.getDisplayCutout();
@@ -491,20 +502,28 @@ final class NovelScreen {
             boolean wide=w>h;
             float dp=getResources().getDisplayMetrics().density;
             int picture=wide?h:Math.round(h*.46f);
-            int panel=wide?Math.round(Math.max(h*.46f,Math.min(170*dp,h*.6f))):h-picture;
+            int bar=top+Math.round(56*dp),gap=Math.round(8*dp);
             Stage stage=(Stage)getChildAt(0);
-            stage.free(wide?h-panel:picture,top+Math.round(52*dp));
+            getChildAt(2).measure(exactly(w-left-right),MeasureSpec.makeMeasureSpec(h,MeasureSpec.AT_MOST));
+            if(wide&&beside) {
+                int half=(w-left-right)*11/20;
+                stage.free(left,bar,w-right-half,h-bottom);
+                stage.measure(exactly(w),exactly(h));
+                getChildAt(1).measure(exactly(half-gap),exactly(h-bottom-bar-gap));
+                return;
+            }
+            int panel=wide?Math.round(Math.max(h*.46f,Math.min(170*dp,h*.6f))):h-picture;
+            stage.free(0,bar,w,wide?h-panel:picture);
             stage.measure(exactly(w),exactly(picture));
             getChildAt(1).measure(exactly(wide?Math.min(w-left-right-Math.round(16*dp),Math.round(820*dp)):w-left-right),
                 exactly(panel-bottom-(wide?Math.round(6*dp):0)));
-            getChildAt(2).measure(exactly(w-left-right),MeasureSpec.makeMeasureSpec(h,MeasureSpec.AT_MOST));
         }
 
         @Override protected void onLayout(boolean changed,int l,int t,int r,int b) {
             int w=r-l,h=b-t;
             View stage=getChildAt(0),panel=getChildAt(1),bar=getChildAt(2);
             stage.layout(0,0,w,stage.getMeasuredHeight());
-            int x=left+(w-left-right-panel.getMeasuredWidth())/2;
+            int x=w>h&&beside?w-right-panel.getMeasuredWidth()-Math.round(4*getResources().getDisplayMetrics().density):left+(w-left-right-panel.getMeasuredWidth())/2;
             int y=w>h?h-bottom-panel.getMeasuredHeight()-Math.round(6*getResources().getDisplayMetrics().density):stage.getMeasuredHeight();
             panel.layout(x,y,x+panel.getMeasuredWidth(),y+panel.getMeasuredHeight());
             bar.layout(left,top,left+bar.getMeasuredWidth(),top+bar.getMeasuredHeight());
@@ -519,13 +538,14 @@ final class NovelScreen {
         private final RectF place=new RectF();
         private Novel.Step step;
         private Map<String,Bitmap> images=Collections.emptyMap();
-        private int free,header;
+        /** The part of the picture that nothing covers. */
+        private final Rect free=new Rect();
 
         Stage(Context context) {super(context);}
 
-        void free(int height,int header) {
-            if(free==height&&this.header==header)return;
-            free=height;this.header=header;invalidate();
+        void free(int left,int top,int right,int bottom) {
+            if(free.left==left&&free.top==top&&free.right==right&&free.bottom==bottom)return;
+            free.set(left,top,right,bottom);invalidate();
         }
 
         void show(Novel.Step step,Map<String,Bitmap> images) {this.step=step;this.images=images;invalidate();}
@@ -544,7 +564,7 @@ final class NovelScreen {
             if(back!=null) {
                 // In a wide window the free part is above the text, so the upper part of the room matters more.
                 scale=Math.max((float)w/back.getWidth(),(float)h/back.getHeight());
-                x=(w-back.getWidth()*scale)/2;y=(h-back.getHeight()*scale)*(free<h?.3f:.5f);
+                x=(w-back.getWidth()*scale)/2;y=(h-back.getHeight()*scale)*(free.bottom<h?.3f:.5f);
                 place.set(x,y,x+back.getWidth()*scale,y+back.getHeight()*scale);
                 canvas.drawBitmap(back,null,place,pen);
             }
@@ -554,17 +574,17 @@ final class NovelScreen {
                 if(thing==null)continue;
                 if(name.contains("-clock-")&&back!=null) {
                     float unit=back.getWidth()*scale/CLOCK_BASE,size=Math.max(CLOCK*unit,48*gap/8);
-                    float left=Math.max(gap,Math.min(x+CLOCK_X*unit,w-size-gap)),top=Math.max(header+gap,y+CLOCK_Y*unit);
+                    float left=Math.max(gap,Math.min(x+CLOCK_X*unit,free.right-size-gap)),top=Math.max(free.top+gap,y+CLOCK_Y*unit);
                     place.set(left,top,left+size,top+size);
-                } else fit(thing,gap,header+gap,w-gap,free-gap);
+                } else fit(thing,free.left+gap,free.top+gap,free.right-gap,free.bottom-gap);
                 canvas.drawBitmap(thing,null,place,pen);
             }
             for(String name:step.people) {
                 Bitmap figure=images.get(name);
                 if(!pose(name)||figure==null)continue;
-                fit(figure,gap,header+gap/2,w-gap,free);
+                fit(figure,free.left+gap,free.top+gap/2,free.right-gap,free.bottom);
                 pen.setColor(0xd9131b26);
-                canvas.drawRect(place.left-gap,place.top-gap/2,place.right+gap,free,pen);
+                canvas.drawRect(place.left-gap,place.top-gap/2,place.right+gap,free.bottom,pen);
                 pen.setColor(0xff000000);
                 canvas.drawBitmap(figure,null,place,pen);
             }

@@ -16,9 +16,11 @@
 | Соперники | `RivalTalk`, `YukiTalk`, `Counting`, `SeatView`, `SpeechBubble`, `SchoolClub`, `ClubMember` |
 | Сад и школа | `SchoolScene`, `PixelFlow`, `Season`, `SchoolDay`, `SchoolFrame` |
 | Задачи | `PuzzleScreen`, `PuzzleLibrary`, `PuzzleCatalog` |
+| Новелла | `Novel` (книга и правила), `Json`, `NovelScreen`, `NovelArt` |
+| Партии новеллы | `StoryGame`, `MatchClock`, `NovelMatch` |
 | Профиль и архив | `LocalProfiles`, `GameArchive`, `PlayerStats`, `PlayerRating`, `RatingChart` |
 
-`SchoolStory` хранит соперников и старые сюжетные сцены. Сцены скрыты флагом `SchoolClub.STORY`, их судьба решится вместе с новеллой.
+`SchoolStory` хранит соперников и старые сюжетные сцены. Сцены скрыты флагом `SchoolClub.STORY`, новелла ими не пользуется.
 
 Другие важные файлы в `android`: `game.cfg` и `analysis.cfg` — настройки KataGo для партии и разбора, `models.py` — адреса и контрольные суммы сетей.
 
@@ -81,6 +83,26 @@ javac --release 8 -encoding UTF-8 -d build/catalog \
   android/tools/BuildPuzzleCatalog.java
 java -cp build/catalog org.gomasters.mobile.BuildPuzzleCatalog build/problems.tar.gz build/go-problems.bin
 ```
+
+## Новелла
+
+Приложение читает готовые `android/assets/novel/book.json` и `art/*.webp`. Их собирает инструмент из закреплённых коммитов веток с текстом и рисунками. Сами файлы правят в тех ветках, не в приложении:
+
+```sh
+git fetch origin claude/project-thread-vt3607 art/seventh-board-scenes
+python3 android/tools/build_novel.py
+```
+
+Нужны Pillow и Chromium (птицы анкеты нарисованы в SVG, путь задаётся переменной `CHROMIUM`). Чтобы взять новую редакцию, поменяйте `BOOK` и `ART` в начале файла.
+
+`Novel` повторяет правила эталонного читателя `reader_template.html`. `NovelTest` сверяет с ним текст, имена говорящих, таблицу кубка и выборы во всех 510 сценах по записи `android/tests/novel-walks.txt`. После смены редакции запись обновляется:
+
+```sh
+git show origin/claude/project-thread-vt3607:docs/story/novel/dist/Seventh_Board_Novel.html > build/novel.html
+node android/tools/novel_walks.js build/novel.html android/tests/novel-walks.txt
+```
+
+Снимки экранов новеллы с эмулятора лежат в артефакте сборки `Novel-screens`.
 
 ## Версии
 

@@ -77,7 +77,7 @@ final class NovelMatch {
         speech.setBackground(new SpeechBubble(screens.dp(2)));
         speech.setGravity(Gravity.CENTER_VERTICAL);
         speech.setPadding(screens.dp(11),screens.dp(4),screens.dp(7),screens.dp(4));
-        speech.setMaxLines(4);speech.setMinHeight(screens.dp(36));
+        speech.setMaxLines(6);speech.setIncludeFontPadding(false);speech.setMinHeight(screens.dp(36));
         speech.setVisibility(View.INVISIBLE);
         hush=()->speech.setVisibility(View.INVISIBLE);
         LinearLayout header=new LinearLayout(activity),footer=new LinearLayout(activity),controls=screens.column();
@@ -105,6 +105,11 @@ final class NovelMatch {
             LinearLayout.LayoutParams words=new LinearLayout.LayoutParams(side?-1:0,side?-2:screens.dp(54),side?0:1);
             words.setMargins(screens.dp(side?4:0),0,screens.dp(side?4:58),0);
             speech.setLayoutParams(words);
+            // A longer line shrinks in the fixed place of an upright window.
+            if(side) {
+                speech.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_NONE);
+                speech.setTextSize(13);
+            } else speech.setAutoSizeTextTypeUniformWithConfiguration(9,13,1,android.util.TypedValue.COMPLEX_UNIT_SP);
             status.setLayoutParams(new LinearLayout.LayoutParams(side?-1:0,-2,side?0:1));
             status.setPadding(screens.dp(4),0,screens.dp(4),side?screens.dp(6):0);
         });
