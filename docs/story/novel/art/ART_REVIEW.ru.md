@@ -2,7 +2,7 @@
 
 31.12.2026. Проверена ветка `art/seventh-board-scenes`, коммит [`764e201`](https://github.com/MurasakibaraTanuki/Go-game-agent-/tree/764e201c3f5954c18cbe1111aadc9a1b49a4d3a9/novel-art). Эта подача сверена с текстом редакции 2.22.
 
-**Всё, что осталось нарисовать: [единый список](TO_DRAW.ru.md).** Прежнее задание на фигуры: [эмоции и герои на сцене](FIGURES_ART.ru.md).
+**Всё, что осталось нарисовать: [единый список](https://github.com/murasakibaratanuki/go-game-agent-/blob/claude/project-thread-vt3607/docs/story/novel/art/TO_DRAW.ru.md).** Прежнее задание на фигуры: [эмоции и герои на сцене](FIGURES_ART.ru.md).
 
 **Итог к 2.22:** приняты все 71 рисунок и дополнения к 2.20, 2.21 и 2.22.
 
