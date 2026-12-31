@@ -572,7 +572,7 @@ def check_novel():
               "table": ("001,014,143,144,146,148,150,151,153,154,156,157,162", 99),
               "certificate": ("001,496,498,503,504,507,508,510", 2), "note": ("001,299", 1), "clock": ("001,306", 10),
               "pose": ("001,468", 0), "listens": ("001,302", 4), "winter": ("001,416", 1), "guest": ("001,473", 2),
-              "chat": ("001,311", 3), "speaker-thing": ("001,496", 1), "choices": ("001", 99), "game": ("001,030", 99)}
+              "chat": ("001,311", 3), "painting": ("001", 1), "long": ("001,340", 0), "speaker-thing": ("001,496", 1), "choices": ("001", 99), "game": ("001,030", 99)}
     for name, (path, step) in places.items():
         open_novel(path, step)
         picture(name)

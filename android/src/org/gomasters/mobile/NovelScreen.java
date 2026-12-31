@@ -182,7 +182,8 @@ final class NovelScreen {
         panel.setBackground(screens.soft(0xff2b3b49,0xff1e2a37,0x66ffe0b0,Layout.ROUND));
         int side=screens.dp(18);
         panel.setPadding(side,screens.dp(14),side,screens.dp(12));
-        panel.addView(scroll,new FrameLayout.LayoutParams(-1,-1));
+        panel.setMinimumHeight(screens.dp(Layout.LOW));
+        panel.addView(scroll,new FrameLayout.LayoutParams(-1,-2));
         root.addView(panel);
         LinearLayout top=new LinearLayout(activity);
         top.setGravity(Gravity.CENTER_VERTICAL);
@@ -588,12 +589,14 @@ final class NovelScreen {
     // ---- Layout and picture ----
 
     /**
-     * Upright the text has its own place under the picture. In a wide window it lies over the lower part, or takes
-     * the right half when there is a thing to look at or a list that needs the height.
+     * The picture fills the window. The text lies over its lower part and is as high as its words, up to a limit.
+     * In a wide window it takes the right half when there is somebody to look at or a list that needs the height.
      */
     private static final class Layout extends ViewGroup {
-        /** Corners of the window with the text, in dp. The picture goes on behind them. */
-        static final int ROUND=20;
+        /** Corners and the smallest height of the window with the text, in dp. */
+        static final int ROUND=20,LOW=92;
+        /** Upright, the part of the height that the text never covers. */
+        static final float OPEN=.47f;
         private int left,top,right,bottom;
         private boolean beside;
         Layout(Context context) {super(context);setBackgroundColor(MobileScreens.BACKGROUND);}
@@ -618,7 +621,6 @@ final class NovelScreen {
             setMeasuredDimension(w,h);
             boolean wide=w>h;
             float dp=getResources().getDisplayMetrics().density;
-            int picture=wide?h:Math.round(h*.46f);
             int bar=top+Math.round(56*dp),gap=Math.round(8*dp);
             Stage stage=(Stage)getChildAt(0);
             getChildAt(2).measure(exactly(w-left-right),MeasureSpec.makeMeasureSpec(h,MeasureSpec.AT_MOST));
@@ -626,14 +628,16 @@ final class NovelScreen {
                 int half=(w-left-right)*11/20;
                 stage.free(left,bar,w-right-half,h-bottom);
                 stage.measure(exactly(w),exactly(h));
-                getChildAt(1).measure(exactly(half-gap),exactly(h-bottom-bar-gap));
+                getChildAt(1).measure(exactly(half-gap),MeasureSpec.makeMeasureSpec(h-bottom-bar-gap,MeasureSpec.AT_MOST));
                 return;
             }
-            int panel=wide?Math.round(Math.max(h*.46f,Math.min(170*dp,h*.6f))):h-picture;
-            stage.free(0,bar,w,wide?h-panel:picture+Math.round(4*dp));
-            stage.measure(exactly(w),exactly(wide?picture:picture+Math.round((ROUND+4)*dp)));
-            getChildAt(1).measure(exactly(Math.min(w-left-right-Math.round(16*dp),Math.round(820*dp))),
-                exactly(panel-bottom-Math.round((wide?6:8)*dp)));
+            int margin=Math.round((wide?6:8)*dp);
+            int most=wide?Math.round(Math.max(h*.46f,Math.min(170*dp,h*.6f))):h-Math.round(h*OPEN);
+            View panel=getChildAt(1);
+            panel.measure(exactly(Math.min(w-left-right-Math.round(16*dp),Math.round(820*dp))),
+                MeasureSpec.makeMeasureSpec(Math.max(0,most-bottom-margin),MeasureSpec.AT_MOST));
+            stage.free(0,bar,w,h-bottom-margin-panel.getMeasuredHeight());
+            stage.measure(exactly(w),exactly(h));
         }
 
         @Override protected void onLayout(boolean changed,int l,int t,int r,int b) {
@@ -651,6 +655,8 @@ final class NovelScreen {
     static final class Stage extends View {
         /** The figures reach the hips: their lower part goes behind the text, so the faces are larger. */
         private static final float CLOSER=1.3f;
+        /** A painted scene goes on a little behind the corners of the longest text, in gaps. */
+        private static final int ROOM=3;
         private static final int SHADE=0x40101820;
         private final ColorFilter listening=new LightingColorFilter(0xff9a9aa6,0);
         /** Size of the painted original that the clock was placed on, and its place there. */
@@ -659,6 +665,7 @@ final class NovelScreen {
         private final RectF place=new RectF();
         private Novel.Step step;
         private Map<String,Bitmap> images=Collections.emptyMap();
+        private Bitmap soft,softOf;
         /** The part of the picture that nothing covers. */
         private final Rect free=new Rect();
 
@@ -681,20 +688,35 @@ final class NovelScreen {
             if(step==null)return;
             int w=getWidth(),h=getHeight();
             Bitmap back=images.get(step.bg);
+            boolean upright=h>w;
             float scale=1,x=0,y=0;
             if(back!=null) {
+                // A painted scene keeps its middle and stands between the edge and the words, a soft copy of it fills the rest.
+                boolean scene=upright&&(step.bg.contains("-scenes-")||step.bg.startsWith("2-21-"));
+                if(scene) {
+                    if(softOf!=back) {soft=Bitmap.createScaledBitmap(back,24,14,true);softOf=back;}
+                    cover(soft,w,h,.5f);
+                    canvas.drawBitmap(soft,null,place,pen);
+                    canvas.drawColor(0x99101820);
+                }
                 // In a wide window the free part is above the text, so the upper part of the room matters more.
-                scale=Math.max((float)w/back.getWidth(),(float)h/back.getHeight());
-                x=(w-back.getWidth()*scale)/2;y=(h-back.getHeight()*scale)*(free.bottom<h*.8f?.3f:.5f);
-                place.set(x,y,x+back.getWidth()*scale,y+back.getHeight()*scale);
+                scale=cover(back,w,scene?h*Layout.OPEN+ROOM*gap():h,upright?.5f:.3f);
+                x=place.left;y=place.top;
+                canvas.save();
+                if(scene)canvas.translate(0,Math.max(0,(free.bottom-h*Layout.OPEN-ROOM*gap())/2));
+                canvas.clipRect(0,0,w,scene?h*Layout.OPEN+ROOM*gap():h);
                 canvas.drawBitmap(back,null,place,pen);
+                canvas.restore();
             }
-            float gap=8*getResources().getDisplayMetrics().density;
+            float gap=gap();
             Bitmap figure=step.seen==null?null:images.get(step.seen);
             // The room steps back a little behind a person.
             if(figure!=null)canvas.drawColor(SHADE);
             // A thing and a person share the free part.
             float middle=figure==null?free.right:free.left+free.width()*.42f;
+            // Things do not change their size with every paragraph.
+            float low=upright?Math.min(free.bottom,h*Layout.OPEN):free.bottom;
+            if(figure!=null)person(canvas,figure,upright);
             for(String name:step.props) {
                 Bitmap thing=images.get(name);
                 if(thing==null)continue;
@@ -702,22 +724,41 @@ final class NovelScreen {
                     float unit=back.getWidth()*scale/CLOCK_BASE,size=Math.max(CLOCK*unit,48*gap/8);
                     float left=Math.max(gap,Math.min(x+CLOCK_X*unit,free.right-size-gap)),top=Math.max(free.top+gap,y+CLOCK_Y*unit);
                     place.set(left,top,left+size,top+size);
-                } else fit(thing,free.left+gap,free.top+gap,middle-gap,free.bottom-gap);
+                } else fit(thing,free.left+gap,free.top+gap,middle-gap,low-gap);
                 canvas.drawBitmap(thing,null,place,pen);
             }
-            if(figure==null)return;
+        }
+
+        /** One person has the same place at every paragraph, so nothing jumps when the text is longer. */
+        private void person(Canvas canvas,Bitmap figure,boolean upright) {
             boolean things=false;
             for(String name:step.props)things|=!name.contains("-clock-");
-            float high=free.height()-gap/2,size=high*(step.seen.contains("-figures-")?CLOSER:1)/figure.getHeight();
-            // The whole width of the person is seen even in a narrow window.
-            size=Math.min(size,(free.width()-2*gap)/figure.getWidth());
+            // Drawn to the hips. The others are cut out of portraits and stand right on the text.
+            boolean whole=!step.seen.startsWith("cut-");
+            float gap=gap(),room=free.width()-2*gap,floor=free.bottom,size;
+            if(upright) {
+                if(whole)floor=getHeight()-Layout.LOW*gap/10;
+                else floor+=gap/2;
+                size=Math.min(room/figure.getWidth(),(floor-free.top-gap/2)/figure.getHeight());
+            } else size=Math.min(room/figure.getWidth(),(free.height()-gap/2)*(step.seen.contains("-figures-")?CLOSER:1)/figure.getHeight());
             float wide=figure.getWidth()*size,tall=figure.getHeight()*size;
-            float left=things?Math.min(middle,free.right-wide):free.left+(free.width()-wide)/2;
-            float head=Math.max(free.top+gap/2,free.bottom-tall);
+            float left=free.left+(free.width()-wide)/2;
+            if(things)left=upright?left+free.width()*.2f:Math.min(free.left+free.width()*.42f,free.right-wide);
+            float head=upright?floor-tall:Math.max(free.top+gap/2,free.bottom-tall);
             place.set(left,head,left+wide,head+tall);
             pen.setColorFilter(step.silent?listening:null);
             canvas.drawBitmap(figure,null,place,pen);
             pen.setColorFilter(null);
+        }
+
+        private float gap() {return 8*getResources().getDisplayMetrics().density;}
+
+        /** Puts a picture over an area from the upper edge, returns its scale. */
+        private float cover(Bitmap image,float w,float h,float share) {
+            float scale=Math.max(w/image.getWidth(),h/image.getHeight());
+            float x=(w-image.getWidth()*scale)/2,y=(h-image.getHeight()*scale)*share;
+            place.set(x,y,x+image.getWidth()*scale,y+image.getHeight()*scale);
+            return scale;
         }
     }
 }
