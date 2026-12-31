@@ -1,5 +1,37 @@
 # Пока не убраны камни · рисунки 2.23
 
+## Исправления для 2.24
+
+[Замечания автора](https://github.com/MurasakibaraTanuki/Go-game-agent-/blob/d9a6d547e0d34ebe54027b9f50e8fafc46c28dca/docs/story/novel/art/ART_REVIEW.ru.md) · 31.12.2026 · на повторную проверку. Все исходники 2.23 сохранены. Для 20 позиций подготовлен 21 PNG. У лавки Танабэ два состояния.
+
+| Сцены | Рисунок | Указания для постановки |
+|---|---|---|
+| 309 | [ito-shop](bg/ito-shop-v2.png) | Зимний оригинал оставить для 407 |
+| 329–335 | [river-club](bg/river-club-v2.png) | В 463–464 использовать зимний оригинал |
+| 360–362 | [river-office](bg/river-office-v2.png) | Осень за рекой |
+| 381 | [office](bg/office-v2.png) | В 440 использовать зимний оригинал |
+| 382–383 | [tanabe-shop](bg/tanabe-shop-v2.png) | Доска в витрине |
+| 439 | [tanabe-shop-winter-empty](bg/tanabe-shop-winter-empty-v2.png) | Снег снаружи, витрина пуста |
+| 429–431 | [roof](bg/roof-v2.png) | Сухая крыша, звёзды |
+| 481–487 | [inn-yard](bg/inn-yard-v2.png) | Восемь ступеней для общего фото |
+| 484 | [veranda](bg/veranda-v2.png) | Ночь без луны, облака внизу |
+| 485 | [inn-kitchen-night](bg/inn-kitchen-night-v2.png) | Основной фон до рассвета |
+| запас | [inn-kitchen](bg/inn-kitchen-v2.png) | Та же кухня днём |
+| 486 | [inn-dining](bg/inn-dining-v2.png) | Пять мест с каждой стороны, облака за окном |
+| 472 | [mori-kitchen](bg/mori-kitchen-v2.png) | Доска под клетчатым полотенцем на табурете |
+| 494–509 | [hall-steps](bg/hall-steps-v2.png) | Дождь. В 502 сменить на wardrobe после входа |
+| 494–509 | [rail-hall](bg/rail-hall-v2.png) | Зал во время дождя. Обогреватель отдельным слоем |
+| 471 | [kei-scarf](poses/kei-scarf-v2.png) | Единственный шарф на глазах |
+| 485, 490 | [yuki-flour](poses/yuki-flour-v2.png) | Косынка, закатанные рукава, мука на руках |
+| 488–491 | [sota-red](poses/sota-red-v2.png) | Рабочая рубашка под пальто Наны |
+| 383, 439 | [tanabe](portraits/tanabe-v2.png) | Пожилой хозяин лавки |
+| 496–498 | [sakaki](portraits/sakaki-v2.png) | После снятия перчаток. При надевании вернуть исходный портрет |
+| 401, 402, 493 | [hook](props/hook-v2.png) | Железо, два шурупа. Номер не рисовать |
+
+Позиции го и подписи добавляет программа. Привязка по абзацам отложена до заморозки текста.
+
+## Первая подача 2.23
+
 31.12.2026. Первая подача по [заданию автора](https://github.com/MurasakibaraTanuki/Go-game-agent-/blob/fbd988171918e96c1b11b289ffd00cd9c8dd98a2/docs/story/novel/art/ART_REVIEW.ru.md). [Заключение редактора](https://github.com/MurasakibaraTanuki/Go-game-agent-/blob/69c05afd97f9e78676c2fa9035223901b65cc914/docs/story/novel/reviews/story-2.23-editor.md).
 
 65 отдельных PNG. Ниже указаны ориентиры для постановки. Привязки к абзацам отложены до решения по тексту.
