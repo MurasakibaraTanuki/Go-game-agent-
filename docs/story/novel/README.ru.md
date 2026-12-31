@@ -2,7 +2,7 @@
 
 Состояние работы и планы: [главная страница](../../../README.md).
 
-[Отчёт автора 2.23](reviews/story-2.23-author-report.md)
+[Ответ автора 2.24](reviews/story-2.24-author-report.md) · [Отчёт автора 2.23](reviews/story-2.23-author-report.md)
 
 ## Что здесь лежит
 

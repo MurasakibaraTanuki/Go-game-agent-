@@ -132,6 +132,9 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
     assert.equal(texts.filter(x=>x.cup.won||x.cup.lost).length,1,'162 result '+h.join(' '));
     assert.equal(texts.filter(x=>(x.cup.in||x.cup.out)&&![...(x.cup.in||[]),...(x.cup.out||[])].includes('Я')).length,1,'162 list '+h.join(' '));
    }
+   if(id==='502'){const t=texts.map(x=>x.text).join(' ');assert.equal(t.includes('Семь минут туда'),seen.has('500'),'502 train '+h.join(' '));assert.equal(t.includes('Пять поездов'),seen.has('501'),'502 bench '+h.join(' '))}
+   if(id==='139')assert(seen.has('485')&&seen.has('135'),'139 remembers 485 and 135');
+   if(id==='459'||id==='140')assert(seen.has('485'),id+' remembers 485');
    if(id==='162')assert.equal(texts.filter(x=>x.cup.draw).length,1,'162 draw '+h.join(' '));
    if(id==='156')assert.equal(texts.filter(x=>x.cup&&(x.cup.champ||x.cup.share)).length,1,'156 winner '+h.join(' '));
    if(id==='152')assert.equal(texts.filter(x=>x.cup&&x.cup.mine!==undefined).length,seen.has('142')||seen.has('176')?0:1,'152 stake '+h.join(' '));
