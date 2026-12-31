@@ -1,0 +1,5115 @@
+S -471702061
+= 001 1t2yje4 0
+> 190
+= 190 pzkn1 0
+> 002
+= 002 u2v88t 0
+> 003
+= 003 1ny72b2 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 0
+> 308
+= 308 bm2z4l 0
+> 309
+= 309 1eb3p7 0
+> 381
+= 381 124johk 0
+> 382
+= 382 fbyjns 0
+b
+= 381 124johk 0
+> 382
+= 382 fbyjns 0
+> 383
+= 383 16mzmkm 0
+> 005
+= 005 1rhpj1z 0
+> 006
+= 006 1hggcd4 0
+b
+= 005 1rhpj1z 0
+> 006
+= 006 1hggcd4 0
+> 007
+= 007 1hrbi5s 0
+> 008
+= 008 7jx95t 0
+g ono 2 stop veo84e
+g dzun 2 loss 1e2ldsv
+g ono 2 loss v5o0kx
+= 008 ujiad1 0
+> 310
+= 310 6jhrgl 0
+> 311
+= 311 s0jfyr 0
+> 384
+= 384 1ymn1rq 0
+b
+= 311 s0jfyr 0
+> 384
+= 384 1ymn1rq 0
+> 385
+= 385 15zylc2 0
+> 386
+= 386 rn5pim 0
+> 432
+= 432 1bom90d 0
+> 433
+= 433 skpajj 0
+> 010
+= 010 16kiwxi 0
+> 011
+= 011 1djwq4r 0
+g yuki 3 loss 16xbl4l
+= 011 1djwq4r 0
+> 312
+= 312 1lq2rvz 0
+> 315
+= 315 1pf2vbt 0
+> 317
+= 317 11m6dlm 0
+> 318
+= 318 1er2jrt 0
+> 319
+= 319 1csjuwm 0
+> 387
+= 387 1lpx9jm 0
+> 388
+= 388 7cc564 0
+> 389
+= 389 5e2zbj 0
+> 391
+= 391 swlug2 0
+> 476
+= 476 lkpkyw 0
+> 465
+= 465 lsjdcj 0
+> 466
+= 466 1h730ga 0
+> 013
+= 013 1e1k2r2 0
+> 014
+= 014 t1gfsr 0
+> 016
+= 016 2ctaev 0
+g ono 4 loss 4mli6p
+t corner3 2 0 1vg9tc4
+g courier 4 win r943q1
+= 016 r3i328 0
+> 321
+= 321 5xuv9o 0
+> 322
+= 322 14fqd2m 0
+> 327
+= 327 1xjxm9q 0
+b
+= 322 14fqd2m 0
+> 327
+= 327 1xjxm9q 0
+> 329
+= 329 12rahvm 0
+> 330
+= 330 due2ri 0
+> 331
+= 331 1cpk5z 0
+b
+= 330 due2ri 0
+> 331
+= 331 1cpk5z 0
+> 333
+= 333 t9npb6 0
+> 334
+= 334 1s3064g 0
+b
+= 333 t9npb6 0
+> 334
+= 334 1s3064g 0
+> 335
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 0
+> 338
+= 338 1yevobd 0
+> 426
+= 426 lr3wsc 0
+> 427
+= 427 ahr46s 0
+> 428
+= 428 70jigo 0
+> 467
+= 467 1xq7i6t 0
+b
+= 428 70jigo 0
+> 467
+= 467 1xq7i6t 0
+> 468
+= 468 fcq3y5 0
+> 392
+= 392 1qee6xt 0
+> 393
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 0
+> 396
+= 396 1eoiekf 0
+> 017
+= 017 duu50u 0
+> 018
+= 018 qkbt4x 0
+> 296
+= 296 1f1msv5 0
+> 298
+= 298 mhqokc 0
+> 019
+= 019 1taa78x 0
+= 019 1taa78x 0
+> 285
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+b
+= 285 1t72bjt 0
+> 287
+= 287 13hrrdi 0
+> 020
+= 020 12krk9t 0
+> 081
+= 081 1tk9kwh 0
+> 082
+= 082 xltf18 0
+> 084
+= 084 12u0jap 0
+> 085
+= 085 1vhi7p0 0
+b
+= 084 12u0jap 0
+> 085
+= 085 1vhi7p0 0
+> 342
+= 342 1hki5ws 0
+> 453
+= 453 50fr5t 0
+> 424
+= 424 qv4f5f 0
+> 425
+= 425 nk52ur 0
+> 471
+= 471 3q2oso 0
+> 397
+= 397 1q0vb5y 0
+> 398
+= 398 1w24nqb 0
+> 477
+= 477 dh0kew 0
+b
+= 398 1w24nqb 0
+> 477
+= 477 dh0kew 0
+> 478
+= 478 jssmcm 0
+> 299
+= 299 fkuymb 0
+> 301
+= 301 q7faih 0
+> 141
+= 141 mnfb3c 0
+> 143
+= 143 1b2b74w 0
+> 179
+= 179 1ur9uop 0
+> 256
+= 256 1cerm96 0
+> 146
+= 146 1q65xks 0
+g riku 6 win 1v5zn4a
+g courier 6 win qz7j0e
+g dzun 6 win+ 2na8w4
+= 146 16ky3q2 0
+> 086
+= 086 7345c8 0
+> 088
+= 088 1x4bzwm 0
+> 089
+= 089 lqzd7x 0
+> 399
+= 399 6mra0 0
+> 400
+= 400 1yag6f0 0
+> 401
+= 401 1bvw64t 0
+> 402
+= 402 1u8zrn0 0
+> 479
+= 479 1j6z0jm 0
+> 480
+= 480 zfqs7v 0
+> 481
+= 481 r6nbt0 0
+> 482
+= 482 1ttj9zw 0
+> 483
+= 483 1cgb1su 0
+> 484
+= 484 lcuhnx 0
+> 485
+= 485 dt9b7y 0
+> 486
+= 486 1qku3y1 0
+> 487
+= 487 s0tgdm 0
+> 429
+= 429 1de8p0q 0
+> 430
+= 430 1ixvwd5 0
+> 431
+= 431 1c8l1ko 0
+b
+= 430 1ixvwd5 0
+> 431
+= 431 1c8l1ko 0
+> 454
+= 454 9a1h3w 0
+> 090
+= 090 1uc3fbk 0
+> 091
+= 091 66g2nc 0
+> 093
+= 093 1awvfn0 0
+= 093 1awvfn0 0
+> 345
+= 345 t3id1a 0
+> 349
+= 349 dnqboo 0
+> 403
+= 403 9xef9r 0
+> 404
+= 404 2rw3hz 0
+> 420
+= 420 1lk1acj 0
+> 094
+= 094 l20nic 0
+> 095
+= 095 1acsw57 0
+> 097
+= 097 ji3umd 0
+> 494
+= 494 1d2fs37 0
+> 495
+= 495 ebt6q7 0
+> 496
+= 496 dhptp6 0
+> 498
+= 498 1ccvek5 0
+> 499
+= 499 8tjbnq 0
+> 501
+= 501 19pzo9x 0
+b
+= 499 8tjbnq 0
+> 500
+= 500 mknqmd 0
+> 502
+= 502 vc9uwn 0
+> 503
+= 503 1de2u2e 0
+> 504
+= 504 ffirg3 0
+> 510
+= 510 7dq0cg 0
+> 358
+= 358 1m0s42d 0
+> 405
+= 405 1h2ojl1 0
+b
+= 358 1m0s42d 0
+> 405
+= 405 1h2ojl1 0
+> 406
+= 406 pauxxm 0
+> 407
+= 407 pzs94r 0
+> 359
+= 359 vh7ont 0
+> 360
+= 360 1sagyg9 0
+> 362
+= 362 1fvglnt 0
+> 363
+= 363 19s0zwq 0
+> 161
+= 161 x712yo 0
+> 173
+= 173 sw1noj 0
+> 147
+= 147 ecjw65 0
+> 148
+= 148 gkhr6v 0
+> 183
+= 183 1d8qxqp 0
+> 259
+= 259 129kbh1 0
+> 151
+= 151 k01njj 0
+g kei 9 stop p0k7zd
+g rin 9 resign 2awmgk
+t three 4 0 83xme0
+= 151 k01njj 0
+> 408
+= 408 pfwwww 0
+b
+= 151 k01njj 0
+= 151 k01njj 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 0
+> 411
+= 411 1nxmfco 0
+> 412
+= 412 1btf85u 0
+> 099
+= 099 c125yg 0
+b
+= 412 1btf85u 0
+> 099
+= 099 c125yg 0
+> 157
+= 157 gr3hwe 0
+> 158
+= 158 6om2hj 0
+> 175
+= 175 jgwip7 0
+> 268
+= 268 18mxxm5 0
+> 271
+= 271 1epan06 0
+> 364
+= 364 1pw2g6w 0
+> 373
+= 373 ymfo8y 0
+> 375
+= 375 m63by1 0
+> 376
+= 376 s7hghe 0
+> 434
+= 434 12v9cu3 0
+> 435
+= 435 17uze0r 0
+> 488
+= 488 rvm7r4 0
+> 489
+= 489 gon4a9 0
+> 490
+= 490 8lkj4k 0
+> 491
+= 491 1nui9am 0
+> 436
+= 436 jln3fp 0
+> 437
+= 437 ya5z7g 0
+> 438
+= 438 1eh8lv7 0
+> 152
+= 152 1m514xc 0
+> 177
+= 177 80seke 0
+> 156
+= 156 1ds2ztx 0
+= 156 1ds2ztx 0
+> 274
+= 274 6h1pgy 0
+> 276
+= 276 gspny 0
+> 307
+= 307 vehdok 0
+> 377
+= 377 lt6l38 0
+> 413
+= 413 f281vx 0
+> 414
+= 414 r4mfnc 0
+> 415
+= 415 at6v9n 0
+> 439
+= 439 g7jima 0
+b
+= 415 at6v9n 0
+> 439
+= 439 g7jima 0
+> 472
+= 472 ep814a 0
+> 265
+= 265 lypj91 0
+> 267
+= 267 1ctliv6 0
+> 492
+= 492 actgb3 0
+> 493
+= 493 2h50o3 0
+> 378
+= 378 15h7iav 0
+> 162
+= 162 1iyz371 0
+> 207
+= 207 1m50fwe 0
+> 178
+= 178 nqliwc 0
+> 165
+= 165 1ten4q6 0
+> 167
+= 167 zzilg 0
+> 169
+= 169 h941d8 0
+> 170
+= 170 vztxsz 0
+> 172
+= 172 c7f4oq 0
+> 120
+= 120 axgj1e 0
+g ono 13 loss 1daj9e0
+g riku 13 loss xco8er
+g isikawa 13 stop hw0d3p
+t hook 80 0 phwy1m
+t hook 14 1 1tdk1i0
+t hook 49 2 1i9uadg
+t hook 6 3 viq6g2
+t hook 61 4 toyugw
+t hook 25 5 1em5lw4
+t hook 36 0 172ticq
+t hook 1 1 19oogzw
+t hook 20 2 noieh1
+t hook 61 2 16fx1dg
+t hook 53 3 17wokru
+t hook 9 4 zcnlrc
+g aya 13 stop 1xxi9my
+t snapback 62 0 1ndcvy3
+t snapback 78 1 1azkocf
+t snapback 63 2 o4kas5
+t snapback 3 3 1289u8
+= 120 1pq5tur 0
+> 463
+= 463 1cnaq3w 0
+> 464
+= 464 tthbqr 0
+> 440
+= 440 1m01ys1 0
+> 469
+= 469 unb0dx 0
+> 470
+= 470 182b2y7 0
+> 473
+= 473 1635qrk 0
+> 416
+= 416 1z0v6po 0
+b
+= 473 1635qrk 0
+> 416
+= 416 1z0v6po 0
+> 417
+= 417 hi7hpr 0
+> 418
+= 418 11e04y3 0
+b
+= 417 hi7hpr 0
+> 418
+= 418 11e04y3 0
+> 419
+= 419 32r2ku 0
+> 284
+= 284 b8pnpz 0
+> 290
+= 290 1394h46 0
+b
+= 284 b8pnpz 0
+> 290
+= 290 1394h46 0
+b
+= 284 b8pnpz 0
+> 290
+= 290 1394h46 0
+> 294
+= 294 bzqltv 0
+t three 53 0 1q77v5u
+t three 44 1 o40r6w
+t three 61 2 gwt0wu
+t three 4 3 83xme0
+g nana 13 loss lx4qge
+t hook 9 0 1w8onov
+g dzun 13 win 1n09aax
+g kei 13 loss rru6z3
+t hook 80 0 16vqlbw
+t hook 9 1 1lqt8i9
+g fujita 13 win o9jd7n
+g yuki 13 win 18jzqin
+= 294 10znkei 0
+S 1592474923
+= 001 1xpzaki 0
+> 190
+= 190 pzkn1 0
+> 002
+= 002 14jfm0g 0
+> 003
+= 003 1ny72b2 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+b
+= 236 14kkh7z 0
+b
+= 003 1ny72b2 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+k 18uhioq
+= 005 1ezpfv1 0
+f
+= 005 1rhpj1z 1
+> 006
+= 006 5yjn00 0
+f
+= 006 1hggcd4 0
+> 007
+= 007 6nwq5z 0
+> 008
+= 008 1q1qijm 1
+g nana 2 stop 1bpaxg4
+t hook 28 0 noieh1
+t hook 54 0 7tkoow
+t hook 23 1 3g1tq4
+t hook 46 2 1r2w782
+t hook 18 3 noieh1
+t hook 9 3 zcnlrc
+= 008 1q1qijm 1
+k 1yjexwy
+= 010 1ixhvpb 0
+b
+= 433 skpajj 0
+> 010
+= 010 1ixhvpb 0
+> 012
+= 012 h2h8a6 0
+t three 13 0 noieh1
+t three 28 0 1s2j2le
+t three 4 1 1rdu8m2
+g yuki 3 loss 16xbl4l
+t corner3 35 0 12ktwqe
+t corner3 2 1 1vg9tc4
+= 012 h2h8a6 0
+> 312
+= 312 1lq2rvz 0
+> 315
+= 315 1pf2vbt 1
+k 11ym76w
+= 318 1er2jrt 0
+> 319
+= 319 1csjuwm 1
+k 1t8c186
+= 388 7cc564 0
+> 389
+= 389 5e2zbj 1
+k 1szxsua
+= 013 t6cz56 0
+> 014
+= 014 t1gfsr 0
+> 016
+= 016 eo7fot 0
+g kei 4 loss+ usa92
+g saki 4 stop i8y7am
+t corner3 2 0 1vg9tc4
+t hook 28 0 noieh1
+t hook 9 0 zcnlrc
+= 016 148caxd 0
+> 321
+= 321 5xuv9o 0
+> 322
+= 322 14fqd2m 0
+> 327
+= 327 1xjxm9q 1
+k k84yj7
+= 331 1cpk5z 0
+> 333
+= 333 t9npb6 1
+k 1o7nlta
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+k 1jyuw1p
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 1
+k yd849w
+= 017 pspt4n 0
+f
+= 017 duu50u 1
+> 018
+= 018 qkbt4x 0
+> 296
+= 296 1f1msv5 0
+> 298
+= 298 mhqokc 1
+k elwhwv
+= 285 1t72bjt 0
+> 287
+= 287 13hrrdi 0
+> 020
+= 020 12krk9t 0
+> 041
+= 041 5q7g1q 0
+> 042
+= 042 1fgzs66 0
+> 044
+= 044 1s18xhr 0
+> 045
+= 045 x8duy6 0
+> 340
+= 340 sbsvbn 0
+> 445
+= 445 7a9klx 0
+> 424
+= 424 qv4f5f 1
+k 13gdil0
+= 299 fkuymb 0
+> 301
+= 301 q7faih 0
+> 141
+= 141 1fg23g0 0
+> 143
+= 143 1b2b74w 0
+> 179
+= 179 1ur9uop 0
+> 256
+= 256 1cerm96 0
+> 146
+= 146 8t537f 0
+g saki 6 win 1m2pjyp
+t hook 9 0 zcnlrc
+t snapback 3 0 1289u8
+t three 75 0 1cfotju
+t three 6 1 noieh1
+t three 4 1 1rdu8m2
+= 146 8t537f 0
+> 046
+= 046 1e7lw5o 0
+> 048
+= 048 1ioafaj 0
+> 399
+= 399 6mra0 1
+k 14sa7wn
+= 446 otymja 0
+> 049
+= 049 o319eo 0
+t snapback 27 0 1ut3mxz
+t snapback 6 1 v5krjp
+t snapback 3 2 1289u8
+g midori 7 win 1ysq3km
+g midori 7 loss 4ylkra
+g riku 7 win 1v5zn4a
+= 049 qu8sr7 0
+> 345
+= 345 t3id1a 0
+> 347
+= 347 10x2q9u 0
+> 403
+= 403 9xef9r 0
+> 404
+= 404 2rw3hz 0
+> 420
+= 420 1lk1acj 0
+> 050
+= 050 gu8vx 0
+> 051
+= 051 1u25yi7 0
+> 052
+= 052 wd4dzi 0
+> 494
+= 494 1d2fs37 0
+> 495
+= 495 drb5pt 0
+> 496
+= 496 dhptp6 0
+> 498
+= 498 1kesvjg 0
+> 499
+= 499 8tjbnq 0
+> 500
+= 500 mknqmd 0
+> 502
+= 502 168zofa 0
+> 503
+= 503 1de2u2e 0
+> 505
+= 505 lefmmp 0
+> 510
+= 510 7dq0cg 0
+> 352
+= 352 123a872 0
+b
+= 510 7dq0cg 0
+> 352
+= 352 123a872 0
+> 405
+= 405 1h2ojl1 0
+> 406
+= 406 pauxxm 0
+> 407
+= 407 pzs94r 1
+k gxg9mq
+= 360 1sagyg9 0
+> 362
+= 362 1fvglnt 1
+k 18ja6g4
+= 161 x712yo 0
+> 173
+= 173 sw1noj 0
+> 147
+= 147 ecjw65 0
+> 148
+= 148 1d9qvox 0
+b
+= 147 ecjw65 0
+> 148
+= 148 1d9qvox 0
+> 183
+= 183 1d8qxqp 0
+> 259
+= 259 129kbh1 0
+> 151
+= 151 9g3yd4 0
+g yuki 9 win+ iy48jd
+g yuki 9 win 1yb215y
+= 151 9g3yd4 0
+> 054
+= 054 kmhzqz 0
+> 056
+= 056 a2x8ku 0
+> 057
+= 057 qcelf 0
+> 059
+= 059 1csemax 0
+b
+= 057 qcelf 0
+> 059
+= 059 1csemax 0
+> 242
+= 242 urpcd4 0
+> 244
+= 244 1xjg4z4 0
+b
+= 242 urpcd4 0
+> 243
+= 243 cixzx0 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+k 1h07onr
+= 157 1yalnhy 0
+> 158
+= 158 6om2hj 0
+> 175
+= 175 8oym20 0
+> 268
+= 268 18mxxm5 0
+> 271
+= 271 1epan06 0
+> 218
+= 218 xzucgd 0
+> 251
+= 251 6hj4b6 0
+> 220
+= 220 z13kql 0
+> 231
+= 231 yx2eyi 0
+g chestnut 0 loss qe7c2y
+g chestnut 0 loss fvldmb
+p fan qeqbxs
+g chestnut 0 stop i4ncha
+g candy 0 stop 7fril7
+g candy 0 win c53ggo
+p stone 1d1cgbn
+t belly 67 0 gkmr5j
+t belly 29 1 noieh1
+t belly 16 1 zw2fz2
+t belly 22 2 noieh1
+t belly 67 2 gkmr5j
+t belly 12 3 17hrgtn
+g twins 0 loss 1id955
+p poster 1r7f5b2
+t belly 12 0 17hrgtn
+g chestnut 0 win 1xifui2
+g student 0 loss qhzb8o
+g candy 0 stop f8hsvw
+g candy 0 loss 9tqblo
+t row4 1 0 mttura
+g candy 0 stop agwaiv
+g twins 0 loss 17pduf4
+= 231 89y9d8 0
+> 364
+= 364 12alx59 0
+> 373
+= 373 ymfo8y 0
+> 375
+= 375 m63by1 0
+> 376
+= 376 19nnn8z 0
+> 434
+= 434 12v9cu3 1
+k 1yidr0z
+= 152 16ivqa1 0
+> 177
+= 177 80seke 0
+> 156
+= 156 1mhe2tx 0
+g kei 11 win 12to63v
+= 156 1mhe2tx 0
+> 274
+= 274 6h1pgy 0
+> 275
+= 275 1nkgwtq 0
+> 277
+= 277 1i366k8 0
+> 279
+= 279 cmohxg 0
+> 206
+= 206 ovjg92 0
+> 303
+= 303 69lfml 0
+> 377
+= 377 lt6l38 1
+> 413
+= 413 f281vx 1
+> 414
+= 414 r4mfnc 1
+k 3qz76x
+= 265 1tpggis 0
+> 267
+= 267 1pzbzbd 0
+> 492
+= 492 f18wqs 0
+> 493
+= 493 2h50o3 1
+k 1cbihjh
+= 162 12lnxu1 0
+> 207
+= 207 1d0xvft 0
+> 178
+= 178 nqliwc 0
+> 165
+= 165 jtzkgc 0
+> 167
+= 167 1f8xew2 0
+> 169
+= 169 1l9fp6u 0
+> 170
+= 170 vztxsz 0
+> 172
+= 172 1tduz6r 0
+> 060
+= 060 xv32wz 0
+> 124
+= 124 9knesk 0
+t corner3 45 0 1pv0f9o
+t corner3 11 1 noieh1
+t corner3 40 1 ab42f4
+t corner3 71 2 hbzefa
+t corner3 32 3 5aykd0
+t corner3 64 4 r7hmbk
+g nana 13 loss+ 13az2se
+g courier 13 stop 1s9m5oc
+t cut 49 0 rnjnhf
+t hook 9 0 1w8onov
+t cut 75 0 hrymh9
+t cut 49 1 12scndu
+t corner3 62 0 11wevdk
+t corner3 32 1 21xya6
+t corner3 2 2 1vg9tc4
+= 124 v3jonl 0
+> 447
+= 447 e8rs0y 0
+> 448
+= 448 or7w67 0
+> 463
+= 463 1cnaq3w 1
+k 13wdzmq
+= 284 b8pnpz 0
+> 290
+= 290 1394h46 0
+> 294
+= 294 1gzwc2h 0
+g ono 13 stop vynfic
+g riku 13 loss z0lukl
+t corner3 2 0 gxtk0j
+g saki 13 stop 132k57w
+g kei 13 win n20pnb
+t cut 7 0 1gekcjp
+t cut 13 1 7beaiz
+t cut 1 2 eek9wh
+t cut 10 3 1jev7fh
+t cut 52 4 122lwkr
+t cut 79 5 6orgih
+g dzun 13 loss 1dim6ex
+t cut 75 0 hrymh9
+t cut 49 1 12scndu
+= 294 41op32 0
+S -1270401538
+= 001 ogtxe5 0
+f
+= 001 1t2yje4 0
+> 189
+= 189 ubu14h 0
+> 002
+= 002 7e0pwg 0
+> 004
+= 004 1b5z495 0
+> 236
+= 236 14kkh7z 0
+b
+= 004 1b5z495 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+k 18uhioq
+= 005 1ezpfv1 0
+> 006
+= 006 5yjn00 0
+f
+= 006 1hggcd4 0
+> 007
+= 007 393b6r 0
+> 008
+= 008 1q1qijm 1
+= 008 1q1qijm 1
+k 1yjexwy
+= 010 ebj2cy 0
+> 012
+= 012 hspo4g 0
+g courier 3 loss d5gxc1
+t cut 45 0 fzwewp
+t cut 49 1 1myb7iw
+g mio 3 stop 1evdvmv
+= 012 1hkmj5 0
+> 312
+= 312 1lq2rvz 0
+> 315
+= 315 1pf2vbt 1
+k 11ym76w
+= 318 1er2jrt 0
+> 319
+= 319 1csjuwm 1
+> 387
+= 387 1lpx9jm 0
+> 388
+= 388 7cc564 0
+> 390
+= 390 ptc3gq 0
+> 391
+= 391 swlug2 1
+k 1k2y0gs
+= 013 1iwe8yg 0
+> 122
+= 122 8g4ggp 0
+> 016
+= 016 3fl99w 0
+g kei 4 loss 1sllw5y
+t snapback 3 0 yircf3
+g yuki 4 loss 16xbl4l
+g kei 4 win 1smx5u6
+= 016 3fl99w 0
+> 321
+= 321 5xuv9o 0
+> 322
+= 322 14fqd2m 0
+> 328
+= 328 lvu77a 0
+> 329
+= 329 12rahvm 1
+k x9jrgu
+= 331 1cpk5z 0
+> 332
+= 332 1ydeac9 0
+> 334
+= 334 1s3064g 0
+> 335
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+k 1jyuw1p
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 1
+k yd849w
+= 017 a1yb5a 0
+> 018
+= 018 qkbt4x 0
+> 296
+= 296 1f1msv5 0
+> 019
+= 019 1i5ibco 0
+g sota 5 loss+ 12regnr
+= 019 1i5ibco 0
+> 285
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+> 020
+= 020 12krk9t 0
+> 021
+= 021 83ub0j 0
+> 022
+= 022 1xyh7sm 0
+> 023
+= 023 1dgjzdk 0
+> 025
+= 025 1r8khx5 0
+> 339
+= 339 1jb8gja 0
+> 441
+= 441 143ner3 0
+> 424
+= 424 qv4f5f 1
+k 13gdil0
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 0
+> 141
+= 141 1r0myrq 0
+> 142
+= 142 h5zyi 0
+> 146
+= 146 7703et 0
+g dzun 6 resign 9bdp8d
+t cut 49 0 12scndu
+= 146 7703et 0
+> 026
+= 026 t7t166 0
+> 028
+= 028 1362mtx 0
+> 029
+= 029 ba1b81 0
+> 399
+= 399 6mra0 1
+k 14sa7wn
+= 442 1e4yrkb 0
+> 030
+= 030 1bqgtsd 0
+> 193
+= 193 seetby 0
+> 196
+= 196 a5vxja 0
+b
+= 193 seetby 0
+> 196
+= 196 a5vxja 0
+> 031
+= 031 1pygztm 0
+> 113
+= 113 11df0tq 0
+> 494
+= 494 1d2fs37 1
+k hm9krr
+= 496 dhptp6 0
+> 498
+= 498 1ccvek5 0
+> 499
+= 499 1xbhvri 0
+> 500
+= 500 mknqmd 1
+> 502
+= 502 vc9uwn 0
+> 503
+= 503 1de2u2e 0
+> 505
+= 505 lefmmp 1
+> 510
+= 510 7dq0cg 1
+k 1qa2mlp
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 0
+> 359
+= 359 vh7ont 0
+> 360
+= 360 1sagyg9 0
+> 362
+= 362 1fvglnt 1
+k 18ja6g4
+= 161 x712yo 0
+> 173
+= 173 sw1noj 1
+> 147
+= 147 1akilqo 0
+> 151
+= 151 1g2f9k1 0
+t hook 9 0 1lqt8i9
+g yuki 9 win 1dz0i30
+t cut 49 0 rnjnhf
+= 151 1g2f9k1 0
+> 208
+= 208 15048w4 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+k 1h07onr
+= 157 6j5l3 0
+> 159
+= 159 1u7l4cu 0
+> 175
+= 175 b8a9z9 0
+> 268
+= 268 rdw9k0 0
+> 269
+= 269 5m1d1e 0
+> 364
+= 364 1pw2g6w 0
+> 369
+= 369 13o7gfq 0
+> 371
+= 371 1l8l6dr 0
+> 372
+= 372 f8e7ez 0
+> 434
+= 434 12v9cu3 1
+k 18c4eu3
+= 156 1e3uhc9 0
+g courier 11 loss 1av538s
+t snapback 57 0 healhv
+t snapback 12 1 1dhgk6p
+t snapback 3 2 1er652x
+t hook 55 0 1llezbc
+t hook 9 1 1w8onov
+t hook 52 0 14n5k60
+t hook 9 1 1w8onov
+= 156 1e3uhc9 0
+> 272
+= 272 1xmpqdh 0
+> 277
+= 277 1i366k8 0
+> 278
+= 278 1gbuuvs 0
+> 307
+= 307 un0lx5 0
+> 377
+= 377 lt6l38 1
+k 18jhsd7
+= 265 d7greh 0
+> 267
+= 267 1pzbzbd 1
+k rjdf5u
+= 162 qelljz 0
+> 207
+= 207 12f8xmd 0
+> 163
+= 163 10fud8e 0
+> 205
+= 205 139c6bc 0
+g isikawa 13 loss 1fzialf
+t cut 17 0 1t8d069
+t cut 34 1 1dhh26l
+t cut 49 2 12scndu
+= 205 16t3du2 0
+> 463
+= 463 1cnaq3w 1
+b
+= 205 16t3du2 0
+t corner3 2 0 1vg9tc4
+g kei 13 win+ 1if3pv0
+t snapback 3 0 yircf3
+g mio 13 stop 1qcohok
+t cut 49 0 1myb7iw
+= 205 1ku0mmy 0
+> 463
+= 463 1cnaq3w 1
+k w9v7km
+= 417 1y8lte6 0
+> 418
+= 418 11e04y3 1
+b
+= 417 1y8lte6 0
+> 418
+= 418 11e04y3 1
+k 1cntihf
+= 284 1ilpd48 0
+> 290
+= 290 1c9amqp 0
+> 294
+= 294 1nam3qm 0
+= 294 1nam3qm 0
+S 329955991
+= 001 17dpwhk 0
+> 189
+= 189 ubu14h 0
+> 002
+= 002 bjuce 0
+> 003
+= 003 1ny72b2 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+k 18uhioq
+= 005 l10tyt 0
+f
+= 005 1rhpj1z 1
+> 006
+= 006 5yjn00 0
+> 007
+= 007 6nwq5z 0
+> 008
+= 008 s7fus0 1
+t hook 9 0 zcnlrc
+= 008 s7fus0 1
+k 1yjexwy
+= 010 1g9130d 0
+> 011
+= 011 12up0ue 0
+t cut 15 0 1ti9y2t
+t cut 9 1 ykfn6z
+t cut 27 2 90ylld
+t cut 2 3 1t75ajh
+t cut 49 4 12scndu
+t hook 9 0 1lqt8i9
+t cut 50 0 noieh1
+t cut 49 0 12scndu
+= 011 12up0ue 0
+> 312
+= 312 1lq2rvz 0
+> 315
+= 315 1pf2vbt 1
+k 11ym76w
+= 318 1er2jrt 0
+> 319
+= 319 1csjuwm 1
+k 1t8c186
+= 388 7cc564 0
+> 390
+= 390 ptc3gq 1
+k 86g6xb
+= 013 ow4er7 0
+> 014
+= 014 t1gfsr 1
+k 14papvt
+= 322 14fqd2m 0
+> 328
+= 328 lvu77a 1
+k 1mayymm
+= 331 1cpk5z 0
+> 332
+= 332 1ydeac9 1
+k vwi8lq
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+k 1jyuw1p
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 1
+k yd849w
+= 017 pspt4n 0
+> 018
+= 018 qkbt4x 0
+b
+= 017 pspt4n 0
+> 018
+= 018 qkbt4x 0
+> 296
+= 296 1f1msv5 0
+> 019
+= 019 x7p4es 0
+g ono 5 stop veo84e
+g ono 5 loss 1bawlb1
+t three 29 0 lw4s0g
+t three 14 1 noieh1
+t three 22 1 noieh1
+t three 4 1 sz6l2j
+= 019 1w6kmpq 0
+> 285
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+b
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+> 020
+= 020 12krk9t 0
+> 125
+= 125 tm1zce 0
+> 126
+= 126 cuazvh 0
+> 127
+= 127 dvkjns 0
+> 343
+= 343 1vjraik 0
+> 457
+= 457 m1cwfy 0
+> 424
+= 424 qv4f5f 1
+k 13gdil0
+= 299 fkuymb 0
+b
+= 478 jssmcm 0
+> 299
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 0
+> 141
+= 141 18ojniv 0
+> 142
+= 142 h5zyi 0
+> 146
+= 146 1wcdyy5 0
+g nana 6 loss lx4qge
+t cut 39 0 lgcjxp
+t cut 49 1 1myb7iw
+t cut 49 0 rnjnhf
+= 146 1wcdyy5 0
+> 129
+= 129 9ufdz 0
+> 399
+= 399 6mra0 1
+k 14sa7wn
+= 458 v0nr0b 0
+> 130
+= 130 1qeyyq8 0
+> 345
+= 345 t3id1a 0
+> 350
+= 350 1piivc4 0
+> 403
+= 403 9xef9r 0
+> 404
+= 404 2rw3hz 0
+> 420
+= 420 1lk1acj 0
+> 131
+= 131 14bxiwj 0
+> 197
+= 197 ef0pu 0
+> 202
+= 202 eatqdr 0
+> 494
+= 494 1d2fs37 1
+> 495
+= 495 ebt6q7 0
+> 496
+= 496 dhptp6 0
+> 498
+= 498 1ccvek5 0
+> 499
+= 499 1xbhvri 0
+> 500
+= 500 mknqmd 1
+k wb2dmd
+= 503 1de2u2e 0
+b
+= 502 vc9uwn 0
+> 503
+= 503 1de2u2e 0
+> 504
+= 504 ffirg3 1
+k r250a3
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+b
+= 359 vh7ont 0
+> 360
+= 360 1sagyg9 0
+> 362
+= 362 1fvglnt 1
+k 18ja6g4
+= 161 x712yo 0
+> 173
+= 173 sw1noj 1
+> 147
+= 147 1akilqo 0
+> 151
+= 151 r9nagv 0
+t three 41 0 1mzcx0u
+t three 49 1 16edg6q
+t three 61 2 1kgvfio
+t three 68 3 1swhq2m
+t three 15 4 noieh1
+t three 4 4 83xme0
+= 151 r9nagv 0
+> 133
+= 133 slh55w 0
+> 134
+= 134 16kij0x 0
+> 136
+= 136 1d3id0x 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+> 411
+= 411 1nxmfco 1
+k hwq9o0
+= 138 yp7c15 0
+> 157
+= 157 1yalnhy 0
+> 160
+= 160 1qmx7u5 0
+> 175
+= 175 b8a9z9 0
+> 268
+= 268 rdw9k0 0
+> 269
+= 269 5m1d1e 0
+> 235
+= 235 1d0carr 0
+g student 0 stop moa587
+g student 0 stop 7ufmrh
+g student 0 win 1b1ninu
+g chestnut 0 stop hhvfub
+g candy 0 win amt13v
+t belly 39 0 3dnhpk
+t belly 60 1 pkwckz
+t belly 77 2 4c5e1s
+t belly 34 3 1vpta83
+t belly 12 4 13brr2m
+t notch 70 0 wwzmer
+t notch 28 1 119r35c
+t notch 63 2 1s7wjvf
+t notch 27 3 8esiz4
+t notch 10 4 il88wt
+g chestnut 0 loss ljzz56
+t far 5 0 6laftb
+g twins 0 win 1tgsipw
+g candy 0 loss 1uace9s
+p cushion 1qhfjyz
+p fan 1t1e80d
+g candy 0 stop 105pd9l
+g student 0 loss 15ysmof
+g chestnut 0 loss z6yf22
+p book rh9ajb
+t far 59 0 12ebm7j
+t far 6 1 noieh1
+t far 19 1 noieh1
+t far 5 1 6laftb
+g chestnut 0 win 1ldc4br
+p stone 8y3wxh
+g twins 0 loss 1nnwo7j
+p cinema mquqhv
+= 235 13kmnoq 0
+> 364
+= 364 1pw2g6w 0
+> 369
+= 369 13o7gfq 0
+> 371
+= 371 1l8l6dr 1
+k hp6b1q
+= 156 113lhm 0
+= 156 113lhm 0
+> 272
+= 272 1xmpqdh 0
+> 277
+= 277 1i366k8 0
+> 278
+= 278 v4amms 1
+k ytinq2
+= 265 1tpggis 0
+> 267
+= 267 1pzbzbd 1
+b
+= 265 1tpggis 0
+> 267
+= 267 1pzbzbd 1
+k rjdf5u
+= 162 141wxhp 0
+> 207
+= 207 1e91uyg 0
+> 178
+= 178 nqliwc 0
+> 165
+= 165 nil3by 0
+> 167
+= 167 1ha195p 0
+> 169
+= 169 1l9fp6u 0
+> 170
+= 170 vztxsz 0
+> 172
+= 172 7egmrl 0
+> 140
+= 140 1kkimrl 0
+g thomas 13 stop 6g69i2
+t hook 9 0 zcnlrc
+g nana 13 stop 15qew20
+= 140 15l4gat 0
+> 463
+= 463 1cnaq3w 1
+k 13wdzmq
+= 284 1ilpd48 0
+> 290
+= 290 1c9amqp 0
+> 294
+= 294 1mvrepy 0
+t cut 49 0 rnjnhf
+t corner3 59 0 kn6410
+t corner3 70 1 rloec8
+t corner3 64 2 kepkcu
+t corner3 2 3 1vg9tc4
+t snapback 18 0 3o6l9j
+t snapback 39 1 z9remt
+t snapback 68 2 fuu8ln
+t snapback 2 3 noieh1
+t snapback 3 3 yircf3
+g nana 13 stop lthkcl
+t snapback 45 0 18kpq6d
+t snapback 3 1 1289u8
+t cut 49 0 12scndu
+g kei 13 loss 1svlhux
+= 294 jnsn7a 0
+S 965689640
+= 001 gz1wof 0
+> 189
+= 189 ubu14h 0
+> 002
+= 002 95ihve 0
+> 004
+= 004 1b5z495 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+k 18uhioq
+= 005 l10tyt 0
+> 006
+= 006 19krpgm 0
+> 007
+= 007 6nwq5z 0
+> 009
+= 009 a1qw21 0
+g nana 2 loss+ 7cwysx
+g thomas 2 stop 6q5v71
+= 009 1utbp2n 0
+> 310
+= 310 6jhrgl 1
+k 1f7jb4q
+= 010 vhl28u 0
+> 011
+= 011 1bm8gl7 0
+t three 4 0 sz6l2j
+= 011 1bm8gl7 0
+> 312
+= 312 1lq2rvz 0
+> 315
+= 315 1pf2vbt 1
+> 317
+= 317 11m6dlm 0
+b
+= 315 1pf2vbt 1
+b
+= 312 1lq2rvz 0
+> 315
+= 315 1pf2vbt 1
+k 11ym76w
+= 318 1er2jrt 0
+> 319
+= 319 1csjuwm 1
+k 1t8c186
+= 388 7cc564 0
+> 389
+= 389 5e2zbj 1
+b
+= 388 7cc564 0
+> 390
+= 390 ptc3gq 1
+k 86g6xb
+= 013 veg8k5 0
+> 122
+= 122 8g4ggp 1
+k s1fyvq
+= 322 14fqd2m 0
+> 323
+= 323 1vxucf6 0
+> 329
+= 329 12rahvm 1
+> 330
+= 330 due2ri 0
+> 331
+= 331 1cpk5z 0
+> 332
+= 332 1ydeac9 1
+> 334
+= 334 1s3064g 0
+> 335
+= 335 m714nm 0
+> 337
+= 337 185h081 0
+b
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+k 1jyuw1p
+= 393 ee4pej 0
+> 394
+= 394 16xy1p8 0
+> 396
+= 396 1eoiekf 1
+k fg4cjv
+= 296 1f1msv5 0
+> 019
+= 019 5485ap 0
+g kei 5 loss+ usa92
+t cut 43 0 atbddx
+t cut 66 1 1mlc4wb
+t cut 49 2 rnjnhf
+g thomas 5 stop go9ugy
+g ono 5 stop veo84e
+= 019 eqbihx 0
+> 285
+= 285 1t72bjt 0
+> 287
+= 287 13hrrdi 0
+> 020
+= 020 12krk9t 0
+> 041
+= 041 5q7g1q 0
+> 042
+= 042 1fgzs66 0
+> 044
+= 044 1s18xhr 1
+k 1ap00o1
+= 299 fkuymb 0
+> 301
+= 301 q7faih 1
+k lx20md
+= 146 9jvvfs 0
+t three 57 0 13b33xc
+t three 39 1 158mkme
+t three 4 2 83xme0
+t hook 9 0 1lqt8i9
+= 146 9jvvfs 0
+> 046
+= 046 1e7lw5o 0
+> 048
+= 048 1ioafaj 1
+k djkhay
+= 404 2rw3hz 0
+> 421
+= 421 1nfwhc2 0
+> 050
+= 050 gu8vx 0
+> 051
+= 051 1u25yi7 0
+> 052
+= 052 wd4dzi 1
+> 494
+= 494 1d2fs37 1
+> 495
+= 495 drb5pt 0
+> 496
+= 496 dhptp6 0
+> 498
+= 498 1kesvjg 0
+> 499
+= 499 1xbhvri 0
+> 500
+= 500 mknqmd 1
+k wb2dmd
+= 503 1de2u2e 0
+> 505
+= 505 lefmmp 1
+k 9sba91
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+> 362
+= 362 1fvglnt 1
+> 363
+= 363 19s0zwq 0
+> 161
+= 161 x712yo 0
+> 174
+= 174 112zb3j 0
+> 147
+= 147 1akilqo 0
+> 151
+= 151 u784s1 0
+g rin 9 loss wbuwf6
+= 151 u784s1 0
+> 054
+= 054 1kwq459 0
+> 056
+= 056 a2x8ku 0
+> 058
+= 058 1d9c57e 0
+> 059
+= 059 1csemax 0
+> 242
+= 242 4k9vnz 0
+> 243
+= 243 cixzx0 1
+k 1p6ba6p
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+> 411
+= 411 1nxmfco 1
+> 412
+= 412 1btf85u 0
+> 157
+= 157 1yalnhy 0
+f
+= 157 gr3hwe 0
+> 160
+= 160 1qmx7u5 0
+> 175
+= 175 grssdg 0
+> 268
+= 268 rdw9k0 0
+> 271
+= 271 1epan06 0
+> 218
+= 218 xzucgd 0
+> 252
+= 252 yey21w 0
+> 283
+= 283 a334mc 0
+> 235
+= 235 1d0carr 0
+g candy 0 win caqn9p
+g chestnut 0 stop hhvfub
+t belly 67 0 v907nc
+t belly 57 1 1ldyjsr
+t belly 30 2 noieh1
+t belly 12 2 13brr2m
+g chestnut 0 loss la0dg7
+g student 0 loss s5wxei
+g candy 0 stop 1saocph
+p cushion 1s5d64t
+g chestnut 0 stop 1emsvm0
+t notch 80 0 17yx0pv
+t notch 3 1 g0r6ro
+t notch 10 2 il88wt
+g candy 0 loss pv3wob
+g student 0 stop 1eh6cru
+g twins 0 win 1jm2vab
+g twins 0 stop 1m7cc6z
+g twins 0 win 1rmc40q
+g student 0 loss 1lmr0lr
+= 235 cxii3g 0
+> 364
+= 364 1pw2g6w 0
+> 369
+= 369 13o7gfq 0
+> 371
+= 371 1l8l6dr 1
+k 1eiou6o
+= 152 1tpal2g 0
+> 156
+= 156 12e67qj 0
+= 156 12e67qj 0
+> 274
+= 274 6h1pgy 0
+> 276
+= 276 gspny 0
+> 206
+= 206 16znl8e 0
+b
+= 276 gspny 0
+> 206
+= 206 16znl8e 0
+> 307
+= 307 vehdok 1
+k 1oemqy2
+= 265 17rthl8 0
+> 266
+= 266 1sxub81 0
+b
+= 265 17rthl8 0
+> 266
+= 266 1sxub81 0
+> 492
+= 492 f18wqs 1
+k 129eiq0
+= 162 11bzd1v 0
+> 207
+= 207 1cfjn4c 0
+> 164
+= 164 1gsptvj 0
+> 172
+= 172 m5qmvz 0
+> 121
+= 121 1cwnqt0 0
+t cut 19 0 1ilh28r
+t cut 24 1 1pv3xrt
+t cut 19 2 163qvxh
+t cut 76 3 1xff1iz
+t cut 29 4 hor075
+t cut 74 5 dafawl
+t cut 49 0 12scndu
+g dzun 13 stop bvijyn
+t corner3 2 0 m8n9rh
+g sota 13 stop fxnmi8
+g nana 13 stop 17eci7u
+= 121 1mh3alf 0
+> 463
+= 463 1cnaq3w 1
+k 13wdzmq
+= 284 b8pnpz 0
+> 288
+= 288 1lweqdb 0
+> 379
+= 379 1yql434 0
+> 380
+= 380 1f74fqt 0
+> 474
+= 474 qgajrt 0
+> 475
+= 475 15d005y 0
+> 291
+= 291 fyrkdj 0
+b
+= 475 15d005y 0
+> 291
+= 291 fyrkdj 0
+> 292
+= 292 1kbq6nd 0
+t three 4 0 sz6l2j
+t cut 49 0 rnjnhf
+g riku 13 loss 15x8isk
+= 292 145rhqu 0
+S 1735796472
+= 001 ogtxe5 0
+> 189
+= 189 ubu14h 0
+> 002
+= 002 awyhbk 0
+> 004
+= 004 1b5z495 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+k 18uhioq
+= 005 mok4vv 0
+> 006
+= 006 1w9fwdq 0
+> 007
+= 007 6nwq5z 0
+> 009
+= 009 1omgtw8 1
+= 009 1omgtw8 1
+k 1osdzlh
+= 010 vhl28u 0
+> 011
+= 011 q9zae0 0
+t corner3 2 0 1vg9tc4
+g saki 3 win 41hwli
+t snapback 58 0 184qvrz
+t snapback 3 1 1er652x
+= 011 14q5anc 0
+> 312
+= 312 1lq2rvz 0
+> 315
+= 315 1pf2vbt 1
+k 11ym76w
+= 318 1er2jrt 0
+> 319
+= 319 1csjuwm 1
+k 1t8c186
+= 388 7cc564 0
+> 390
+= 390 ptc3gq 1
+k 86g6xb
+= 013 ow4er7 0
+> 122
+= 122 8g4ggp 1
+k s1fyvq
+= 322 14fqd2m 0
+> 323
+= 323 1vxucf6 1
+> 329
+= 329 12rahvm 1
+k x9jrgu
+= 331 1cpk5z 0
+> 332
+= 332 1ydeac9 1
+k vwi8lq
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+k 1jyuw1p
+= 393 ee4pej 0
+> 394
+= 394 16xy1p8 1
+k 1y18206
+= 296 1f1msv5 0
+> 019
+= 019 1kr4y4h 0
+t snapback 55 0 17mw2j9
+t snapback 72 1 uisiy3
+t snapback 3 2 yircf3
+= 019 1kr4y4h 0
+> 285
+= 285 1t72bjt 0
+> 287
+= 287 13hrrdi 0
+> 020
+= 020 12krk9t 0
+> 041
+= 041 5q7g1q 0
+> 042
+= 042 1fgzs66 0
+> 044
+= 044 1s18xhr 1
+k 1ap00o1
+= 299 fkuymb 0
+> 301
+= 301 q7faih 1
+k lx20md
+= 146 1o6975w 0
+t hook 4 0 noieh1
+t hook 9 0 1lqt8i9
+= 146 1o6975w 0
+> 046
+= 046 1e7lw5o 0
+> 048
+= 048 1ioafaj 1
+k djkhay
+= 404 2rw3hz 0
+> 421
+= 421 1nfwhc2 1
+> 050
+= 050 gu8vx 0
+> 051
+= 051 1u25yi7 0
+> 052
+= 052 wd4dzi 1
+k 1nfem3q
+= 496 dhptp6 0
+> 498
+= 498 1kesvjg 0
+> 499
+= 499 1xbhvri 0
+> 500
+= 500 mknqmd 1
+k wb2dmd
+= 503 1de2u2e 0
+> 505
+= 505 lefmmp 1
+k 9sba91
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+b
+= 359 vh7ont 0
+> 360
+= 360 1sagyg9 0
+> 362
+= 362 1fvglnt 1
+k 18ja6g4
+= 161 x712yo 0
+> 174
+= 174 112zb3j 1
+k 1jjm2mt
+= 151 uohvvg 0
+t hook 9 0 zcnlrc
+= 151 uohvvg 0
+> 054
+= 054 1kwq459 0
+> 056
+= 056 a2x8ku 0
+> 058
+= 058 1d9c57e 1
+k 1nekiyv
+= 242 4k9vnz 0
+> 243
+= 243 cixzx0 1
+k 1p6ba6p
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+k 1h07onr
+= 157 1yalnhy 0
+f
+= 157 gr3hwe 0
+> 160
+= 160 1qmx7u5 1
+k 1q0wcvi
+= 268 rdw9k0 0
+> 271
+= 271 1epan06 0
+> 218
+= 218 xzucgd 0
+> 252
+= 252 yey21w 0
+> 283
+= 283 a334mc 0
+> 235
+= 235 1d0carr 0
+t far 31 0 l5ml38
+t far 65 1 1fok5b3
+t far 52 2 uivbn8
+t far 46 3 xfdoiv
+t far 36 4 6ayoac
+t far 5 5 1cbql9m
+g chestnut 0 loss q47qdz
+t notch 43 0 munol7
+t notch 10 1 iw83u8
+g twins 0 stop h7q9x6
+t pyramid 38 0 1vz4cwm
+t pyramid 13 1 1mi5wgd
+t pyramid 51 2 1bqj27a
+t pyramid 2 3 noieh1
+t pyramid 59 3 9cbnbx
+t pyramid 76 4 4ruv9q
+t row4 72 0 3hxgdo
+t row4 1 1 19rgc8k
+g chestnut 0 loss 18jcni1
+t belly 58 0 16gsyir
+t belly 76 1 bbhgvs
+t belly 5 2 noieh1
+t belly 80 2 i3znyr
+t belly 12 3 13brr2m
+p poster 1l0effg
+g student 0 loss sfwj3h
+t belly 24 0 p5mf1k
+t belly 12 1 1rjruzf
+g candy 0 stop 8jpxd3
+p stone 706p2o
+g student 0 win 19zhkuq
+g twins 0 stop 6ghmam
+g candy 0 win dj1gxj
+g twins 0 loss sck2d5
+g twins 0 loss 1g0h1ni
+g twins 0 stop 1esmoa9
+g student 0 stop 1y6m7lg
+p fan 1s7fexg
+= 235 cxii3g 0
+> 364
+= 364 1pw2g6w 0
+> 369
+= 369 13o7gfq 0
+> 371
+= 371 1l8l6dr 1
+k hp6b1q
+= 156 4ampqz 0
+= 156 4ampqz 0
+> 274
+= 274 6h1pgy 0
+> 276
+= 276 gspny 1
+k 1b9rly8
+= 265 17rthl8 0
+> 266
+= 266 1sxub81 1
+k 92ksyv
+= 162 vl8gh4 0
+> 207
+= 207 1oqri5b 0
+> 164
+= 164 kwz3y5 0
+> 172
+= 172 1s3blbd 1
+k 1ejx2wy
+= 284 b8pnpz 0
+> 288
+= 288 1lweqdb 1
+k ezl3t1
+= 291 daqfzt 0
+> 292
+= 292 137nw7r 0
+g dzun 13 resign 7dghdk
+g isikawa 13 win 18tcqrr
+g isikawa 13 win 1rzi9ln
+g riku 13 stop 1wc5gnl
+t snapback 3 0 yircf3
+= 292 1taxibm 0
+S 1813547371
+= 001 ogtxe5 0
+> 188
+= 188 10puk6o 0
+b
+= 001 ogtxe5 0
+> 188
+= 188 10puk6o 0
+> 002
+= 002 awyhbk 0
+> 003
+= 003 1ny72b2 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+> 308
+= 308 bm2z4l 1
+k 1qfm0ck
+= 005 lp3wqr 0
+> 006
+= 006 1ac461p 0
+> 007
+= 007 6nwq5z 0
+> 008
+= 008 1q1qijm 1
+g dzun 2 resign 9bdp8d
+t hook 9 0 zcnlrc
+t snapback 53 0 7eo8af
+t snapback 77 1 1369kg5
+t snapback 4 2 noieh1
+t snapback 42 2 1gjzb6j
+t snapback 15 3 ebdbg7
+t snapback 2 4 noieh1
+= 008 1q1qijm 1
+> 310
+= 310 6jhrgl 1
+k 1f7jb4q
+= 010 vhl28u 0
+> 011
+= 011 1ajchk1 0
+g yuki 3 loss+ dcmrvd
+g rin 3 win 15ukja1
+= 011 1ajchk1 0
+> 312
+= 312 1lq2rvz 0
+> 313
+= 313 1b7tg9t 0
+> 317
+= 317 11m6dlm 0
+> 318
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 0
+> 387
+= 387 1lpx9jm 0
+> 388
+= 388 7cc564 0
+> 390
+= 390 ptc3gq 1
+> 391
+= 391 swlug2 1
+k 1k2y0gs
+= 013 ow4er7 0
+> 015
+= 015 aq5els 0
+> 016
+= 016 twpwxo 1
+t corner3 23 0 noieh1
+t corner3 59 0 78l7u8
+t corner3 43 1 198rm46
+t corner3 32 2 5aykd0
+t corner3 29 3 edd54o
+t corner3 67 4 1iuwfp2
+= 016 twpwxo 1
+> 321
+= 321 5xuv9o 0
+> 322
+= 322 14fqd2m 0
+> 326
+= 326 qyedz0 0
+> 329
+= 329 12rahvm 1
+k x9jrgu
+= 331 1cpk5z 0
+> 333
+= 333 t9npb6 1
+k 1o7nlta
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+k 1jyuw1p
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 1
+k 11h0t6r
+= 296 1f1msv5 0
+> 019
+= 019 1l8znrj 0
+g sota 5 resign 10tt2oj
+g kei 5 loss+ usa92
+g kei 5 stop dvilhm
+g sota 5 stop tvwcg3
+= 019 1l8znrj 0
+> 285
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+> 020
+= 020 12krk9t 0
+> 021
+= 021 83ub0j 0
+> 022
+= 022 1xyh7sm 0
+> 024
+= 024 9xewxt 0
+> 025
+= 025 1r8khx5 1
+k 1glcyvq
+= 299 fkuymb 0
+> 301
+= 301 q7faih 0
+> 141
+= 141 1r0myrq 0
+> 143
+= 143 18uc8x6 0
+> 181
+= 181 1kkjwts 0
+> 209
+= 209 1c4t583 0
+> 256
+= 256 1cerm96 0
+> 146
+= 146 pxbw02 0
+g riku 6 loss 15n8x3l
+= 146 x5ywkw 0
+> 026
+= 026 t7t166 0
+> 027
+= 027 us9iru 0
+> 029
+= 029 ba1b81 1
+k h8c10r
+= 030 1bqgtsd 0
+> 194
+= 194 9fxt1w 0
+> 196
+= 196 a5vxja 0
+> 031
+= 031 toxsgz 0
+> 032
+= 032 eqx2r0 0
+g ono 7 stop veo84e
+g ono 7 loss m1bh
+t snapback 3 0 yircf3
+g riku 7 win 1hq5sz1
+= 032 1hezjj2 0
+> 345
+= 345 t3id1a 0
+> 346
+= 346 9vsu7n 0
+> 403
+= 403 9xef9r 0
+> 404
+= 404 2rw3hz 0
+> 420
+= 420 1lk1acj 0
+> 034
+= 034 16ztzpe 0
+> 035
+= 035 1h2qj5j 0
+> 037
+= 037 td9ygg 0
+> 494
+= 494 1d2fs37 1
+> 495
+= 495 ebt6q7 0
+> 496
+= 496 dhptp6 0
+> 497
+= 497 fm2z8o 0
+> 506
+= 506 12ei1rf 0
+b
+= 497 fm2z8o 0
+b
+= 496 dhptp6 0
+> 498
+= 498 1ccvek5 0
+> 499
+= 499 mw16iu 0
+> 501
+= 501 19pzo9x 0
+> 502
+= 502 wejbsp 0
+> 503
+= 503 1de2u2e 0
+> 504
+= 504 ffirg3 1
+> 510
+= 510 7dq0cg 1
+k 1qa2mlp
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+b
+= 359 vh7ont 0
+> 360
+= 360 1sagyg9 0
+b
+= 359 vh7ont 0
+> 360
+= 360 1sagyg9 0
+> 362
+= 362 1fvglnt 1
+b
+= 360 1sagyg9 0
+> 361
+= 361 bbzzl2 0
+> 363
+= 363 19s0zwq 0
+> 161
+= 161 x712yo 0
+> 174
+= 174 112zb3j 0
+> 147
+= 147 1s8r33y 0
+> 148
+= 148 1h0j5qm 0
+> 149
+= 149 18h7tk 0
+> 258
+= 258 tbyj6h 0
+> 151
+= 151 2y5plu 0
+g kei 9 loss 68gw3p
+t corner3 28 0 1kl7lpa
+t corner3 2 1 1vg9tc4
+= 151 2y5plu 0
+> 039
+= 039 8803k0 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+k 1h07onr
+= 157 1yalnhy 0
+> 158
+= 158 6om2hj 1
+k 123jo9e
+= 268 rdw9k0 0
+> 269
+= 269 5m1d1e 0
+> 235
+= 235 1d0carr 0
+g student 0 loss r1yimm
+p stone 7u5i5l
+g candy 0 win caqn9p
+t belly 36 0 hfqvi0
+t belly 18 1 noieh1
+t belly 56 1 1iv4t77
+t belly 51 2 18er114
+t belly 12 3 1rjruzf
+p book rr8w8a
+g chestnut 0 loss qe7c2y
+g candy 0 stop 1jj12zd
+g candy 0 loss y9q5bv
+t pyramid 4 0 13r0l3r
+p poster 1lud8id
+g chestnut 0 loss g5kzba
+t six 49 0 ec71cv
+t six 51 1 1my41to
+t six 55 2 1fgwr9r
+t six 21 3 noieh1
+t six 11 3 gqfoec
+t belly 53 0 kxysm3
+t belly 12 1 13brr2m
+g twins 0 loss 1id955
+t row4 22 0 noieh1
+t row4 65 0 fme147
+t row4 1 1 1f27g5t
+g chestnut 0 loss 11w1dhb
+t row4 1 0 1f27g5t
+t six 11 0 55kfot
+p mug 1x858ln
+g student 0 loss fvldmb
+g student 0 loss 1o03230
+= 235 1j46pj4 0
+> 364
+= 364 1pw2g6w 0
+> 365
+= 365 hwv9as 0
+> 367
+= 367 1mkjeim 0
+> 368
+= 368 7kptvm 0
+> 434
+= 434 12v9cu3 1
+k 1yidr0z
+= 152 zlqblx 0
+> 153
+= 153 1v5wc90 0
+> 186
+= 186 5n6xj 0
+> 261
+= 261 yyuzwz 0
+> 156
+= 156 up7oqt 0
+g yuki 11 loss+ d5dy5l
+g isikawa 11 stop h21k0s
+t snapback 3 0 yircf3
+t cut 49 0 1myb7iw
+= 156 1jlwp4w 0
+> 272
+= 272 1xmpqdh 0
+> 277
+= 277 1i366k8 0
+> 279
+= 279 cmohxg 1
+k 1j1cfun
+= 265 l3ijj8 0
+> 266
+= 266 ddmwdo 0
+> 492
+= 492 actgb3 1
+> 493
+= 493 2h50o3 1
+k 1cbihjh
+= 162 1dh1208 0
+> 207
+= 207 bqb1w2 0
+> 165
+= 165 1mr3943 0
+> 172
+= 172 1qay9ys 0
+> 118
+= 118 6i090n 0
+t hook 29 0 noieh1
+t hook 78 0 169he6q
+t hook 9 1 zcnlrc
+g aya 13 resign 1esv8ca
+g ono 13 stop 1nnm6rw
+t three 4 0 1rdu8m2
+= 118 u7z793 0
+> 463
+= 463 1cnaq3w 1
+k 1mxxsnw
+= 473 1b4cjlt 0
+> 416
+= 416 1z0v6po 1
+k mw9gky
+= 284 1ilpd48 0
+> 290
+= 290 1mqbz9k 0
+> 294
+= 294 1exej0o 0
+t snapback 72 0 uisiy3
+t snapback 22 1 noieh1
+t snapback 3 1 yircf3
+g isikawa 13 stop 1cb5rnz
+t corner3 31 0 qscyc4
+t corner3 1 1 ksdono
+t corner3 2 2 m8n9rh
+g sota 13 loss 4y2u6u
+g sota 13 stop imyu9u
+g courier 13 loss cbi494
+= 294 qbwu3b 0
+S 1214753643
+= 001 ogtxe5 0
+> 188
+= 188 10puk6o 0
+b
+= 001 ogtxe5 0
+f
+= 001 1t2yje4 0
+> 188
+= 188 10puk6o 0
+> 002
+= 002 awyhbk 0
+> 003
+= 003 1ny72b2 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+> 308
+= 308 bm2z4l 1
+k 1qfm0ck
+= 005 5yzea2 0
+> 006
+= 006 1ac461p 0
+> 007
+= 007 6nwq5z 0
+f
+= 007 1hrbi5s 0
+> 008
+= 008 7jx95t 1
+g sota 2 win 41sog2
+g riku 2 loss 15n8x3l
+= 008 1pts353 1
+k 1yjexwy
+= 010 vhl28u 0
+> 011
+= 011 1mixfkn 0
+= 011 1mixfkn 0
+> 312
+= 312 1lq2rvz 0
+> 313
+= 313 1b7tg9t 1
+b
+= 312 1lq2rvz 0
+> 313
+= 313 1b7tg9t 1
+k p85q3g
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+k 1qs1ine
+= 388 7cc564 0
+> 390
+= 390 ptc3gq 1
+k 86g6xb
+= 013 ow4er7 0
+> 015
+= 015 aq5els 1
+k hi721m
+= 322 14fqd2m 0
+> 326
+= 326 qyedz0 1
+k 101y0ry
+= 331 1cpk5z 0
+> 333
+= 333 t9npb6 1
+k 1o7nlta
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+k 1jyuw1p
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 1
+k 11h0t6r
+= 296 1f1msv5 0
+> 019
+= 019 1a9vqpa 0
+t corner3 57 0 1lh2a7w
+t corner3 31 1 19rig74
+t corner3 36 2 1rwpqji
+t corner3 2 3 1vg9tc4
+= 019 1a9vqpa 0
+> 285
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+> 020
+= 020 12krk9t 0
+> 021
+= 021 83ub0j 0
+> 022
+= 022 1xyh7sm 0
+> 024
+= 024 9xewxt 1
+k 1ii0ie0
+= 299 fkuymb 0
+> 301
+= 301 q7faih 0
+> 141
+= 141 1r0myrq 0
+b
+= 301 q7faih 0
+> 141
+= 141 1r0myrq 0
+> 143
+= 143 18uc8x6 0
+> 181
+= 181 1kkjwts 0
+> 209
+= 209 1c4t583 0
+> 256
+= 256 1cerm96 0
+> 146
+= 146 gea0cf 0
+t corner3 41 0 1lyhv54
+t corner3 46 1 1ay8d9i
+t corner3 2 2 1vg9tc4
+g ono 6 loss 1xrwb2i
+t hook 36 0 1g801vw
+t hook 9 1 1lqt8i9
+g mio 6 loss+ 121v2c4
+= 146 1bp4ax3 0
+> 026
+= 026 t7t166 0
+> 027
+= 027 us9iru 1
+> 029
+= 029 ba1b81 1
+k h8c10r
+= 030 1bqgtsd 0
+> 194
+= 194 9fxt1w 1
+k g37p7w
+= 031 toxsgz 0
+> 033
+= 033 1ie3dyn 0
+= 033 1ie3dyn 0
+> 345
+= 345 t3id1a 1
+k 1syqsd1
+= 404 2rw3hz 0
+> 420
+= 420 1lk1acj 1
+k e7xi0b
+= 035 1h2qj5j 0
+> 037
+= 037 td9ygg 1
+k 135yq79
+= 496 dhptp6 0
+b
+= 495 ebt6q7 0
+> 496
+= 496 dhptp6 0
+> 498
+= 498 1ccvek5 0
+> 499
+= 499 mw16iu 0
+> 501
+= 501 19pzo9x 1
+k ez95pd
+= 503 1de2u2e 0
+> 504
+= 504 ffirg3 1
+k r250a3
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+> 361
+= 361 bbzzl2 1
+k qxxap3
+= 161 x712yo 0
+> 174
+= 174 112zb3j 0
+> 147
+= 147 1s8r33y 0
+> 148
+= 148 1h0j5qm 0
+> 149
+= 149 18h7tk 0
+> 258
+= 258 tbyj6h 0
+> 151
+= 151 1do2ufs 0
+g midori 9 win 1ysq3km
+= 151 7ok8ml 0
+> 039
+= 039 8803k0 1
+k 1vugb0u
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+k 1h07onr
+= 157 1yalnhy 0
+> 158
+= 158 6om2hj 1
+> 175
+= 175 14lu26g 0
+> 268
+= 268 rdw9k0 0
+> 269
+= 269 5m1d1e 0
+> 235
+= 235 1d0carr 0
+g candy 0 loss dj235o
+g chestnut 0 loss q47qdz
+g twins 0 win 1jm2vab
+p cinema mgv4sw
+g student 0 stop moa587
+g chestnut 0 stop oyiieb
+g candy 0 stop t18ee
+g chestnut 0 loss 1l2rt7t
+t notch 10 0 il88wt
+g twins 0 stop 1nv9yct
+g student 0 stop 7agfdj
+g student 0 stop zzm24e
+g chestnut 0 win pa2fxk
+g chestnut 0 loss inx113
+= 235 1rz8v4m 0
+> 364
+= 364 1pw2g6w 0
+> 365
+= 365 hwv9as 0
+> 367
+= 367 1mkjeim 1
+k 5hn52e
+= 152 zlqblx 0
+> 177
+= 177 80seke 0
+b
+= 152 zlqblx 0
+> 153
+= 153 1v5wc90 0
+> 186
+= 186 5n6xj 0
+> 261
+= 261 yyuzwz 0
+> 156
+= 156 kd3i8i 0
+= 156 kd3i8i 0
+> 272
+= 272 1xmpqdh 0
+> 277
+= 277 1i366k8 0
+> 279
+= 279 cmohxg 1
+k 1j1cfun
+= 265 l3ijj8 0
+> 266
+= 266 ddmwdo 1
+> 492
+= 492 actgb3 1
+k 129eiq0
+= 162 1dh1208 0
+> 207
+= 207 kw53ay 0
+> 165
+= 165 1mr3943 0
+> 172
+= 172 ieu3ec 1
+k i80u02
+= 284 1ilpd48 0
+> 290
+= 290 1mqbz9k 0
+> 294
+= 294 1j5vyci 0
+g rin 13 loss+ frd9n2
+g fujita 13 win p3i6ak
+= 294 11fw4ni 0
+b
+= 290 1mqbz9k 0
+> 294
+= 294 1j5vyci 0
+g riku 13 loss 13oqc3u
+g aya 13 stop 1x3jgk1
+t cut 14 0 t80ci1
+t cut 66 1 f9odx
+t cut 46 2 fet9bf
+t cut 56 3 1v4wmpt
+t cut 43 4 atbddx
+t cut 44 5 nntsbn
+= 294 zm4egq 0
+S 1835311417
+= 001 ogtxe5 0
+> 188
+= 188 10puk6o 0
+> 002
+= 002 awyhbk 0
+> 004
+= 004 1b5z495 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+> 308
+= 308 bm2z4l 1
+> 309
+= 309 1eb3p7 1
+> 381
+= 381 124johk 1
+k w2ph3n
+= 007 6nwq5z 0
+f
+= 007 1hrbi5s 0
+> 009
+= 009 a23ek3 1
+= 009 a23ek3 1
+k 1osdzlh
+= 010 vhl28u 0
+> 012
+= 012 10mkw4n 0
+g rin 3 stop 5hflr4
+t cut 78 0 dev6p
+t cut 49 1 1myb7iw
+g thomas 3 win j878hz
+t corner3 2 0 gxtk0j
+= 012 gkolgl 0
+> 312
+= 312 1lq2rvz 0
+> 313
+= 313 1b7tg9t 1
+k p85q3g
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+k 1qs1ine
+= 388 7cc564 0
+> 389
+= 389 5e2zbj 1
+> 391
+= 391 swlug2 1
+k 1k2y0gs
+= 013 ow4er7 0
+b
+= 466 1h730ga 0
+> 013
+= 013 ow4er7 0
+> 122
+= 122 8g4ggp 1
+> 016
+= 016 10l4gmr 1
+t cut 49 0 12scndu
+g thomas 4 stop 1bf5g5g
+= 016 10l4gmr 1
+> 321
+= 321 5xuv9o 0
+> 322
+= 322 14fqd2m 0
+> 328
+= 328 lvu77a 1
+k 1mayymm
+= 331 1cpk5z 0
+> 332
+= 332 1ydeac9 1
+> 334
+= 334 1s3064g 0
+> 335
+= 335 m714nm 0
+> 337
+= 337 185h081 0
+> 338
+= 338 1yevobd 1
+k hw9lyj
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 1
+k 11h0t6r
+= 296 1f1msv5 0
+> 297
+= 297 1d78du 0
+> 019
+= 019 1tdlmwu 0
+t corner3 18 0 noieh1
+t corner3 3 0 1b6k68m
+t corner3 33 1 qinigs
+t corner3 6 2 1qqwbm0
+t corner3 64 3 kepkcu
+t corner3 49 4 dnhunw
+g sota 5 win+ 1eij4j
+g midori 5 loss 1dj0a4q
+t snapback 77 0 1369kg5
+t snapback 58 1 1isjyaj
+t snapback 3 2 yircf3
+= 019 1bbi8cn 0
+> 285
+= 285 1t72bjt 0
+> 287
+= 287 13hrrdi 0
+> 020
+= 020 12krk9t 0
+> 081
+= 081 1tk9kwh 0
+> 082
+= 082 xltf18 0
+> 083
+= 083 1l9f6 0
+> 085
+= 085 1vhi7p0 1
+k 1ffwyqd
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 1
+> 141
+= 141 1r0myrq 1
+k se460p
+= 146 1sy5xc5 0
+t three 7 0 noieh1
+t three 73 0 1gvr2cu
+t three 21 1 noieh1
+t three 25 1 noieh1
+t three 18 1 4jxoju
+t three 68 2 pce36w
+g saki 6 loss 24pfu4
+= 146 1k0jqz9 0
+> 086
+= 086 7345c8 0
+> 087
+= 087 5y0wk7 0
+> 089
+= 089 lqzd7x 1
+k qr3uhl
+= 091 66g2nc 0
+> 116
+= 116 9yly7g 0
+> 494
+= 494 1d2fs37 1
+k hm9krr
+= 496 dhptp6 0
+> 498
+= 498 1ccvek5 0
+> 499
+= 499 mw16iu 0
+> 500
+= 500 mknqmd 1
+> 502
+= 502 vc9uwn 0
+> 503
+= 503 1de2u2e 0
+> 505
+= 505 lefmmp 1
+b
+= 503 1de2u2e 0
+> 504
+= 504 ffirg3 1
+k r250a3
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+> 359
+= 359 vh7ont 0
+> 360
+= 360 1sagyg9 0
+> 361
+= 361 bbzzl2 1
+k qxxap3
+= 161 x712yo 0
+> 173
+= 173 sw1noj 1
+k 1yu6ctk
+= 151 1nhgihe 0
+g yuki 9 resign 10wdumr
+= 151 1nhgihe 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 410
+= 410 124wl6f 0
+> 411
+= 411 1nxmfco 1
+b
+= 410 124wl6f 0
+> 411
+= 411 1nxmfco 1
+> 412
+= 412 1btf85u 0
+> 099
+= 099 1gzpcwu 0
+> 157
+= 157 1yalnhy 0
+> 160
+= 160 1qmx7u5 1
+k 1q0wcvi
+= 268 rdw9k0 0
+> 271
+= 271 1epan06 0
+> 364
+= 364 1pw2g6w 0
+> 365
+= 365 hwv9as 0
+> 367
+= 367 1mkjeim 1
+k 1jxavs0
+= 156 1pqqa5d 0
+g yuki 11 stop 1x3f870
+= 156 1pqqa5d 0
+> 274
+= 274 6h1pgy 0
+> 275
+= 275 1nkgwtq 0
+> 277
+= 277 1i366k8 0
+> 279
+= 279 cmohxg 0
+> 307
+= 307 60nmqj 0
+> 377
+= 377 lt6l38 1
+> 413
+= 413 f281vx 1
+k 1ymu69n
+= 265 1p0l6ry 0
+> 267
+= 267 1pzbzbd 1
+k rjdf5u
+= 162 fobtiu 0
+> 207
+= 207 1asjv1d 0
+> 178
+= 178 nqliwc 0
+> 165
+= 165 nil3by 0
+> 172
+= 172 1tkgojd 0
+> 120
+= 120 1moinvh 0
+= 120 1moinvh 0
+b
+= 172 1tkgojd 0
+> 120
+= 120 1moinvh 0
+t corner3 2 0 1vg9tc4
+g aya 13 win+ ybgl8q
+t corner3 2 0 1vg9tc4
+t snapback 26 0 7sfdcr
+t snapback 73 1 jhmmzb
+t snapback 7 2 3qgpx1
+t snapback 78 3 yp4rzv
+t snapback 62 4 svmqtb
+t snapback 5 5 noieh1
+g mio 13 loss 4197qj
+= 120 1pj78np 0
+b
+= 172 1tkgojd 0
+> 120
+= 120 1moinvh 0
+t cut 53 0 l2pafd
+t cut 49 1 1myb7iw
+g nana 13 resign gaxj8f
+= 120 72ts5k 0
+> 463
+= 463 1dq978n 0
+> 464
+= 464 tthbqr 1
+> 440
+= 440 1m01ys1 1
+k 15wjejw
+= 284 b8pnpz 0
+> 288
+= 288 371f4j 0
+> 379
+= 379 1yql434 1
+k 7hm0re
+= 291 ec7vmk 0
+> 292
+= 292 e6nnsq 0
+g aya 13 win+ ybgl8q
+g courier 13 loss d5gxc1
+t cut 49 0 rnjnhf
+g sota 13 stop 8vx3nr
+g thomas 13 win 14mmhdv
+t corner3 2 0 1vg9tc4
+g isikawa 13 stop hw0d3p
+= 292 1k8ufph 0
+S -2045969342
+= 001 ogtxe5 0
+> 188
+= 188 10puk6o 0
+> 002
+= 002 awyhbk 0
+> 003
+= 003 1ny72b2 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+k bw1ew
+= 007 6nwq5z 0
+> 009
+= 009 a23ek3 1
+g sota 2 loss+ 12regnr
+t corner3 56 0 1h0o13o
+t corner3 39 1 1bnh8cg
+t corner3 33 2 1ddykcu
+t corner3 2 3 1vg9tc4
+g nana 2 resign gaxj8f
+t cut 49 0 1myb7iw
+= 009 a23ek3 1
+k 1osdzlh
+= 010 vhl28u 0
+f
+= 010 16kiwxi 0
+> 012
+= 012 1oabo26 0
+g rin 3 resign 2awmgk
+g dzun 3 resign 9bdp8d
+g mio 3 win+ m2ducd
+g dzun 3 stop 1qer27v
+= 012 1oabo26 0
+> 312
+= 312 1lq2rvz 0
+> 313
+= 313 1b7tg9t 1
+k p85q3g
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+> 387
+= 387 1lpx9jm 0
+> 388
+= 388 7cc564 0
+> 389
+= 389 5e2zbj 1
+> 391
+= 391 swlug2 1
+k 1k2y0gs
+= 013 ow4er7 0
+> 122
+= 122 8g4ggp 1
+k s1fyvq
+= 322 14fqd2m 0
+> 328
+= 328 lvu77a 1
+k 1mayymm
+= 331 1cpk5z 0
+> 332
+= 332 1ydeac9 1
+> 334
+= 334 1s3064g 0
+> 335
+= 335 m714nm 0
+> 337
+= 337 185h081 1
+k 5mbymt
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 1
+k 11h0t6r
+= 296 1f1msv5 0
+> 019
+= 019 18z9m1t 0
+t snapback 3 0 1er652x
+t corner3 2 0 1vg9tc4
+g saki 5 loss 24pfu4
+g thomas 5 stop 6q5v71
+= 019 7rqbvr 0
+> 285
+= 285 1t72bjt 0
+> 287
+= 287 13hrrdi 0
+> 020
+= 020 12krk9t 0
+> 081
+= 081 1tk9kwh 0
+> 082
+= 082 xltf18 0
+> 083
+= 083 1l9f6 1
+b
+= 082 xltf18 0
+> 083
+= 083 1l9f6 1
+k fz3iz9
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 1
+k u2bmwd
+= 146 12dpmu9 0
+g dzun 6 loss 119ij5h
+= 146 12dpmu9 0
+> 086
+= 086 7345c8 0
+> 087
+= 087 5y0wk7 1
+> 089
+= 089 lqzd7x 1
+k qr3uhl
+= 091 66g2nc 0
+> 116
+= 116 6iqk8b 0
+> 494
+= 494 1d2fs37 1
+k hm9krr
+= 496 dhptp6 0
+> 498
+= 498 1ccvek5 0
+> 499
+= 499 mw16iu 0
+> 500
+= 500 mknqmd 1
+> 502
+= 502 vc9uwn 0
+> 503
+= 503 1de2u2e 0
+> 504
+= 504 ffirg3 1
+k r250a3
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+> 362
+= 362 1fvglnt 1
+k 18ja6g4
+= 161 x712yo 0
+> 173
+= 173 sw1noj 1
+k 1yu6ctk
+= 151 ae8p4v 0
+g kei 9 win 4wn6zj
+g yuki 9 loss+ dcmrvd
+g thomas 9 stop xknwq1
+g thomas 9 win 4tkyuz
+= 151 ae8p4v 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 410
+= 410 124wl6f 1
+k 12ire32
+= 157 1yalnhy 0
+f
+= 157 gr3hwe 0
+> 160
+= 160 1qmx7u5 1
+> 175
+= 175 1ta6fji 0
+> 268
+= 268 rdw9k0 0
+> 271
+= 271 1epan06 0
+> 364
+= 364 1pw2g6w 0
+> 365
+= 365 hwv9as 0
+> 367
+= 367 1mkjeim 1
+> 368
+= 368 7kptvm 1
+> 434
+= 434 12v9cu3 1
+k 18c4eu3
+= 156 7e5c5a 0
+g nana 11 win+ 11c9tkv
+t snapback 3 0 1289u8
+t snapback 77 0 1oqxj8z
+t snapback 36 1 hyvdv3
+t snapback 32 2 14q6dal
+t snapback 29 3 1betltf
+t snapback 3 4 yircf3
+g saki 11 stop h22tp9
+= 156 7e5c5a 0
+> 274
+= 274 6h1pgy 0
+> 275
+= 275 1nkgwtq 0
+> 277
+= 277 1i366k8 0
+> 279
+= 279 cmohxg 1
+k 1j1cfun
+= 265 d7greh 0
+> 267
+= 267 1pzbzbd 1
+k rjdf5u
+= 162 11bzd1v 0
+> 207
+= 207 10lvrh5 0
+> 178
+= 178 nqliwc 0
+b
+= 207 10lvrh5 0
+> 178
+= 178 nqliwc 0
+> 165
+= 165 nil3by 0
+> 172
+= 172 1tkgojd 1
+k 1x6y9pz
+= 284 b8pnpz 0
+> 288
+= 288 1xbumza 1
+k 1qbef9r
+= 292 ud2nnz 0
+g saki 13 win v6l5ar
+g aya 13 win 1szd410
+g dzun 13 loss 1vcx4tm
+t snapback 71 0 11kf86b
+t snapback 57 1 k3kwd3
+t snapback 31 2 ok5itx
+t snapback 3 3 1289u8
+t snapback 0 0 gmbf7n
+t snapback 44 1 q91833
+t snapback 79 2 161wuxh
+t snapback 3 3 1289u8
+t cut 49 0 rnjnhf
+= 292 1504swo 0
+S -1533014052
+= 001 ogtxe5 0
+> 190
+= 190 pzkn1 0
+> 002
+= 002 awyhbk 0
+f
+= 002 u2v88t 0
+> 004
+= 004 1b5z495 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+> 308
+= 308 bm2z4l 1
+> 309
+= 309 1eb3p7 1
+k ojr1si
+= 007 6nwq5z 0
+> 008
+= 008 s7fus0 1
+g ono 2 stop veo84e
+g dzun 2 win+ 1864jnn
+= 008 j1yki 1
+k 1yjexwy
+= 010 vhl28u 0
+> 011
+= 011 17t5mie 0
+t three 65 0 1syzwa6
+t three 70 1 101eqi2
+t three 22 2 noieh1
+t three 4 2 1rdu8m2
+t corner3 28 0 k464y8
+t corner3 0 1 noieh1
+t corner3 11 1 noieh1
+t corner3 26 1 zbgc6u
+t corner3 4 2 noieh1
+t corner3 2 2 1vg9tc4
+g thomas 3 stop 6q5v71
+t corner3 2 0 m8n9rh
+= 011 o09cy2 0
+> 312
+= 312 1lq2rvz 0
+> 316
+= 316 18cuodl 0
+> 317
+= 317 11m6dlm 0
+> 318
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+b
+= 318 1er2jrt 0
+> 319
+= 319 1csjuwm 1
+> 387
+= 387 1lpx9jm 0
+> 388
+= 388 7cc564 0
+> 389
+= 389 5e2zbj 1
+k 1szxsua
+= 013 ow4er7 0
+> 122
+= 122 8g4ggp 1
+k s1fyvq
+= 322 14fqd2m 0
+b
+= 321 5xuv9o 0
+> 322
+= 322 14fqd2m 0
+> 325
+= 325 1xucl8l 0
+> 329
+= 329 12rahvm 1
+> 330
+= 330 due2ri 0
+> 331
+= 331 1cpk5z 0
+> 332
+= 332 1ydeac9 1
+k vwi8lq
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+> 338
+= 338 1yevobd 1
+> 426
+= 426 lr3wsc 1
+k 1h0c4up
+= 393 ee4pej 0
+b
+= 392 1qee6xt 0
+> 393
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 1
+k 11h0t6r
+= 296 1f1msv5 0
+> 019
+= 019 f3m6md 0
+g ono 5 loss 1tvww4c
+g ono 5 stop diaj8y
+g fujita 5 win o9jd7n
+= 019 168kv5 0
+> 285
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+> 020
+= 020 12krk9t 0
+> 021
+= 021 83ub0j 0
+> 022
+= 022 1xyh7sm 0
+> 023
+= 023 1dgjzdk 1
+k 17ip4x
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 1
+k u2bmwd
+= 146 1m0dh23 0
+t snapback 48 0 1k8tm8d
+t snapback 38 1 1kaxvgb
+t snapback 1 2 noieh1
+t snapback 22 2 noieh1
+t snapback 3 2 yircf3
+t snapback 3 0 1289u8
+g thomas 6 stop go9ugy
+t corner3 27 0 1cuzn8k
+t corner3 25 1 i20nc8
+t corner3 15 2 5zdns6
+t corner3 50 3 1vd2dp8
+t corner3 30 4 1e8ob88
+t corner3 2 5 m8n9rh
+= 146 1m0dh23 0
+> 026
+= 026 t7t166 0
+> 027
+= 027 us9iru 1
+k 1kd38gb
+= 030 1bqgtsd 0
+> 191
+= 191 1lm8h1a 0
+> 196
+= 196 a5vxja 0
+> 031
+= 031 1pygztm 0
+> 032
+= 032 13on3a4 1
+= 032 13on3a4 1
+k cnchj2
+= 404 2rw3hz 0
+> 420
+= 420 1lk1acj 1
+> 034
+= 034 16ztzpe 0
+> 035
+= 035 1h2qj5j 0
+> 036
+= 036 xj9w7o 0
+> 494
+= 494 1d2fs37 0
+> 495
+= 495 kdda06 0
+> 496
+= 496 dhptp6 0
+> 497
+= 497 fm2z8o 0
+b
+= 496 dhptp6 0
+> 497
+= 497 fm2z8o 0
+> 506
+= 506 12ei1rf 0
+> 507
+= 507 16qz4p4 0
+> 508
+= 508 6qbyuh 0
+> 510
+= 510 1ukrz7s 0
+> 351
+= 351 1tx2qy9 0
+> 405
+= 405 1h2ojl1 0
+> 406
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+> 361
+= 361 bbzzl2 1
+k qxxap3
+= 161 x712yo 0
+> 173
+= 173 sw1noj 1
+k 1yu6ctk
+= 151 34ckmu 0
+= 151 34ckmu 0
+> 038
+= 038 ie4kbp 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+> 411
+= 411 1nxmfco 1
+k hwq9o0
+= 157 1yalnhy 0
+> 158
+= 158 6om2hj 1
+k 123jo9e
+= 268 rdw9k0 0
+> 271
+= 271 1epan06 0
+> 215
+= 215 gc4f20 0
+> 217
+= 217 1lohewx 0
+b
+= 215 gc4f20 0
+> 217
+= 217 1lohewx 0
+b
+= 215 gc4f20 0
+> 216
+= 216 15zkes8 0
+> 230
+= 230 vgnido 0
+g twins 0 stop gxqo87
+t six 57 0 1cazhbx
+t six 38 1 9b6zao
+t six 11 2 1mux2vh
+g twins 0 stop pvyjtc
+t six 11 0 14j5xcp
+g student 0 win 1dvfc37
+g candy 0 loss cp3a2r
+= 230 2m7nu8 0
+> 364
+= 364 18kqzyp 0
+> 373
+= 373 ymfo8y 0
+> 374
+= 374 1grxw81 0
+> 376
+= 376 1t6evy0 0
+> 434
+= 434 12v9cu3 1
+k 1yidr0z
+= 152 1j4xp4p 0
+> 156
+= 156 1rji4c2 0
+t three 51 0 121knkq
+t three 4 1 1rdu8m2
+= 156 1rji4c2 0
+> 274
+= 274 6h1pgy 0
+> 275
+= 275 1nkgwtq 0
+> 277
+= 277 1i366k8 0
+> 279
+= 279 qo8tx0 0
+> 302
+= 302 18puldq 0
+> 377
+= 377 lt6l38 1
+k 18jhsd7
+= 265 d7greh 0
+> 266
+= 266 ddmwdo 0
+> 492
+= 492 1ry1wt5 0
+> 493
+= 493 2h50o3 1
+k 1cbihjh
+= 162 3d8nye 0
+> 207
+= 207 1wgq4kh 0
+> 165
+= 165 1mr3943 0
+> 167
+= 167 13vw0it 0
+> 172
+= 172 1tduz6r 0
+> 040
+= 040 13dl8w3 0
+g rin 13 win 16yiy1x
+g riku 13 win 1u218ce
+g aya 13 loss 14q214u
+= 040 k010g0 0
+> 443
+= 443 pjiqkt 0
+> 444
+= 444 a6ejjk 0
+> 463
+= 463 1cnaq3w 1
+> 464
+= 464 tthbqr 1
+k 1hg43fh
+= 284 1ilpd48 0
+> 289
+= 289 1laps7a 0
+> 379
+= 379 9ll1gu 0
+> 380
+= 380 yfm9x2 0
+b
+= 379 9ll1gu 0
+> 380
+= 380 yfm9x2 0
+> 474
+= 474 qgajrt 1
+> 475
+= 475 15d005y 0
+> 291
+= 291 13ftq96 0
+> 293
+= 293 yfy7yn 0
+g ono 13 win izgzm5
+g kei 13 loss 1tpkaxu
+t three 4 0 83xme0
+t three 4 0 83xme0
+t three 4 0 83xme0
+t three 50 0 8ivptm
+t three 4 1 1rdu8m2
+= 293 1aa4kit 0
+S 1687960060
+= 001 ogtxe5 0
+> 190
+= 190 pzkn1 0
+> 002
+= 002 awyhbk 0
+> 004
+= 004 1b5z495 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+> 308
+= 308 bm2z4l 1
+> 309
+= 309 1eb3p7 1
+k ojr1si
+= 007 6nwq5z 0
+> 008
+= 008 1q1qijm 1
+= 008 1q1qijm 1
+k 1yjexwy
+= 010 vhl28u 0
+f
+= 010 16kiwxi 0
+> 011
+= 011 ted4p0 0
+= 011 ted4p0 0
+> 312
+= 312 1lq2rvz 0
+> 316
+= 316 18cuodl 1
+k 18aoo3n
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+> 387
+= 387 1lpx9jm 0
+> 388
+= 388 7cc564 0
+> 389
+= 389 5e2zbj 1
+k 1szxsua
+= 013 ow4er7 0
+> 122
+= 122 8g4ggp 1
+b
+= 013 ow4er7 0
+> 014
+= 014 t1gfsr 1
+> 016
+= 016 1mked0k 1
+g saki 4 stop i8y7am
+= 016 1f14c1s 1
+> 321
+= 321 5xuv9o 0
+> 322
+= 322 14fqd2m 0
+> 325
+= 325 1xucl8l 1
+k 2czved
+= 331 1cpk5z 0
+> 332
+= 332 1ydeac9 1
+> 334
+= 334 1s3064g 0
+> 335
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+k 1jyuw1p
+= 393 ee4pej 0
+> 395
+= 395 1cpkud9 1
+k 11h0t6r
+= 296 1f1msv5 0
+> 019
+= 019 1xsffnr 0
+g saki 5 loss jy3ft3
+g riku 5 loss 15n8x3l
+g saki 5 win 10xz71m
+t corner3 2 0 1vg9tc4
+= 019 13u2y4l 0
+b
+= 296 1f1msv5 0
+> 019
+= 019 1xsffnr 0
+t cut 49 0 rnjnhf
+t snapback 3 0 yircf3
+g kei 5 loss+ usa92
+= 019 1xsffnr 0
+> 285
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+b
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+> 020
+= 020 12krk9t 0
+> 021
+= 021 83ub0j 0
+> 022
+= 022 1xyh7sm 0
+> 023
+= 023 1dgjzdk 1
+k 17ip4x
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 0
+> 141
+= 141 1r0myrq 0
+> 142
+= 142 h5zyi 0
+> 146
+= 146 f3wfp2 0
+t corner3 76 0 1rfbja6
+t corner3 65 1 1kze7r0
+t corner3 49 2 1a904o
+t corner3 45 3 1yjx01q
+t corner3 31 4 qscyc4
+t corner3 52 5 1w8ec28
+t hook 65 0 1pbfg8q
+t hook 60 1 4vlqxk
+t hook 18 2 noieh1
+t hook 22 2 noieh1
+t hook 34 2 1gg0f0k
+t hook 9 3 1lqt8i9
+= 146 f3wfp2 0
+> 026
+= 026 t7t166 0
+> 027
+= 027 us9iru 1
+k 1kd38gb
+= 030 1bqgtsd 0
+> 191
+= 191 1lm8h1a 1
+k 1ydgdlm
+= 031 1pygztm 0
+> 032
+= 032 vi4fgw 1
+g courier 7 win r943q1
+g courier 7 win 1tdga2i
+t three 9 0 16g0hgm
+t three 17 1 r3itqa
+t three 75 2 cuu99k
+t three 70 3 zx92me
+t three 45 4 u5vi9u
+t three 72 5 pn06d4
+g courier 7 win 3t0ebs
+= 032 yg8nlr 1
+k cnchj2
+= 404 2rw3hz 0
+> 420
+= 420 1lk1acj 1
+b
+= 404 2rw3hz 0
+> 420
+= 420 1lk1acj 1
+k e7xi0b
+= 035 1h2qj5j 0
+> 036
+= 036 xj9w7o 1
+> 494
+= 494 1d2fs37 1
+k hm9krr
+= 496 dhptp6 0
+b
+= 495 kdda06 0
+> 496
+= 496 dhptp6 0
+> 497
+= 497 fm2z8o 1
+k 1iy6yt1
+= 507 16qz4p4 0
+> 508
+= 508 6qbyuh 1
+k 17zrlwo
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+> 361
+= 361 bbzzl2 1
+> 363
+= 363 19s0zwq 0
+> 161
+= 161 x712yo 0
+> 173
+= 173 sw1noj 1
+k 1yu6ctk
+= 151 fvrlvb 0
+g riku 9 loss 15n8x3l
+t corner3 2 0 1vg9tc4
+g saki 9 win 1m2pjyp
+t cut 46 0 sxmmyd
+t cut 47 1 1yf316b
+t cut 49 2 rnjnhf
+= 151 1m4vrmd 0
+> 038
+= 038 1llsr7f 1
+k muhmzf
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+k 1h07onr
+= 157 1yalnhy 0
+> 158
+= 158 6om2hj 1
+> 175
+= 175 hzc9eh 0
+> 268
+= 268 rdw9k0 0
+> 271
+= 271 1epan06 0
+> 215
+= 215 gc4f20 0
+> 216
+= 216 15zkes8 0
+> 230
+= 230 vgnido 0
+t pyramid 32 0 noieh1
+t pyramid 9 0 1egxalt
+t pyramid 79 1 epd0os
+t pyramid 63 2 2s5qp5
+t pyramid 40 3 hnhbz0
+t pyramid 4 4 5kh11i
+g twins 0 loss 18dng6
+g twins 0 stop yebyhd
+p stone 1j19zyx
+g chestnut 0 stop hrv1ja
+t notch 62 0 1dkjhie
+t notch 10 1 17nn32g
+p fan 1mi2ekn
+g twins 0 loss xt0el7
+g candy 0 stop 75rww8
+= 230 1bk3m41 0
+> 364
+= 364 18kqzyp 0
+b
+= 230 1bk3m41 0
+g student 0 stop meajj8
+g chestnut 0 win 1nmle2n
+p poster uxnxeo
+g student 0 stop q5y5ib
+g twins 0 stop 163byfw
+g student 0 stop 1c7n9a2
+g chestnut 0 win 11gskpc
+g twins 0 loss zatqqa
+p book 16y4ost
+t six 59 0 1sxg1xk
+t six 61 1 1pnrc7x
+t six 11 2 14j5xcp
+g chestnut 0 stop 1kfr6w4
+g twins 0 win 1rlu0am
+g chestnut 0 win hzrli0
+g candy 0 loss 1y1kwuc
+g twins 0 win 12fpc52
+g twins 0 win 120grkf
+g candy 0 loss 1er9w7y
+g candy 0 win 8m3w6o
+= 230 1mwqe38 0
+> 364
+= 364 18kqzyp 0
+> 373
+= 373 ymfo8y 0
+> 374
+= 374 1grxw81 1
+k 19wvc3j
+= 156 1mm0p79 0
+= 156 1mm0p79 0
+> 274
+= 274 6h1pgy 0
+> 275
+= 275 1nkgwtq 0
+> 277
+= 277 1i366k8 0
+> 279
+= 279 qo8tx0 1
+> 302
+= 302 18puldq 1
+> 377
+= 377 lt6l38 1
+k 18jhsd7
+= 265 1tpggis 0
+> 266
+= 266 ddmwdo 1
+k 92ksyv
+= 162 1ikkmkz 0
+> 207
+= 207 1pwcypl 0
+> 165
+= 165 1mr3943 0
+> 167
+= 167 13vw0it 0
+> 172
+= 172 1tduz6r 0
+> 040
+= 040 12bfu9g 0
+= 040 12bfu9g 0
+> 443
+= 443 pjiqkt 1
+> 444
+= 444 a6ejjk 1
+k 1b8kz6d
+= 284 1ilpd48 0
+> 289
+= 289 1laps7a 1
+k v0j4f7
+= 293 3o6urd 0
+g yuki 13 loss 2fpbyb
+= 293 zbz8ck 0
+S 835552078
+= 001 ogtxe5 0
+> 190
+= 190 pzkn1 0
+> 002
+= 002 awyhbk 0
+> 003
+= 003 1ny72b2 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+k bw1ew
+= 007 6nwq5z 0
+> 009
+= 009 1omgtw8 1
+= 009 1omgtw8 1
+k 1osdzlh
+= 010 vhl28u 0
+> 011
+= 011 vjs342 0
+t hook 34 0 ft9cq8
+t hook 9 1 1w8onov
+t corner3 2 0 gxtk0j
+t hook 5 0 138x9h6
+t hook 45 1 1n21fy8
+t hook 9 2 1w8onov
+g saki 3 loss 24pfu4
+= 011 1qj573e 0
+> 312
+= 312 1lq2rvz 0
+> 313
+= 313 1b7tg9t 1
+k p85q3g
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+k 1qs1ine
+= 388 7cc564 0
+> 389
+= 389 5e2zbj 1
+k 1szxsua
+= 013 ow4er7 0
+> 015
+= 015 aq5els 1
+k hi721m
+= 322 14fqd2m 0
+> 328
+= 328 lvu77a 1
+k 1mayymm
+= 331 1cpk5z 0
+> 333
+= 333 t9npb6 1
+k 1o7nlta
+= 335 m714nm 0
+> 337
+= 337 185h081 1
+k 5mbymt
+= 393 ee4pej 0
+b
+= 392 1qee6xt 0
+> 393
+= 393 ee4pej 0
+> 394
+= 394 16xy1p8 1
+k 1y18206
+= 296 1f1msv5 0
+> 298
+= 298 mhqokc 1
+> 019
+= 019 gx5m2q 0
+t three 0 0 db0jkg
+t three 73 1 1gvr2cu
+t three 4 2 83xme0
+g saki 5 stop h22tp9
+g thomas 5 stop 6q5v71
+g kei 5 win+ qn1jo9
+= 019 amu806 0
+> 285
+= 285 1t72bjt 0
+b
+= 019 amu806 0
+t hook 69 0 1dbifeo
+t hook 70 1 1eg7vro
+t hook 52 2 7i7ckq
+t hook 9 3 zcnlrc
+t three 60 0 1p3dvpa
+t three 63 1 129ccx6
+t three 4 2 1rdu8m2
+= 019 amu806 0
+> 285
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+> 020
+= 020 12krk9t 0
+> 041
+= 041 5q7g1q 0
+b
+= 020 12krk9t 0
+> 125
+= 125 tm1zce 0
+> 126
+= 126 cuazvh 0
+b
+= 125 tm1zce 0
+> 126
+= 126 cuazvh 0
+> 127
+= 127 dvkjns 1
+k q8iwgq
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 0
+> 141
+= 141 1r0myrq 0
+> 143
+= 143 18uc8x6 0
+> 179
+= 179 1wiyogg 0
+> 256
+= 256 1cerm96 0
+> 146
+= 146 12dpmu9 0
+t cut 49 0 rnjnhf
+g mio 6 win+ m2ducd
+= 146 12dpmu9 0
+> 129
+= 129 xakbra 1
+k 14eu3kx
+= 130 1qeyyq8 0
+> 345
+= 345 t3id1a 1
+b
+= 130 1qeyyq8 0
+> 132
+= 132 1lpvkit 0
+> 494
+= 494 1d2fs37 1
+> 495
+= 495 ebt6q7 0
+> 496
+= 496 dhptp6 0
+> 497
+= 497 fm2z8o 1
+k 1iy6yt1
+= 507 16qz4p4 0
+b
+= 506 12ei1rf 0
+> 507
+= 507 16qz4p4 0
+> 509
+= 509 15o2sos 0
+> 510
+= 510 1ukrz7s 1
+k 1qa2mlp
+= 406 pauxxm 0
+b
+= 405 1h2ojl1 0
+> 406
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+> 361
+= 361 bbzzl2 1
+k qxxap3
+= 161 x712yo 0
+> 174
+= 174 112zb3j 0
+> 147
+= 147 ecjw65 0
+> 148
+= 148 1h0j5qm 0
+> 149
+= 149 18h7tk 0
+> 259
+= 259 1pppjcx 0
+b
+= 149 18h7tk 0
+> 258
+= 258 tbyj6h 0
+> 151
+= 151 1jojzwb 0
+g rin 9 stop 5hflr4
+= 151 1jojzwb 0
+> 133
+= 133 slh55w 0
+> 134
+= 134 16kij0x 0
+> 136
+= 136 1d3id0x 1
+k 11jvb7e
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+k nkliw7
+= 157 1yalnhy 0
+> 159
+= 159 1u7l4cu 1
+> 175
+= 175 hzc9eh 0
+> 268
+= 268 18mxxm5 0
+> 271
+= 271 1epan06 0
+> 235
+= 235 1d0carr 0
+t six 67 0 12jh918
+t six 59 1 vqsoa7
+t six 35 2 1oqrn98
+t six 67 3 w2ltbj
+t six 11 4 gqfoec
+g candy 0 stop 75rww8
+g student 0 win 1dvfc37
+g candy 0 win e30obh
+g candy 0 loss qz2bg7
+g twins 0 win 1mxy3lz
+g student 0 win 1dnors2
+g student 0 stop 96ct0u
+t six 50 0 6aneh3
+t six 11 1 gqfoec
+t belly 12 0 13brr2m
+g candy 0 loss lmajgu
+g twins 0 stop ex5qra
+g candy 0 loss zywduz
+p mug 1v08f1v
+p book q3ba2g
+t six 17 0 1lh7p90
+t six 39 1 1bephjj
+t six 37 2 vq1kro
+t six 28 3 noieh1
+t six 11 3 55kfot
+g candy 0 stop rs2ah
+g candy 0 stop 1mpaxq4
+t pyramid 4 0 13r0l3r
+g student 0 stop csmga9
+g candy 0 loss 1l5rr7b
+p cinema nktjks
+g student 0 win 19xgjkq
+g student 0 loss bs1xa7
+t belly 12 0 13brr2m
+= 235 cxii3g 0
+> 364
+= 364 1pw2g6w 0
+> 373
+= 373 ymfo8y 0
+> 374
+= 374 1grxw81 1
+b
+= 373 ymfo8y 0
+> 375
+= 375 m63by1 1
+k 1xliydt
+= 152 1qedq23 0
+> 177
+= 177 80seke 0
+> 156
+= 156 aid7wt 0
+g sota 11 win 2nunz7
+t three 68 0 8ru9gi
+t three 47 1 1px8sgo
+t three 55 2 1974jza
+t three 4 3 83xme0
+t snapback 3 0 yircf3
+= 156 aid7wt 0
+> 274
+= 274 6h1pgy 0
+> 275
+= 275 1nkgwtq 0
+> 277
+= 277 1i366k8 0
+> 278
+= 278 19im76i 0
+> 307
+= 307 60nmqj 1
+k 1oemqy2
+= 265 d7greh 0
+> 267
+= 267 1pzbzbd 0
+> 492
+= 492 2btye1 0
+> 493
+= 493 2h50o3 1
+k 1cbihjh
+= 162 m3g6m1 0
+> 207
+= 207 1owxhgf 0
+> 163
+= 163 10fud8e 0
+> 166
+= 166 1phl4jg 0
+> 171
+= 171 1eu8l8m 0
+> 172
+= 172 1b8hvan 0
+> 140
+= 140 ebfho1 0
+g riku 13 stop 1wc5gnl
+t snapback 3 0 1er652x
+t corner3 2 0 m8n9rh
+g riku 13 win 8gexcl
+g dzun 13 loss+ 1vqkjgk
+t corner3 20 0 noieh1
+t corner3 34 0 1uampbq
+t corner3 2 1 1vg9tc4
+= 140 d1wb7m 0
+b
+= 172 1b8hvan 0
+> 140
+= 140 ebfho1 0
+t corner3 2 0 m8n9rh
+g yuki 13 resign 12abv3m
+g isikawa 13 win 18tcqrr
+= 140 af8v5q 0
+> 463
+= 463 1dq978n 1
+k 13wdzmq
+= 284 1ilpd48 0
+> 289
+= 289 1laps7a 1
+k fq9mih
+= 291 iuk1k5 0
+> 293
+= 293 19lfg04 0
+g saki 13 loss 1uc58u2
+= 293 1ir9qsr 0
+S 485955093
+= 001 ogtxe5 0
+> 190
+= 190 pzkn1 0
+> 002
+= 002 awyhbk 0
+> 003
+= 003 1ny72b2 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+k bw1ew
+= 007 6nwq5z 0
+> 009
+= 009 1omgtw8 1
+= 009 1omgtw8 1
+k 1osdzlh
+= 010 vhl28u 0
+> 011
+= 011 q9zae0 0
+t corner3 2 0 1vg9tc4
+t hook 6 0 1um5j1g
+t hook 9 1 1lqt8i9
+= 011 q9zae0 0
+> 312
+= 312 1lq2rvz 0
+> 314
+= 314 1moaaoz 0
+> 317
+= 317 11m6dlm 0
+> 318
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+b
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+k 1qs1ine
+= 388 7cc564 0
+> 389
+= 389 5e2zbj 1
+k 1szxsua
+= 013 ow4er7 0
+> 015
+= 015 aq5els 1
+k hi721m
+= 322 14fqd2m 0
+> 328
+= 328 lvu77a 1
+k 1mayymm
+= 331 1cpk5z 0
+> 333
+= 333 t9npb6 1
+k 1o7nlta
+= 335 m714nm 0
+> 337
+= 337 185h081 1
+k 5mbymt
+= 393 ee4pej 0
+> 394
+= 394 16xy1p8 1
+> 396
+= 396 1eoiekf 1
+k fg4cjv
+= 296 1f1msv5 0
+> 298
+= 298 mhqokc 1
+k elwhwv
+= 285 1t72bjt 0
+> 286
+= 286 1330qxo 0
+> 020
+= 020 12krk9t 0
+> 125
+= 125 tm1zce 0
+> 126
+= 126 cuazvh 0
+> 127
+= 127 dvkjns 1
+k q8iwgq
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 0
+> 141
+= 141 1r0myrq 0
+> 143
+= 143 18uc8x6 0
+> 179
+= 179 1wiyogg 0
+> 256
+= 256 1cerm96 0
+> 146
+= 146 1umuzlf 0
+t hook 67 0 mqnbnm
+t hook 25 1 qfav9c
+t hook 9 2 1w8onov
+g nana 6 loss+ 7cwysx
+t cut 49 0 12scndu
+g rin 6 stop 5hflr4
+= 146 1umuzlf 0
+> 129
+= 129 xakbra 1
+k 14eu3kx
+= 130 1qeyyq8 0
+> 132
+= 132 1lpvkit 1
+b
+= 130 1qeyyq8 0
+> 132
+= 132 1lpvkit 1
+k 5xtusa
+= 496 dhptp6 0
+> 497
+= 497 fm2z8o 1
+k 1iy6yt1
+= 507 16qz4p4 0
+> 509
+= 509 15o2sos 1
+k vnptuo
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+> 361
+= 361 bbzzl2 1
+k qxxap3
+= 161 x712yo 0
+> 174
+= 174 112zb3j 0
+> 147
+= 147 ecjw65 0
+> 148
+= 148 1h0j5qm 0
+> 149
+= 149 18h7tk 0
+> 258
+= 258 tbyj6h 0
+> 151
+= 151 fgptyg 0
+t cut 2 0 aj6uy1
+t cut 34 1 1dhh26l
+t cut 49 2 12scndu
+t cut 49 0 rnjnhf
+= 151 fgptyg 0
+> 133
+= 133 slh55w 0
+> 134
+= 134 16kij0x 0
+> 136
+= 136 1d3id0x 1
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+k nkliw7
+= 157 1yalnhy 0
+f
+= 157 gr3hwe 0
+> 159
+= 159 1u7l4cu 1
+> 175
+= 175 b8a9z9 0
+> 268
+= 268 18mxxm5 0
+> 271
+= 271 1epan06 0
+b
+= 268 18mxxm5 0
+> 271
+= 271 1epan06 0
+> 235
+= 235 1d0carr 0
+g twins 0 loss ye1r7
+g candy 0 stop 75rww8
+p stone 7u5i5l
+g twins 0 stop 1g5i7rj
+t pyramid 4 0 fnwm26
+g student 0 stop meajj8
+g student 0 loss trl5h4
+t six 22 0 noieh1
+t six 16 0 so434c
+t six 28 1 noieh1
+t six 50 1 6aneh3
+t six 18 2 noieh1
+t six 11 2 gqfoec
+g student 0 win 1xi3jl1
+g student 0 stop 105rb3g
+g candy 0 loss 1g830ms
+g twins 0 stop bucx34
+g candy 0 loss 1lmr0lr
+g candy 0 win 2hccf3
+g student 0 loss wadw5v
+g candy 0 loss 1r1yvcw
+= 235 d2yodb 0
+> 364
+= 364 1pw2g6w 0
+> 373
+= 373 ymfo8y 0
+> 375
+= 375 m63by1 1
+> 376
+= 376 s7hghe 1
+k rafnpc
+= 152 1qedq23 0
+> 177
+= 177 80seke 0
+> 156
+= 156 1cbx748 0
+= 156 1cbx748 0
+> 274
+= 274 6h1pgy 0
+> 276
+= 276 gspny 1
+> 307
+= 307 2639hq 1
+k 1oemqy2
+= 265 17rthl8 0
+> 267
+= 267 1ctliv6 1
+k rjdf5u
+= 162 1n118xw 0
+> 207
+= 207 1gs0tv7 0
+> 163
+= 163 10fud8e 0
+> 166
+= 166 z38brk 0
+> 171
+= 171 1eu8l8m 1
+k 1vyq3f3
+= 284 1ilpd48 0
+> 288
+= 288 13b1zqo 0
+> 379
+= 379 1yql434 1
+k 13611cu
+= 292 u9m4bw 0
+g mio 13 loss+ 132m0ma
+t corner3 64 0 kepkcu
+t corner3 30 1 tjt618
+t corner3 2 2 gxtk0j
+t cut 6 0 1t0zshv
+t cut 49 1 rnjnhf
+= 292 753gjl 0
+S -1318638047
+= 001 ogtxe5 0
+> 189
+= 189 ubu14h 0
+> 002
+= 002 awyhbk 0
+> 004
+= 004 1b5z495 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+k bw1ew
+= 007 6nwq5z 0
+> 008
+= 008 1obwvdt 1
+g nana 2 loss+ 7cwysx
+= 008 1obwvdt 1
+b
+= 007 6nwq5z 0
+> 009
+= 009 1evdt88 1
+g sota 2 loss+ 12regnr
+= 009 1evdt88 1
+> 310
+= 310 6jhrgl 1
+k 1f7jb4q
+= 010 vhl28u 0
+> 011
+= 011 ted4p0 0
+g saki 3 loss 24pfu4
+= 011 1ahlo8k 0
+> 312
+= 312 1lq2rvz 0
+> 313
+= 313 1b7tg9t 1
+k p85q3g
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+k 1qs1ine
+= 388 7cc564 0
+> 390
+= 390 ptc3gq 1
+k 86g6xb
+= 013 ow4er7 0
+> 122
+= 122 8g4ggp 1
+k s1fyvq
+= 322 14fqd2m 0
+> 325
+= 325 1xucl8l 1
+k 2czved
+= 331 1cpk5z 0
+b
+= 330 due2ri 0
+> 331
+= 331 1cpk5z 0
+> 333
+= 333 t9npb6 1
+k 1o7nlta
+= 335 m714nm 0
+> 337
+= 337 185h081 1
+b
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+> 338
+= 338 1yevobd 1
+k hw9lyj
+= 393 ee4pej 0
+> 394
+= 394 16xy1p8 1
+k 1y18206
+= 296 1f1msv5 0
+> 297
+= 297 1d78du 1
+k 13namr6
+= 285 1t72bjt 0
+> 287
+= 287 13hrrdi 0
+> 020
+= 020 12krk9t 0
+> 101
+= 101 10un4ly 0
+> 102
+= 102 1c3x2ka 0
+b
+= 101 10un4ly 0
+> 102
+= 102 1c3x2ka 0
+> 103
+= 103 1wqskm 0
+> 344
+= 344 13tl3wg 0
+> 461
+= 461 1cvcdu8 0
+> 424
+= 424 qv4f5f 1
+k 13gdil0
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 1
+> 141
+= 141 1r0myrq 1
+k se460p
+= 146 nqfvvu 0
+t hook 9 0 zcnlrc
+g saki 6 loss 1bajb5d
+= 146 nqfvvu 0
+> 105
+= 105 1bip1kx 0
+b
+= 146 nqfvvu 0
+g saki 6 win er4p2s
+g nana 6 win 6nvqeo
+t three 45 0 u5vi9u
+t three 26 1 16mhshs
+t three 75 2 1kavc9i
+t three 29 3 nfbtz6
+t three 21 4 noieh1
+t three 4 4 1rdu8m2
+t three 4 0 1rdu8m2
+= 146 nqfvvu 0
+> 105
+= 105 1bip1kx 0
+> 399
+= 399 6mra0 1
+k 14sa7wn
+= 462 1tcfjf2 0
+> 106
+= 106 1farzik 0
+> 108
+= 108 2jvvyc 0
+> 494
+= 494 1d2fs37 1
+k hm9krr
+= 496 dhptp6 0
+> 498
+= 498 1ccvek5 0
+> 499
+= 499 1xbhvri 0
+> 500
+= 500 mknqmd 1
+k wb2dmd
+= 503 1de2u2e 0
+> 504
+= 504 ffirg3 1
+k r250a3
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+> 361
+= 361 bbzzl2 1
+k qxxap3
+= 161 x712yo 0
+> 174
+= 174 112zb3j 1
+k 1jjm2mt
+= 151 ehljhm 0
+g yuki 9 resign 10wdumr
+g courier 9 stop 1rpmyae
+g ono 9 win 1d7th71
+= 151 1qvqd6p 0
+> 109
+= 109 ww4cry 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+> 411
+= 411 1nxmfco 1
+k hwq9o0
+= 110 za7cli 0
+g thomas 10 stop 6q5v71
+g thomas 10 win 1z00bi6
+t cut 69 0 147jz4z
+t cut 14 1 t80ci1
+t cut 42 2 1hdp9k5
+t cut 17 3 wn8ep7
+t cut 2 4 aj6uy1
+t cut 49 5 1myb7iw
+= 110 1wgvaxm 0
+> 157
+= 157 1yalnhy 0
+> 160
+= 160 1qmx7u5 1
+k 1q0wcvi
+= 268 rdw9k0 0
+> 270
+= 270 e6ykza 0
+> 235
+= 235 1d0carr 0
+t far 4 0 noieh1
+t far 14 0 noieh1
+t far 5 0 6laftb
+g twins 0 win 1l00vr6
+g twins 0 win y01vua
+g candy 0 stop 89qbo4
+p stone 8y3wxh
+g twins 0 win 5gy0hm
+g candy 0 win ah5uau
+t far 5 0 1cbql9m
+g chestnut 0 loss o6aij6
+g candy 0 win qk7x4u
+g twins 0 stop 124zs6t
+g chestnut 0 stop bdj5yr
+g chestnut 0 stop 1t4od3w
+p book pjc2oi
+g chestnut 0 stop 82fv57
+g student 0 win iz3tl7
+p cushion 1qrf5ny
+g student 0 win ik2ob6
+p mug 1xs4fzl
+p poster 1lud8id
+g candy 0 win oqhm4z
+g candy 0 loss 1gghf0m
+g twins 0 stop 12ftgxx
+p fan 1rng7ji
+= 235 13kmnoq 0
+> 364
+= 364 1pw2g6w 0
+> 369
+= 369 13o7gfq 0
+> 371
+= 371 1l8l6dr 1
+b
+= 369 13o7gfq 0
+> 370
+= 370 r6l8zn 0
+> 372
+= 372 f8e7ez 1
+b
+= 370 r6l8zn 0
+> 372
+= 372 f8e7ez 1
+> 434
+= 434 12v9cu3 1
+b
+= 372 f8e7ez 1
+k 104h3b0
+= 156 q40okp 0
+g ono 11 stop 1ou3tfn
+g mio 11 loss+ 12buo13
+t hook 14 0 oxpeto
+t hook 16 1 1vmp7vm
+t hook 62 2 4oho5c
+t hook 19 3 noieh1
+t hook 9 3 1w8onov
+t hook 10 0 noieh1
+t hook 13 0 noieh1
+t hook 38 0 odf8d0
+t hook 9 1 1lqt8i9
+= 156 q40okp 0
+> 273
+= 273 1mzzpzh 0
+> 277
+= 277 1i366k8 0
+> 278
+= 278 v4amms 0
+> 111
+= 111 1a6rndk 0
+> 307
+= 307 un0lx5 1
+k 1oemqy2
+= 265 1p0l6ry 0
+b
+= 472 ep814a 0
+> 265
+= 265 1p0l6ry 0
+> 266
+= 266 ddmwdo 1
+k 92ksyv
+= 162 qelljz 0
+> 207
+= 207 1tlytjb 0
+> 165
+= 165 67frqh 0
+> 167
+= 167 4ncp4u 0
+> 171
+= 171 14fsmq1 0
+> 172
+= 172 6hcq7b 0
+> 112
+= 112 1p488dc 0
+g yuki 13 resign 5krcni
+g kei 13 stop oqkmae
+g kei 13 win 1qsoa5d
+= 112 zus5ez 0
+> 463
+= 463 1cnaq3w 1
+k 13wdzmq
+= 284 b8pnpz 0
+> 290
+= 290 1c9amqp 0
+> 294
+= 294 h2r4kl 0
+= 294 h2r4kl 0
+S 1647521853
+= 001 roy90n 0
+> 189
+= 189 ubu14h 0
+> 002
+= 002 awyhbk 0
+> 004
+= 004 1b5z495 0
+> 236
+= 236 14kkh7z 0
+> 237
+= 237 1yya1nm 1
+> 308
+= 308 bm2z4l 1
+b
+= 237 1yya1nm 1
+k 1rl3hzk
+= 006 1bf0zbb 0
+> 007
+= 007 545hb4 0
+> 009
+= 009 1h9r937 1
+g thomas 2 win j878hz
+g thomas 2 stop i0lq4
+g ono 2 win 1d7th71
+t corner3 10 0 noieh1
+t corner3 49 0 dnhunw
+t corner3 73 1 enl1t4
+t corner3 76 2 1rfbja6
+t corner3 59 3 kn6410
+t corner3 2 4 gxtk0j
+= 009 18pditp 1
+k 1osdzlh
+= 010 vhl28u 0
+> 011
+= 011 m69k3t 0
+g dzun 3 stop b1jqvq
+g yuki 3 loss 16xbl4l
+t corner3 43 0 eckh80
+t corner3 53 1 jfnpz2
+t corner3 50 2 1vd2dp8
+t corner3 44 3 1emmz80
+t corner3 2 4 m8n9rh
+g ono 3 win 1802eis
+= 011 m69k3t 0
+> 312
+= 312 1lq2rvz 0
+> 313
+= 313 1b7tg9t 1
+k p85q3g
+= 318 1er2jrt 0
+> 320
+= 320 1op57w8 1
+k 1qs1ine
+= 388 7cc564 0
+> 390
+= 390 ptc3gq 1
+k 86g6xb
+= 013 ow4er7 0
+> 122
+= 122 8g4ggp 1
+k s1fyvq
+= 322 14fqd2m 0
+> 325
+= 325 1xucl8l 1
+> 329
+= 329 12rahvm 1
+> 330
+= 330 due2ri 0
+> 331
+= 331 1cpk5z 0
+> 333
+= 333 t9npb6 1
+k 1o7nlta
+= 335 m714nm 0
+> 336
+= 336 1c0i0fb 1
+k 1jyuw1p
+= 393 ee4pej 0
+> 394
+= 394 16xy1p8 1
+> 396
+= 396 1eoiekf 1
+k fg4cjv
+= 296 1f1msv5 0
+> 297
+= 297 1d78du 1
+> 019
+= 019 y1d93g 0
+= 019 y1d93g 0
+> 285
+= 285 1t72bjt 0
+> 287
+= 287 13hrrdi 0
+> 020
+= 020 12krk9t 0
+> 101
+= 101 10un4ly 0
+> 102
+= 102 1c3x2ka 0
+b
+= 101 10un4ly 0
+> 102
+= 102 1c3x2ka 0
+> 103
+= 103 1wqskm 1
+k 1r4j4dg
+= 299 fkuymb 0
+> 300
+= 300 1dbnjxy 1
+> 141
+= 141 1r0myrq 1
+k se460p
+= 146 nmr2ka 0
+g rin 6 loss wbuwf6
+g nana 6 win+ pu3ul5
+g mio 6 loss 4197qj
+= 146 nmr2ka 0
+> 105
+= 105 1bip1kx 1
+> 399
+= 399 6mra0 1
+> 400
+= 400 1yag6f0 1
+k s6var4
+= 106 1farzik 0
+> 108
+= 108 2jvvyc 1
+k 1niyi9w
+= 496 dhptp6 0
+> 498
+= 498 1ccvek5 0
+> 499
+= 499 1xbhvri 0
+> 500
+= 500 mknqmd 1
+> 502
+= 502 vc9uwn 0
+> 503
+= 503 1de2u2e 0
+> 504
+= 504 ffirg3 1
+k r250a3
+= 406 pauxxm 0
+> 422
+= 422 j0duvf 1
+k 6qpawg
+= 360 1sagyg9 0
+> 361
+= 361 bbzzl2 1
+> 363
+= 363 19s0zwq 0
+b
+= 361 bbzzl2 1
+k qxxap3
+= 161 x712yo 0
+> 174
+= 174 112zb3j 1
+k 1jjm2mt
+= 151 mo09qh 0
+t corner3 2 0 gxtk0j
+t hook 20 0 noieh1
+t hook 9 0 1w8onov
+g rin 9 loss q3ckgg
+t hook 6 0 viq6g2
+t hook 9 1 zcnlrc
+= 151 mo09qh 0
+> 109
+= 109 ww4cry 0
+> 408
+= 408 pfwwww 0
+> 409
+= 409 15eqz4p 0
+> 423
+= 423 wkfucx 1
+> 411
+= 411 1nxmfco 1
+> 412
+= 412 1btf85u 1
+k 1s3rppc
+= 157 1yalnhy 0
+f
+= 157 gr3hwe 0
+> 160
+= 160 1qmx7u5 1
+b
+= 157 1yalnhy 0
+> 160
+= 160 1qmx7u5 1
+k 1q0wcvi
+= 268 rdw9k0 0
+> 270
+= 270 e6ykza 0
+> 235
+= 235 1d0carr 0
+g student 0 stop moa587
+g candy 0 stop 7fril7
+g twins 0 win 1la0hg5
+g student 0 loss 1mloj7f
+g chestnut 0 stop h7vu5c
+g chestnut 0 win ds2a6h
+g twins 0 stop la8qrc
+t far 59 0 12ebm7j
+t far 5 1 6laftb
+g candy 0 loss 12scuej
+g chestnut 0 win mic8b6
+g candy 0 loss 1f19hwx
+g chestnut 0 stop hx72z6
+g chestnut 0 loss 1i8nk5m
+g twins 0 loss jmvb7i
+g chestnut 0 win 6dppfw
+t pyramid 73 0 1g1i0hq
+t pyramid 13 1 1mi5wgd
+t pyramid 4 2 fnwm26
+g student 0 loss 9ue0cc
+t pyramid 35 0 1kj4skd
+t pyramid 71 1 15szoxi
+t pyramid 4 2 13r0l3r
+g student 0 win 1asc8y8
+p mug 1hsimp9
+t pyramid 4 0 13r0l3r
+g candy 0 win a01wnj
+g candy 0 stop 14mwsri
+= 235 1kww7v8 0
+> 364
+= 364 1pw2g6w 0
+> 369
+= 369 13o7gfq 0
+> 370
+= 370 r6l8zn 1
+k 18qp5dc
+= 156 1endw7f 0
+= 156 1endw7f 0
+> 273
+= 273 1mzzpzh 0
+> 277
+= 277 1i366k8 0
+> 278
+= 278 v4amms 1
+k 13ijp24
+= 265 1p0l6ry 0
+> 266
+= 266 ddmwdo 1
+k 92ksyv
+= 162 1gx3n0 0
+> 207
+= 207 xkjo5k 0
+> 165
+= 165 67frqh 0
+> 167
+= 167 4ncp4u 0
+> 171
+= 171 14fsmq1 1
+k 735w7c
+= 284 b8pnpz 0
+> 290
+= 290 1c9amqp 0
+> 294
+= 294 10b4qdh 0
+g sota 13 stop 1u6ed18
+t three 33 0 jn4s2
+t three 3 1 1w10huc
+t three 20 2 noieh1
+t three 4 2 sz6l2j
+= 294 oni9qo 0

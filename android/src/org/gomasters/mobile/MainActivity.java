@@ -42,6 +42,8 @@ public final class MainActivity extends Activity {
     private ClubMember member;
     private RivalTalk.Script script;
     private RivalTalk talk;
+    /** Remarks of the people of the novel. */
+    private RivalTalk.Script storyScript;
     private final Runnable hush=()->speech.setVisibility(View.INVISIBLE);
     private TextView status;
     private FrameLayout gameView;
@@ -131,6 +133,7 @@ public final class MainActivity extends Activity {
             profiles.data("puzzle-progress"),profiles.data("puzzle-attempts"));
         novel=new NovelScreen(this,screens,profiles.data("novel"),()->readLines("novel/book.json"),member,new NovelScreen.Host() {
             @Override public void play(StoryGame game,Novel book,NovelArt art) {playStory(game,book,art);}
+            @Override public Goban board(int size,java.util.function.IntConsumer action) {return storyBoard(size,action);}
             @Override public void home() {showHome();}
         });
         getWindow().setStatusBarColor(MobileScreens.BACKGROUND);
@@ -317,15 +320,11 @@ public final class MainActivity extends Activity {
         // The usual game starts again from its record.
         sessionStarted=false;engineReady=false;
         novel.hide();
+        if(storyScript==null)storyScript=RivalTalk.Script.parse(readLines("novel/rival-lines.txt"));
         storyGame=new NovelMatch(this,screens,new NovelMatch.Host() {
             @Override public GoEngine engine(int size) throws IOException {return createEngine(size);}
             @Override public Goban board(int size,java.util.function.IntConsumer action) {
-                Goban result=new Goban(MainActivity.this,size,action);
-                applyAppearance(result);
-                result.precision=board.precision;result.autoOut=board.autoOut;
-                // The points of a small board are large enough for a finger.
-                result.autoZoom=size==GameRecord.SIZE&&board.autoZoom;
-                return result;
+                return storyBoard(size,action);
             }
             @Override public boolean flat() {return !is3D();}
             @Override public void setFlat(boolean flat) {displaySetting(5,!flat);}
@@ -338,15 +337,24 @@ public final class MainActivity extends Activity {
                 boolean won=Novel.outcome(result,match.black).won();
                 List<Integer> played=new ArrayList<>();
                 for(int i=1;i<=match.ply();i++)played.add(match.record.last(i));
-                String shown=match.game.shown.get(match.game.rivals.get(0));
+                String shown=match.game.person!=null?match.game.person.rank:match.game.shown.get(match.game.rivals.get(0));
                 archive.save(new GameArchive.Entry(UUID.randomUUID().toString(),
                     shown.replace(" кю","k").replace(" дан","d"),result,won?"Победа":"Поражение",System.currentTimeMillis(),
                     StoryGame.RULES.komi,played,String.join(" и ",match.game.rivals),StoryGame.RULES));
             }
             @Override public void leave() {closeStoryGame();showStory();}
-        },game,book,art,member,script);
+        },game,book,art,member,storyScript);
         setFocus();
         storyGame.open();
+    }
+
+    private Goban storyBoard(int size,java.util.function.IntConsumer action) {
+        Goban result=new Goban(this,size,action);
+        applyAppearance(result);
+        result.precision=board.precision;result.autoOut=board.autoOut;
+        // The points of a small board are large enough for a finger.
+        result.autoZoom=size==GameRecord.SIZE&&board.autoZoom;
+        return result;
     }
 
     private void closeStoryGame() {

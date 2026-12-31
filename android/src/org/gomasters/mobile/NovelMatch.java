@@ -20,18 +20,11 @@ final class NovelMatch {
         /** Milliseconds added to every reply, or -1 when the pace follows the clock. */
         long delay();
         void save(StoryGame match);
-        /** Called once, as soon as the result is known. */
+        /** Called once, as soon as the result is known. A null result means that an optional game was stopped. */
         void finished(StoryGame match,String result);
         void archive(StoryGame match,String result);
         /** Back to the text. */
         void leave();
-    }
-
-    private static final Map<String,SchoolStory.Person> VOICES=new HashMap<>();
-    static {
-        VOICES.put("Кэй",SchoolStory.Person.KEI);
-        VOICES.put("Юки",SchoolStory.Person.NOVEL_YUKI);
-        VOICES.put("Дзюн",SchoolStory.Person.DZUN);
     }
 
     private final Activity activity;
@@ -44,7 +37,8 @@ final class NovelMatch {
     private final Handler ui=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private final Random random=new Random();
-    private final SchoolStory.Person voice;
+    /** The section of the remarks, null for a silent rival. */
+    private final String voice;
     private final RivalTalk talk;
     private volatile GoEngine engine;
     private volatile boolean closed;
@@ -68,7 +62,7 @@ final class NovelMatch {
                ClubMember member,RivalTalk.Script script) {
         this.activity=activity;this.screens=screens;this.host=host;this.match=match;
         this.novel=novel;this.art=art;this.member=member;
-        voice=match.game.partner==null?VOICES.get(match.game.rivals.get(0)):null;
+        voice=match.game.partner==null?match.game.voice:null;
         talk=new RivalTalk(random,script);
         board=host.board(match.game.size,this::human);
         board.setPlayer(match.black);
@@ -92,7 +86,7 @@ final class NovelMatch {
         BoardFrame frame=new BoardFrame(activity,header,board,BoardFrame.scrolling(controls)).slim();
         frame.onShape(side->{
             wide=side;
-            int label=voice!=null?86:190;
+            int label=match.game.person!=null?120:voice!=null?86:190;
             rival.stack(side,label);own.stack(side,134);
             for(LinearLayout group:new LinearLayout[]{header,footer}) {
                 group.setOrientation(side?LinearLayout.VERTICAL:LinearLayout.HORIZONTAL);
@@ -208,7 +202,8 @@ final class NovelMatch {
     private void seats() {
         int other=match.next(false),mine=match.next(true);
         String name=match.game.name(other);
-        rival.show(face(other),name+" · "+match.game.shown.get(name));
+        String rank=match.game.shown.get(name);
+        rival.show(face(other),rank.isEmpty()?name:name+" · "+rank);
         own.show(face(mine),mine==0?novel.called(Novel.ME).equals(Novel.ME)?"Вы":novel.called(Novel.ME):
             match.game.name(mine)+" · "+match.game.shown.get(match.game.name(mine)));
         clocks();
@@ -216,8 +211,9 @@ final class NovelMatch {
 
     private View face(int seat) {
         String name=match.game.name(seat);
-        String slug=seat==0?null:novel.face(match.game.scene,name,name);
-        return slug==null?screens.avatar(member.avatar(),seat==0?member.name():name):art.view(slug);
+        if(seat==0)return screens.avatar(member.avatar(),member.name());
+        String slug=novel.face(match.game.person==null?match.game.scene:novel.here(),name,name);
+        return slug==null?screens.initial(member.avatar()+1,name):art.view(slug);
     }
 
     private void clocks() {
@@ -349,6 +345,16 @@ final class NovelMatch {
         button("Дальше",true,host::leave);
     }
 
+    /** Nobody wins. Only the games outside the story may end like this. */
+    private void stop() {
+        over=true;pending=-1;
+        match.clock.stop(now());
+        board.active=false;
+        host.finished(match,null);
+        close();
+        host.leave();
+    }
+
     static String describe(String result,boolean won) {
         String lead=result.substring(2);
         if(lead.equals("R"))return won?"Соперник сдался":"Вы сдались";
@@ -360,14 +366,17 @@ final class NovelMatch {
         List<GameDialog.Item> items=new ArrayList<>();
         items.add(new GameDialog.Item("Пас",()->!over&&board.active,()->human(match.record.pass)));
         items.add(new GameDialog.Item("Сдаться",()->!over&&!closed,()->screens.dialog("Сдаться?")
-            .message("История пойдёт дальше с этим результатом.").button("Отмена",false,null)
+            .message(match.game.person!=null?"Партия закончится поражением.":"История пойдёт дальше с этим результатом.").button("Отмена",false,null)
             .button("Сдаться",true,()->{if(!over&&!closed)finish(StoryGame.lost(match.black?0:1,'R'));}).show()));
+        if(match.game.person!=null)items.add(new GameDialog.Item("Прервать партию",()->!over&&!closed,()->screens.dialog("Прервать партию?")
+            .message("Победителя не будет.").button("Отмена",false,null)
+            .button("Прервать",true,()->{if(!over&&!closed)stop();}).show()));
         items.add(new GameDialog.Item(host.flat()?"Перейти в 3D":"Перейти в 2D",()->{
             host.setFlat(!host.flat());
             board.setPerspective(!host.flat());
         }));
         items.add(new GameDialog.Item("Показать всю доску",board::closeUp,board::cancelSelection));
-        items.add(new GameDialog.Item(over?"Дальше":"К тексту новеллы",host::leave));
+        items.add(new GameDialog.Item(over?"Дальше":match.game.person!=null?"Отложить партию":"К тексту новеллы",host::leave));
         screens.dialog(null).items(wide,items.toArray(new GameDialog.Item[0])).corner().show();
     }
 

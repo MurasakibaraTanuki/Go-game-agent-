@@ -47,8 +47,10 @@ final class RivalTalk {
             return false;
         }
 
-        List<String> lines(Person person,Moment moment) {
-            List<String> own=lines.get(person.name()+"."+moment);
+        List<String> lines(Person person,Moment moment) {return lines(person.name(),moment);}
+
+        List<String> lines(String speaker,Moment moment) {
+            List<String> own=lines.get(speaker+"."+moment);
             if(own==null)own=lines.get(ALL+"."+moment);
             return own==null?Collections.<String>emptyList():own;
         }
@@ -86,10 +88,12 @@ final class RivalTalk {
     }
 
     /** Words for the moment, or null when it is better to keep silent. */
-    String say(Person person,Moment moment,int ply) {
+    String say(Person person,Moment moment,int ply) {return say(person.name(),moment,ply);}
+
+    String say(String speaker,Moment moment,int ply) {
         if(moment==null||moment==Moment.HURRY&&hurried)return null;
         if(!moment.urgent()&&ply-lastPly<GAP)return null;
-        List<String> lines=script.lines(person,moment);
+        List<String> lines=script.lines(speaker,moment);
         if(lines.isEmpty())return null;
         int pick=random.nextInt(lines.size());
         if(lines.get(pick).equals(lastLine))pick=(pick+1)%lines.size();

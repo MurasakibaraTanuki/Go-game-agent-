@@ -17,7 +17,7 @@ def verify(path, require_x86_64=False, update=False):
             "assets/rival-lines.txt", "assets/yuki-lines.txt", "assets/hana-lines.txt", "assets/ren-lines.txt",
             "assets/haru-lines.txt", "assets/school-classmates.png", "assets/school-date.png",
             "assets/school-portrait.png", "assets/school-garden.png", "assets/school-room.png",
-            "assets/Handjet.ttf", "assets/Handjet-OFL.txt", "assets/novel/book.json",
+            "assets/Handjet.ttf", "assets/Handjet-OFL.txt", "assets/novel/book.json", "assets/novel/rival-lines.txt",
         }
         for key in ("rin", "kei", "novel_yuki", "aya", "nana", "dzun", "sota", "novel_mio", "mori"):
             required |= {f"assets/{key}-lines.txt", f"assets/rival-{key}.png"}
@@ -29,6 +29,7 @@ def verify(path, require_x86_64=False, update=False):
                 for frame in scene["frames"] + [i["frame"] for i in scene.get("inserts", []) if "frame" in i]:
                     pictures |= {frame["bg"], *frame.get("people", []), *frame.get("props", [])}
             required |= {f"assets/novel/art/{picture}.webp" for picture in pictures if picture}
+            required |= {f"assets/novel/art/gift-{gift['id']}.webp" for gift in book["fair"]["gifts"]}
         engines = {"lib/arm64-v8a/libkatago.so": 183, "lib/x86_64/libkatago.so": 62}
         arm64, x86_64 = engines
         required.add(arm64)

@@ -24,6 +24,8 @@ final class Novel {
         final Kind kind;
         final String text,who,label,bg;
         final List<String> people,props;
+        /** Says whose story this is when the scene is told by somebody else, otherwise null. */
+        String heading;
         Step(Kind kind,String text,String who,String label,String bg,List<String> people,List<String> props) {
             this.kind=kind;this.text=text;this.who=who;this.label=label;this.bg=bg;this.people=people;this.props=props;
         }
@@ -55,6 +57,7 @@ final class Novel {
 
     static final int[][][] ROUNDS={{{0,1},{2,3}},{{0,2},{1,3}},{{0,3},{1,2}}};
     private static final List<String> CUP_GAMES=Arrays.asList("143","148","153");
+    private static final Set<String> STOPS=new HashSet<>(Arrays.asList("146","151","156","162"));
     private static final Set<String> TABLES=new HashSet<>(Arrays.asList("141","146","147","151","152","156","157","162"));
     private static final Map<String,Integer> RANKS=new HashMap<>();
     static {
@@ -89,15 +92,22 @@ final class Novel {
     int seed;
     /** The place inside the scene. */
     int step;
+    final NovelClub club;
+    /** Hashes of the texts read in earlier stories and in this one. An edited text counts as unread. */
+    final Set<Integer> old=new HashSet<>(),now=new HashSet<>();
+    /** Shows the whole scene instead of its short version. */
+    private boolean full;
 
     Novel(String json) {
         book=Json.map(Json.parse(json));
         scenes=Json.map(book.get("scenes"));games=Json.map(book.get("games"));
         faces=Json.map(book.get("faces"));ranks=Json.map(book.get("ranks"));
+        club=new NovelClub(this,book);
         restart(new Random().nextInt());
     }
 
     void restart(int seed) {
+        old.addAll(now);now.clear();full=false;club.clear();
         history.clear();history.add((String)book.get("start"));
         played.clear();
         this.seed=seed;step=0;
@@ -107,7 +117,7 @@ final class Novel {
     boolean restore(List<String> path,int seed,int step) {
         if(path.isEmpty()||!path.get(0).equals(book.get("start"))||!scenes.keySet().containsAll(path))return false;
         history.clear();history.addAll(path);
-        this.seed=seed;
+        this.seed=seed;full=false;
         this.step=Math.max(0,Math.min(step,steps().size()-1));
         return true;
     }
@@ -151,7 +161,7 @@ final class Novel {
 
     // ---- The cup ----
 
-    private double[] randoms(int key,int count) {
+    double[] randoms(int key,int count) {
         int x=seed^key;
         double[] result=new double[count];
         for(int i=0;i<count;i++) {
@@ -297,8 +307,7 @@ final class Novel {
         if(form.containsKey("name")&&(Boolean)form.get("name")==card.name.trim().isEmpty())return false;
         if(form.containsKey("band")&&!form.get("band").equals(card.band()))return false;
         if(form.containsKey("style")&&!form.get("style").equals(card.style))return false;
-        // The fair and the training evenings are not in the app yet: nobody has given a present or trained.
-        if(rule.get("gift")!=null||rule.get("club")!=null)return false;
+        if(rule.get("gift")!=null&&!club.anyGift()||!club.trained(Json.map(rule.get("club"))))return false;
         if(!seen.containsAll(names(rule,"requires"))||!Collections.disjoint(seen,names(rule,"forbids")))return false;
         if(rule.containsKey("any")&&Collections.disjoint(seen,names(rule,"any")))return false;
         Map<String,Object> npc=Json.map(rule.get("npc"));
@@ -347,6 +356,92 @@ final class Novel {
         return usual==null?null:(String)usual;
     }
 
+    // ---- Reading again ----
+
+    static int mark(String text) {
+        int x=0x811c9dc5;
+        for(int i=0;i<text.length();i++)x=(x^text.charAt(i))*16777619;
+        return x;
+    }
+    private boolean isOld(Object text) {return old.contains(mark((String)text));}
+
+    /** A scene known from an earlier story: once through the eyes of everybody whose story was read, then in short. Or null. */
+    private Map<String,Object> shortOf(Map<String,Object> scene) {
+        if(full||scene.get("again")==null||!isOld(scene.get("text")))return null;
+        for(Object item:Json.list(scene.get("eyes"))) {
+            Map<String,Object> eyes=Json.map(item);
+            boolean known=false;
+            for(String id:names(eyes,"after"))known|=isOld(scene(id).get("text"));
+            if(known&&!isOld(eyes.get("text")))return eyes;
+        }
+        Map<String,Object> result=new HashMap<>();
+        result.put("text",scene.get("again"));result.put("voices",scene.get("againVoices"));
+        return result;
+    }
+
+    boolean brief() {return shortOf(scene())!=null;}
+    /** The short version is a story of somebody else. */
+    boolean told() {return brief()&&shortOf(scene()).get("who")!=null;}
+    boolean whole() {return full;}
+    void showWhole() {full=true;step=0;}
+
+    /** The texts that the scene shows right now. */
+    private List<String> blocks() {
+        Map<String,Object> scene=scene(),brief=shortOf(scene);
+        Set<String> seen=new HashSet<>(history);
+        Cup cup=cup(seen);
+        List<String> result=new ArrayList<>();
+        for(String outcome:new String[]{"163","164","165"}) {
+            if(!seen.contains(outcome))continue;
+            Object variant=Json.map(scene.get("variants")).get(outcome);
+            if(variant!=null)result.add((String)variant);
+            break;
+        }
+        result.add((String)(brief==null?scene:brief).get("text"));
+        for(Object item:Json.list(scene.get("inserts")))
+            if(applies(Json.map(item),seen,cup))result.add((String)Json.map(item).get("text"));
+        if(cup.max==3&&seen.contains("164"))for(Object item:Json.list(scene.get("sportReactions"))) {
+            Map<String,Object> reaction=Json.map(item);
+            result.add((String)reaction.get(cup.invited.contains(reaction.get("person"))?"invited":"notInvited"));
+        }
+        return result;
+    }
+
+    /** The current scene has been read. */
+    void remember() {
+        for(String text:blocks())now.add(mark(text));
+        if(brief())now.add(mark((String)scene().get("text")));
+    }
+
+    /** Skipping decides nothing: it stops at new words, a choice, a game, the form, the fair and the table of the cup. */
+    private boolean canSkip() {
+        String id=here();
+        if(games.containsKey(id)||STOPS.contains(id)||id.equals(formScene())||club.fair(id)||allChoices().size()!=1)return false;
+        for(String text:blocks())if(!isOld(text))return false;
+        return true;
+    }
+
+    /** One known scene is just a few taps, so skipping is offered for two in a row. */
+    boolean canSkipFar() {
+        if(!canSkip())return false;
+        boolean shown=full;
+        history.add(allChoices().get(0).to);full=false;
+        try {return canSkip();}
+        finally {history.remove(history.size()-1);full=shown;}
+    }
+
+    /** Goes on to the first new place and returns the titles on the way. The skipped scenes stay on the path. */
+    List<String> skip() {
+        List<String> titles=new ArrayList<>();
+        while(canSkip()) {titles.add(title());go(allChoices().get(0).to);}
+        return titles;
+    }
+
+    private String formScene() {return (String)Json.map(book.get("card")).get("scene");}
+    /** The last page of the season. The decision of the hero and January come after it. */
+    boolean seasonEnds() {return !Json.list(scene().get("choices")).isEmpty()&&((String)scene().get("text")).contains("[КОНЕЦ");}
+    boolean finished() {return Json.list(scene().get("choices")).isEmpty();}
+
     private final class Script {
         final List<Step> steps=new ArrayList<>();
         final String id=here();
@@ -390,13 +485,21 @@ final class Novel {
             }
             inserts("before",first);
             String[] parts=((String)scene.get("text")).split("\n\\s*\n");
-            Map<String,Object> voices=Json.map(scene.get("voices"));
-            for(int i=0;i<parts.length;i++) {
+            Map<String,Object> voices=Json.map(scene.get("voices")),brief=shortOf(scene);
+            if(brief!=null) {
+                // The records of the pictures count the paragraphs of the whole text.
+                int from=steps.size();
+                aside((String)brief.get("text"),brief.get("voices"),first);
+                for(Step step:steps.subList(from,steps.size())){if(brief.get("who")!=null)step.heading="Глазами "+brief.get("who");}
+                last=frame(scene,parts.length,seen,cup);
+            } else for(int i=0;i<parts.length;i++) {
                 last=frame(scene,i+1,seen,cup);
                 if(parts[i].trim().equals(HERE))inserts("here",last);
                 else add(parts[i],Json.<String>list(voices.get(String.valueOf(i))),last,Json.<String>list(last.get("people")));
             }
+            int told=steps.size();
             inserts("after",last);
+            if(brief!=null&&brief.get("who")!=null&&steps.size()>told)steps.get(told).heading="И снова я";
             if(cup.max==3&&seen.contains("164"))for(Object item:Json.list(scene.get("sportReactions"))) {
                 Map<String,Object> reaction=Json.map(item);
                 String key=cup.invited.contains(reaction.get("person"))?"invited":"notInvited";
@@ -404,9 +507,9 @@ final class Novel {
             }
             String bg=(String)last.get("bg");
             List<String> none=Collections.emptyList();
-            if(id.equals(Json.map(book.get("card")).get("scene")))steps.add(new Step(Kind.CARD,"",null,null,bg,none,none));
+            if(id.equals(formScene()))steps.add(new Step(Kind.CARD,"",null,null,bg,none,none));
             if(TABLES.contains(id))steps.add(new Step(Kind.CUP,"",null,null,bg,none,none));
-            if(((String)scene.get("text")).contains("[КОНЕЦ")&&!Json.list(scene.get("choices")).isEmpty()&&!season().isEmpty())
+            if(seasonEnds()&&!season().isEmpty())
                 steps.add(new Step(Kind.SEASON,"",null,null,bg,none,none));
             return steps;
         }
@@ -453,7 +556,9 @@ final class Novel {
 
     void go(String to) {
         if(!scenes.containsKey(to))throw new IllegalArgumentException("No scene "+to);
-        history.add(to);step=0;
+        remember();
+        history.add(to);step=0;full=false;
+        if(finished())remember();
     }
 
     /** One tap back, into the previous scene when this one has just begun. False at the very beginning. */
@@ -462,6 +567,8 @@ final class Novel {
         if(history.size()==1)return false;
         // A played game keeps its result as long as its scene is on the path.
         played.remove(history.remove(history.size()-1));
+        club.forgetAfter(history.size());
+        full=false;
         step=steps().size()-1;
         return true;
     }
@@ -475,6 +582,11 @@ final class Novel {
         /** The player is not in the lists: rivals are one or two, a partner exists only in the cup. */
         final List<String> rivals=new ArrayList<>();
         String partner;
+        /** The section of the remarks of a single rival. Null for people without lines of their own. */
+        String voice;
+        /** An optional game of the club or the fair, which has the week 0. Null for the games of the story. */
+        NovelClub.Person person;
+        int week;
         /** Ranks for the eyes and for the engine. They differ on purpose, see scene 510. */
         final Map<String,String> shown=new HashMap<>(),strength=new HashMap<>();
 
@@ -511,6 +623,7 @@ final class Novel {
             String name=(String)data.get("opponent"),rank=(String)data.get("rank");
             Object hidden=data.get("hiddenRank");
             game.rivals.add(name);
+            game.voice=club.key(name);
             game.shown.put(name,rank);
             game.strength.put(name,engineRank(codeOf(hidden==null?rank:(String)hidden)));
         }
@@ -538,7 +651,7 @@ final class Novel {
         go(to);
     }
 
-    /** Wins and losses in the games of the story by opponent. */
+    /** Wins, losses and stopped games of the season by opponent. */
     Map<String,int[]> season() {
         Set<String> seen=new HashSet<>(history);
         Map<String,int[]> result=new LinkedHashMap<>();
@@ -548,9 +661,10 @@ final class Novel {
             for(String id:names(game,"win"))if(seen.contains(id))wins++;
             for(String id:names(game,"loss"))if(seen.contains(id))losses++;
             if(wins+losses==0)continue;
-            int[] row=result.computeIfAbsent((String)game.get("opponent"),k->new int[2]);
+            int[] row=result.computeIfAbsent((String)game.get("opponent"),k->new int[3]);
             row[0]+=wins;row[1]+=losses;
         }
+        club.season(result);
         return result;
     }
 

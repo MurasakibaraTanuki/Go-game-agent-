@@ -29,7 +29,7 @@ final class MobileScreens {
     }
 
     static final int BACKGROUND=0xff131b26, TEXT=0xfffff1cf, GOLD=0xffffc56b;
-    private static final int MUTED=0xffd4e2d9, BORDER=0xff608780;
+    static final int MUTED=0xffd4e2d9, BORDER=0xff608780;
     private final Activity activity;
     private final Typeface pixelFont;
     private final EnumMap<Artwork,CompletableFuture<Bitmap>> artwork=new EnumMap<>(Artwork.class);
@@ -319,9 +319,7 @@ final class MobileScreens {
     /** The player's picture from assets/avatar-1.png … avatar-8.png, or a tile with the initial until the file is added. */
     View avatar(int index,String name) {
         FrameLayout box=new FrameLayout(activity);
-        TextView tile=text(name.isEmpty()?"?":name.substring(0,name.offsetByCodePoints(0,1)).toUpperCase(Locale.getDefault()),24,TEXT,true);
-        tile.setGravity(Gravity.CENTER);
-        tile.setBackgroundColor(TILES[index%TILES.length]);
+        TextView tile=initial(index,name);
         box.addView(tile,new FrameLayout.LayoutParams(-1,-1));
         avatars.computeIfAbsent(index,key->CompletableFuture.supplyAsync(()->{
             try(InputStream in=activity.getAssets().open("avatar-"+(key+1)+".png")) {
@@ -340,6 +338,14 @@ final class MobileScreens {
         });
         box.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         return box;
+    }
+
+    /** For people without a picture. */
+    TextView initial(int index,String name) {
+        TextView tile=text(name.isEmpty()?"?":name.substring(0,name.offsetByCodePoints(0,1)).toUpperCase(Locale.getDefault()),24,TEXT,true);
+        tile.setGravity(Gravity.CENTER);
+        tile.setBackgroundColor(TILES[index%TILES.length]);
+        return tile;
     }
 
     static List<String> ranks() {

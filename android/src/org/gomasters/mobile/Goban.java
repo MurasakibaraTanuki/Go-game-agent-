@@ -15,6 +15,8 @@ final class Goban extends View {
     char[] stones;
     boolean active, precision = true, autoOut = true, autoZoom;
     int[] candidates={};
+    /** Stones with a triangle. */
+    int[] marks={};
     private int clearance;
     private float tilt=29, sin,cos,scale,centerY;
     // Floor, shadow, board body and wood in logical pixels. They change only with the size or the appearance.
@@ -61,6 +63,7 @@ final class Goban extends View {
         String desc="Доска го, "+size+" на "+size+". Ходов: "+moveCount+".";
         if(last>=0) desc+=" Последний ход: "+vertex(last)+".";
         if(selected>=0) desc+=" Выбран пункт: "+vertex(selected)+".";
+        for(int i=0;i<marks.length;i++)if(marks[i]<stones.length&&stones[marks[i]]!='.')desc+=" Отмечен камень: "+vertex(marks[i])+".";
         if(coordinates)desc+=" Координаты показаны.";
         if(perspective)desc+=" 3D-доска.";
         setContentDescription(desc);
@@ -408,6 +411,13 @@ final class Goban extends View {
             int x=Math.round(screenX(at(p%size),by,0,s,unit)),y=Math.round(screenY(by,0,s,unit)),r=Math.max(1,Math.round(.19f*d*zoom/unit));
             pen.setColor(color);
             c.drawRect(x-r,y-r,x+r+1,y+r+1,pen);
+        }
+        for(int p:marks) {
+            if(p<0||p>=stones.length||stones[p]=='.')continue;
+            float by=at(p/size);
+            int x=Math.round(screenX(at(p%size),by,0,s,unit)),y=Math.round(screenY(by,0,s,unit)),r=Math.max(3,Math.round(.2f*d*zoom/unit));
+            pen.setColor(stones[p]=='X'?0xffffc56b:0xffc4452f);
+            for(int i=0;i<=2*r;i++)c.drawRect(x-i/2,y-r+i,x+i/2+1,y-r+i+1,pen);
         }
         for(int i=0;i<candidates.length;i++) {
             int p=candidates[i];if(p<0||p>=stones.length)continue;

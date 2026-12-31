@@ -19,6 +19,7 @@ final class NovelScreen {
         /** Opens the board. Everything else on the screen is replaced. */
         void play(StoryGame game,Novel novel,NovelArt art);
         void home();
+        Goban board(int size,java.util.function.IntConsumer action);
     }
 
     /** A finger that hurries through the text must not choose what appears under it. */
@@ -34,6 +35,11 @@ final class NovelScreen {
     private final NovelArt art;
     private CompletableFuture<Novel> loading;
     private Novel novel;
+    private NovelClubScreen club;
+    /** Titles of the scenes that were just skipped. */
+    private List<String> skipped=Collections.emptyList();
+    /** Size of the memory of read texts that is on the disk. */
+    private int remembered=-1;
     private Layout root;
     private Stage stage;
     private LinearLayout card;
@@ -50,7 +56,20 @@ final class NovelScreen {
 
     // ---- The saved reading ----
 
+    private static String marks(Set<Integer> texts) {
+        StringBuilder result=new StringBuilder();
+        for(int mark:texts)result.append(result.length()>0?",":"").append(Integer.toString(mark,36));
+        return result.toString();
+    }
+
+    private void readMarks(String key,Set<Integer> texts) {
+        for(String mark:prefs.getString(key,"").split(","))
+            try {if(!mark.isEmpty())texts.add(Integer.parseInt(mark,36));}
+            catch(NumberFormatException ignored) {}
+    }
+
     private void restore(Novel book) {
+        readMarks("readBefore",book.old);readMarks("readNow",book.now);
         Novel.Card form=book.card;
         boolean asked=prefs.contains("name");
         form.name=prefs.getString("name",member.joined()?member.name():"");
@@ -71,13 +90,19 @@ final class NovelScreen {
             try {book.played.put(part[0],Novel.Outcome.valueOf(part[1]));}
             catch(IllegalArgumentException ignored) {}
         }
+        book.club.decode(prefs.getString("club",""));
+        book.club.forgetAfter(book.history.size());
     }
 
     private SharedPreferences.Editor saved() {
         StringBuilder played=new StringBuilder();
         for(Map.Entry<String,Novel.Outcome> game:novel.played.entrySet())
             played.append(played.length()>0?",":"").append(game.getKey()).append(':').append(game.getValue().name());
-        return prefs.edit().putString("path",String.join(",",novel.history)).putInt("seed",novel.seed).putInt("step",novel.step)
+        SharedPreferences.Editor edit=prefs.edit();
+        int marks=novel.old.size()*100_003+novel.now.size();
+        if(marks!=remembered)edit.putString("readBefore",marks(novel.old)).putString("readNow",marks(novel.now));
+        remembered=marks;
+        return edit.putString("club",novel.club.encode()).putString("path",String.join(",",novel.history)).putInt("seed",novel.seed).putInt("step",novel.step)
             .putString("played",played.toString()).putString("book",novel.version());
     }
 
@@ -85,6 +110,7 @@ final class NovelScreen {
 
     /** The result and the next scene are written together with the end of the game, so it cannot be played twice. */
     void finished(StoryGame game,String result) {
+        if(game.game.person!=null) {club.finished(game,result);return;}
         novel.finish(Novel.outcome(result,game.black));
         saved().remove("match").commit();
     }
@@ -93,7 +119,7 @@ final class NovelScreen {
 
     void show() {
         visible=true;
-        if(novel!=null) {build();return;}
+        if(novel!=null) {reopen();return;}
         LinearLayout page=screens.page("История",this::leave);
         screens.detail(page,"Открываем книгу…");
         if(loading==null)loading=CompletableFuture.supplyAsync(()->new Novel(source.get()));
@@ -105,10 +131,20 @@ final class NovelScreen {
                 if(visible)screens.detail(page,"Не удалось открыть книгу. Переустановите приложение, прочитанное сохранится.");
                 return;
             }
-            if(novel==null) {novel=book;restore(novel);}
-            if(visible)build();
+            if(novel==null) {
+                novel=book;restore(novel);
+                club=new NovelClubScreen(activity,screens,prefs,novel,art,new NovelClubScreen.Host() {
+                    @Override public Goban board(int size,java.util.function.IntConsumer action) {return host.board(size,action);}
+                    @Override public void play(StoryGame game) {NovelScreen.this.save(game);host.play(game,novel,art);}
+                    @Override public SharedPreferences.Editor saved() {return NovelScreen.this.saved();}
+                    @Override public void story() {build();}
+                });
+            }
+            if(visible)reopen();
         }));
     }
+
+    private void reopen() {if(!club.resume())build();}
 
     void hide() {visible=false;}
     void close() {art.close();}
@@ -174,7 +210,7 @@ final class NovelScreen {
     }
 
     private void go(String to) {
-        novel.go(to);
+        novel.go(to);skipped=Collections.emptyList();
         steps=novel.steps();
         saved().apply();
         render();
@@ -182,6 +218,21 @@ final class NovelScreen {
 
     private void back() {
         if(!novel.back()) {leave();return;}
+        skipped=Collections.emptyList();
+        steps=novel.steps();
+        saved().apply();
+        render();
+    }
+
+    private void skip() {
+        skipped=novel.skip();
+        steps=novel.steps();
+        saved().apply();
+        render();
+    }
+
+    private void whole() {
+        novel.showWhole();
         steps=novel.steps();
         saved().apply();
         render();
@@ -204,10 +255,11 @@ final class NovelScreen {
             case CUP:cup();break;
             case SEASON:season();break;
         }
+        boolean again=novel.step==0&&again();
         if(last())ending();
         else if(step.kind!=Novel.Kind.TEXT)button("Дальше",step.kind!=Novel.Kind.CARD,this::next);
         boolean things=!step.props.isEmpty()||!step.people.isEmpty()&&pose(step.people.get(0));
-        root.beside(things||step.kind!=Novel.Kind.TEXT||last()&&(novel.game()!=null||novel.choices().size()>1));
+        root.beside(things||again||step.kind!=Novel.Kind.TEXT||last()&&(novel.game()!=null||novel.choices().size()>1||novel.club.fair()||novel.club.evening()!=null));
         scroll.scrollTo(0,0);
     }
 
@@ -234,6 +286,7 @@ final class NovelScreen {
             row.addView(frame,place);
         }
         LinearLayout words=screens.column();
+        if(step.heading!=null)screens.add(words,screens.text(step.heading,15,MobileScreens.MUTED,false),-2,0);
         if(step.label!=null)
             screens.add(words,screens.text(step.label.equals(Novel.ME)?novel.called(Novel.ME):step.label,19,MobileScreens.GOLD,true),-2,0);
         TextView line=screens.text(step.text,18,MobileScreens.TEXT,false);
@@ -256,6 +309,26 @@ final class NovelScreen {
     }
 
     private void note(String text) {screens.detail(card,text);}
+
+    /** What a reader who knows the scene may want at its beginning. */
+    private boolean again() {
+        if(!skipped.isEmpty())note("Промотано: "+String.join(", ",skipped)+".");
+        if(novel.brief())button(novel.told()?"Как это было в первый раз":"Показать сцену целиком",false,this::whole);
+        if(novel.canSkipFar())button("Промотать знакомое",false,this::skip);
+        return !skipped.isEmpty()||novel.brief()||novel.canSkipFar();
+    }
+
+    /** Free time in the club or a walk around the fair, next to the way on. */
+    private void pastime() {
+        NovelClub.Evening evening=novel.club.evening();
+        if(novel.club.fair()) {
+            note("На ярмарке есть стенд с задачами, доски 9×9 и прилавок с призами. Подарок можно вручить сразу.");
+            button("Пройтись по ярмарке",false,club::open);
+        } else if(evening!=null) {
+            note(evening.text);
+            button(evening.free?"Свободная игра, вне истории":"Потренироваться в клубе",false,club::open);
+        }
+    }
 
     private void ending() {
         Novel.Game game=novel.game();
@@ -282,8 +355,9 @@ final class NovelScreen {
         }
         List<Novel.Choice> choices=novel.choices();
         for(Novel.Choice choice:choices)button(choice.label,choices.size()==1,()->go(choice.to));
-        if(!choices.isEmpty())return;
+        if(!choices.isEmpty()) {pastime();return;}
         button("Начать другую историю",true,this::restartDialog);
+        pastime();
         button("На главный экран",false,this::leave);
     }
 
@@ -338,9 +412,19 @@ final class NovelScreen {
         screens.add(card,screens.text("Ваши партии в этой истории",20,MobileScreens.GOLD,true),-2,0);
         TableLayout table=new TableLayout(activity);
         table.setColumnStretchable(0,true);
-        line(table,MobileScreens.GOLD,"Соперник","Победы","Поражения");
-        for(Map.Entry<String,int[]> row:novel.season().entrySet())
-            line(table,MobileScreens.TEXT,row.getKey(),String.valueOf(row.getValue()[0]),String.valueOf(row.getValue()[1]));
+        table.setColumnShrinkable(0,true);
+        Map<String,int[]> rows=novel.season();
+        boolean stopped=false;
+        for(int[] row:rows.values())stopped|=row[2]>0;
+        List<String> head=new ArrayList<>(Arrays.asList("Соперник","Победы","Поражения"));
+        if(stopped)head.add("Прервано");
+        line(table,MobileScreens.GOLD,head.toArray(new String[0]));
+        for(Map.Entry<String,int[]> row:rows.entrySet()) {
+            String[] cells=new String[head.size()];
+            cells[0]=row.getKey();
+            for(int i=1;i<cells.length;i++)cells[i]=String.valueOf(row.getValue()[i-1]);
+            line(table,MobileScreens.TEXT,cells);
+        }
         screens.add(card,table,-2,4);
     }
 
@@ -425,6 +509,7 @@ final class NovelScreen {
     private void menu() {
         screens.dialog(null).items("Меню новеллы",screens.wide(),
             new GameDialog.Item("Прочитанное",this::log),
+            new GameDialog.Item("Промотать знакомое",novel::canSkipFar,this::skip),
             new GameDialog.Item("Анкета",this::editForm),
             new GameDialog.Item("Слова го",this::glossary),
             new GameDialog.Item("Начать заново",()->novel.history.size()>1||novel.step>0,this::restartDialog),
@@ -432,11 +517,12 @@ final class NovelScreen {
     }
 
     private void restartDialog() {
-        screens.dialog("Начать историю заново?").message("Текущее прохождение будет сброшено. Анкета останется.")
+        screens.dialog("Начать историю заново?").message("Текущее прохождение будет сброшено вместе с тренировками и подарками. Анкета останется, а знакомые сцены можно будет промотать.")
             .button("Отмена",false,null).button("Начать",true,()->{
                 novel.restart(new Random().nextInt());
+                skipped=Collections.emptyList();
                 steps=novel.steps();
-                saved().remove("match").apply();
+                saved().remove("match").remove("after").apply();
                 render();
             }).show();
     }

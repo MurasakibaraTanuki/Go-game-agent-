@@ -1,5 +1,6 @@
 """Play and review an offline game on an Android emulator or test phone."""
 import argparse
+import json
 import re
 import subprocess
 import time
@@ -341,11 +342,11 @@ def picture(name):
         subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=file, check=True)
 
 
-def open_novel(path, step, match="", rank="5k"):
+def open_novel(path, step, match="", rank="5k", **more):
     """Opens the book at a place that would take hours to read to. Needs a root shell, as on a plain emulator."""
     adb("shell", "am", "force-stop", PACKAGE)
     owner = adb("shell", "stat", "-c", "%u:%g", f"/data/data/{PACKAGE}").strip()
-    strings = {"path": path, "name": "Tester", "rank": rank, "match": match}
+    strings = {"path": path, "name": "Tester", "rank": rank, "match": match, **more}
     lines = [f'<string name="{key}">{value}</string>' for key, value in strings.items() if value]
     lines += ['<int name="seed" value="7" />', f'<int name="step" value="{step}" />']
     file = Path("android/out/novel.xml")
@@ -370,6 +371,168 @@ def place_stone(expected):
     board("Выбран пункт")
     tap(x, y)
     board(f"Ходов: {expected}.")
+
+
+def reach(predicate):
+    """Scrolls a long page down to the first clickable node that fits."""
+    for _ in range(14):
+        nodes = snapshot()[0]
+        found = [n for n in nodes if n.get("clickable") == "true" and predicate(n)]
+        if found:
+            return found[0]
+        for node in nodes:
+            if node.get("scrollable") == "true":
+                left, top, right, bottom = bounds(node)
+                x, high = str(left + (right - left) // 25), bottom - top
+                adb("shell", "input", "swipe", x, str(top + 7 * high // 10), x, str(top + 3 * high // 10), "400")
+                break
+        time.sleep(.6)
+    raise AssertionError("The node was not reachable")
+
+
+def button(text):
+    center(reach(lambda n: n.get("text", "").casefold().startswith(text.casefold())))
+
+
+def text_mark(text):
+    """The hash that Novel keeps for a text it has shown, as a signed number of base 36."""
+    value = 2166136261
+    for unit in range(0, len(data := text.encode("utf-16-le")), 2):
+        value = ((value ^ int.from_bytes(data[unit:unit + 2], "little")) * 16777619) & 0xffffffff
+    value -= (value >> 31) << 32
+    digits, rest = "", abs(value)
+    while rest:
+        rest, digit = divmod(rest, 36)
+        digits = "0123456789abcdefghijklmnopqrstuvwxyz"[digit] + digits
+    return ("-" if value < 0 else "") + (digits or "0")
+
+
+def check_club():
+    """Everything between the scenes: training, the fair, a problem, a present, short versions and free play."""
+    book = json.loads(Path("android/assets/novel/book.json").read_text(encoding="utf-8"))
+    open_novel("001,008", 99)
+    picture("evening")
+    button("Потренироваться в клубе")
+    label("Свободная доска")
+    picture("club")
+    rotate(1)
+    time.sleep(1.5)
+    picture("club-wide")
+    rotate(0)
+    time.sleep(1)
+    button("Сота")
+    exact("Сесть за доску")
+    picture("club-before")
+    button("Сесть за доску")
+    # The colour is drawn, so the first move may belong to the rival.
+    label("Ваш ход")
+    left, top, right, bottom = bounds(board("19 на 19"))
+    before = moves()
+    for _ in range(2):
+        tap((left + right) / 2, (top + bottom) / 2)
+        time.sleep(1)
+    wait_for(lambda n: n.get("text", "").startswith("Ваш ход") and moves() == before + 2)
+    picture("club-game")
+    menu("Отложить партию")
+    label("Незаконченная партия")
+    button("Продолжить партию")
+    board(f"Ходов: {before + 2}.")
+    label("Ваш ход")
+    menu("Прервать партию")
+    center(wait_for(lambda n: n.get("text", "").casefold() == "прервать" and n.get("clickable") == "true"))
+    label("После партии")
+    label("прервано: 1")
+    picture("club-after")
+    # The page after a game survives the end of the process.
+    adb("shell", "am", "force-stop", PACKAGE)
+    open_home()
+    center(exact("История"))
+    label("После партии")
+    button("Другой соперник")
+    label("Свободная доска")
+
+    button("Решить задачу")
+    board("9 на 9")
+    time.sleep(1)
+    picture("problem")
+    rotate(1)
+    time.sleep(1.5)
+    picture("problem-wide")
+    rotate(0)
+    time.sleep(1)
+    solve(next(p for p in book["problems"] if p["place"] == "club"))
+    picture("problem-solved")
+    button("Следующая задача")
+    label("Задача 2")
+    adb("shell", "input", "keyevent", "4")
+    label("Свободная доска")
+
+    open_novel("001,230", 99, club="g:candy:0:win:0:1,g:candy:0:win:0:1,g:candy:0:win:0:1,")
+    button("Пройтись по ярмарке")
+    label("Жетонов: 6")
+    picture("fair")
+    gift = min(book["fair"]["gifts"], key=lambda g: g["cost"])
+    prize = reach(lambda n: n.get("content-desc", "").startswith(gift["name"] + ". "))
+    picture("prizes")
+    center(prize)
+    label("К прилавкам")
+    picture("gift")
+    button("К прилавкам")
+    label(f"Жетонов: {6 - gift['cost']}")
+
+    # Known texts: the first scene is short, and the way to the next choice can be skipped.
+    first = book["scenes"]["001"]["text"]
+    open_novel("001", 0, readBefore=text_mark(first))
+    exact("Показать сцену целиком")
+    picture("short")
+    button("Показать сцену целиком")
+    assert not any(n.get("text", "").casefold() == "показать сцену целиком" for n in snapshot()[0]), "The short version is still there"
+    texts = [scene["text"] for scene in book["scenes"].values()]
+    texts += [insert["text"] for scene in book["scenes"].values() for insert in scene.get("inserts", [])]
+    known = ",".join(map(text_mark, texts))
+    open_novel("001,188,236,237", 0, readBefore=known)
+    button("Промотать знакомое")
+    label("Промотано:")
+    picture("skipped")
+
+    open_novel("001,474", 9)
+    picture("scroll")
+    open_novel("001,475", 6)
+    picture("scroll-cat")
+    open_novel("001,205", 99)
+    button("Свободная игра")
+    label("Свои")
+    picture("free-play")
+    adb("shell", "input", "keyevent", "4")
+    exact("Меню новеллы")
+    print("Passed the club, the fair, a problem, a present, short versions, skipping and free play.", flush=True)
+
+
+def moves():
+    for node in snapshot()[0]:
+        found = re.search(r"Ходов: (\d+)\.", node.get("content-desc", ""))
+        if found:
+            return int(found[1])
+    return -1
+
+
+def solve(problem):
+    """The only right move is the first point of the middle column. Taps above the board do nothing."""
+    assert problem["answer"] == 4, "Another problem comes first now"
+    left, top, right, bottom = bounds(board("9 на 9"))
+    # A wrong move first: the middle of the board is too far away.
+    tap((left + right) / 2, (top + bottom) / 2)
+    label("слишком далеко")
+    button("Попробовать ещё раз")
+    step = min(right - left, bottom - top) / 24
+    y = top + step / 2
+    while y < (top + bottom) / 2:
+        tap((left + right) / 2, y)
+        time.sleep(.5)
+        if any(problem["solved"][:30] in n.get("text", "") for n in snapshot()[0]):
+            return
+        y += step
+    raise AssertionError("The right move is not accepted")
 
 
 def check_novel():
@@ -444,6 +607,7 @@ def check_novel():
     rotate(0)
     menu("К тексту новеллы")
     exact("Продолжить партию")
+    check_club()
     adb("shell", "input", "keyevent", "4")
     label("Новая партия")
     print("Passed the novel: reading, restore, pages in both orientations and a pair game.", flush=True)
