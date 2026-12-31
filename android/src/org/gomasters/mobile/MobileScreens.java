@@ -177,6 +177,15 @@ final class MobileScreens {
         return new SchoolFrame(dp(2),prominent);
     }
 
+    /** A quiet rounded surface for reading: the words matter more than the frame. */
+    android.graphics.drawable.GradientDrawable soft(int top,int bottom,int rim,float radius) {
+        android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,new int[]{top,bottom});
+        shape.setCornerRadius(dp(1)*radius);
+        shape.setStroke(Math.max(1,dp(1)),rim);
+        return shape;
+    }
+
     Button button(String label, boolean prominent,Runnable action) {
         Button view=new Button(activity);
         view.setText(label); view.setAllCaps(false); view.setTextSize(16);

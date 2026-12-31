@@ -179,9 +179,9 @@ final class NovelScreen {
         fill.setOnClickListener(v->next());
         scroll.addView(fill);
         FrameLayout panel=new FrameLayout(activity);
-        panel.setBackground(screens.surface(false));
-        int side=screens.dp(14);
-        panel.setPadding(side,screens.dp(10),side,screens.dp(10));
+        panel.setBackground(screens.soft(0xff2b3b49,0xff1e2a37,0x66ffe0b0,Layout.ROUND));
+        int side=screens.dp(18);
+        panel.setPadding(side,screens.dp(14),side,screens.dp(12));
         panel.addView(scroll,new FrameLayout.LayoutParams(-1,-1));
         root.addView(panel);
         LinearLayout top=new LinearLayout(activity);
@@ -205,7 +205,7 @@ final class NovelScreen {
     private TextView corner(String sign,String name,Runnable action) {
         TextView view=screens.text(sign,27,MobileScreens.TEXT,true);
         view.setGravity(Gravity.CENTER);
-        view.setBackground(screens.surface(false));
+        view.setBackground(screens.soft(0xcc2b3b49,0xcc1e2a37,0x55ffe0b0,14));
         view.setContentDescription(name);
         view.setOnClickListener(v->action.run());
         return view;
@@ -332,6 +332,9 @@ final class NovelScreen {
         screens.action(card,label,primary,()->{
             if(SystemClock.uptimeMillis()-shownAt>=GUARD_MS)action.run();
         });
+        card.getChildAt(card.getChildCount()-1).setBackground(new android.graphics.drawable.RippleDrawable(
+            android.content.res.ColorStateList.valueOf(primary?0x33241608:0x44e9ac58),
+            primary?screens.soft(0xffffd691,0xfff0b765,0x66fff1cf,14):screens.soft(0xff3a4d5c,0xff324350,0x55ffe0b0,14),null));
     }
 
     private void note(String text) {screens.detail(card,text);}
@@ -589,6 +592,8 @@ final class NovelScreen {
      * the right half when there is a thing to look at or a list that needs the height.
      */
     private static final class Layout extends ViewGroup {
+        /** Corners of the window with the text, in dp. The picture goes on behind them. */
+        static final int ROUND=20;
         private int left,top,right,bottom;
         private boolean beside;
         Layout(Context context) {super(context);setBackgroundColor(MobileScreens.BACKGROUND);}
@@ -625,10 +630,10 @@ final class NovelScreen {
                 return;
             }
             int panel=wide?Math.round(Math.max(h*.46f,Math.min(170*dp,h*.6f))):h-picture;
-            stage.free(0,bar,w,wide?h-panel:picture);
-            stage.measure(exactly(w),exactly(picture));
-            getChildAt(1).measure(exactly(wide?Math.min(w-left-right-Math.round(16*dp),Math.round(820*dp)):w-left-right),
-                exactly(panel-bottom-(wide?Math.round(6*dp):0)));
+            stage.free(0,bar,w,wide?h-panel:picture+Math.round(4*dp));
+            stage.measure(exactly(w),exactly(wide?picture:picture+Math.round((ROUND+4)*dp)));
+            getChildAt(1).measure(exactly(Math.min(w-left-right-Math.round(16*dp),Math.round(820*dp))),
+                exactly(panel-bottom-Math.round((wide?6:8)*dp)));
         }
 
         @Override protected void onLayout(boolean changed,int l,int t,int r,int b) {
@@ -636,7 +641,7 @@ final class NovelScreen {
             View stage=getChildAt(0),panel=getChildAt(1),bar=getChildAt(2);
             stage.layout(0,0,w,stage.getMeasuredHeight());
             int x=w>h&&beside?w-right-panel.getMeasuredWidth()-Math.round(4*getResources().getDisplayMetrics().density):left+(w-left-right-panel.getMeasuredWidth())/2;
-            int y=w>h?h-bottom-panel.getMeasuredHeight()-Math.round(6*getResources().getDisplayMetrics().density):stage.getMeasuredHeight();
+            int y=h-bottom-panel.getMeasuredHeight()-Math.round((w>h?6:8)*getResources().getDisplayMetrics().density);
             panel.layout(x,y,x+panel.getMeasuredWidth(),y+panel.getMeasuredHeight());
             bar.layout(left,top,left+bar.getMeasuredWidth(),top+bar.getMeasuredHeight());
         }
@@ -680,7 +685,7 @@ final class NovelScreen {
             if(back!=null) {
                 // In a wide window the free part is above the text, so the upper part of the room matters more.
                 scale=Math.max((float)w/back.getWidth(),(float)h/back.getHeight());
-                x=(w-back.getWidth()*scale)/2;y=(h-back.getHeight()*scale)*(free.bottom<h?.3f:.5f);
+                x=(w-back.getWidth()*scale)/2;y=(h-back.getHeight()*scale)*(free.bottom<h*.8f?.3f:.5f);
                 place.set(x,y,x+back.getWidth()*scale,y+back.getHeight()*scale);
                 canvas.drawBitmap(back,null,place,pen);
             }
