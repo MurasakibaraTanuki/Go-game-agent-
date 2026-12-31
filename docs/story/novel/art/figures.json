@@ -1,6 +1,9 @@
 {
- "placement": "5275174c",
+ "placement": "5b9d41e9",
  "files": {
+  "aoki": {
+   "file": "novel-art/characters/figures/aoki.png"
+  },
   "aya": {
    "file": "novel-art/characters/figures/aya.png"
   },
@@ -9,6 +12,9 @@
   },
   "aya-2": {
    "file": "novel-art/characters/figures/aya-2.png"
+  },
+  "aya-mother": {
+   "file": "novel-art/characters/figures/aya-mother.png"
   },
   "aya-winter": {
    "file": "novel-art/characters/figures/aya-winter.png"
@@ -19,9 +25,87 @@
   "aya-winter-2": {
    "file": "novel-art/characters/figures/aya-winter-2.png"
   },
+  "boss": {
+   "file": "novel-art/characters/figures/boss.png"
+  },
+  "bow-girl": {
+   "file": "novel-art/characters/figures/bow-girl.png"
+  },
+  "bucket-lady": {
+   "file": "novel-art/characters/figures/bucket-lady.png"
+  },
+  "bureau-clerk": {
+   "file": "novel-art/characters/figures/bureau-clerk.png"
+  },
+  "cafe-owner": {
+   "file": "novel-art/characters/figures/cafe-owner.png"
+  },
+  "candy": {
+   "file": "novel-art/characters/figures/candy.png"
+  },
+  "chestnut": {
+   "file": "novel-art/characters/figures/chestnut.png"
+  },
+  "cloakroom": {
+   "file": "novel-art/characters/figures/cloakroom.png"
+  },
+  "corner-player": {
+   "file": "novel-art/characters/figures/corner-player.png"
+  },
+  "courier": {
+   "file": "novel-art/characters/figures/courier.png"
+  },
+  "dinosaur-boy": {
+   "file": "novel-art/characters/figures/dinosaur-boy.png"
+  },
+  "doctor": {
+   "file": "novel-art/characters/figures/doctor.png"
+  },
+  "dog-lady": {
+   "file": "novel-art/characters/figures/dog-lady.png"
+  },
+  "egg-lady": {
+   "file": "novel-art/characters/figures/egg-lady.png"
+  },
+  "father": {
+   "file": "novel-art/characters/figures/father.png"
+  },
+  "fish-seller": {
+   "file": "novel-art/characters/figures/fish-seller.png"
+  },
+  "fudzio": {
+   "file": "novel-art/characters/figures/fudzio.png"
+  },
+  "fujita": {
+   "file": "novel-art/characters/figures/fujita.png"
+  },
+  "gallery-guard": {
+   "file": "novel-art/characters/figures/gallery-guard.png"
+  },
+  "guy": {
+   "file": "novel-art/characters/figures/guy.png"
+  },
+  "hara": {
+   "file": "novel-art/characters/figures/hara.png"
+  },
   "hero-station": {
    "file": "novel-art/2.23/poses/hero-station.png",
    "scale": 1.2
+  },
+  "host": {
+   "file": "novel-art/characters/figures/host.png"
+  },
+  "ishida": {
+   "file": "novel-art/characters/figures/ishida.png"
+  },
+  "ishida-husband": {
+   "file": "novel-art/characters/figures/ishida-husband.png"
+  },
+  "isikawa": {
+   "file": "novel-art/characters/figures/isikawa.png"
+  },
+  "ito": {
+   "file": "novel-art/characters/figures/ito.png"
   },
   "jun": {
    "file": "novel-art/characters/figures/jun.png"
@@ -47,6 +131,9 @@
   "jun-winter-calm": {
    "file": "novel-art/characters/figures/jun-winter-calm.png"
   },
+  "kaneda": {
+   "file": "novel-art/characters/figures/kaneda.png"
+  },
   "kei": {
    "file": "novel-art/characters/figures/kei.png"
   },
@@ -60,6 +147,15 @@
    "file": "novel-art/2.23/poses/kei-bow.png",
    "scale": 0.87
   },
+  "kei-father": {
+   "file": "novel-art/characters/figures/kei-father.png"
+  },
+  "kei-mother": {
+   "file": "novel-art/characters/figures/kei-mother.png"
+  },
+  "kei-robe": {
+   "file": "novel-art/characters/figures/kei-robe.png"
+  },
   "kei-scarf": {
    "file": "novel-art/2.23/poses/kei-scarf-v2.png",
    "scale": 1.15
@@ -69,6 +165,27 @@
   },
   "kei-winter-2": {
    "file": "novel-art/characters/figures/kei-winter-2.png"
+  },
+  "kenta": {
+   "file": "novel-art/characters/figures/kenta.png"
+  },
+  "kita": {
+   "file": "novel-art/characters/figures/kita.png"
+  },
+  "kudo": {
+   "file": "novel-art/characters/figures/kudo.png"
+  },
+  "kuroki": {
+   "file": "novel-art/characters/figures/kuroki.png"
+  },
+  "matsui": {
+   "file": "novel-art/characters/figures/matsui.png"
+  },
+  "midori": {
+   "file": "novel-art/characters/figures/midori.png"
+  },
+  "miki": {
+   "file": "novel-art/characters/figures/miki.png"
   },
   "mio": {
    "file": "novel-art/characters/figures/mio.png"
@@ -97,6 +214,9 @@
   "mori-2": {
    "file": "novel-art/characters/figures/mori-2.png"
   },
+  "mori-pajamas": {
+   "file": "novel-art/characters/figures/mori-pajamas.png"
+  },
   "mori-winter": {
    "file": "novel-art/characters/figures/mori-winter.png"
   },
@@ -105,6 +225,18 @@
   },
   "mori-winter-2": {
    "file": "novel-art/characters/figures/mori-winter-2.png"
+  },
+  "museum-keeper": {
+   "file": "novel-art/characters/figures/museum-keeper.png"
+  },
+  "mushroom-lady": {
+   "file": "novel-art/characters/figures/mushroom-lady.png"
+  },
+  "nagata": {
+   "file": "novel-art/characters/figures/nagata.png"
+  },
+  "nagata-robe": {
+   "file": "novel-art/characters/figures/nagata-robe.png"
   },
   "nana": {
    "file": "novel-art/characters/figures/nana-v2.png"
@@ -130,6 +262,33 @@
   "nana-winter-calm": {
    "file": "novel-art/characters/figures/nana-winter-calm.png"
   },
+  "neighbour": {
+   "file": "novel-art/characters/figures/neighbour.png"
+  },
+  "north-captain": {
+   "file": "novel-art/characters/figures/north-captain.png"
+  },
+  "nurse": {
+   "file": "novel-art/characters/figures/nurse.png"
+  },
+  "okada": {
+   "file": "novel-art/characters/figures/okada.png"
+  },
+  "ono": {
+   "file": "novel-art/characters/figures/ono.png"
+  },
+  "ono-husband": {
+   "file": "novel-art/characters/figures/ono-husband.png"
+  },
+  "postman": {
+   "file": "novel-art/characters/figures/postman.png"
+  },
+  "radish-seller": {
+   "file": "novel-art/characters/figures/radish-seller.png"
+  },
+  "riku": {
+   "file": "novel-art/characters/figures/riku.png"
+  },
   "rin": {
    "file": "novel-art/characters/figures/rin.png"
   },
@@ -139,6 +298,18 @@
   "rin-2": {
    "file": "novel-art/characters/figures/rin.png"
   },
+  "rin-father": {
+   "file": "novel-art/characters/figures/rin-father.png"
+  },
+  "rin-father-winter": {
+   "file": "novel-art/characters/figures/rin-father-winter.png"
+  },
+  "rin-pupil": {
+   "file": "novel-art/characters/figures/rin-pupil.png"
+  },
+  "rin-robe": {
+   "file": "novel-art/characters/figures/rin-robe.png"
+  },
   "rin-winter": {
    "file": "novel-art/characters/figures/rin-winter.png"
   },
@@ -147,6 +318,24 @@
   },
   "rin-winter-2": {
    "file": "novel-art/characters/figures/rin-winter.png"
+  },
+  "rin-yellow": {
+   "file": "novel-art/characters/figures/rin-yellow.png"
+  },
+  "sakaki": {
+   "file": "novel-art/characters/figures/sakaki.png"
+  },
+  "sakaki-bare": {
+   "file": "novel-art/characters/figures/sakaki-bare.png"
+  },
+  "saki": {
+   "file": "novel-art/characters/figures/saki.png"
+  },
+  "salon-owner": {
+   "file": "novel-art/characters/figures/salon-owner.png"
+  },
+  "sleeper": {
+   "file": "novel-art/characters/figures/sleeper.png"
   },
   "sota": {
    "file": "novel-art/characters/figures/sota.png"
@@ -161,6 +350,9 @@
    "file": "novel-art/2.23/poses/sota-red-v2.png",
    "scale": 1.15
   },
+  "sota-shirt": {
+   "file": "novel-art/characters/figures/sota-shirt.png"
+  },
   "sota-winter": {
    "file": "novel-art/characters/figures/sota-winter.png"
   },
@@ -169,6 +361,24 @@
   },
   "sota-winter-2": {
    "file": "novel-art/characters/figures/sota-winter-2.png"
+  },
+  "student": {
+   "file": "novel-art/characters/figures/student.png"
+  },
+  "suzuki": {
+   "file": "novel-art/characters/figures/suzuki.png"
+  },
+  "tanabe": {
+   "file": "novel-art/characters/figures/tanabe.png"
+  },
+  "thomas": {
+   "file": "novel-art/characters/figures/thomas.png"
+  },
+  "toru": {
+   "file": "novel-art/characters/figures/toru.png"
+  },
+  "twins": {
+   "file": "novel-art/characters/figures/twins.png"
   },
   "yuki": {
    "file": "novel-art/characters/figures/yuki.png"
@@ -182,6 +392,9 @@
   "yuki-flour": {
    "file": "novel-art/2.23/poses/yuki-flour-v2.png",
    "scale": 1.15
+  },
+  "yuki-mother": {
+   "file": "novel-art/characters/figures/yuki-mother.png"
   },
   "yuki-winter": {
    "file": "novel-art/characters/figures/yuki-winter.png"
@@ -203,6 +416,52 @@
   "Сота": "sota",
   "Дзюн": "jun",
   "Мори": "mori"
+ },
+ "guests": {
+  "courier": [
+   "courier",
+   null
+  ],
+  "ono": [
+   "ono",
+   "ono-husband"
+  ],
+  "riku": [
+   "riku",
+   "riku"
+  ],
+  "fujita": [
+   "fujita",
+   "fujita"
+  ],
+  "thomas": [
+   "thomas",
+   "thomas"
+  ],
+  "midori": [
+   "midori",
+   "midori"
+  ],
+  "saki": [
+   "saki",
+   "saki"
+  ],
+  "isikawa": [
+   "isikawa",
+   "isikawa"
+  ],
+  "candy": [
+   "candy"
+  ],
+  "twins": [
+   "twins"
+  ],
+  "chestnut": [
+   "chestnut"
+  ],
+  "student": [
+   "student"
+  ]
  },
  "outdoors": [
   "baseball",
@@ -2040,6 +2299,12 @@
   ],
   "245": [
    {"at": 1, "stand": []},
+   {"at": 2, "stand": ["boss"], "talks": "boss"},
+   {"at": 3, "stand": ["boss"]},
+   {"at": 4, "stand": ["boss"], "talks": "boss"},
+   {"at": 5, "stand": ["boss"]},
+   {"at": 7, "stand": ["boss"], "talks": "boss"},
+   {"at": 8, "stand": []},
    {"at": 9, "stand": ["aya-1"], "talks": "aya-1"},
    {"at": 10, "stand": ["aya-1"]},
    {"at": 13, "stand": ["aya"], "talks": "aya"},
@@ -2212,16 +2477,17 @@
   "110": [
    {"at": 1, "stand": []},
    {"at": 2, "stand": ["mori"], "talks": "mori"},
-   {"at": 3, "stand": ["mori"]},
-   {"at": 4, "stand": ["mori"], "talks": "mori"},
-   {"at": 5, "stand": ["mori"]},
+   {"at": 3, "stand": ["mori", "guy"], "talks": "guy"},
+   {"at": 4, "stand": ["mori", "guy"], "talks": "mori"},
+   {"at": 5, "stand": ["mori", "guy"]},
    {"at": 6, "stand": ["mori", "aya"], "talks": "aya"},
    {"at": 7, "stand": ["mori", "aya"]},
    {"at": 8, "stand": ["kei", "aya"], "talks": "kei"},
-   {"at": 9, "stand": ["kei", "aya"]},
+   {"at": 9, "stand": ["kei", "guy"], "talks": "guy"},
    {"at": 10, "stand": []},
    {"at": 12, "stand": ["aya"], "talks": "aya"},
-   {"at": 13, "stand": ["aya"]}
+   {"at": 13, "stand": ["aya", "guy"], "talks": "guy"},
+   {"at": 14, "stand": ["aya", "guy"]}
   ],
   "111": [
    {"at": 1, "stand": []},
@@ -2238,7 +2504,9 @@
    {"at": 6, "stand": ["sota-1"], "talks": "sota-1"},
    {"at": 7, "stand": ["sota-1"]},
    {"at": 8, "stand": ["sota"], "talks": "sota"},
-   {"at": 9, "stand": []}
+   {"at": 9, "stand": []},
+   {"at": 10, "stand": ["guy"], "talks": "guy"},
+   {"at": 11, "stand": ["guy"]}
   ],
   "262": [
    {"at": 1, "stand": []},
@@ -2379,9 +2647,15 @@
    {"at": 12, "stand": ["nana-calm"]},
    {"at": 13, "stand": ["nana-calm"], "talks": "nana-calm"},
    {"at": 14, "stand": []},
-   {"at": 23, "stand": ["nana-winter-calm"], "talks": "nana-winter-calm"},
-   {"at": 24, "stand": ["nana-winter-calm"]},
-   {"at": 25, "stand": ["nana-winter-calm"], "talks": "nana-winter-calm"},
+   {"at": 17, "stand": ["museum-keeper"], "talks": "museum-keeper"},
+   {"at": 18, "stand": ["museum-keeper"]},
+   {"at": 19, "stand": ["museum-keeper"], "talks": "museum-keeper"},
+   {"at": 20, "stand": ["museum-keeper"]},
+   {"at": 21, "stand": ["museum-keeper"], "talks": "museum-keeper"},
+   {"at": 22, "stand": ["museum-keeper"]},
+   {"at": 23, "stand": ["museum-keeper", "nana-winter-calm"], "talks": "nana-winter-calm"},
+   {"at": 24, "stand": ["museum-keeper", "nana-winter-calm"]},
+   {"at": 25, "stand": ["museum-keeper", "nana-winter-calm"], "talks": "nana-winter-calm"},
    {"at": 26, "stand": ["nana-winter-calm"]}
   ],
   "208": [
@@ -2601,9 +2875,10 @@
    {"at": 11, "stand": ["yuki-2"]},
    {"at": 12, "stand": ["yuki"], "talks": "yuki"},
    {"at": 13, "stand": ["yuki"]},
-   {"at": 15, "stand": ["yuki"], "talks": "yuki"},
-   {"at": 16, "stand": ["yuki"]},
-   {"at": 18, "stand": ["yuki"], "talks": "yuki"},
+   {"at": 14, "stand": ["yuki", "cafe-owner"], "talks": "cafe-owner"},
+   {"at": 15, "stand": ["yuki", "cafe-owner"], "talks": "yuki"},
+   {"at": 16, "stand": ["yuki", "cafe-owner"]},
+   {"at": 18, "stand": ["yuki", "cafe-owner"], "talks": "yuki"},
    {"at": 19, "stand": ["yuki"]},
    {"at": 20, "stand": ["yuki"], "talks": "yuki"},
    {"at": 21, "stand": ["yuki"]},
@@ -2618,10 +2893,11 @@
   ],
   "140": [
    {"at": 1, "stand": []},
-   {"at": 3, "stand": ["yuki"], "talks": "yuki"},
-   {"at": 4, "stand": ["yuki"]},
-   {"at": 5, "stand": ["yuki"], "talks": "yuki"},
-   {"at": 6, "stand": ["yuki"]},
+   {"at": 2, "stand": ["cafe-owner"], "talks": "cafe-owner"},
+   {"at": 3, "stand": ["cafe-owner", "yuki"], "talks": "yuki"},
+   {"at": 4, "stand": ["cafe-owner", "yuki"]},
+   {"at": 5, "stand": ["cafe-owner", "yuki"], "talks": "yuki"},
+   {"at": 6, "stand": ["cafe-owner", "yuki"]},
    {"at": 7, "stand": ["yuki"], "talks": "yuki"},
    {"at": 8, "stand": ["yuki"]},
    {"at": 10, "stand": ["yuki"], "talks": "yuki"},
@@ -3183,8 +3459,10 @@
   ],
   "265": [
    {"at": 1, "stand": []},
-   {"at": 6, "stand": ["kei"], "talks": "kei"},
-   {"at": 7, "stand": ["kei"]},
+   {"at": 3, "stand": ["cafe-owner"], "talks": "cafe-owner"},
+   {"at": 4, "stand": ["cafe-owner"]},
+   {"at": 6, "stand": ["cafe-owner", "kei"], "talks": "kei"},
+   {"at": 7, "stand": ["cafe-owner", "kei"]},
    {"at": 8, "stand": ["kei"], "talks": "kei"},
    {"at": 9, "stand": ["kei"]},
    {"at": 10, "stand": ["kei"], "talks": "kei"},
@@ -3410,7 +3688,11 @@
    {"at": 17, "stand": ["jun-winter-calm", "sota-winter"]}
   ],
   "284": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["boss"], "talks": "boss"},
+   {"at": 4, "stand": ["boss"]},
+   {"at": 5, "stand": ["boss"], "talks": "boss"},
+   {"at": 6, "stand": ["boss"]}
   ],
   "285": [
    {"at": 1, "stand": []},
@@ -3424,13 +3706,25 @@
    {"at": 1, "stand": []}
   ],
   "288": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["boss"], "talks": "boss"},
+   {"at": 4, "stand": ["boss"]},
+   {"at": 5, "stand": ["boss"], "talks": "boss"},
+   {"at": 6, "stand": ["boss"]},
+   {"at": 7, "stand": []}
   ],
   "289": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 4, "stand": ["boss"], "talks": "boss"},
+   {"at": 5, "stand": ["boss"]},
+   {"at": 6, "stand": ["boss"], "talks": "boss"},
+   {"at": 7, "stand": ["boss"]},
+   {"at": 10, "stand": []}
   ],
   "290": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["boss"], "talks": "boss"},
+   {"at": 4, "stand": []}
   ],
   "291": [
    {"at": 1, "stand": []},
@@ -3590,7 +3884,18 @@
    {"at": 1, "stand": []}
   ],
   "309": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["ito"], "talks": "ito"},
+   {"at": 4, "stand": ["ito"]},
+   {"at": 6, "stand": ["ito"], "talks": "ito"},
+   {"at": 7, "stand": ["ito"]},
+   {"at": 8, "stand": ["ito"], "talks": "ito"},
+   {"at": 9, "stand": ["ito"]},
+   {"at": 12, "stand": ["ito"], "talks": "ito"},
+   {"at": 13, "stand": ["ito"]},
+   {"at": 14, "stand": ["ito"], "talks": "ito"},
+   {"at": 15, "stand": ["ito"]},
+   {"at": 17, "stand": ["ito"], "talks": "ito"}
   ],
   "310": [
    {"at": 1, "stand": []},
@@ -3668,8 +3973,11 @@
    {"at": 7, "stand": ["sota-2", "nana"], "talks": "sota-2"},
    {"at": 8, "stand": ["sota-2", "nana"], "talks": "nana"},
    {"at": 9, "stand": ["sota-2", "nana"]},
-   {"at": 12, "stand": ["nana-calm"], "talks": "nana-calm"},
-   {"at": 13, "stand": ["nana-calm"]}
+   {"at": 11, "stand": ["cafe-owner", "nana"], "talks": "cafe-owner"},
+   {"at": 12, "stand": ["cafe-owner", "nana-calm"], "talks": "nana-calm"},
+   {"at": 13, "stand": ["cafe-owner", "nana-calm"]},
+   {"at": 14, "stand": ["cafe-owner", "nana-calm"], "talks": "cafe-owner"},
+   {"at": 15, "stand": ["cafe-owner", "nana-calm"]}
   ],
   "316": [
    {"at": 1, "stand": []},
@@ -3848,17 +4156,28 @@
   ],
   "329": [
    {"at": 1, "stand": []},
-   {"at": 3, "stand": ["nana-winter"], "talks": "nana-winter"},
-   {"at": 4, "stand": ["nana-winter"]},
+   {"at": 2, "stand": ["okada"], "talks": "okada"},
+   {"at": 3, "stand": ["okada", "nana-winter"], "talks": "nana-winter"},
+   {"at": 4, "stand": ["okada", "nana-winter"], "talks": "okada"},
    {"at": 5, "stand": []},
    {"at": 6, "stand": ["jun-winter-1"], "talks": "jun-winter-1"},
    {"at": 7, "stand": ["jun-winter-1"]},
+   {"at": 8, "stand": ["jun-winter-1", "hara"], "talks": "hara"},
    {"at": 9, "stand": []},
-   {"at": 11, "stand": ["aya"], "talks": "aya"},
-   {"at": 12, "stand": ["aya"]}
+   {"at": 10, "stand": ["hara"], "talks": "hara"},
+   {"at": 11, "stand": ["hara", "aya"], "talks": "aya"},
+   {"at": 12, "stand": ["hara", "aya"], "talks": "hara"},
+   {"at": 13, "stand": ["hara", "aya"]}
   ],
   "330": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["hara"], "talks": "hara"},
+   {"at": 3, "stand": []},
+   {"at": 6, "stand": ["okada"], "talks": "okada"},
+   {"at": 7, "stand": ["okada"]},
+   {"at": 8, "stand": ["okada"], "talks": "okada"},
+   {"at": 9, "stand": ["okada"]},
+   {"at": 10, "stand": ["okada"], "talks": "okada"}
   ],
   "331": [
    {"at": 1, "stand": []},
@@ -3867,38 +4186,61 @@
    {"at": 6, "stand": ["jun", "aya"], "talks": "jun"},
    {"at": 7, "stand": ["jun", "mori"], "talks": "mori"},
    {"at": 8, "stand": ["jun", "mori"]},
-   {"at": 11, "stand": ["mori"]},
-   {"at": 12, "stand": []}
+   {"at": 11, "stand": ["okada", "mori"], "talks": "okada"},
+   {"at": 12, "stand": ["okada"]}
   ],
   "332": [
    {"at": 1, "stand": []},
-   {"at": 4, "stand": ["rin"], "talks": "rin"},
-   {"at": 5, "stand": ["rin"]},
-   {"at": 6, "stand": ["rin"], "talks": "rin"},
+   {"at": 2, "stand": ["okada"], "talks": "okada"},
+   {"at": 3, "stand": ["okada"]},
+   {"at": 4, "stand": ["okada", "rin"], "talks": "rin"},
+   {"at": 5, "stand": ["okada", "rin"]},
+   {"at": 6, "stand": ["okada", "rin"], "talks": "rin"},
    {"at": 7, "stand": ["rin"]}
   ],
   "333": [
    {"at": 1, "stand": []},
-   {"at": 5, "stand": ["rin"], "talks": "rin"},
-   {"at": 6, "stand": ["rin"]},
-   {"at": 8, "stand": ["rin", "nana"], "talks": "nana"},
-   {"at": 9, "stand": ["kei-1", "nana"], "talks": "kei-1"},
-   {"at": 10, "stand": ["kei-1", "nana"]}
+   {"at": 3, "stand": ["okada"], "talks": "okada"},
+   {"at": 4, "stand": ["okada"]},
+   {"at": 5, "stand": ["okada", "rin"], "talks": "rin"},
+   {"at": 6, "stand": ["okada", "rin"]},
+   {"at": 8, "stand": ["nana", "rin"], "talks": "nana"},
+   {"at": 9, "stand": ["nana", "kei-1"], "talks": "kei-1"},
+   {"at": 10, "stand": ["nana", "kei-1"]}
   ],
   "334": [
    {"at": 1, "stand": []},
    {"at": 3, "stand": ["nana-winter"], "talks": "nana-winter"},
    {"at": 4, "stand": ["nana-winter"]},
-   {"at": 8, "stand": []}
+   {"at": 6, "stand": ["nana-winter", "hara"], "talks": "hara"},
+   {"at": 7, "stand": ["nana-winter", "hara"]},
+   {"at": 8, "stand": ["hara"], "talks": "hara"},
+   {"at": 9, "stand": ["hara"]},
+   {"at": 10, "stand": ["hara"], "talks": "hara"},
+   {"at": 11, "stand": ["hara"]},
+   {"at": 12, "stand": ["hara"], "talks": "hara"},
+   {"at": 13, "stand": ["hara"]}
   ],
   "335": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": ["hara"], "talks": "hara"},
+   {"at": 2, "stand": ["hara"]}
   ],
   "336": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["hara"], "talks": "hara"},
+   {"at": 4, "stand": ["hara"]},
+   {"at": 5, "stand": ["hara"], "talks": "hara"},
+   {"at": 6, "stand": ["hara"]},
+   {"at": 7, "stand": ["hara"], "talks": "hara"},
+   {"at": 8, "stand": ["hara"]}
   ],
   "337": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["hara"], "talks": "hara"},
+   {"at": 4, "stand": ["hara"]},
+   {"at": 5, "stand": ["hara"], "talks": "hara"},
+   {"at": 6, "stand": ["hara"]},
+   {"at": 7, "stand": ["hara"], "talks": "hara"}
   ],
   "338": [
    {"at": 1, "stand": []},
@@ -3915,14 +4257,17 @@
   "339": [
    {"at": 1, "stand": []},
    {"at": 3, "stand": ["rin-1"], "talks": "rin-1"},
-   {"at": 4, "stand": ["rin-1"]},
-   {"at": 5, "stand": ["rin"], "talks": "rin"},
-   {"at": 6, "stand": ["rin"]},
-   {"at": 11, "stand": []},
-   {"at": 14, "stand": ["rin-1"], "talks": "rin-1"},
-   {"at": 15, "stand": ["rin-1"]},
-   {"at": 16, "stand": ["rin-2"], "talks": "rin-2"},
-   {"at": 17, "stand": ["rin-2"]},
+   {"at": 4, "stand": ["rin-1", "rin-pupil"], "talks": "rin-pupil"},
+   {"at": 5, "stand": ["rin", "rin-pupil"], "talks": "rin"},
+   {"at": 6, "stand": ["rin", "rin-pupil"]},
+   {"at": 8, "stand": ["rin", "rin-pupil"], "talks": "rin-pupil"},
+   {"at": 9, "stand": ["rin", "rin-pupil"]},
+   {"at": 11, "stand": ["rin-pupil"]},
+   {"at": 13, "stand": ["rin-pupil"], "talks": "rin-pupil"},
+   {"at": 14, "stand": ["rin-1", "rin-pupil"], "talks": "rin-1"},
+   {"at": 15, "stand": ["rin-1", "rin-pupil"]},
+   {"at": 16, "stand": ["rin-2", "rin-pupil"], "talks": "rin-2"},
+   {"at": 17, "stand": ["rin-2", "rin-pupil"]},
    {"at": 18, "stand": ["rin"], "talks": "rin"},
    {"at": 19, "stand": ["rin"]},
    {"at": 20, "stand": ["rin"], "talks": "rin"},
@@ -3981,7 +4326,13 @@
    {"at": 19, "stand": ["yuki-winter"]}
   ],
   "344": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 9, "stand": ["nagata"], "talks": "nagata"},
+   {"at": 10, "stand": ["nagata"]},
+   {"at": 11, "stand": ["nagata"], "talks": "nagata"},
+   {"at": 12, "stand": ["nagata"]},
+   {"at": 13, "stand": ["nagata"], "talks": "nagata"},
+   {"at": 14, "stand": ["nagata"]}
   ],
   "345": [
    {"at": 1, "stand": []}
@@ -4111,28 +4462,45 @@
   "355": [
    {"at": 1, "stand": []},
    {"at": 2, "stand": ["yuki-winter-2"], "talks": "yuki-winter-2"},
-   {"at": 3, "stand": ["yuki-winter-2"]},
-   {"at": 6, "stand": ["yuki-winter-2"], "talks": "yuki-winter-2"},
-   {"at": 7, "stand": ["yuki-winter-2"]},
-   {"at": 9, "stand": ["yuki-winter-2"], "talks": "yuki-winter-2"},
-   {"at": 10, "stand": ["yuki-winter-2"]},
+   {"at": 3, "stand": ["yuki-winter-2", "yuki-mother"], "talks": "yuki-mother"},
+   {"at": 4, "stand": ["yuki-winter-2", "yuki-mother"]},
+   {"at": 5, "stand": ["yuki-winter-2", "yuki-mother"], "talks": "yuki-mother"},
+   {"at": 6, "stand": ["yuki-winter-2", "yuki-mother"], "talks": "yuki-winter-2"},
+   {"at": 7, "stand": ["yuki-winter-2", "yuki-mother"], "talks": "yuki-mother"},
+   {"at": 8, "stand": ["yuki-winter-2", "yuki-mother"]},
+   {"at": 9, "stand": ["yuki-winter-2", "yuki-mother"], "talks": "yuki-winter-2"},
+   {"at": 10, "stand": ["yuki-winter-2", "yuki-mother"]},
    {"at": 12, "stand": ["yuki-winter"], "talks": "yuki-winter"},
    {"at": 13, "stand": ["yuki-winter"]},
    {"at": 14, "stand": []},
-   {"at": 16, "stand": ["yuki"], "talks": "yuki"},
-   {"at": 17, "stand": ["yuki"]}
+   {"at": 15, "stand": ["yuki-mother"], "talks": "yuki-mother"},
+   {"at": 16, "stand": ["yuki-mother", "yuki"], "talks": "yuki"},
+   {"at": 17, "stand": ["yuki-mother", "yuki"], "talks": "yuki-mother"},
+   {"at": 18, "stand": ["yuki-mother", "yuki"]}
   ],
   "356": [
    {"at": 1, "stand": []},
-   {"at": 6, "stand": ["yuki-1"], "talks": "yuki-1"},
-   {"at": 7, "stand": ["yuki-1"]},
-   {"at": 8, "stand": ["yuki"], "talks": "yuki"},
-   {"at": 9, "stand": ["yuki"]}
+   {"at": 2, "stand": ["yuki-mother"], "talks": "yuki-mother"},
+   {"at": 3, "stand": ["yuki-mother"]},
+   {"at": 4, "stand": ["yuki-mother"], "talks": "yuki-mother"},
+   {"at": 5, "stand": ["yuki-mother"]},
+   {"at": 6, "stand": ["yuki-mother", "yuki-1"], "talks": "yuki-1"},
+   {"at": 7, "stand": ["yuki-mother", "yuki-1"], "talks": "yuki-mother"},
+   {"at": 8, "stand": ["yuki-mother", "yuki"], "talks": "yuki"},
+   {"at": 9, "stand": ["yuki-mother", "yuki"]},
+   {"at": 10, "stand": ["yuki-mother", "yuki"], "talks": "yuki-mother"},
+   {"at": 11, "stand": ["yuki-mother", "yuki"]}
   ],
   "357": [
    {"at": 1, "stand": []},
-   {"at": 5, "stand": ["yuki-2"], "talks": "yuki-2"},
-   {"at": 6, "stand": ["yuki-2"]}
+   {"at": 2, "stand": ["yuki-mother"], "talks": "yuki-mother"},
+   {"at": 3, "stand": ["yuki-mother"]},
+   {"at": 4, "stand": ["yuki-mother"], "talks": "yuki-mother"},
+   {"at": 5, "stand": ["yuki-mother", "yuki-2"], "talks": "yuki-2"},
+   {"at": 6, "stand": ["yuki-mother", "yuki-2"], "talks": "yuki-mother"},
+   {"at": 7, "stand": ["yuki-mother", "yuki-2"]},
+   {"at": 8, "stand": ["yuki-mother", "yuki-2"], "talks": "yuki-mother"},
+   {"at": 9, "stand": ["yuki-mother", "yuki-2"]}
   ],
   "358": [
    {"at": 1, "stand": []},
@@ -4152,24 +4520,45 @@
    {"at": 16, "stand": ["sota", "jun-calm"], "talks": "jun-calm"},
    {"at": 17, "stand": ["sota-2", "jun-calm"], "talks": "sota-2"},
    {"at": 18, "stand": ["sota-2", "jun-calm"]},
-   {"at": 21, "stand": ["sota-2", "kei-1"], "talks": "kei-1"},
-   {"at": 22, "stand": ["kei-1"]},
-   {"at": 23, "stand": ["sota-2", "kei-1"], "talks": "sota-2"},
-   {"at": 24, "stand": ["sota-2", "jun"], "talks": "jun"},
-   {"at": 25, "stand": ["sota-2", "jun"]},
-   {"at": 26, "stand": ["sota-2", "jun"], "talks": "jun"}
+   {"at": 19, "stand": ["sota-2", "neighbour"], "talks": "neighbour"},
+   {"at": 20, "stand": ["sota-2", "neighbour"]},
+   {"at": 21, "stand": ["kei-1", "neighbour"], "talks": "kei-1"},
+   {"at": 22, "stand": ["kei-1", "neighbour"]},
+   {"at": 23, "stand": ["kei-1", "sota-2"], "talks": "sota-2"},
+   {"at": 24, "stand": ["jun", "sota-2"], "talks": "jun"},
+   {"at": 25, "stand": ["jun", "sota-2"]},
+   {"at": 26, "stand": ["jun", "sota-2"], "talks": "jun"}
   ],
   "359": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["boss"], "talks": "boss"},
+   {"at": 3, "stand": ["boss"]},
+   {"at": 4, "stand": []}
   ],
   "360": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 3, "stand": ["suzuki"]},
+   {"at": 5, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 6, "stand": ["suzuki"]},
+   {"at": 8, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 9, "stand": ["suzuki"]},
+   {"at": 10, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 11, "stand": ["suzuki"]}
   ],
   "361": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 3, "stand": ["suzuki"]},
+   {"at": 6, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 7, "stand": ["suzuki"]},
+   {"at": 8, "stand": ["suzuki"], "talks": "suzuki"}
   ],
   "362": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 4, "stand": ["suzuki"]},
+   {"at": 5, "stand": []}
   ],
   "363": [
    {"at": 1, "stand": []}
@@ -4183,63 +4572,135 @@
   ],
   "365": [
    {"at": 1, "stand": []},
+   {"at": 3, "stand": ["father"], "talks": "father"},
+   {"at": 4, "stand": ["father"]},
+   {"at": 5, "stand": ["father"], "talks": "father"},
+   {"at": 6, "stand": ["father"]},
+   {"at": 7, "stand": []},
    {"at": 8, "stand": ["mori"], "talks": "mori"},
-   {"at": 9, "stand": ["mori"]},
-   {"at": 10, "stand": ["mori"], "talks": "mori"},
-   {"at": 11, "stand": ["mori"]},
-   {"at": 13, "stand": ["mori"], "talks": "mori"},
-   {"at": 14, "stand": ["mori"]}
+   {"at": 9, "stand": ["mori", "father"], "talks": "father"},
+   {"at": 10, "stand": ["mori", "father"], "talks": "mori"},
+   {"at": 11, "stand": ["mori", "father"]},
+   {"at": 12, "stand": ["mori", "father"], "talks": "father"},
+   {"at": 13, "stand": ["mori", "father"], "talks": "mori"},
+   {"at": 14, "stand": ["mori", "father"]}
   ],
   "366": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["father"], "talks": "father"},
+   {"at": 3, "stand": ["father"]},
+   {"at": 4, "stand": ["father"], "talks": "father"},
+   {"at": 5, "stand": ["father"]},
+   {"at": 6, "stand": ["father"], "talks": "father"},
+   {"at": 7, "stand": ["father"]}
   ],
   "367": [
    {"at": 1, "stand": []},
    {"at": 2, "stand": ["mori-1"], "talks": "mori-1"},
-   {"at": 3, "stand": ["mori-1"]},
-   {"at": 7, "stand": []}
+   {"at": 3, "stand": ["mori-1", "father"], "talks": "father"},
+   {"at": 4, "stand": ["mori-1", "father"]},
+   {"at": 5, "stand": ["mori-1", "father"], "talks": "father"},
+   {"at": 6, "stand": ["mori-1", "father"]},
+   {"at": 7, "stand": ["father"], "talks": "father"},
+   {"at": 8, "stand": ["father"]}
   ],
   "368": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["father"], "talks": "father"},
+   {"at": 4, "stand": ["father"]},
+   {"at": 5, "stand": ["father"], "talks": "father"},
+   {"at": 6, "stand": ["father"]},
+   {"at": 10, "stand": ["father"], "talks": "father"},
+   {"at": 11, "stand": ["father"]},
+   {"at": 12, "stand": ["father"], "talks": "father"},
+   {"at": 13, "stand": []}
   ],
   "369": [
    {"at": 1, "stand": []},
-   {"at": 8, "stand": ["mori"], "talks": "mori"},
-   {"at": 9, "stand": ["mori"]},
-   {"at": 10, "stand": ["mori", "jun"], "talks": "jun"},
+   {"at": 2, "stand": ["toru"], "talks": "toru"},
+   {"at": 3, "stand": ["toru"]},
+   {"at": 5, "stand": ["toru"], "talks": "toru"},
+   {"at": 6, "stand": ["toru"]},
+   {"at": 7, "stand": ["toru"], "talks": "toru"},
+   {"at": 8, "stand": ["toru", "mori"], "talks": "mori"},
+   {"at": 9, "stand": ["toru", "mori"], "talks": "toru"},
+   {"at": 10, "stand": ["toru", "jun"], "talks": "jun"},
    {"at": 11, "stand": []},
-   {"at": 13, "stand": ["mori-1"], "talks": "mori-1"},
-   {"at": 14, "stand": ["mori-1"]}
+   {"at": 12, "stand": ["toru"], "talks": "toru"},
+   {"at": 13, "stand": ["toru", "mori-1"], "talks": "mori-1"},
+   {"at": 14, "stand": ["toru", "mori-1"]},
+   {"at": 15, "stand": ["toru", "mori-1"], "talks": "toru"}
   ],
   "370": [
    {"at": 1, "stand": []},
-   {"at": 4, "stand": ["jun"], "talks": "jun"},
-   {"at": 5, "stand": ["jun"]}
+   {"at": 2, "stand": ["toru"], "talks": "toru"},
+   {"at": 3, "stand": ["toru"]},
+   {"at": 4, "stand": ["toru", "jun"], "talks": "jun"},
+   {"at": 5, "stand": ["toru", "jun"]},
+   {"at": 6, "stand": ["toru", "jun"], "talks": "toru"},
+   {"at": 7, "stand": ["toru", "jun"]}
   ],
   "371": [
    {"at": 1, "stand": []},
    {"at": 2, "stand": ["mori"], "talks": "mori"},
    {"at": 3, "stand": ["mori", "jun-1"], "talks": "jun-1"},
-   {"at": 4, "stand": ["mori", "jun-1"]},
-   {"at": 7, "stand": ["jun-1"]},
-   {"at": 8, "stand": []}
+   {"at": 4, "stand": ["toru", "jun-1"], "talks": "toru"},
+   {"at": 5, "stand": ["toru", "jun-1"]},
+   {"at": 7, "stand": ["toru", "jun-1"], "talks": "toru"},
+   {"at": 8, "stand": ["toru"]}
   ],
   "372": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 5, "stand": ["toru"], "talks": "toru"},
+   {"at": 6, "stand": ["toru"]},
+   {"at": 7, "stand": ["toru"], "talks": "toru"},
+   {"at": 8, "stand": ["toru"]},
+   {"at": 11, "stand": ["toru"], "talks": "toru"},
+   {"at": 12, "stand": ["toru"]}
   ],
   "373": [
    {"at": 1, "stand": []},
-   {"at": 13, "stand": ["mori"], "talks": "mori"},
-   {"at": 14, "stand": []}
+   {"at": 2, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 3, "stand": ["kaneda"]},
+   {"at": 5, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 6, "stand": ["kaneda"]},
+   {"at": 8, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 9, "stand": ["kaneda"]},
+   {"at": 10, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 11, "stand": ["kaneda"]},
+   {"at": 13, "stand": ["kaneda", "mori"], "talks": "mori"},
+   {"at": 14, "stand": []},
+   {"at": 15, "stand": ["kaneda"], "talks": "kaneda"}
   ],
   "374": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 4, "stand": ["kaneda"]},
+   {"at": 5, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 6, "stand": ["kaneda"]},
+   {"at": 7, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 8, "stand": ["kaneda"]}
   ],
   "375": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 4, "stand": ["kaneda"]},
+   {"at": 6, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 7, "stand": ["kaneda"]},
+   {"at": 8, "stand": ["kaneda"], "talks": "kaneda"}
   ],
   "376": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 4, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 5, "stand": ["kaneda"]},
+   {"at": 6, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 7, "stand": ["kaneda"]},
+   {"at": 8, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 9, "stand": ["kaneda"]},
+   {"at": 10, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 11, "stand": ["kaneda"]},
+   {"at": 12, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 13, "stand": ["kaneda"]}
   ],
   "377": [
    {"at": 1, "stand": []},
@@ -4275,7 +4736,24 @@
    {"at": 1, "stand": []}
   ],
   "381": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 4, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 5, "stand": ["ishida"]},
+   {"at": 6, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 7, "stand": ["ishida"]},
+   {"at": 9, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 10, "stand": ["ishida"]},
+   {"at": 12, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 13, "stand": ["ishida"]},
+   {"at": 14, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 15, "stand": ["ishida"]},
+   {"at": 17, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 18, "stand": ["ishida"]},
+   {"at": 20, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 21, "stand": ["ishida"]},
+   {"at": 23, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 24, "stand": ["ishida"]},
+   {"at": 25, "stand": ["ishida"], "talks": "ishida"}
   ],
   "382": [
    {"at": 1, "stand": []},
@@ -4294,14 +4772,30 @@
   ],
   "383": [
    {"at": 1, "stand": []},
-   {"at": 12, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 13, "stand": ["sota-winter"]},
-   {"at": 16, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 17, "stand": ["sota-winter"]},
-   {"at": 21, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 22, "stand": ["sota-winter"]},
-   {"at": 26, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 27, "stand": ["sota-winter"]},
+   {"at": 2, "stand": ["tanabe"], "talks": "tanabe"},
+   {"at": 3, "stand": ["tanabe"]},
+   {"at": 4, "stand": ["tanabe"], "talks": "tanabe"},
+   {"at": 5, "stand": ["tanabe"]},
+   {"at": 6, "stand": ["tanabe"], "talks": "tanabe"},
+   {"at": 7, "stand": ["tanabe"]},
+   {"at": 8, "stand": ["tanabe"], "talks": "tanabe"},
+   {"at": 9, "stand": ["tanabe"]},
+   {"at": 11, "stand": ["tanabe"], "talks": "tanabe"},
+   {"at": 12, "stand": ["tanabe", "sota-winter"], "talks": "sota-winter"},
+   {"at": 13, "stand": ["tanabe", "sota-winter"], "talks": "tanabe"},
+   {"at": 14, "stand": ["tanabe", "sota-winter"]},
+   {"at": 15, "stand": ["tanabe", "sota-winter"], "talks": "tanabe"},
+   {"at": 16, "stand": ["tanabe", "sota-winter"], "talks": "sota-winter"},
+   {"at": 17, "stand": ["tanabe", "sota-winter"], "talks": "tanabe"},
+   {"at": 18, "stand": ["tanabe", "sota-winter"]},
+   {"at": 19, "stand": ["tanabe", "sota-winter"], "talks": "tanabe"},
+   {"at": 20, "stand": ["tanabe", "sota-winter"]},
+   {"at": 21, "stand": ["tanabe", "sota-winter"], "talks": "sota-winter"},
+   {"at": 22, "stand": ["tanabe", "sota-winter"], "talks": "tanabe"},
+   {"at": 23, "stand": ["tanabe", "sota-winter"]},
+   {"at": 26, "stand": ["tanabe", "sota-winter"], "talks": "sota-winter"},
+   {"at": 27, "stand": ["tanabe", "sota-winter"], "talks": "tanabe"},
+   {"at": 28, "stand": ["sota-winter"]},
    {"at": 29, "stand": ["sota-winter"], "talks": "sota-winter"},
    {"at": 30, "stand": ["sota-winter"]},
    {"at": 31, "stand": ["sota-winter-2"], "talks": "sota-winter-2"},
@@ -4335,11 +4829,12 @@
    {"at": 10, "stand": ["jun-winter-1"]},
    {"at": 11, "stand": ["jun-winter"], "talks": "jun-winter"},
    {"at": 12, "stand": ["jun-winter"]},
-   {"at": 14, "stand": ["jun-winter-calm"], "talks": "jun-winter-calm"},
-   {"at": 15, "stand": ["jun-winter-calm"]},
-   {"at": 16, "stand": ["jun-winter-calm"], "talks": "jun-winter-calm"},
-   {"at": 17, "stand": ["jun-winter-calm"]},
-   {"at": 19, "stand": ["jun-winter-calm"], "talks": "jun-winter-calm"},
+   {"at": 13, "stand": ["jun-winter", "sleeper"], "talks": "sleeper"},
+   {"at": 14, "stand": ["jun-winter-calm", "sleeper"], "talks": "jun-winter-calm"},
+   {"at": 15, "stand": ["jun-winter-calm", "sleeper"], "talks": "sleeper"},
+   {"at": 16, "stand": ["jun-winter-calm", "sleeper"], "talks": "jun-winter-calm"},
+   {"at": 17, "stand": ["jun-winter-calm", "sleeper"]},
+   {"at": 19, "stand": ["jun-winter-calm", "sleeper"], "talks": "jun-winter-calm"},
    {"at": 20, "stand": ["jun-winter-calm"]},
    {"at": 21, "stand": ["jun-winter-calm"], "talks": "jun-winter-calm"},
    {"at": 22, "stand": ["jun-winter-calm"]},
@@ -4510,8 +5005,12 @@
    {"at": 3, "stand": ["nana-1"]},
    {"at": 4, "stand": ["nana-calm"], "talks": "nana-calm"},
    {"at": 5, "stand": ["nana-calm"]},
-   {"at": 9, "stand": ["nana-calm"], "talks": "nana-calm"},
-   {"at": 10, "stand": ["nana-calm"]}
+   {"at": 6, "stand": ["nana-calm", "cloakroom"], "talks": "cloakroom"},
+   {"at": 7, "stand": ["nana-calm", "cloakroom"]},
+   {"at": 8, "stand": ["nana-calm", "cloakroom"], "talks": "cloakroom"},
+   {"at": 9, "stand": ["nana-calm", "cloakroom"], "talks": "nana-calm"},
+   {"at": 10, "stand": ["nana-calm", "cloakroom"], "talks": "cloakroom"},
+   {"at": 11, "stand": ["nana-calm"]}
   ],
   "396": [
    {"at": 1, "stand": []}
@@ -4537,15 +5036,21 @@
   ],
   "398": [
    {"at": 1, "stand": []},
-   {"at": 3, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 4, "stand": ["sota-winter"]},
-   {"at": 7, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 8, "stand": ["sota-winter"]},
-   {"at": 12, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 13, "stand": ["sota-winter"]},
-   {"at": 15, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 16, "stand": ["sota-winter"]},
-   {"at": 18, "stand": ["sota-winter"], "talks": "sota-winter"},
+   {"at": 2, "stand": ["radish-seller"], "talks": "radish-seller"},
+   {"at": 3, "stand": ["radish-seller", "sota-winter"], "talks": "sota-winter"},
+   {"at": 4, "stand": ["radish-seller", "sota-winter"], "talks": "radish-seller"},
+   {"at": 5, "stand": ["radish-seller", "sota-winter"]},
+   {"at": 7, "stand": ["radish-seller", "sota-winter"], "talks": "sota-winter"},
+   {"at": 8, "stand": ["radish-seller", "sota-winter"]},
+   {"at": 9, "stand": ["sota-winter"]},
+   {"at": 11, "stand": ["fish-seller", "sota-winter"], "talks": "fish-seller"},
+   {"at": 12, "stand": ["fish-seller", "sota-winter"], "talks": "sota-winter"},
+   {"at": 13, "stand": ["fish-seller", "sota-winter"]},
+   {"at": 14, "stand": ["fish-seller", "sota-winter"], "talks": "fish-seller"},
+   {"at": 15, "stand": ["fish-seller", "sota-winter"], "talks": "sota-winter"},
+   {"at": 16, "stand": ["fish-seller", "sota-winter"]},
+   {"at": 17, "stand": ["fish-seller", "sota-winter"], "talks": "fish-seller"},
+   {"at": 18, "stand": ["fish-seller", "sota-winter"], "talks": "sota-winter"},
    {"at": 19, "stand": ["sota-winter"]},
    {"at": 20, "stand": ["sota-winter-2"], "talks": "sota-winter-2"},
    {"at": 21, "stand": ["sota-winter-2"]},
@@ -4558,7 +5063,13 @@
    {"at": 28, "stand": ["sota-winter"], "talks": "sota-winter"}
   ],
   "399": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["ito"], "talks": "ito"},
+   {"at": 3, "stand": ["ito"]},
+   {"at": 4, "stand": ["ito"], "talks": "ito"},
+   {"at": 5, "stand": ["ito"]},
+   {"at": 6, "stand": ["ito"], "talks": "ito"},
+   {"at": 7, "stand": []}
   ],
   "400": [
    {"at": 1, "stand": []},
@@ -4681,19 +5192,27 @@
   ],
   "407": [
    {"at": 1, "stand": []},
-   {"at": 4, "stand": ["jun-winter-1"], "talks": "jun-winter-1"},
-   {"at": 5, "stand": ["jun-winter-1"]},
-   {"at": 8, "stand": ["jun-winter-1"], "talks": "jun-winter-1"},
-   {"at": 9, "stand": ["jun-winter-1"]},
-   {"at": 13, "stand": []},
-   {"at": 14, "stand": ["jun-winter"], "talks": "jun-winter"},
+   {"at": 3, "stand": ["ito"], "talks": "ito"},
+   {"at": 4, "stand": ["ito", "jun-winter-1"], "talks": "jun-winter-1"},
+   {"at": 5, "stand": ["ito", "jun-winter-1"]},
+   {"at": 7, "stand": ["ito", "jun-winter-1"], "talks": "ito"},
+   {"at": 8, "stand": ["ito", "jun-winter-1"], "talks": "jun-winter-1"},
+   {"at": 9, "stand": ["ito", "jun-winter-1"]},
+   {"at": 10, "stand": ["ito", "jun-winter-1"], "talks": "ito"},
+   {"at": 11, "stand": ["ito", "jun-winter-1"]},
+   {"at": 13, "stand": ["ito"], "talks": "ito"},
+   {"at": 14, "stand": ["ito", "jun-winter"], "talks": "jun-winter"},
    {"at": 15, "stand": ["jun-winter"]}
   ],
   "422": [
    {"at": 1, "stand": []},
    {"at": 6, "stand": ["jun-winter-calm"], "talks": "jun-winter-calm"},
    {"at": 7, "stand": ["jun-winter-calm", "nana-winter-calm"], "talks": "nana-winter-calm"},
-   {"at": 8, "stand": []}
+   {"at": 8, "stand": []},
+   {"at": 9, "stand": ["ito"], "talks": "ito"},
+   {"at": 10, "stand": ["ito"]},
+   {"at": 11, "stand": ["ito"], "talks": "ito"},
+   {"at": 12, "stand": ["ito"]}
   ],
   "408": [
    {"at": 1, "stand": []},
@@ -4702,16 +5221,18 @@
    {"at": 5, "stand": ["rin-2", "nana"], "talks": "rin-2"},
    {"at": 6, "stand": ["rin-2", "nana"], "talks": "nana"},
    {"at": 7, "stand": ["rin-2", "nana"]},
-   {"at": 10, "stand": ["rin", "nana"], "talks": "rin"},
-   {"at": 11, "stand": ["rin"]},
-   {"at": 12, "stand": ["rin"], "talks": "rin"},
+   {"at": 8, "stand": ["rin-pupil", "nana"], "talks": "rin-pupil"},
+   {"at": 9, "stand": ["rin-pupil", "nana"]},
+   {"at": 10, "stand": ["rin-pupil", "rin"], "talks": "rin"},
+   {"at": 11, "stand": ["rin-pupil", "rin"], "talks": "rin-pupil"},
+   {"at": 12, "stand": ["rin-pupil", "rin"], "talks": "rin"},
    {"at": 13, "stand": ["rin"]},
-   {"at": 14, "stand": ["rin", "kei"], "talks": "kei"},
-   {"at": 15, "stand": ["rin", "kei"]},
+   {"at": 14, "stand": ["kei", "rin"], "talks": "kei"},
+   {"at": 15, "stand": ["kei", "rin"]},
    {"at": 17, "stand": ["kei"], "talks": "kei"},
    {"at": 18, "stand": ["kei"]},
-   {"at": 20, "stand": ["rin-2", "kei"], "talks": "rin-2"},
-   {"at": 21, "stand": ["rin-2", "kei"]},
+   {"at": 20, "stand": ["kei", "rin-2"], "talks": "rin-2"},
+   {"at": 21, "stand": ["kei", "rin-2"]},
    {"at": 22, "stand": ["rin"], "talks": "rin"}
   ],
   "409": [
@@ -4746,11 +5267,11 @@
    {"at": 12, "stand": ["rin"], "talks": "rin"}
   ],
   "411": [
-   {"at": 1, "stand": []},
-   {"at": 3, "stand": ["rin"], "talks": "rin"},
+   {"at": 1, "stand": ["kuroki"]},
+   {"at": 3, "stand": ["kuroki", "rin"], "talks": "rin"},
    {"at": 4, "stand": ["rin"]},
-   {"at": 5, "stand": ["rin", "mori"], "talks": "mori"},
-   {"at": 6, "stand": ["rin", "mori"]},
+   {"at": 5, "stand": ["mori", "rin"], "talks": "mori"},
+   {"at": 6, "stand": ["mori", "rin"]},
    {"at": 10, "stand": ["rin"]},
    {"at": 11, "stand": []},
    {"at": 14, "stand": ["kei"], "talks": "kei"},
@@ -4777,51 +5298,68 @@
    {"at": 14, "stand": ["rin-winter", "mori-winter"]},
    {"at": 15, "stand": ["rin-winter", "mori-winter"], "talks": "rin-winter"},
    {"at": 16, "stand": ["rin-winter", "mori-winter"]},
-   {"at": 18, "stand": ["rin-winter"], "talks": "rin-winter"},
-   {"at": 19, "stand": ["rin-winter"]}
+   {"at": 17, "stand": ["rin-winter", "rin-pupil"], "talks": "rin-pupil"},
+   {"at": 18, "stand": ["rin-winter", "rin-pupil"], "talks": "rin-winter"},
+   {"at": 19, "stand": ["rin-winter", "rin-pupil"], "talks": "rin-pupil"},
+   {"at": 20, "stand": ["rin-winter", "rin-pupil"]}
   ],
   "413": [
    {"at": 1, "stand": []},
-   {"at": 5, "stand": ["aya-winter"], "talks": "aya-winter"},
-   {"at": 6, "stand": ["aya-winter"]},
-   {"at": 8, "stand": ["aya-winter", "kei-winter"], "talks": "kei-winter"},
-   {"at": 9, "stand": ["aya-winter", "kei-winter"]},
-   {"at": 10, "stand": ["kei-winter"]},
-   {"at": 11, "stand": ["sota-winter", "kei-winter"], "talks": "sota-winter"},
-   {"at": 12, "stand": ["sota-winter", "kei-winter"]},
+   {"at": 4, "stand": ["nurse"], "talks": "nurse"},
+   {"at": 5, "stand": ["nurse", "aya-winter"], "talks": "aya-winter"},
+   {"at": 6, "stand": ["nurse", "aya-winter"], "talks": "nurse"},
+   {"at": 7, "stand": ["nurse", "aya-winter"]},
+   {"at": 8, "stand": ["nurse", "kei-winter"], "talks": "kei-winter"},
+   {"at": 9, "stand": ["nurse", "kei-winter"], "talks": "nurse"},
+   {"at": 10, "stand": ["nurse", "kei-winter"]},
+   {"at": 11, "stand": ["nurse", "sota-winter"], "talks": "sota-winter"},
+   {"at": 12, "stand": ["nurse", "sota-winter"]},
    {"at": 13, "stand": ["sota-winter"]},
-   {"at": 14, "stand": ["sota-winter", "nana-winter-1"], "talks": "nana-winter-1"},
-   {"at": 15, "stand": ["sota-winter", "nana-winter-1"]},
-   {"at": 16, "stand": ["mio-winter", "nana-winter-1"], "talks": "mio-winter"},
-   {"at": 17, "stand": ["mio-winter", "nana-winter-1"]},
-   {"at": 19, "stand": ["mio-winter", "rin-winter"], "talks": "rin-winter"},
-   {"at": 20, "stand": ["mio-winter", "rin-winter"]},
+   {"at": 14, "stand": ["nana-winter-1", "sota-winter"], "talks": "nana-winter-1"},
+   {"at": 15, "stand": ["nana-winter-1", "sota-winter"]},
+   {"at": 16, "stand": ["nana-winter-1", "mio-winter"], "talks": "mio-winter"},
+   {"at": 17, "stand": ["nana-winter-1", "mio-winter"]},
+   {"at": 19, "stand": ["rin-winter", "mio-winter"], "talks": "rin-winter"},
+   {"at": 20, "stand": ["rin-winter", "mio-winter"]},
    {"at": 21, "stand": ["rin-winter"]}
   ],
   "414": [
    {"at": 1, "stand": []},
-   {"at": 3, "stand": ["kei"], "talks": "kei"},
-   {"at": 4, "stand": ["kei"]},
-   {"at": 8, "stand": []},
-   {"at": 9, "stand": ["rin-2"], "talks": "rin-2"},
-   {"at": 10, "stand": ["rin-2"]},
-   {"at": 13, "stand": ["rin-2", "aya"], "talks": "aya"},
-   {"at": 14, "stand": ["aya"]}
+   {"at": 2, "stand": ["doctor"], "talks": "doctor"},
+   {"at": 3, "stand": ["doctor", "kei"], "talks": "kei"},
+   {"at": 4, "stand": ["doctor", "kei"], "talks": "doctor"},
+   {"at": 5, "stand": ["doctor", "kei"]},
+   {"at": 6, "stand": ["kei"]},
+   {"at": 8, "stand": ["mori-pajamas"], "talks": "mori-pajamas"},
+   {"at": 9, "stand": ["mori-pajamas", "rin-2"], "talks": "rin-2"},
+   {"at": 10, "stand": ["mori-pajamas", "rin-2"], "talks": "mori-pajamas"},
+   {"at": 11, "stand": ["mori-pajamas", "rin-2"]},
+   {"at": 13, "stand": ["mori-pajamas", "aya"], "talks": "aya"},
+   {"at": 14, "stand": ["mori-pajamas", "aya"], "talks": "mori-pajamas"},
+   {"at": 15, "stand": ["mori-pajamas", "aya"]},
+   {"at": 16, "stand": ["mori-pajamas", "aya"], "talks": "mori-pajamas"}
   ],
   "415": [
-   {"at": 1, "stand": []},
-   {"at": 2, "stand": ["jun-1"], "talks": "jun-1"},
-   {"at": 3, "stand": ["jun-1"]},
-   {"at": 7, "stand": []},
-   {"at": 10, "stand": ["rin"], "talks": "rin"},
-   {"at": 11, "stand": ["rin"]},
-   {"at": 13, "stand": ["rin", "sota"], "talks": "sota"},
-   {"at": 14, "stand": ["rin", "sota"]},
-   {"at": 15, "stand": ["sota"]},
-   {"at": 17, "stand": ["aya", "sota"], "talks": "aya"},
-   {"at": 18, "stand": ["aya"]},
-   {"at": 20, "stand": ["aya"], "talks": "aya"},
-   {"at": 21, "stand": ["aya"]}
+   {"at": 1, "stand": ["mori-pajamas"], "talks": "mori-pajamas"},
+   {"at": 2, "stand": ["mori-pajamas", "jun-1"], "talks": "jun-1"},
+   {"at": 3, "stand": ["mori-pajamas", "jun-1"], "talks": "mori-pajamas"},
+   {"at": 4, "stand": ["mori-pajamas", "jun-1"]},
+   {"at": 5, "stand": ["mori-pajamas", "jun-1"], "talks": "mori-pajamas"},
+   {"at": 7, "stand": ["mori-pajamas"]},
+   {"at": 8, "stand": ["mori-pajamas"], "talks": "mori-pajamas"},
+   {"at": 9, "stand": ["mori-pajamas"]},
+   {"at": 10, "stand": ["mori-pajamas", "rin"], "talks": "rin"},
+   {"at": 11, "stand": ["mori-pajamas", "rin"], "talks": "mori-pajamas"},
+   {"at": 12, "stand": ["mori-pajamas", "rin"]},
+   {"at": 13, "stand": ["mori-pajamas", "sota"], "talks": "sota"},
+   {"at": 14, "stand": ["mori-pajamas", "sota"], "talks": "mori-pajamas"},
+   {"at": 15, "stand": ["mori-pajamas", "sota"]},
+   {"at": 17, "stand": ["mori-pajamas", "aya"], "talks": "aya"},
+   {"at": 18, "stand": ["mori-pajamas", "aya"]},
+   {"at": 19, "stand": ["mori-pajamas", "aya"], "talks": "mori-pajamas"},
+   {"at": 20, "stand": ["mori-pajamas", "aya"], "talks": "aya"},
+   {"at": 21, "stand": ["mori-pajamas", "aya"]},
+   {"at": 22, "stand": ["mori-pajamas", "aya"], "talks": "mori-pajamas"}
   ],
   "416": [
    {"at": 1, "stand": []},
@@ -4843,27 +5381,45 @@
   ],
   "417": [
    {"at": 1, "stand": []},
-   {"at": 11, "stand": ["kei"], "talks": "kei"},
-   {"at": 12, "stand": ["kei"]},
-   {"at": 14, "stand": ["kei"], "talks": "kei"},
-   {"at": 15, "stand": ["kei"]},
-   {"at": 16, "stand": ["kei"], "talks": "kei"},
-   {"at": 17, "stand": ["kei"]},
-   {"at": 20, "stand": ["kei"], "talks": "kei"},
-   {"at": 21, "stand": ["kei"]},
-   {"at": 23, "stand": ["kei"], "talks": "kei"},
-   {"at": 24, "stand": ["kei"]},
-   {"at": 25, "stand": ["kei"], "talks": "kei"},
-   {"at": 26, "stand": ["kei"]}
+   {"at": 2, "stand": ["kei-father"], "talks": "kei-father"},
+   {"at": 3, "stand": ["kei-father"]},
+   {"at": 4, "stand": ["kei-father"], "talks": "kei-father"},
+   {"at": 5, "stand": ["kei-father"]},
+   {"at": 9, "stand": ["kei-mother"], "talks": "kei-mother"},
+   {"at": 10, "stand": ["kei-mother"]},
+   {"at": 11, "stand": ["kei-mother", "kei"], "talks": "kei"},
+   {"at": 12, "stand": ["kei-mother", "kei"], "talks": "kei-mother"},
+   {"at": 13, "stand": ["kei-mother", "kei"]},
+   {"at": 14, "stand": ["kei-mother", "kei"], "talks": "kei"},
+   {"at": 15, "stand": ["kei-mother", "kei"], "talks": "kei-mother"},
+   {"at": 16, "stand": ["kei-mother", "kei"], "talks": "kei"},
+   {"at": 17, "stand": ["kei-mother", "kei"], "talks": "kei-mother"},
+   {"at": 18, "stand": ["kei-mother", "kei"]},
+   {"at": 20, "stand": ["kei-mother", "kei"], "talks": "kei"},
+   {"at": 21, "stand": ["kei-mother", "kei"]},
+   {"at": 22, "stand": ["kei-father", "kei"], "talks": "kei-father"},
+   {"at": 23, "stand": ["kei-father", "kei"], "talks": "kei"},
+   {"at": 24, "stand": ["kei-father", "kei"], "talks": "kei-father"},
+   {"at": 25, "stand": ["kei-father", "kei"], "talks": "kei"},
+   {"at": 26, "stand": ["kei-father", "kei"]}
   ],
   "418": [
    {"at": 1, "stand": []},
-   {"at": 4, "stand": ["kei"], "talks": "kei"},
-   {"at": 5, "stand": ["kei"]},
-   {"at": 6, "stand": ["kei"], "talks": "kei"},
-   {"at": 7, "stand": ["kei"]},
-   {"at": 9, "stand": ["kei"], "talks": "kei"},
-   {"at": 10, "stand": ["kei"]},
+   {"at": 2, "stand": ["kei-father"], "talks": "kei-father"},
+   {"at": 3, "stand": ["kei-father"]},
+   {"at": 4, "stand": ["kei-father", "kei"], "talks": "kei"},
+   {"at": 5, "stand": ["kei-father", "kei"], "talks": "kei-father"},
+   {"at": 6, "stand": ["kei-father", "kei"], "talks": "kei"},
+   {"at": 7, "stand": ["kei-father", "kei"], "talks": "kei-father"},
+   {"at": 8, "stand": ["kei-father", "kei"]},
+   {"at": 9, "stand": ["kei-father", "kei"], "talks": "kei"},
+   {"at": 10, "stand": ["kei-father", "kei"], "talks": "kei-father"},
+   {"at": 11, "stand": ["kei-father", "kei"]},
+   {"at": 12, "stand": ["kei-father", "kei-mother"], "talks": "kei-mother"},
+   {"at": 13, "stand": ["kei-father", "kei-mother"]},
+   {"at": 15, "stand": ["kei-mother"]},
+   {"at": 16, "stand": ["kei-mother"], "talks": "kei-mother"},
+   {"at": 17, "stand": []},
    {"at": 18, "stand": ["kei"], "talks": "kei"},
    {"at": 19, "stand": ["kei"]},
    {"at": 20, "stand": ["kei-2"], "talks": "kei-2"}
@@ -4883,9 +5439,11 @@
   ],
   "424": [
    {"at": 1, "stand": []},
-   {"at": 3, "stand": ["mori"], "talks": "mori"},
-   {"at": 4, "stand": ["mori"]},
-   {"at": 7, "stand": ["mori", "jun-1"], "talks": "jun-1"},
+   {"at": 2, "stand": ["cafe-owner"], "talks": "cafe-owner"},
+   {"at": 3, "stand": ["cafe-owner", "mori"], "talks": "mori"},
+   {"at": 4, "stand": ["cafe-owner", "mori"], "talks": "cafe-owner"},
+   {"at": 5, "stand": ["cafe-owner", "mori"]},
+   {"at": 7, "stand": ["cafe-owner", "jun-1"], "talks": "jun-1"},
    {"at": 8, "stand": ["rin", "jun-1"], "talks": "rin"},
    {"at": 9, "stand": ["rin", "jun-1"], "talks": "jun-1"},
    {"at": 10, "stand": ["mio", "jun-1"], "talks": "mio"},
@@ -4917,11 +5475,15 @@
    {"at": 14, "stand": ["kei", "jun-calm"], "talks": "jun-calm"},
    {"at": 15, "stand": ["mori", "jun-calm"], "talks": "mori"},
    {"at": 16, "stand": ["mori", "jun-calm"]},
-   {"at": 19, "stand": ["mori", "aya"], "talks": "aya"},
-   {"at": 20, "stand": ["aya"]}
+   {"at": 18, "stand": ["mori", "cafe-owner"], "talks": "cafe-owner"},
+   {"at": 19, "stand": ["aya", "cafe-owner"], "talks": "aya"},
+   {"at": 20, "stand": ["aya", "cafe-owner"], "talks": "cafe-owner"},
+   {"at": 21, "stand": ["aya", "cafe-owner"]}
   ],
   "426": [
    {"at": 1, "stand": []},
+   {"at": 6, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 7, "stand": []},
    {"at": 9, "stand": ["mio-winter"], "talks": "mio-winter"},
    {"at": 10, "stand": ["mio-winter"]},
    {"at": 11, "stand": ["mio-winter"], "talks": "mio-winter"},
@@ -4932,29 +5494,41 @@
   "427": [
    {"at": 1, "stand": []},
    {"at": 2, "stand": ["mio-winter-1"], "talks": "mio-winter-1"},
-   {"at": 3, "stand": ["mio-winter-1"]},
-   {"at": 6, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 7, "stand": ["mio-winter"]},
-   {"at": 8, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 9, "stand": ["mio-winter"]},
-   {"at": 12, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 13, "stand": ["mio-winter"]},
-   {"at": 14, "stand": ["mio-winter"], "talks": "mio-winter"},
+   {"at": 3, "stand": ["mio-winter-1", "bureau-clerk"], "talks": "bureau-clerk"},
+   {"at": 4, "stand": ["mio-winter-1", "bureau-clerk"]},
+   {"at": 5, "stand": ["mio-winter-1", "bureau-clerk"], "talks": "bureau-clerk"},
+   {"at": 6, "stand": ["mio-winter", "bureau-clerk"], "talks": "mio-winter"},
+   {"at": 7, "stand": ["mio-winter", "bureau-clerk"], "talks": "bureau-clerk"},
+   {"at": 8, "stand": ["mio-winter", "bureau-clerk"], "talks": "mio-winter"},
+   {"at": 9, "stand": ["mio-winter", "bureau-clerk"]},
+   {"at": 10, "stand": ["mio-winter", "bureau-clerk"], "talks": "bureau-clerk"},
+   {"at": 11, "stand": ["mio-winter", "bureau-clerk"]},
+   {"at": 12, "stand": ["mio-winter", "bureau-clerk"], "talks": "mio-winter"},
+   {"at": 13, "stand": ["mio-winter", "bureau-clerk"]},
+   {"at": 14, "stand": ["mio-winter", "bureau-clerk"], "talks": "mio-winter"},
    {"at": 15, "stand": ["mio-winter"]},
    {"at": 16, "stand": ["mio-winter"], "talks": "mio-winter"}
   ],
   "428": [
    {"at": 1, "stand": []},
-   {"at": 3, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 4, "stand": ["mio-winter"]},
-   {"at": 7, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 8, "stand": ["mio-winter"]},
-   {"at": 10, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 11, "stand": ["mio-winter"]},
-   {"at": 14, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 15, "stand": ["mio-winter"]},
-   {"at": 18, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 19, "stand": ["mio-winter"]}
+   {"at": 2, "stand": ["bureau-clerk"], "talks": "bureau-clerk"},
+   {"at": 3, "stand": ["bureau-clerk", "mio-winter"], "talks": "mio-winter"},
+   {"at": 4, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 5, "stand": ["bureau-clerk", "mio-winter"]},
+   {"at": 6, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 7, "stand": ["bureau-clerk", "mio-winter"], "talks": "mio-winter"},
+   {"at": 8, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 9, "stand": ["bureau-clerk", "mio-winter"]},
+   {"at": 10, "stand": ["bureau-clerk", "mio-winter"], "talks": "mio-winter"},
+   {"at": 11, "stand": ["bureau-clerk", "mio-winter"]},
+   {"at": 13, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 14, "stand": ["bureau-clerk", "mio-winter"], "talks": "mio-winter"},
+   {"at": 15, "stand": ["bureau-clerk", "mio-winter"]},
+   {"at": 17, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 18, "stand": ["bureau-clerk", "mio-winter"], "talks": "mio-winter"},
+   {"at": 19, "stand": ["bureau-clerk", "mio-winter"]},
+   {"at": 20, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 21, "stand": ["mio-winter"]}
   ],
   "429": [
    {"at": 1, "stand": []},
@@ -5161,21 +5735,45 @@
    {"at": 5, "stand": ["sota-winter"]},
    {"at": 6, "stand": ["sota-winter"], "talks": "sota-winter"},
    {"at": 7, "stand": ["sota-winter"]},
-   {"at": 10, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 11, "stand": ["sota-winter"]},
-   {"at": 12, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 13, "stand": ["sota-winter"]},
-   {"at": 18, "stand": ["sota-winter"], "talks": "sota-winter"},
-   {"at": 19, "stand": ["sota-winter"]},
+   {"at": 9, "stand": ["sota-winter", "tanabe"], "talks": "tanabe"},
+   {"at": 10, "stand": ["sota-winter", "tanabe"], "talks": "sota-winter"},
+   {"at": 11, "stand": ["sota-winter", "tanabe"], "talks": "tanabe"},
+   {"at": 12, "stand": ["sota-winter", "tanabe"], "talks": "sota-winter"},
+   {"at": 13, "stand": ["sota-winter", "tanabe"]},
+   {"at": 14, "stand": ["sota-winter", "tanabe"], "talks": "tanabe"},
+   {"at": 15, "stand": ["sota-winter", "tanabe"]},
+   {"at": 16, "stand": ["sota-winter", "tanabe"], "talks": "tanabe"},
+   {"at": 17, "stand": ["sota-winter", "tanabe"]},
+   {"at": 18, "stand": ["sota-winter", "tanabe"], "talks": "sota-winter"},
+   {"at": 19, "stand": ["sota-winter", "tanabe"]},
+   {"at": 20, "stand": ["sota-winter"]},
    {"at": 21, "stand": ["sota-winter-2"], "talks": "sota-winter-2"},
-   {"at": 22, "stand": ["sota-winter-2"]},
-   {"at": 23, "stand": ["sota-winter-2"], "talks": "sota-winter-2"},
-   {"at": 24, "stand": ["sota-winter-2"]},
-   {"at": 25, "stand": ["sota-winter-2"], "talks": "sota-winter-2"},
-   {"at": 26, "stand": ["sota-winter-2"]}
+   {"at": 22, "stand": ["sota-winter-2", "mori-pajamas"], "talks": "mori-pajamas"},
+   {"at": 23, "stand": ["sota-winter-2", "mori-pajamas"], "talks": "sota-winter-2"},
+   {"at": 24, "stand": ["sota-winter-2", "mori-pajamas"], "talks": "mori-pajamas"},
+   {"at": 25, "stand": ["sota-winter-2", "mori-pajamas"], "talks": "sota-winter-2"},
+   {"at": 26, "stand": ["sota-winter-2", "mori-pajamas"]}
   ],
   "440": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["ishida"], "talks": "ishida"},
+   {"at": 4, "stand": ["ishida"]},
+   {"at": 5, "stand": ["ishida", "ishida-husband"], "talks": "ishida-husband"},
+   {"at": 6, "stand": ["ishida", "ishida-husband"], "talks": "ishida"},
+   {"at": 7, "stand": ["ishida", "ishida-husband"]},
+   {"at": 8, "stand": ["ishida", "ishida-husband"], "talks": "ishida-husband"},
+   {"at": 9, "stand": ["ishida", "ishida-husband"]},
+   {"at": 10, "stand": ["ishida", "ishida-husband"], "talks": "ishida"},
+   {"at": 11, "stand": ["ishida", "ishida-husband"], "talks": "ishida-husband"},
+   {"at": 12, "stand": ["ishida", "ishida-husband"], "talks": "ishida"},
+   {"at": 13, "stand": ["ishida", "ishida-husband"]},
+   {"at": 15, "stand": ["ishida", "ishida-husband"], "talks": "ishida-husband"},
+   {"at": 16, "stand": ["ishida", "ishida-husband"]},
+   {"at": 17, "stand": ["ishida-husband"]},
+   {"at": 18, "stand": ["boss", "ishida-husband"], "talks": "boss"},
+   {"at": 19, "stand": ["boss", "ishida-husband"]},
+   {"at": 20, "stand": ["boss"]},
+   {"at": 21, "stand": ["boss"], "talks": "boss"}
   ],
   "441": [
    {"at": 1, "stand": []},
@@ -5203,24 +5801,74 @@
    {"at": 30, "stand": ["rin-winter-1"], "talks": "rin-winter-1"}
   ],
   "442": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 3, "stand": ["rin-yellow"]},
+   {"at": 4, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 5, "stand": ["rin-yellow"]},
+   {"at": 6, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 7, "stand": ["rin-yellow"]},
+   {"at": 9, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 10, "stand": ["rin-yellow"]},
+   {"at": 11, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 12, "stand": ["rin-yellow"]},
+   {"at": 13, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 14, "stand": ["rin-yellow"]},
+   {"at": 15, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 16, "stand": ["rin-yellow"]},
+   {"at": 17, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 18, "stand": ["rin-yellow"]},
+   {"at": 20, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 21, "stand": ["rin-yellow"]},
+   {"at": 25, "stand": ["kei-father"], "talks": "kei-father"},
+   {"at": 26, "stand": ["kei-father", "rin-yellow"], "talks": "rin-yellow"},
+   {"at": 27, "stand": ["kei-father", "rin-yellow"], "talks": "kei-father"},
+   {"at": 28, "stand": ["kei-father"]}
   ],
   "443": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 4, "stand": ["rin-yellow"]},
+   {"at": 5, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 6, "stand": ["rin-yellow"]},
+   {"at": 9, "stand": ["rin-yellow"], "talks": "rin-yellow"},
+   {"at": 10, "stand": ["rin-yellow"]},
+   {"at": 11, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-father-winter"},
+   {"at": 12, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-yellow"},
+   {"at": 13, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-father-winter"},
+   {"at": 14, "stand": ["rin-yellow", "rin-father-winter"]},
+   {"at": 15, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-father-winter"},
+   {"at": 16, "stand": ["rin-yellow", "rin-father-winter"]},
+   {"at": 17, "stand": ["rin-father-winter"], "talks": "rin-father-winter"},
+   {"at": 18, "stand": ["rin-father-winter"]},
+   {"at": 19, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-yellow"},
+   {"at": 20, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-father-winter"},
+   {"at": 21, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-yellow"},
+   {"at": 22, "stand": ["rin-yellow", "rin-father-winter"]},
+   {"at": 23, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-father-winter"},
+   {"at": 24, "stand": ["rin-yellow", "rin-father-winter"]},
+   {"at": 25, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-yellow"},
+   {"at": 26, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-father-winter"},
+   {"at": 27, "stand": ["rin-yellow", "rin-father-winter"], "talks": "rin-yellow"},
+   {"at": 28, "stand": ["rin-yellow", "rin-father-winter"]}
   ],
   "444": [
    {"at": 1, "stand": []},
-   {"at": 9, "stand": ["rin"], "talks": "rin"},
-   {"at": 10, "stand": ["rin"]},
-   {"at": 11, "stand": ["rin"], "talks": "rin"},
-   {"at": 12, "stand": ["rin"]},
-   {"at": 13, "stand": ["rin"], "talks": "rin"},
-   {"at": 14, "stand": ["rin"]},
-   {"at": 15, "stand": ["rin"], "talks": "rin"},
-   {"at": 16, "stand": ["rin"]},
-   {"at": 17, "stand": ["rin"], "talks": "rin"},
-   {"at": 18, "stand": ["rin"]},
-   {"at": 19, "stand": ["rin-1"], "talks": "rin-1"},
+   {"at": 3, "stand": ["rin-father"], "talks": "rin-father"},
+   {"at": 4, "stand": ["rin-father"]},
+   {"at": 6, "stand": ["rin-father"], "talks": "rin-father"},
+   {"at": 7, "stand": ["rin-father"]},
+   {"at": 9, "stand": ["rin-father", "rin"], "talks": "rin"},
+   {"at": 10, "stand": ["rin-father", "rin"], "talks": "rin-father"},
+   {"at": 11, "stand": ["rin-father", "rin"], "talks": "rin"},
+   {"at": 12, "stand": ["rin-father", "rin"], "talks": "rin-father"},
+   {"at": 13, "stand": ["rin-father", "rin"], "talks": "rin"},
+   {"at": 14, "stand": ["rin-father", "rin"]},
+   {"at": 15, "stand": ["rin-father", "rin"], "talks": "rin"},
+   {"at": 16, "stand": ["rin-father", "rin"], "talks": "rin-father"},
+   {"at": 17, "stand": ["rin-father", "rin"], "talks": "rin"},
+   {"at": 18, "stand": ["rin-father", "rin"]},
+   {"at": 19, "stand": ["rin-father", "rin-1"], "talks": "rin-1"},
    {"at": 20, "stand": ["rin-1"]},
    {"at": 21, "stand": ["rin"], "talks": "rin"},
    {"at": 22, "stand": ["rin"]},
@@ -5243,16 +5891,23 @@
    {"at": 12, "stand": ["nana-winter-calm"]},
    {"at": 14, "stand": ["nana-winter-calm"], "talks": "nana-winter-calm"},
    {"at": 15, "stand": ["nana-winter-calm"]},
-   {"at": 18, "stand": ["nana-winter-calm"], "talks": "nana-winter-calm"},
-   {"at": 19, "stand": ["nana-winter-calm"]},
-   {"at": 21, "stand": ["nana-winter-calm"], "talks": "nana-winter-calm"},
-   {"at": 22, "stand": ["nana-winter-calm"]}
+   {"at": 16, "stand": ["nana-winter-calm", "bucket-lady"], "talks": "bucket-lady"},
+   {"at": 17, "stand": ["nana-winter-calm", "bucket-lady"]},
+   {"at": 18, "stand": ["nana-winter-calm", "bucket-lady"], "talks": "nana-winter-calm"},
+   {"at": 19, "stand": ["nana-winter-calm", "bucket-lady"]},
+   {"at": 20, "stand": ["nana-winter-calm", "bucket-lady"], "talks": "bucket-lady"},
+   {"at": 21, "stand": ["nana-winter-calm", "bucket-lady"], "talks": "nana-winter-calm"},
+   {"at": 22, "stand": ["nana-winter-calm", "bucket-lady"]},
+   {"at": 23, "stand": ["nana-winter-calm", "bucket-lady"], "talks": "bucket-lady"},
+   {"at": 24, "stand": ["nana-winter-calm", "bucket-lady"]}
   ],
   "446": [
    {"at": 1, "stand": []}
   ],
   "447": [
    {"at": 1, "stand": []},
+   {"at": 2, "stand": ["host"], "talks": "host"},
+   {"at": 3, "stand": []},
    {"at": 15, "stand": ["nana-calm"], "talks": "nana-calm"},
    {"at": 16, "stand": ["nana-calm"]},
    {"at": 17, "stand": ["nana-1"], "talks": "nana-1"},
@@ -5282,14 +5937,18 @@
    {"at": 4, "stand": ["mio-winter-1"]},
    {"at": 5, "stand": ["mio-winter-1"], "talks": "mio-winter-1"},
    {"at": 6, "stand": ["mio-winter-1"]},
-   {"at": 8, "stand": ["mio-winter-1"], "talks": "mio-winter-1"},
-   {"at": 9, "stand": ["mio-winter-1"]},
-   {"at": 10, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 11, "stand": ["mio-winter"]},
-   {"at": 15, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 16, "stand": ["mio-winter"]},
-   {"at": 17, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 18, "stand": ["mio-winter"]},
+   {"at": 7, "stand": ["mio-winter-1", "gallery-guard"], "talks": "gallery-guard"},
+   {"at": 8, "stand": ["mio-winter-1", "gallery-guard"], "talks": "mio-winter-1"},
+   {"at": 9, "stand": ["mio-winter-1", "gallery-guard"], "talks": "gallery-guard"},
+   {"at": 10, "stand": ["mio-winter", "gallery-guard"], "talks": "mio-winter"},
+   {"at": 11, "stand": ["mio-winter", "gallery-guard"]},
+   {"at": 12, "stand": ["mio-winter", "gallery-guard"], "talks": "gallery-guard"},
+   {"at": 13, "stand": ["mio-winter", "gallery-guard"]},
+   {"at": 14, "stand": ["mio-winter", "gallery-guard"], "talks": "gallery-guard"},
+   {"at": 15, "stand": ["mio-winter", "gallery-guard"], "talks": "mio-winter"},
+   {"at": 16, "stand": ["mio-winter", "gallery-guard"]},
+   {"at": 17, "stand": ["mio-winter", "gallery-guard"], "talks": "mio-winter"},
+   {"at": 18, "stand": ["mio-winter", "gallery-guard"]},
    {"at": 19, "stand": ["mio-winter"], "talks": "mio-winter"},
    {"at": 20, "stand": ["mio-winter"]},
    {"at": 21, "stand": ["mio-winter"], "talks": "mio-winter"},
@@ -5324,16 +5983,22 @@
   ],
   "451": [
    {"at": 1, "stand": []},
-   {"at": 4, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 5, "stand": ["mio-winter"]},
-   {"at": 7, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 8, "stand": ["mio-winter"]},
-   {"at": 11, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 12, "stand": ["mio-winter"]},
-   {"at": 15, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 16, "stand": ["mio-winter"]},
+   {"at": 3, "stand": ["bureau-clerk"], "talks": "bureau-clerk"},
+   {"at": 4, "stand": ["bureau-clerk", "mio-winter"], "talks": "mio-winter"},
+   {"at": 5, "stand": ["bureau-clerk", "mio-winter"]},
+   {"at": 6, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 7, "stand": ["bureau-clerk", "mio-winter"], "talks": "mio-winter"},
+   {"at": 8, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 9, "stand": ["bureau-clerk", "mio-winter"]},
+   {"at": 10, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 11, "stand": ["bureau-clerk", "mio-winter"], "talks": "mio-winter"},
+   {"at": 12, "stand": ["bureau-clerk", "mio-winter"]},
+   {"at": 13, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"},
+   {"at": 14, "stand": ["bureau-clerk", "mio-winter"]},
+   {"at": 15, "stand": ["bureau-clerk", "mio-winter"], "talks": "mio-winter"},
+   {"at": 16, "stand": ["bureau-clerk", "mio-winter"]},
    {"at": 18, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 19, "stand": ["mio-winter"]}
+   {"at": 19, "stand": ["bureau-clerk", "mio-winter"], "talks": "bureau-clerk"}
   ],
   "452": [
    {"at": 1, "stand": []},
@@ -5358,11 +6023,16 @@
    {"at": 1, "stand": []},
    {"at": 4, "stand": ["aya-winter"], "talks": "aya-winter"},
    {"at": 5, "stand": ["aya-winter"]},
-   {"at": 7, "stand": ["aya-winter"], "talks": "aya-winter"},
-   {"at": 8, "stand": ["aya-winter"]},
-   {"at": 11, "stand": ["aya-winter"], "talks": "aya-winter"},
-   {"at": 12, "stand": ["aya-winter"]},
-   {"at": 16, "stand": []},
+   {"at": 6, "stand": ["aya-winter", "dinosaur-boy"], "talks": "dinosaur-boy"},
+   {"at": 7, "stand": ["aya-winter", "dinosaur-boy"], "talks": "aya-winter"},
+   {"at": 8, "stand": ["aya-winter", "dinosaur-boy"]},
+   {"at": 10, "stand": ["aya-winter", "dinosaur-boy"], "talks": "dinosaur-boy"},
+   {"at": 11, "stand": ["aya-winter", "dinosaur-boy"], "talks": "aya-winter"},
+   {"at": 12, "stand": ["aya-winter", "dinosaur-boy"], "talks": "dinosaur-boy"},
+   {"at": 13, "stand": ["aya-winter", "dinosaur-boy"]},
+   {"at": 16, "stand": ["dinosaur-boy"], "talks": "dinosaur-boy"},
+   {"at": 17, "stand": ["dinosaur-boy"]},
+   {"at": 20, "stand": []},
    {"at": 21, "stand": ["aya-winter"], "talks": "aya-winter"},
    {"at": 23, "stand": ["aya-winter"]},
    {"at": 24, "stand": ["aya-winter"], "talks": "aya-winter"},
@@ -5396,12 +6066,16 @@
    {"at": 5, "stand": ["aya"], "talks": "aya"},
    {"at": 6, "stand": ["aya"]},
    {"at": 8, "stand": ["aya-1"], "talks": "aya-1"},
-   {"at": 9, "stand": ["aya-1"]},
-   {"at": 10, "stand": ["aya"], "talks": "aya"},
-   {"at": 11, "stand": ["aya"]},
-   {"at": 16, "stand": []},
-   {"at": 17, "stand": ["aya"], "talks": "aya"},
-   {"at": 18, "stand": ["aya"]}
+   {"at": 9, "stand": ["aya-1", "aya-mother"], "talks": "aya-mother"},
+   {"at": 10, "stand": ["aya", "aya-mother"], "talks": "aya"},
+   {"at": 11, "stand": ["aya", "aya-mother"], "talks": "aya-mother"},
+   {"at": 12, "stand": ["aya", "aya-mother"]},
+   {"at": 15, "stand": ["aya", "aya-mother"], "talks": "aya-mother"},
+   {"at": 16, "stand": ["aya-mother"], "talks": "aya-mother"},
+   {"at": 17, "stand": ["aya", "aya-mother"], "talks": "aya"},
+   {"at": 18, "stand": ["aya", "aya-mother"]},
+   {"at": 19, "stand": ["aya", "aya-mother"], "talks": "aya-mother"},
+   {"at": 20, "stand": ["aya", "aya-mother"]}
   ],
   "456": [
    {"at": 1, "stand": []},
@@ -5456,11 +6130,14 @@
    {"at": 15, "stand": ["yuki-winter"]},
    {"at": 16, "stand": ["yuki-winter"], "talks": "yuki-winter"},
    {"at": 17, "stand": ["yuki-winter"]},
-   {"at": 20, "stand": ["yuki-winter"], "talks": "yuki-winter"},
-   {"at": 21, "stand": ["yuki-winter"]},
+   {"at": 19, "stand": ["yuki-winter", "postman"], "talks": "postman"},
+   {"at": 20, "stand": ["yuki-winter", "postman"], "talks": "yuki-winter"},
+   {"at": 21, "stand": ["yuki-winter", "postman"], "talks": "postman"},
    {"at": 22, "stand": []},
    {"at": 24, "stand": ["yuki-winter-1"], "talks": "yuki-winter-1"},
-   {"at": 25, "stand": ["yuki-winter-1"]}
+   {"at": 25, "stand": ["yuki-winter-1"]},
+   {"at": 26, "stand": ["yuki-winter-1", "postman"], "talks": "postman"},
+   {"at": 27, "stand": ["yuki-winter-1", "postman"]}
   ],
   "459": [
    {"at": 1, "stand": []},
@@ -5488,8 +6165,11 @@
    {"at": 3, "stand": ["yuki-winter"]},
    {"at": 6, "stand": ["yuki-winter"], "talks": "yuki-winter"},
    {"at": 7, "stand": ["yuki-winter"]},
-   {"at": 10, "stand": ["yuki-winter"], "talks": "yuki-winter"},
-   {"at": 11, "stand": ["yuki-winter"]},
+   {"at": 8, "stand": ["yuki-winter", "dog-lady"], "talks": "dog-lady"},
+   {"at": 9, "stand": ["yuki-winter", "dog-lady"]},
+   {"at": 10, "stand": ["yuki-winter", "dog-lady"], "talks": "yuki-winter"},
+   {"at": 11, "stand": ["yuki-winter", "dog-lady"], "talks": "dog-lady"},
+   {"at": 12, "stand": ["yuki-winter"]},
    {"at": 13, "stand": ["yuki-winter"], "talks": "yuki-winter"},
    {"at": 14, "stand": ["yuki-winter"]},
    {"at": 15, "stand": ["yuki-winter"], "talks": "yuki-winter"},
@@ -5500,7 +6180,22 @@
    {"at": 20, "stand": ["yuki-winter"]}
   ],
   "461": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 5, "stand": ["salon-owner"], "talks": "salon-owner"},
+   {"at": 6, "stand": ["salon-owner"]},
+   {"at": 7, "stand": ["salon-owner"], "talks": "salon-owner"},
+   {"at": 8, "stand": ["salon-owner"]},
+   {"at": 11, "stand": ["salon-owner"], "talks": "salon-owner"},
+   {"at": 12, "stand": ["salon-owner"]},
+   {"at": 13, "stand": ["salon-owner"], "talks": "salon-owner"},
+   {"at": 14, "stand": ["salon-owner"]},
+   {"at": 17, "stand": ["salon-owner", "corner-player"], "talks": "corner-player"},
+   {"at": 18, "stand": ["corner-player"]},
+   {"at": 19, "stand": []},
+   {"at": 21, "stand": ["nagata-robe"], "talks": "nagata-robe"},
+   {"at": 22, "stand": ["nagata-robe"]},
+   {"at": 24, "stand": ["nagata-robe"], "talks": "nagata-robe"},
+   {"at": 25, "stand": ["nagata-robe"]}
   ],
   "462": [
    {"at": 1, "stand": []},
@@ -5510,19 +6205,46 @@
    {"at": 5, "stand": ["rin", "jun-1"]},
    {"at": 7, "stand": ["rin", "jun-1"], "talks": "rin"},
    {"at": 8, "stand": ["rin"]},
-   {"at": 10, "stand": ["rin"], "talks": "rin"},
-   {"at": 11, "stand": ["rin"]},
-   {"at": 15, "stand": []},
+   {"at": 9, "stand": ["rin", "corner-player"], "talks": "corner-player"},
+   {"at": 10, "stand": ["rin", "corner-player"], "talks": "rin"},
+   {"at": 11, "stand": ["rin", "corner-player"], "talks": "corner-player"},
+   {"at": 12, "stand": ["rin", "corner-player"]},
+   {"at": 14, "stand": ["salon-owner", "corner-player"], "talks": "salon-owner"},
+   {"at": 15, "stand": ["salon-owner", "nagata"], "talks": "nagata"},
+   {"at": 16, "stand": ["salon-owner", "nagata"]},
+   {"at": 17, "stand": []},
    {"at": 18, "stand": ["jun"], "talks": "jun"},
    {"at": 19, "stand": ["jun"]},
    {"at": 20, "stand": ["jun", "rin"], "talks": "rin"},
    {"at": 21, "stand": ["jun", "rin"]}
   ],
   "463": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 5, "stand": ["okada"], "talks": "okada"},
+   {"at": 6, "stand": ["okada"]},
+   {"at": 8, "stand": ["okada", "hara"], "talks": "hara"},
+   {"at": 9, "stand": ["okada", "hara"]},
+   {"at": 10, "stand": ["hara"]},
+   {"at": 13, "stand": ["hara"], "talks": "hara"},
+   {"at": 14, "stand": ["hara"]},
+   {"at": 15, "stand": ["okada", "hara"], "talks": "okada"},
+   {"at": 16, "stand": ["okada", "hara"]},
+   {"at": 17, "stand": ["okada", "hara"], "talks": "hara"},
+   {"at": 18, "stand": ["okada", "hara"]}
   ],
   "464": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["hara"], "talks": "hara"},
+   {"at": 4, "stand": ["hara"]},
+   {"at": 6, "stand": ["hara"], "talks": "hara"},
+   {"at": 7, "stand": ["hara"]},
+   {"at": 12, "stand": []},
+   {"at": 18, "stand": ["fudzio"], "talks": "fudzio"},
+   {"at": 19, "stand": ["fudzio", "hara"], "talks": "hara"},
+   {"at": 20, "stand": ["fudzio", "hara"]},
+   {"at": 21, "stand": []},
+   {"at": 22, "stand": ["okada"], "talks": "okada"},
+   {"at": 23, "stand": ["okada"]}
   ],
   "465": [
    {"at": 1, "stand": []},
@@ -5571,27 +6293,43 @@
    {"at": 4, "stand": ["rin-1", "kei"], "talks": "kei"},
    {"at": 5, "stand": ["rin", "kei"], "talks": "rin"},
    {"at": 6, "stand": ["rin", "kei"]},
-   {"at": 8, "stand": ["rin", "kei"], "talks": "kei"},
-   {"at": 9, "stand": ["rin", "kei"]},
-   {"at": 10, "stand": ["kei"]},
-   {"at": 13, "stand": []},
-   {"at": 20, "stand": ["jun-1"], "talks": "jun-1"},
-   {"at": 21, "stand": ["jun-1"]}
+   {"at": 7, "stand": ["rin", "bow-girl"], "talks": "bow-girl"},
+   {"at": 8, "stand": ["kei", "bow-girl"], "talks": "kei"},
+   {"at": 9, "stand": ["kei", "bow-girl"], "talks": "bow-girl"},
+   {"at": 10, "stand": ["kei", "bow-girl"]},
+   {"at": 12, "stand": ["kenta", "bow-girl"], "talks": "kenta"},
+   {"at": 13, "stand": ["kenta", "bow-girl"]},
+   {"at": 14, "stand": ["kenta"], "talks": "kenta"},
+   {"at": 15, "stand": ["kenta"]},
+   {"at": 17, "stand": ["kenta"], "talks": "kenta"},
+   {"at": 18, "stand": ["kenta"]},
+   {"at": 20, "stand": ["kenta", "jun-1"], "talks": "jun-1"},
+   {"at": 21, "stand": ["kenta", "jun-1"], "talks": "kenta"},
+   {"at": 22, "stand": ["kenta", "jun-1"]}
   ],
   "468": [
    {"at": 1, "stand": []},
-   {"at": 5, "stand": ["rin-1"], "talks": "rin-1"},
-   {"at": 6, "stand": ["rin-1"]},
+   {"at": 3, "stand": ["rin-pupil"], "talks": "rin-pupil"},
+   {"at": 4, "stand": ["rin-pupil", "bow-girl"], "talks": "bow-girl"},
+   {"at": 5, "stand": ["rin-1", "bow-girl"], "talks": "rin-1"},
+   {"at": 6, "stand": ["rin-1", "bow-girl"]},
    {"at": 7, "stand": ["rin-1", "sota"], "talks": "sota"},
-   {"at": 8, "stand": ["rin-1", "sota"]},
-   {"at": 10, "stand": ["sota"], "talks": "sota"},
+   {"at": 8, "stand": ["bow-girl", "sota"], "talks": "bow-girl"},
+   {"at": 9, "stand": ["bow-girl", "sota"]},
+   {"at": 10, "stand": ["bow-girl", "sota"], "talks": "sota"},
    {"at": 11, "stand": ["mio", "sota"], "talks": "mio"},
    {"at": 12, "stand": ["mio", "sota"], "talks": "sota"},
    {"at": 13, "stand": ["mio-2", "sota"], "talks": "mio-2"},
    {"at": 14, "stand": ["mio-2", "sota"]},
-   {"at": 17, "stand": ["mio-2", "kei-bow"], "talks": "kei-bow"},
-   {"at": 18, "stand": ["kei-bow"]},
-   {"at": 22, "stand": []}
+   {"at": 15, "stand": ["mio-2", "bow-girl"], "talks": "bow-girl"},
+   {"at": 16, "stand": ["mio-2", "bow-girl"]},
+   {"at": 17, "stand": ["kei-bow", "bow-girl"], "talks": "kei-bow"},
+   {"at": 18, "stand": ["kei-bow", "bow-girl"]},
+   {"at": 20, "stand": ["kei-bow"]},
+   {"at": 21, "stand": ["kei-bow", "kenta"], "talks": "kenta"},
+   {"at": 22, "stand": ["kenta"]},
+   {"at": 24, "stand": ["kenta"], "talks": "kenta"},
+   {"at": 25, "stand": []}
   ],
   "469": [
    {"at": 1, "stand": []},
@@ -5610,16 +6348,24 @@
   ],
   "470": [
    {"at": 1, "stand": []},
-   {"at": 3, "stand": ["jun-calm"], "talks": "jun-calm"},
-   {"at": 4, "stand": ["jun-calm"]},
-   {"at": 5, "stand": ["jun-calm"], "talks": "jun-calm"},
-   {"at": 6, "stand": ["jun-calm"]},
-   {"at": 7, "stand": ["jun-calm"], "talks": "jun-calm"},
-   {"at": 8, "stand": ["jun-calm"]},
-   {"at": 10, "stand": ["jun-calm"], "talks": "jun-calm"},
-   {"at": 11, "stand": ["jun-calm"]},
-   {"at": 16, "stand": ["jun-2"], "talks": "jun-2"},
-   {"at": 17, "stand": ["jun-2"]},
+   {"at": 2, "stand": ["matsui"], "talks": "matsui"},
+   {"at": 3, "stand": ["matsui", "jun-calm"], "talks": "jun-calm"},
+   {"at": 4, "stand": ["matsui", "jun-calm"]},
+   {"at": 5, "stand": ["matsui", "jun-calm"], "talks": "jun-calm"},
+   {"at": 6, "stand": ["matsui", "jun-calm"], "talks": "matsui"},
+   {"at": 7, "stand": ["matsui", "jun-calm"], "talks": "jun-calm"},
+   {"at": 8, "stand": ["matsui", "jun-calm"]},
+   {"at": 9, "stand": ["matsui", "jun-calm"], "talks": "matsui"},
+   {"at": 10, "stand": ["matsui", "jun-calm"], "talks": "jun-calm"},
+   {"at": 11, "stand": ["matsui", "jun-calm"], "talks": "matsui"},
+   {"at": 12, "stand": ["matsui", "jun-calm"]},
+   {"at": 14, "stand": ["matsui", "jun-calm"], "talks": "matsui"},
+   {"at": 15, "stand": ["matsui", "jun-calm"]},
+   {"at": 16, "stand": ["matsui", "jun-2"], "talks": "jun-2"},
+   {"at": 17, "stand": ["matsui", "jun-2"], "talks": "matsui"},
+   {"at": 18, "stand": ["matsui", "jun-2"]},
+   {"at": 19, "stand": ["matsui", "jun-2"], "talks": "matsui"},
+   {"at": 20, "stand": ["matsui", "jun-2"]},
    {"at": 22, "stand": []},
    {"at": 23, "stand": ["jun-calm"], "talks": "jun-calm"},
    {"at": 24, "stand": ["jun-calm"]}
@@ -5681,7 +6427,21 @@
    {"at": 27, "stand": ["aya", "mori"]}
   ],
   "473": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 4, "stand": ["suzuki"]},
+   {"at": 5, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 6, "stand": ["suzuki"]},
+   {"at": 7, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 8, "stand": ["suzuki"]},
+   {"at": 9, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 10, "stand": ["suzuki"]},
+   {"at": 13, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 14, "stand": ["suzuki"]},
+   {"at": 15, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 16, "stand": ["suzuki"]},
+   {"at": 19, "stand": ["suzuki"], "talks": "suzuki"},
+   {"at": 20, "stand": []}
   ],
   "474": [
    {"at": 1, "stand": []}
@@ -5751,7 +6511,9 @@
    {"at": 13, "stand": ["jun-winter"], "talks": "jun-winter"},
    {"at": 14, "stand": ["jun-winter", "kei"], "talks": "kei"},
    {"at": 15, "stand": ["jun-winter", "kei"]},
-   {"at": 18, "stand": ["kei"]},
+   {"at": 16, "stand": ["mushroom-lady", "kei"], "talks": "mushroom-lady"},
+   {"at": 17, "stand": ["mushroom-lady", "kei"]},
+   {"at": 18, "stand": ["mushroom-lady", "kei"], "talks": "mushroom-lady"},
    {"at": 19, "stand": []},
    {"at": 20, "stand": ["kei"], "talks": "kei"},
    {"at": 21, "stand": []},
@@ -5787,23 +6549,36 @@
   ],
   "481": [
    {"at": 1, "stand": []},
-   {"at": 6, "stand": ["mori-winter"], "talks": "mori-winter"},
-   {"at": 7, "stand": ["mori-winter"]},
-   {"at": 11, "stand": ["jun-winter"], "talks": "jun-winter"},
-   {"at": 12, "stand": ["jun-winter", "rin-winter"], "talks": "rin-winter"},
-   {"at": 13, "stand": ["jun-winter", "rin-winter"], "talks": "jun-winter"},
-   {"at": 14, "stand": ["jun-winter", "rin-winter"]},
-   {"at": 16, "stand": ["jun-winter", "mio-winter"], "talks": "mio-winter"},
-   {"at": 17, "stand": ["jun-winter", "mio-winter"]},
+   {"at": 2, "stand": ["kita"], "talks": "kita"},
+   {"at": 3, "stand": ["kita"]},
+   {"at": 5, "stand": ["kita"], "talks": "kita"},
+   {"at": 6, "stand": ["kita", "mori-winter"], "talks": "mori-winter"},
+   {"at": 7, "stand": ["kita", "mori-winter"], "talks": "kita"},
+   {"at": 8, "stand": ["kita", "mori-winter"]},
+   {"at": 11, "stand": ["kita", "jun-winter"], "talks": "jun-winter"},
+   {"at": 12, "stand": ["rin-winter", "jun-winter"], "talks": "rin-winter"},
+   {"at": 13, "stand": ["rin-winter", "jun-winter"], "talks": "jun-winter"},
+   {"at": 14, "stand": ["rin-winter", "jun-winter"]},
+   {"at": 16, "stand": ["mio-winter", "jun-winter"], "talks": "mio-winter"},
+   {"at": 17, "stand": ["mio-winter", "jun-winter"]},
    {"at": 18, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 19, "stand": ["mio-winter"]}
+   {"at": 19, "stand": ["mio-winter", "kita"], "talks": "kita"},
+   {"at": 20, "stand": ["mio-winter", "kita"]}
   ],
   "482": [
    {"at": 1, "stand": []}
   ],
   "483": [
    {"at": 1, "stand": []},
-   {"at": 15, "stand": ["aya"], "talks": "aya"},
+   {"at": 4, "stand": ["kei-robe"], "talks": "kei-robe"},
+   {"at": 5, "stand": ["kei-robe"]},
+   {"at": 6, "stand": ["kei-robe"], "talks": "kei-robe"},
+   {"at": 7, "stand": ["kei-robe"]},
+   {"at": 8, "stand": ["kei-robe"], "talks": "kei-robe"},
+   {"at": 9, "stand": ["kei-robe"]},
+   {"at": 11, "stand": ["kei-robe"], "talks": "kei-robe"},
+   {"at": 12, "stand": ["kei-robe"]},
+   {"at": 15, "stand": ["kei-robe", "aya"], "talks": "aya"},
    {"at": 16, "stand": ["aya"]},
    {"at": 17, "stand": ["aya"], "talks": "aya"},
    {"at": 18, "stand": ["aya"]},
@@ -5814,30 +6589,60 @@
   ],
   "484": [
    {"at": 1, "stand": []},
-   {"at": 17, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 18, "stand": ["mio-winter"]},
-   {"at": 20, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 21, "stand": ["mio-winter"]},
-   {"at": 23, "stand": ["mio-winter"], "talks": "mio-winter"},
-   {"at": 24, "stand": ["mio-winter"]}
+   {"at": 3, "stand": ["rin-robe"], "talks": "rin-robe"},
+   {"at": 4, "stand": ["rin-robe"]},
+   {"at": 5, "stand": ["rin-robe"], "talks": "rin-robe"},
+   {"at": 6, "stand": ["rin-robe"]},
+   {"at": 7, "stand": ["rin-robe"], "talks": "rin-robe"},
+   {"at": 8, "stand": ["rin-robe"]},
+   {"at": 9, "stand": ["rin-robe"], "talks": "rin-robe"},
+   {"at": 10, "stand": ["rin-robe"]},
+   {"at": 11, "stand": ["rin-robe"], "talks": "rin-robe"},
+   {"at": 12, "stand": ["rin-robe"]},
+   {"at": 13, "stand": ["rin-robe"], "talks": "rin-robe"},
+   {"at": 14, "stand": ["rin-robe"]},
+   {"at": 15, "stand": ["rin-robe"], "talks": "rin-robe"},
+   {"at": 16, "stand": ["rin-robe"]},
+   {"at": 17, "stand": ["rin-robe", "mio-winter"], "talks": "mio-winter"},
+   {"at": 18, "stand": ["rin-robe", "mio-winter"]},
+   {"at": 19, "stand": ["rin-robe", "mio-winter"], "talks": "rin-robe"},
+   {"at": 20, "stand": ["rin-robe", "mio-winter"], "talks": "mio-winter"},
+   {"at": 21, "stand": ["rin-robe", "mio-winter"]},
+   {"at": 22, "stand": ["rin-robe", "mio-winter"], "talks": "rin-robe"},
+   {"at": 23, "stand": ["rin-robe", "mio-winter"], "talks": "mio-winter"},
+   {"at": 24, "stand": ["rin-robe", "mio-winter"]}
   ],
   "485": [
    {"at": 1, "stand": []},
-   {"at": 4, "stand": ["yuki-flour"], "talks": "yuki-flour"},
-   {"at": 5, "stand": ["yuki-flour"]},
-   {"at": 7, "stand": ["yuki-flour", "nana-calm"], "talks": "nana-calm"},
-   {"at": 8, "stand": ["yuki-flour", "nana-calm"]},
+   {"at": 3, "stand": ["kita"], "talks": "kita"},
+   {"at": 4, "stand": ["kita", "yuki-flour"], "talks": "yuki-flour"},
+   {"at": 5, "stand": ["kita", "yuki-flour"]},
+   {"at": 7, "stand": ["nana-calm", "yuki-flour"], "talks": "nana-calm"},
+   {"at": 8, "stand": ["nana-calm", "yuki-flour"]},
    {"at": 9, "stand": ["nana-calm"], "talks": "nana-calm"},
    {"at": 10, "stand": ["nana-calm"]},
-   {"at": 13, "stand": ["nana-calm"], "talks": "nana-calm"},
-   {"at": 14, "stand": ["nana-calm"]},
-   {"at": 16, "stand": ["nana-calm"], "talks": "nana-calm"},
-   {"at": 17, "stand": ["nana-calm"]},
-   {"at": 19, "stand": ["yuki-flour", "nana-calm"], "talks": "yuki-flour"},
-   {"at": 20, "stand": ["yuki-flour", "nana-calm"]}
+   {"at": 11, "stand": ["nana-calm", "kita"], "talks": "kita"},
+   {"at": 12, "stand": ["nana-calm", "kita"]},
+   {"at": 13, "stand": ["nana-calm", "kita"], "talks": "nana-calm"},
+   {"at": 14, "stand": ["nana-calm", "kita"], "talks": "kita"},
+   {"at": 15, "stand": ["nana-calm", "kita"]},
+   {"at": 16, "stand": ["nana-calm", "kita"], "talks": "nana-calm"},
+   {"at": 17, "stand": ["nana-calm", "kita"]},
+   {"at": 19, "stand": ["nana-calm", "yuki-flour"], "talks": "yuki-flour"},
+   {"at": 20, "stand": ["nana-calm", "yuki-flour"]}
   ],
   "486": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["kita"], "talks": "kita"},
+   {"at": 4, "stand": ["kita"]},
+   {"at": 6, "stand": ["kita"], "talks": "kita"},
+   {"at": 7, "stand": ["kita"]},
+   {"at": 9, "stand": ["kita"], "talks": "kita"},
+   {"at": 10, "stand": ["kita"]},
+   {"at": 11, "stand": []},
+   {"at": 18, "stand": ["rin-robe"], "talks": "rin-robe"},
+   {"at": 19, "stand": ["rin-robe", "kita"], "talks": "kita"},
+   {"at": 20, "stand": ["rin-robe", "kita"]}
   ],
   "487": [
    {"at": 1, "stand": []},
@@ -5853,13 +6658,14 @@
    {"at": 10, "stand": ["kei-winter"], "talks": "kei-winter"},
    {"at": 11, "stand": ["kei-winter", "rin-winter"], "talks": "rin-winter"},
    {"at": 12, "stand": ["kei-winter", "rin-winter"]},
-   {"at": 15, "stand": ["rin-winter"]},
-   {"at": 16, "stand": []},
-   {"at": 17, "stand": ["nana-calm"], "talks": "nana-calm"},
-   {"at": 18, "stand": ["nana-calm", "sota-red"], "talks": "sota-red"},
-   {"at": 19, "stand": ["nana-calm", "sota-red"], "talks": "nana-calm"},
-   {"at": 20, "stand": ["nana-calm", "sota-red"], "talks": "sota-red"},
-   {"at": 21, "stand": ["nana-calm", "sota-red"], "talks": "nana-calm"}
+   {"at": 14, "stand": ["sota-shirt", "rin-winter"], "talks": "sota-shirt"},
+   {"at": 15, "stand": ["sota-shirt", "rin-winter"]},
+   {"at": 16, "stand": ["sota-red"]},
+   {"at": 17, "stand": ["sota-red", "nana-calm"], "talks": "nana-calm"},
+   {"at": 18, "stand": ["sota-red", "nana-calm"], "talks": "sota-red"},
+   {"at": 19, "stand": ["sota-red", "nana-calm"], "talks": "nana-calm"},
+   {"at": 20, "stand": ["sota-red", "nana-calm"], "talks": "sota-red"},
+   {"at": 21, "stand": ["sota-red", "nana-calm"], "talks": "nana-calm"}
   ],
   "489": [
    {"at": 1, "stand": []}
@@ -5868,16 +6674,25 @@
    {"at": 1, "stand": []},
    {"at": 4, "stand": ["yuki-flour"], "talks": "yuki-flour"},
    {"at": 5, "stand": ["yuki-flour"]},
-   {"at": 7, "stand": ["yuki-flour"], "talks": "yuki-flour"},
-   {"at": 8, "stand": ["yuki-flour"]},
-   {"at": 10, "stand": ["yuki-flour"], "talks": "yuki-flour"},
-   {"at": 11, "stand": ["yuki-flour"]},
-   {"at": 15, "stand": []},
-   {"at": 18, "stand": ["sota-red"], "talks": "sota-red"},
-   {"at": 19, "stand": ["sota-red"]},
-   {"at": 20, "stand": ["sota-red"], "talks": "sota-red"},
-   {"at": 21, "stand": ["sota-red"]},
-   {"at": 25, "stand": ["rin-winter"], "talks": "rin-winter"},
+   {"at": 6, "stand": ["yuki-flour", "aoki"], "talks": "aoki"},
+   {"at": 7, "stand": ["yuki-flour", "aoki"], "talks": "yuki-flour"},
+   {"at": 8, "stand": ["yuki-flour", "aoki"]},
+   {"at": 9, "stand": ["yuki-flour", "aoki"], "talks": "aoki"},
+   {"at": 10, "stand": ["yuki-flour", "aoki"], "talks": "yuki-flour"},
+   {"at": 11, "stand": ["yuki-flour", "aoki"], "talks": "aoki"},
+   {"at": 12, "stand": ["yuki-flour", "aoki"]},
+   {"at": 13, "stand": ["yuki-flour", "aoki"], "talks": "aoki"},
+   {"at": 14, "stand": ["yuki-flour", "aoki"]},
+   {"at": 15, "stand": ["aoki"]},
+   {"at": 16, "stand": ["aoki"], "talks": "aoki"},
+   {"at": 17, "stand": ["aoki"]},
+   {"at": 18, "stand": ["sota-red", "aoki"], "talks": "sota-red"},
+   {"at": 19, "stand": ["sota-red", "aoki"], "talks": "aoki"},
+   {"at": 20, "stand": ["sota-red", "aoki"], "talks": "sota-red"},
+   {"at": 21, "stand": ["sota-red", "aoki"]},
+   {"at": 22, "stand": ["sota-red", "aoki"], "talks": "aoki"},
+   {"at": 23, "stand": ["sota-red", "aoki"]},
+   {"at": 25, "stand": ["rin-winter", "aoki"], "talks": "rin-winter"},
    {"at": 26, "stand": ["rin-winter", "yuki-flour"], "talks": "yuki-flour"},
    {"at": 27, "stand": ["rin-winter", "yuki-flour"]}
   ],
@@ -5901,9 +6716,9 @@
    {"at": 19, "stand": ["mio-winter", "aya-winter"], "talks": "aya-winter"},
    {"at": 20, "stand": ["aya-winter"]},
    {"at": 22, "stand": ["nana-winter-calm", "aya-winter"], "talks": "nana-winter-calm"},
-   {"at": 23, "stand": ["nana-winter-calm", "aya-winter"]},
-   {"at": 24, "stand": ["nana-winter-calm"], "talks": "nana-winter-calm"},
-   {"at": 25, "stand": ["nana-winter-calm"]}
+   {"at": 23, "stand": ["nana-winter-calm", "sota-shirt"], "talks": "sota-shirt"},
+   {"at": 24, "stand": ["nana-winter-calm", "sota-shirt"], "talks": "nana-winter-calm"},
+   {"at": 25, "stand": ["nana-winter-calm", "sota-shirt"]}
   ],
   "492": [
    {"at": 1, "stand": []},
@@ -5949,33 +6764,55 @@
    {"at": 17, "stand": ["aya", "mio"]}
   ],
   "495": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 3, "stand": ["sakaki"], "talks": "sakaki"},
+   {"at": 4, "stand": ["sakaki"]},
+   {"at": 5, "stand": ["sakaki"], "talks": "sakaki"},
+   {"at": 6, "stand": ["sakaki"]},
+   {"at": 9, "stand": ["sakaki", "north-captain"], "talks": "north-captain"},
+   {"at": 10, "stand": ["north-captain"]},
+   {"at": 11, "stand": []}
   ],
   "496": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": ["sakaki"]},
+   {"at": 2, "stand": ["sakaki-bare"]},
+   {"at": 3, "stand": ["sakaki-bare"], "talks": "sakaki-bare"},
+   {"at": 4, "stand": ["sakaki-bare"]}
   ],
   "497": [
    {"at": 1, "stand": []},
+   {"at": 4, "stand": ["sakaki-bare"], "talks": "sakaki-bare"},
+   {"at": 5, "stand": ["sakaki-bare"]},
+   {"at": 6, "stand": ["sakaki-bare"], "talks": "sakaki-bare"},
+   {"at": 7, "stand": ["sakaki-bare"]},
+   {"at": 9, "stand": ["sakaki-bare"], "talks": "sakaki-bare"},
+   {"at": 10, "stand": []},
    {"at": 11, "stand": ["mori"], "talks": "mori"},
    {"at": 12, "stand": ["mori"]},
    {"at": 13, "stand": ["mori"], "talks": "mori"}
   ],
   "498": [
    {"at": 1, "stand": []},
-   {"at": 8, "stand": ["mori"], "talks": "mori"},
+   {"at": 4, "stand": ["sakaki"], "talks": "sakaki"},
+   {"at": 5, "stand": ["sakaki"]},
+   {"at": 8, "stand": ["sakaki", "mori"], "talks": "mori"},
    {"at": 9, "stand": ["mori"]},
-   {"at": 10, "stand": ["mori", "nana-calm"], "talks": "nana-calm"},
-   {"at": 11, "stand": ["mori", "nana-calm"]},
-   {"at": 12, "stand": ["aya", "nana-calm"], "talks": "aya"},
-   {"at": 13, "stand": ["aya", "nana-calm"]},
-   {"at": 14, "stand": ["aya", "nana-calm"], "talks": "aya"},
+   {"at": 10, "stand": ["nana-calm", "mori"], "talks": "nana-calm"},
+   {"at": 11, "stand": ["nana-calm", "mori"]},
+   {"at": 12, "stand": ["nana-calm", "aya"], "talks": "aya"},
+   {"at": 13, "stand": ["nana-calm", "aya"]},
+   {"at": 14, "stand": ["nana-calm", "aya"], "talks": "aya"},
    {"at": 15, "stand": ["aya"]}
   ],
   "499": [
    {"at": 1, "stand": []}
   ],
   "500": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 7, "stand": ["egg-lady"], "talks": "egg-lady"},
+   {"at": 8, "stand": ["egg-lady"]},
+   {"at": 9, "stand": ["egg-lady"], "talks": "egg-lady"},
+   {"at": 10, "stand": []}
   ],
   "501": [
    {"at": 1, "stand": []},
@@ -6025,25 +6862,39 @@
   ],
   "503": [
    {"at": 1, "stand": []},
+   {"at": 2, "stand": ["kudo"], "talks": "kudo"},
+   {"at": 3, "stand": ["kudo"]},
+   {"at": 4, "stand": ["kudo"], "talks": "kudo"},
+   {"at": 5, "stand": ["kudo"]},
+   {"at": 6, "stand": ["kudo"], "talks": "kudo"},
+   {"at": 7, "stand": ["kudo"]},
+   {"at": 11, "stand": []},
    {"at": 13, "stand": ["rin"], "talks": "rin"},
-   {"at": 14, "stand": ["rin"]}
+   {"at": 14, "stand": ["rin", "kudo"], "talks": "kudo"},
+   {"at": 15, "stand": ["rin", "kudo"]}
   ],
   "504": [
-   {"at": 1, "stand": []},
+   {"at": 1, "stand": ["kudo"], "talks": "kudo"},
+   {"at": 2, "stand": ["kudo"]},
+   {"at": 6, "stand": []},
    {"at": 7, "stand": ["kei"], "talks": "kei"},
    {"at": 8, "stand": ["kei", "jun"], "talks": "jun"},
-   {"at": 9, "stand": []}
+   {"at": 9, "stand": []},
+   {"at": 11, "stand": ["kudo"], "talks": "kudo"},
+   {"at": 12, "stand": []}
   ],
   "505": [
    {"at": 1, "stand": []},
-   {"at": 6, "stand": ["rin"], "talks": "rin"},
+   {"at": 2, "stand": ["kudo"], "talks": "kudo"},
+   {"at": 3, "stand": ["kudo"]},
+   {"at": 6, "stand": ["kudo", "rin"], "talks": "rin"},
    {"at": 7, "stand": ["rin"]},
    {"at": 8, "stand": ["rin"], "talks": "rin"},
    {"at": 9, "stand": ["rin"]},
    {"at": 10, "stand": ["rin-1"], "talks": "rin-1"},
    {"at": 11, "stand": ["rin-1"]},
-   {"at": 13, "stand": ["rin-1", "mori"], "talks": "mori"},
-   {"at": 14, "stand": ["rin-1", "mori"]},
+   {"at": 13, "stand": ["mori", "rin-1"], "talks": "mori"},
+   {"at": 14, "stand": ["mori", "rin-1"]},
    {"at": 15, "stand": []},
    {"at": 16, "stand": ["sota-winter"], "talks": "sota-winter"},
    {"at": 17, "stand": ["sota-winter"]}
@@ -6070,34 +6921,54 @@
   ],
   "507": [
    {"at": 1, "stand": []},
-   {"at": 8, "stand": ["rin-2"], "talks": "rin-2"},
-   {"at": 9, "stand": ["rin-2"]},
-   {"at": 13, "stand": []}
+   {"at": 2, "stand": ["miki"], "talks": "miki"},
+   {"at": 3, "stand": ["miki"]},
+   {"at": 4, "stand": ["miki"], "talks": "miki"},
+   {"at": 5, "stand": ["miki"]},
+   {"at": 6, "stand": ["miki"], "talks": "miki"},
+   {"at": 7, "stand": ["miki"]},
+   {"at": 8, "stand": ["miki", "rin-2"], "talks": "rin-2"},
+   {"at": 9, "stand": ["miki", "rin-2"], "talks": "miki"},
+   {"at": 10, "stand": ["miki", "rin-2"]},
+   {"at": 13, "stand": ["miki"]},
+   {"at": 14, "stand": []}
   ],
   "508": [
    {"at": 1, "stand": []},
-   {"at": 6, "stand": ["rin-2"], "talks": "rin-2"},
-   {"at": 7, "stand": ["rin-2", "sota"], "talks": "sota"},
-   {"at": 8, "stand": ["rin-2", "sota"], "talks": "rin-2"},
-   {"at": 9, "stand": ["rin-2", "sota"], "talks": "sota"},
-   {"at": 10, "stand": ["rin-2", "sota"], "talks": "rin-2"},
-   {"at": 11, "stand": ["rin-2", "jun"], "talks": "jun"},
-   {"at": 12, "stand": ["rin-2", "jun"]},
-   {"at": 13, "stand": ["rin", "jun"], "talks": "rin"},
+   {"at": 2, "stand": ["miki"], "talks": "miki"},
+   {"at": 3, "stand": []},
+   {"at": 4, "stand": ["miki"]},
+   {"at": 6, "stand": ["miki", "rin-2"], "talks": "rin-2"},
+   {"at": 7, "stand": ["sota", "rin-2"], "talks": "sota"},
+   {"at": 8, "stand": ["sota", "rin-2"], "talks": "rin-2"},
+   {"at": 9, "stand": ["sota", "rin-2"], "talks": "sota"},
+   {"at": 10, "stand": ["sota", "rin-2"], "talks": "rin-2"},
+   {"at": 11, "stand": ["jun", "rin-2"], "talks": "jun"},
+   {"at": 12, "stand": ["jun", "rin-2"]},
+   {"at": 13, "stand": ["jun", "rin"], "talks": "rin"},
    {"at": 14, "stand": []}
   ],
   "509": [
    {"at": 1, "stand": []},
+   {"at": 2, "stand": ["miki"], "talks": "miki"},
+   {"at": 3, "stand": ["miki"]},
+   {"at": 6, "stand": []},
    {"at": 7, "stand": ["nana"], "talks": "nana"},
    {"at": 8, "stand": ["nana", "jun-2"], "talks": "jun-2"},
    {"at": 9, "stand": ["sota", "jun-2"], "talks": "sota"},
    {"at": 10, "stand": ["sota", "jun-2"]},
    {"at": 11, "stand": ["sota", "rin-1"], "talks": "rin-1"},
    {"at": 12, "stand": ["sota", "rin-1"]},
-   {"at": 13, "stand": []}
+   {"at": 13, "stand": []},
+   {"at": 14, "stand": ["miki"], "talks": "miki"},
+   {"at": 15, "stand": ["miki"]}
   ],
   "510": [
-   {"at": 1, "stand": []}
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["sakaki"], "talks": "sakaki"},
+   {"at": 3, "stand": []},
+   {"at": 20, "stand": ["sakaki"], "talks": "sakaki"},
+   {"at": 21, "stand": ["sakaki"]}
   ]
  },
  "asides": {
@@ -7853,7 +8724,8 @@
   "172/i0": [
    {"at": 1, "stand": []},
    {"at": 2, "stand": ["mori"], "talks": "mori"},
-   {"at": 3, "stand": ["mori"]}
+   {"at": 3, "stand": ["mori", "fujita"], "talks": "fujita"},
+   {"at": 4, "stand": ["mori", "fujita"]}
   ],
   "172/i2": [
    {"at": 1, "stand": []},
@@ -8088,6 +8960,16 @@
    {"at": 1, "stand": []},
    {"at": 2, "stand": ["mori"], "talks": "mori"}
   ],
+  "284/i1": [
+   {"at": 1, "stand": ["boss"], "talks": "boss"}
+  ],
+  "284/i2": [
+   {"at": 1, "stand": ["boss"], "talks": "boss"}
+  ],
+  "284/i3": [
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["boss"], "talks": "boss"}
+  ],
   "291/i3": [
    {"at": 1, "stand": []},
    {"at": 2, "stand": ["rin"], "talks": "rin"},
@@ -8220,6 +9102,11 @@
    {"at": 2, "stand": ["nana"], "talks": "nana"},
    {"at": 3, "stand": ["nana"]}
   ],
+  "292/i6": [
+   {"at": 1, "stand": []},
+   {"at": 4, "stand": ["guy"], "talks": "guy"},
+   {"at": 5, "stand": ["guy"]}
+  ],
   "292/i7": [
    {"at": 1, "stand": []},
    {"at": 3, "stand": ["rin"], "talks": "rin"},
@@ -8280,6 +9167,13 @@
    {"at": 3, "stand": ["nana"]},
    {"at": 4, "stand": ["nana", "sota"], "talks": "sota"},
    {"at": 5, "stand": ["nana", "sota"]}
+  ],
+  "293/i8": [
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["guy"], "talks": "guy"},
+   {"at": 3, "stand": ["guy"]},
+   {"at": 4, "stand": ["guy"], "talks": "guy"},
+   {"at": 5, "stand": ["guy"]}
   ],
   "293/i9": [
    {"at": 1, "stand": []},
@@ -8355,9 +9249,83 @@
    {"at": 3, "stand": ["sota"], "talks": "sota"},
    {"at": 4, "stand": ["sota"]}
   ],
+  "368/i0": [
+   {"at": 1, "stand": ["father"], "talks": "father"},
+   {"at": 2, "stand": ["father"]},
+   {"at": 3, "stand": ["father"], "talks": "father"}
+  ],
+  "368/i1": [
+   {"at": 1, "stand": ["father"], "talks": "father"},
+   {"at": 2, "stand": ["father"]},
+   {"at": 3, "stand": ["father"], "talks": "father"}
+  ],
+  "368/i2": [
+   {"at": 1, "stand": ["father"], "talks": "father"},
+   {"at": 2, "stand": ["father"]}
+  ],
+  "368/i3": [
+   {"at": 1, "stand": ["father"], "talks": "father"},
+   {"at": 2, "stand": ["father"]},
+   {"at": 3, "stand": ["father"], "talks": "father"}
+  ],
+  "368/i4": [
+   {"at": 1, "stand": ["father"], "talks": "father"},
+   {"at": 2, "stand": ["father"]},
+   {"at": 3, "stand": ["father"], "talks": "father"}
+  ],
+  "372/i0": [
+   {"at": 1, "stand": ["toru"], "talks": "toru"},
+   {"at": 2, "stand": ["toru"]},
+   {"at": 3, "stand": ["toru"], "talks": "toru"}
+  ],
+  "372/i1": [
+   {"at": 1, "stand": ["toru"], "talks": "toru"},
+   {"at": 2, "stand": ["toru"]},
+   {"at": 3, "stand": ["toru"], "talks": "toru"}
+  ],
+  "372/i2": [
+   {"at": 1, "stand": ["toru"], "talks": "toru"},
+   {"at": 2, "stand": ["toru"]},
+   {"at": 3, "stand": ["toru"], "talks": "toru"}
+  ],
+  "372/i3": [
+   {"at": 1, "stand": ["toru"], "talks": "toru"},
+   {"at": 2, "stand": ["toru"]},
+   {"at": 3, "stand": ["toru"], "talks": "toru"}
+  ],
+  "372/i4": [
+   {"at": 1, "stand": ["toru"], "talks": "toru"},
+   {"at": 2, "stand": ["toru"]},
+   {"at": 3, "stand": ["toru"], "talks": "toru"}
+  ],
+  "376/i0": [
+   {"at": 1, "stand": ["kaneda"], "talks": "kaneda"}
+  ],
+  "376/i1": [
+   {"at": 1, "stand": ["kaneda"], "talks": "kaneda"}
+  ],
+  "376/i2": [
+   {"at": 1, "stand": ["kaneda"], "talks": "kaneda"}
+  ],
+  "376/i3": [
+   {"at": 1, "stand": ["kaneda"], "talks": "kaneda"}
+  ],
+  "376/i4": [
+   {"at": 1, "stand": ["kaneda"], "talks": "kaneda"},
+   {"at": 2, "stand": ["kaneda"]}
+  ],
   "379/i0": [
    {"at": 1, "stand": []},
    {"at": 2, "stand": ["rin-winter"], "talks": "rin-winter"}
+  ],
+  "417/i0": [
+   {"at": 1, "stand": []},
+   {"at": 2, "stand": ["kei-father"], "talks": "kei-father"},
+   {"at": 3, "stand": ["kei-father"]},
+   {"at": 4, "stand": ["kei-father"], "talks": "kei-father"}
+  ],
+  "473/i0": [
+   {"at": 1, "stand": ["suzuki"], "talks": "suzuki"}
   ],
   "502/i2": [
    {"at": 1, "stand": []},
