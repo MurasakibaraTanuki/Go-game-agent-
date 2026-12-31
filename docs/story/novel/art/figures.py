@@ -19,6 +19,8 @@ HERE = Path(__file__).resolve().parent
 BOOK = HERE.parent / "dist/Seventh_Board_Novel.json"
 C = "novel-art/characters/"
 ALL = range(1, 1000)
+# Один и тот же зал в разный вечер: условный фон отсюда никого со сцены не уводит.
+HALL = {"school_autumn", "school_rain"}
 
 NAMES = {"Рин": "rin", "Нана": "nana", "Мио": "mio", "Ая": "aya", "Юки": "yuki", "Кэй": "kei", "Сота": "sota",
          "Дзюн": "jun", "Мори": "mori"}
@@ -58,7 +60,7 @@ CAST = {
     "Кудо": "kudo", "Мальчик": "rin-pupil", "Мама": "yuki-mother", "Мать/Мама Аи": "aya-mother", "Мать/Мать Кэя": "kei-mother",
     "Мацуи": "matsui", "Медсестра": "nurse", "Мидзуно": "kei-father", "Мики": "miki", "Начальник": "boss", "Окада": "okada",
     "Отец": "father", "Парень/Ведущий": "host", "Парень/Игрок в углу": "corner-player", "Парень/Муж Исиды": "ishida-husband",
-    "Парень/Парень": "guy", "Парень/Почтальон": "postman", "Парень/Сё": "sho", "Парень/Человек на скамье": "sleeper",
+    "Парень/Незнакомец": "wet-stranger", "Парень/Парень": "guy", "Парень/Почтальон": "postman", "Парень/Сё": "sho", "Парень/Человек на скамье": "sleeper",
     "Сакаки": "sakaki", "Смотритель/Служитель бюро": "bureau-clerk", "Смотритель/Смотритель": "museum-keeper",
     "Соседка/Гардеробщица": "cloakroom", "Соседка/Женщина": "egg-lady", "Соседка/Женщина с собакой": "dog-lady",
     "Соседка/Смотрительница": "gallery-guard", "Соседка/Соседка": "neighbour", "Соседка/Старушка с ведром": "bucket-lady",
@@ -79,7 +81,7 @@ PHONE = {("247", "boss"): ALL, ("359", "boss"): range(9, 100), ("288/i0", "fathe
          ("290/i0", "father"): ALL, ("288/i3", "suzuki"): ALL, ("288/i4", "suzuki"): ALL, ("288/i1", "ito"): ALL,
          ("289/i1", "ito"): ALL}
 # Стоит без единой реплики, пока о нём рассказывают: (сцена, фигура): абзацы.
-SILENT = {("411", "kuroki"): range(1, 3), ("496", "sakaki"): range(1, 2), ("508", "miki"): range(4, 6)}
+SILENT = {("411", "kuroki"): range(1, 3), ("496", "sakaki"): range(1, 2), ("508", "miki"): range(5, 7)}
 # С этого абзаца человека на экране уже нет: рассказ ушёл в другое место или время. (сцена, фигура): абзац.
 EXIT = {("288", "boss"): 7, ("289", "boss"): 10, ("330", "hara"): 3, ("359", "boss"): 4, ("362", "suzuki"): 5, ("368", "father"): 13,
         ("383", "tanabe"): 28, ("395", "cloakroom"): 11, ("398", "fish-seller"): 19, ("407", "ito"): 15, ("408", "rin-pupil"): 13,
@@ -113,14 +115,14 @@ AWAY = {"235": range(1, 3), "293": range(6, 10), "311": ALL, "340": range(1, 25)
         "363": ALL, "378": ALL, "386": ALL, "396": ALL, "399": range(7, 100), "403": range(1, 4), "413": range(1, 3),
         "426": range(1, 7), "454": range(1, 9), "476": ALL, "488": range(1, 9), "489": ALL}
 # Одежда или положение спорят с готовой фигурой. Пока рисунка нет, остаётся портрет у текста.
-WAIT = {("482", "*"), ("486", "mori"), ("486", "jun"), ("455", "sho")}
+WAIT = {("482", "*"), ("486", "mori"), ("486", "jun"), ("455", "sho"), ("163", "wet-stranger")}
 # Одежда по тексту, когда место говорит другое: (сцена, кто): [(с абзаца, фигура)]. None: такой фигуры ещё нет.
 WEAR = {
     ("496", "sakaki"): [(1, "sakaki"), (2, "sakaki-bare")], ("497", "sakaki"): [(1, "sakaki-bare")],
     ("414", "mori"): [(1, "mori-pajamas")], ("415", "mori"): [(1, "mori-pajamas")], ("439", "mori"): [(1, "mori-pajamas")],
     ("442", "rin"): [(1, "rin-yellow")], ("443", "rin"): [(1, "rin-yellow")],
     ("483", "kei"): [(1, "kei-robe")], ("484", "rin"): [(1, "rin-robe")], ("486", "rin"): [(1, "rin-robe")],
-    ("296", "nana"): [(1, "nana-spoon")],
+    ("296", "nana"): [(1, "nana-spoon")], ("526", "nana"): [(1, "nana-spoon")], ("528", "nana"): [(1, "nana-spoon")],
     ("459", "yuki"): [(1, "yuki-flour")], ("485", "yuki"): [(1, "yuki-flour")], ("490", "yuki"): [(1, "yuki-flour")],
     ("468", "kei"): [(1, "kei-bow")],
     ("471", "kei"): [(1, "kei"), (7, "kei-scarf"), (23, "kei")],
@@ -250,7 +252,7 @@ def stage(place, text, voices, frames, said, spans, host=None):
                 slots[slots.index(who)] = None
         # Развилка, где условие меняет место: кто там стоит, решает уже вставка.
         here = host or at
-        moved = any(f["at"] == at and "if" in f and f["bg"] != bg for f in frames)
+        moved = any(f["at"] == at and "if" in f and f["bg"] != bg and not {stem(f["bg"]), stem(bg)} <= HALL for f in frames)
         empty = (moved or "/scenes/" in bg or (here in AWAY.get(scene, ()) and speaker not in SECOND) or (scene, "*") in WAIT or
                  any(stem(p).startswith(PAPERS) for p in frame["props"]))
         if empty:
@@ -343,7 +345,7 @@ def appearances(book, staged):
               "| Кто | `id` | Первая встреча | Вторая встреча |", "|---|---|---|---|"]
     for key, names in GUESTS.items():
         again = "нет" if len(names) == 1 else f"`{names[1]}`" if names[1] else "портрет `courier_dayoff`"
-        lines.append(f"| {club[key]['labels'][-1].split(',')[0]} | `{key}` | `{names[0]}` | {again} |")
+        lines.append(f"| {club[key]['labels'][-1].split(',')[0].removesuffix(' с мужем')} | `{key}` | `{names[0]}` | {again} |")
     (HERE / "CAST.ru.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -379,6 +381,11 @@ def main():
     book, all_staged, bare = whole["scenes"], {}, defaultdict(list)
     plan = json.loads(subprocess.run(["git", "show", f"{ART}:novel-art/2.24/placement.json"], cwd=HERE, check=True,
                                      capture_output=True).stdout)["scenes"]
+    # Сцены, которые редакция 2.25 добавила или сдвинула, лежат рядом: художник расставлял 2.24.
+    plan.update(json.loads((HERE / "placement-2.25.json").read_text(encoding="utf-8"))["scenes"])
+    for key, frames in plan.items():
+        count = len(paragraphs(book[key]["text"]))
+        assert all(frame["at"] <= count for frame in frames), f"{key}: кадр дальше конца сцены"
     said, spans = moods()
     scenes, inserts, seen, lines, stood, spoken, left = {}, {}, Counter(), Counter(), Counter(), Counter(), set(said)
     wrong = []
@@ -415,7 +422,7 @@ def main():
     assert not left, f"нет таких мест: {left}"
     seen.update(n for names in GUESTS.values() for n in names if n)
     result = {
-        "placement": ART[:8],
+        "book": "2.25", "placement": ART[:8],
         "files": {name: {"file": path, **({"scale": SCALE[name]} if name in SCALE else {})}
                   for name, path in sorted(FILES.items()) if seen[name]},
         "names": NAMES, "guests": GUESTS, "outdoors": sorted(OUTDOORS), "shade": SHADE, "alone": sorted(k for k, v in AWAY.items() if v is ALL),
