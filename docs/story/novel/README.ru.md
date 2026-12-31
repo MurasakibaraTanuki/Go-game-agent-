@@ -2,13 +2,13 @@
 
 Состояние работы и планы: [главная страница](../../../README.md).
 
-[Ответ автора 2.24](reviews/story-2.24-author-report.md) · [Отчёт автора 2.23](reviews/story-2.23-author-report.md)
+[Отчёт автора 2.25](reviews/story-2.25-author-report.md) · [Ответ автора 2.24](reviews/story-2.24-author-report.md) · [Отчёт автора 2.23](reviews/story-2.23-author-report.md)
 
 ## Что здесь лежит
 
 | Файл | Что это |
 |---|---|
-| `01_common.txt` … `23_league.txt` | Сцены. Правим здесь |
+| `01_common.txt` … `24_first_evenings.txt` | Сцены. Правим здесь |
 | `history_inserts.json` | Абзацы, которые появляются в зависимости от прошлых решений |
 | `again.txt` | Короткие версии и рассказы чужими глазами для повторного чтения |
 | `epilogue_variants.json`, `sport_reactions.json` | Варианты финалов по судьбе школы, реплики о приглашениях |
