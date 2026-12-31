@@ -441,8 +441,9 @@ def check_club():
     menu("Прервать партию")
     center(wait_for(lambda n: n.get("text", "").casefold() == "прервать" and n.get("clickable") == "true"))
     label("После партии")
-    label("прервано: 1")
     picture("club-after")
+    reach(lambda n: n.get("text", "").casefold() == "сыграть ещё раз")
+    label("прервано: 1")
     # The page after a game survives the end of the process.
     adb("shell", "am", "force-stop", PACKAGE)
     open_home()
