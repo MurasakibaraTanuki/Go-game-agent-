@@ -264,7 +264,7 @@ for group,ids in groups.items():
         d=variants[group];keep=dict(text=d[outcome]);take_speakers(keep,(group,outcome));d[outcome]=keep['text']
         if 'voices' in keep: voices[outcome]=keep['voices']
     for sid in ids: SCENES[sid]['variants'],SCENES[sid]['variantVoices']=variants[group],voices
-data={'title':'Пока не убраны камни','version':'2.24','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'games':GAMES,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'2.25','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'games':GAMES,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
 # No external assets, no network access and no AI; local state is only reading history.
@@ -293,7 +293,7 @@ for sid,s in SCENES.items():
         if c['forbids']: trail+='; исключить после '+', '.join(c['forbids'])
         if c['place']: trail+='; если вы в списке четырёх' if c['place']=='in' else '; если вас нет в списке'
         out.append(f'- {c["label"]}{trail}')
-TAGS={'before':'Перед партией','win+':'Победа с запасом','win':'Победа','loss':'Поражение','loss+':'Поражение с большим отставанием','resign':'Сдача или просрочка','stop':'Партия прервана','talk':'Разговор после партии'}
+TAGS={'about':'Кто это (строка под именем)','before':'Перед партией','win+':'Победа с запасом','win':'Победа','loss':'Поражение','loss+':'Поражение с большим отставанием','resign':'Сдача или просрочка','stop':'Партия прервана','talk':'Разговор после партии'}
 def opponent(p):
     where='; '.join(f"визит {i+1}: четверги {a}–{b}" for i,(a,b) in enumerate(p['where'])) if p['kind']=='guest' else ', '.join(str(w['evening'])+(' (не после '+', '.join(w['forbids'])+')' if w['forbids'] else '') for w in p['where'])
     out.append(f"\n### {' → '.join(p['labels'])} · {p['rank']}\n")

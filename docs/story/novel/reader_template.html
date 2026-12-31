@@ -174,6 +174,7 @@ function opponentsFor(week){
  return {members,guests:(known?[known,...rest]:rest).slice(0,2).map(g=>g.p)};
 }
 function nameOf(p,week){return p.kind==='guest'?p.labels[Math.min(weeksBefore(p.id,week),1)]:p.labels[0];}
+function aboutOf(p,week){const a=p.texts.about;return a?' · '+a[p.kind==='guest'?Math.min(weeksBefore(p.id,week),1):0]:'';}
 function rankOf(p,week){return p.kind==='guest'&&!play.games.some(g=>g.who===p.id)?'сила неизвестна':p.rank;}
 function startGame(who,week){
  const p=personById(who),same=play.games.filter(g=>g.who===who&&(g.week||0)===(week||0)).length,before=p.texts.before;
@@ -264,7 +265,7 @@ function renderPlay(){
  if(v.step==='list'){
   head(week===FREE?'ВНЕ ИСТОРИИ':'ТРЕНИРОВКА',week===FREE?'Свободная игра':'Свободная доска');prose(eveningOf(here()).text);
   const [w,l,s]=tally('',true);if(week===FREE&&w+l+s)make(el('story'),'p','play','Счёт свободной игры: побед '+w+', поражений '+l+(s?', прервано '+s:'')+'.');
-  const o=opponentsFor(week),row=p=>button(nameOf(p,week),rankOf(p,week),()=>startGame(p.id,week));
+  const o=opponentsFor(week),row=p=>button(nameOf(p,week),rankOf(p,week)+aboutOf(p,week),()=>startGame(p.id,week));
   if(o.members.length){make(el('choices'),'p','group','Свои');o.members.forEach(row)}
   if(o.guests.length){make(el('choices'),'p','group',week===FREE?'Гости кафе':'Незнакомцы в кафе');o.guests.forEach(row)}
   const tasks=book.problems.filter(p=>p.place==='club'),next=tasks.find(p=>!play.solved.some(s=>s.id===p.id));
@@ -276,7 +277,7 @@ function renderPlay(){
   if(play.gifts.length){make(story,'p','group',c.name+': подарки');const s=make(story,'div','shelf');for(const g of play.gifts)picture(s,'',fair.gifts.find(x=>x.id===g.id).art).setAttribute('style','width:64px')}
   const tasks=book.problems.filter(p=>p.place==='fair'),done=tasks.filter(p=>play.solved.some(s=>s.id===p.id)),next=tasks.find(p=>!done.includes(p));
   make(el('choices'),'p','group','Стенд с задачами');button(next?'Решить задачу':'Все задачи решены. Повторить',done.length+' из '+tasks.length,()=>openTask((next||tasks[0]).id,true));
-  make(el('choices'),'p','group','Партии на доске 9×9');for(const p of fair.people)button(p.labels[0],p.rank,()=>startGame(p.id,0));
+  make(el('choices'),'p','group','Партии на доске 9×9');for(const p of fair.people)button(p.labels[0],p.rank+aboutOf(p,0),()=>startGame(p.id,0));
   make(el('choices'),'p','group','Призы');
   for(const g of fair.gifts){const own=play.gifts.some(x=>x.id===g.id),b=make(el('choices'),'button','gift');b.type='button';picture(b,'',g.art);const t=make(b,'span');make(t,'b','',g.name);make(t,'small','',own?'уже подарено':n>=g.cost?'жетонов: '+g.cost+' · подарить '+c.to:'жетонов: '+g.cost);b.disabled=own||n<g.cost;b.onclick=()=>give(g.id)}
   button('Уйти с ярмарки','',home);

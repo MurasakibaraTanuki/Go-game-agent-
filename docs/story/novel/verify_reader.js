@@ -78,7 +78,7 @@ for(const end of FINALES)for(const closure of SCHOOL)for(let seed=1;seed<=3;seed
   r.open([...h,'284']);const met=(id,list)=>data.scenes[id].historyInserts.filter(x=>[...(x.requires||[]),...(x.any||[])].some(f=>list.includes(f))&&shown(r,x.text)).length;
   assert.equal(met('284',['286','287']),1);assert.equal(r.options().map(o=>o.to).join(),'288,289,290');
   r.go(answer);assert.equal(met(answer,WHY),1,answer);
-  if(answer!=='290'){assert.equal(r.options().map(o=>o.to).join(),'379');r.open([...r.run('history'),'379','291']);checkScene(r,'291');assert(r.els.story.children.some(e=>e.textContent.includes({163:'Семь абонементов Дзюн',164:'поставили стеклянную',165:'теперь танцевали'}[closure])),closure)}
+  if(answer!=='290'){assert.equal(r.options().map(o=>o.to).join(),'379');r.open([...r.run('history'),'379','291']);checkScene(r,'291');assert(r.els.story.children.some(e=>e.textContent.includes({163:'Договор с семью подписями Дзюн',164:'поставили стеклянную',165:'теперь танцевали'}[closure])),closure)}
   assert.equal(r.options().map(o=>o.to).join(),last);r.go(last);assert.equal(met(last,FINALES),1,end+' '+last);
   assert.equal(r.options().length,0);assert.equal(JSON.parse(r.store[KEY]).history.at(-1),last);
   r.els.back.onclick();assert.notEqual(r.run('history.at(-1)'),last);
@@ -346,12 +346,12 @@ const missed=ALL.filter(x=>!hits.has(x));
  has(['001','080','288','292'],'сама обвела свою птицу','!Теперь не сотрёшь');has(['001','036','216','040','289','293'],'правую');has(['001','036','217','040','289','293'],'До января','!правую');
  assert.equal(opts(['001','096','268','270','224']),'225,226,295');assert.equal(opts(['001','295']),'364');has(['001','096','270','295','245'],'не сегодня','!На ярмарке');has(['001','096','270','225','233','245'],'На ярмарке я это письмо','!не сегодня');
  for(const [x,part] of [[['269'],'неделю ждал'],[['270'],'Оно было его'],[['271','275','277','278'],'Я начал в субботу'],[['271','275','277','279'],'Мори при всех извинялся, а ты'],[['271','275','277','279'],'!Я начал в субботу'],[['271','275','277','278'],'!Мори при всех извинялся, а ты'],[['271','276'],'Я не стал его поправлять']])has(['001',...x,'172'],part);
- for(const [x,part] of [['163','рамка с семью'],['164','стеклянная дверь'],['165','через стену танцуют']])has(['001',x,'290','294'],part);
+ for(const [x,part] of [['163','рамка с нашими семью подписями'],['164','стеклянная дверь'],['165','через стену танцуют']])has(['001',x,'290','294'],part);
  /* Aya's letter: three ways to deal with it, and Mori's apology can still be stopped. */
  assert.equal(opts(['001','175','268']),'269,270,271');assert.equal(['269','270','271'].map(x=>opts(['001',x,'156'])).join(),'272,273,274');assert.equal(opts(['001','271','274']),'275,276');
  for(const x of ['272','273','275'])assert.equal(opts(['001',x]),'277');assert.equal(opts(['001','277']),'278,279');
  has(['001','275','277','278'],'На тебя я тоже сержусь');has(['001','272','277','278'],'!На тебя я тоже сержусь');has(['001','159','277','278'],'Подпись я не заберу');
- has(['001','277','207'],'ходили в администрацию','!Простите ещё раз за потерянное');has(['001','276','207'],'Простите ещё раз за потерянное','!ходили в администрацию');
+ has(['001','277','207'],'ходили к хозяину здания','!Простите ещё раз за потерянное');has(['001','276','207'],'Простите ещё раз за потерянное','!ходили к хозяину здания');
  has(['001','277','172'],'прозрачную плёнку');has(['001','276','172'],'Под обложкой? Надо же');has(['001','276','288','291'],'потерял важное письмо');has(['001','277','163','288','291'],'Сота занял Ае место');
  for(const [x,part] of [['269','Четыре дня продержалась'],['270','пойти не к кому'],['271','решила, что так можно']])has(['001','096',x,'225','245'],part);
  /* The hero is free not to forgive, and the couple is not mentioned after a break. */
@@ -417,7 +417,7 @@ const missed=ALL.filter(x=>!hits.has(x));
   r.run('memory={old:new Set(),now:new Set()}');r.setSeed(977);r.run("history=['001'];render()");
   const h=r.run('history');assert(!r.run('canSkip()'));walk(first);assert.equal(r.run('memory.old.size'),0);const run1=r.run('history').slice();
   r.els.reset.onclick();assert.equal(r.run('history').length,1);assert(r.run('memory.old.size')>50);assert.equal(r.run('memory.now.size'),0);
-  assert(r.run('!!shortOf(book.scenes["001"])'));r.run('full=true;render()');assert(r.els.story.children.some(e=>e.textContent.startsWith('В первый вечер я успел')));r.run('full=false');
+  assert(r.run('!!shortOf(book.scenes["001"])'));r.run('full=true;render()');assert(r.els.story.children.some(e=>e.textContent.startsWith('Играть я в тот вечер не собирался')));r.run('full=false');
   skipped=brief=0;r.setSeed(5);const read=fast(second);assert(skipped>=5&&brief>=8,skipped+' '+brief);assert.equal(r.run('book.scenes["001"].eyes.find(e=>isOld(book.scenes[e.after[0]].text)).who'),first===RIN?'Рин':'Юки');
   console.log('Second playthrough: '+r.run('history').length+' scenes, '+skipped+' skipped, '+brief+' in the short version.');
   r.els.back.onclick();assert.equal(r.run('skipped.length'),0);

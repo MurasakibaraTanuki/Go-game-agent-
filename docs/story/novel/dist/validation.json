@@ -1,12 +1,12 @@
 {
-  "scenes": 510,
-  "words": 87374,
-  "contextWords": 17657,
+  "scenes": 542,
+  "words": 90354,
+  "contextWords": 17876,
   "sportVariantWords": 104,
-  "contextVariants": 637,
-  "shortVersions": 11,
+  "contextVariants": 647,
+  "shortVersions": 12,
   "otherEyes": 33,
-  "playWords": 4239,
+  "playWords": 4569,
   "opponents": 20,
   "problems": 11,
   "terminalScenes": [
@@ -14,10 +14,10 @@
     "293",
     "294"
   ],
-  "pathCount": 422934674386452480,
-  "minScenes": 183,
-  "maxScenes": 228,
-  "minWords": 38202,
-  "maxWords": 45347,
-  "states": 47579
+  "pathCount": 345114694299345223680,
+  "minScenes": 194,
+  "maxScenes": 240,
+  "minWords": 39565,
+  "maxWords": 47002,
+  "states": 49085
 }
