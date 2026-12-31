@@ -89,6 +89,29 @@ final class NovelClubScreen {
         }
     }
 
+    /** The one who is talked to, in front of the place where the evening goes on. */
+    private void stage(LinearLayout page,NovelClub.Person person) {
+        Novel.Step meeting=novel.meeting(person.labels.get(0));
+        if(meeting==null)return;
+        int height=screens.wide()?170:230;
+        NovelScreen.Stage stage=new NovelScreen.Stage(activity);
+        stage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        stage.addOnLayoutChangeListener((v,l,t,r,b,a,c,d,e)->stage.free(0,0,r-l,b-t));
+        art.load(NovelScreen.pictures(meeting),images->stage.show(meeting,images));
+        screens.add(page,stage,height,6);
+    }
+
+    /** Words of a talk are written letter by letter, a tap on them shows the rest. */
+    private void talk(LinearLayout page,String text) {
+        String words=text.trim().replaceAll("\n\\s*\n","\n\n");
+        if(words.isEmpty())return;
+        TextView line=screens.text("",18,MobileScreens.TEXT,false);
+        line.setLineSpacing(0,1.12f);
+        screens.add(page,line,-2,8);
+        MobileScreens.Typing typing=screens.type(line,words,0,null,()->{});
+        line.setOnClickListener(v->{if(!typing.done())typing.finish();});
+    }
+
     private void person(LinearLayout page,NovelClub.Person person,int week) {
         screens.action(page,club.name(person,week)+" · "+club.rank(person),false,()->before(person,week));
     }
@@ -142,13 +165,8 @@ final class NovelClubScreen {
     private void before(NovelClub.Person person,int week) {
         Novel.Game game=club.game(person,week);
         LinearLayout page=screens.page(club.name(person,week),this::open);
-        String face=novel.face(novel.here(),person.labels.get(0),person.labels.get(0));
-        if(face!=null) {
-            LinearLayout.LayoutParams place=new LinearLayout.LayoutParams(screens.dp(120),screens.dp(120));
-            place.topMargin=screens.dp(6);
-            page.addView(art.view(face),place);
-        }
-        prose(page,club.before(person,week));
+        stage(page,person);
+        talk(page,club.before(person,week));
         screens.detail(page,(club.known(person)?"Сила: "+person.rank:"Силу незнакомца узнаете после партии")+". Доска "+game.size+"×"+game.size+
             (novel.card.rank.isEmpty()?".":". Сила соперника подстроена под ваш ранг."));
         screens.action(page,"Сесть за доску",true,()->play(new StoryGame(game,new Random().nextBoolean())));
@@ -157,8 +175,8 @@ final class NovelClubScreen {
     private void after(NovelClub.Person person,int week,String text,String talk) {
         Runnable people=()->{prefs.edit().remove("after").apply();open();};
         LinearLayout page=screens.page("После партии",people);
-        prose(page,text);
-        prose(page,talk);
+        stage(page,person);
+        talk(page,talk==null?text:text+"\n\n"+talk);
         int[] score=club.tally(person.id,free());
         screens.detail(page,club.name(person,week)+(person.guest()?" · "+person.rank:"")+". Ваш счёт: "+score[0]+":"+score[1]+
             (score[2]>0?", прервано: "+score[2]:"")+"."+(week==0?" Жетонов: "+club.tokens()+".":""));

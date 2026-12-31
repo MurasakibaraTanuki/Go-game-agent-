@@ -34,6 +34,16 @@ AUTUMN_CORRIDOR = PLACEMENT + "bg/corridor.png"
 WINTER_CORRIDOR = PLACEMENT + "legacy/corridor.webp"
 WINTER_SCENES = ("245", "365", "369", "373")
 
+# Who stands on the stage while speaking: the portrait and its figure, indoors and in winter clothes.
+FIGURES = {name: (f"novel-art/characters/figures/{name}{room}.png", f"novel-art/characters/figures/{name}-winter{winter}.png")
+           for name, room, winter in (("aya", "", ""), ("jun", "", ""), ("kei", "", ""), ("mio", "", ""), ("mori", "", ""),
+                                      ("nana", "-v2", "-v2"), ("rin", "", ""), ("sota", "", ""), ("yuki", "", ""))}
+# Places under the snow. Everywhere else the figures wear what they wear indoors.
+WINTER_PLACES = ("2-23-bg-freight-bench", "2-23-bg-hall-steps-v2", "2-23-bg-tanabe-shop-winter-empty-v2", "2-24-bg-field",
+                 "2-24-bg-rink", "2-24-bg-shrine", "2-24-bg-snow", "2-24-legacy-entry-winter",
+                 "2-24-legacy-fair-market-booth", "2-24-legacy-fair-market-day", "2-24-legacy-fair-puzzle-booth",
+                 "2-24-legacy-station-winter-night", "2-24-legacy-street-winter")
+
 
 def git(commit, path):
     return subprocess.run(["git", "show", f"{commit}:{path}"], cwd=ROOT, check=True, capture_output=True).stdout
@@ -174,6 +184,52 @@ def pack_svg(svg, paper, target):
         Image.open(shot).convert("RGB").crop((0, 0, 256, 256)).save(target, "WEBP", quality=90)
 
 
+def cut_out(portrait, target):
+    """People without a drawn figure: the portrait without its flat background, in large square pixels."""
+    image = Image.open(io.BytesIO(git(ART, portrait))).convert("RGB")
+    width, height = image.size
+    paper = image.getpixel((2, 2))
+    near = ImageChops.difference(image, Image.new("RGB", image.size, paper)).convert("RGB")
+    near = near.point(lambda v: 255 if v < 30 else 0)
+    flat = ImageChops.darker(ImageChops.darker(*near.split()[:2]), near.split()[2])
+    # Only what is joined to the upper edge or the sides: the same colour in the clothes stays.
+    for start in [(x, 0) for x in range(width)] + [(x, y) for x in (0, width - 1) for y in range(height)]:
+        if flat.getpixel(start) == 255:
+            ImageDraw.floodfill(flat, start, 128)
+    mask = flat.point(lambda v: 0 if v == 128 else 255)
+    # The background seen through the hair is not joined to the edges, but it has exactly its colour.
+    exact = ImageChops.difference(image, Image.new("RGB", image.size, paper)).convert("L").point(lambda v: 0 if v < 12 else 255)
+    exact.paste(255, (0, height * 2 // 5, width, height))
+    mask = ImageChops.darker(mask, exact)
+    # Crumbs of the background are not joined to the person.
+    ImageDraw.floodfill(mask, (width // 2, height - 1), 128)
+    mask = mask.point(lambda v: 255 if v == 128 else 0)
+    # The drawing cuts the shoulders off at the sides: they fade instead of ending with a straight line.
+    fade = 14
+    for x in range(fade):
+        for column in (x, width - 1 - x):
+            for y in range(height):
+                mask.putpixel((column, y), mask.getpixel((column, y)) * (x + 1) // (fade + 1))
+    image.putalpha(mask)
+    image = image.crop(image.getbbox())
+    image.resize((image.width * 4, image.height * 4), Image.NEAREST).save(target, "WEBP", quality=90, method=6)
+
+
+def cut_name(portrait):
+    return "cut-" + portrait
+
+
+def staging(scenes):
+    """What the app needs to put the speaker on the stage."""
+    used = {f["bg"] for scene in scenes.values() for f in scene["frames"]}
+    assert used >= set(WINTER_PLACES), "A place of the figures is not in the book"
+    figures = {slug(f"novel-art/characters/portraits/{name}.png"): [slug(p) for p in pair] for name, pair in FIGURES.items()}
+    frames = [f for scene in scenes.values() for f in scene["frames"] + [i["frame"] for i in scene.get("inserts", []) if "frame" in i]]
+    for name in sorted({p for f in frames for p in f.get("people", []) if "-portraits-" in p} - set(figures)):
+        figures[name] = [cut_name(name)] * 2
+    return {"figures": figures, "winter": list(WINTER_PLACES)}
+
+
 def main():
     book = json.loads(git(BOOK, NOVEL + "dist/Seventh_Board_Novel.json"))
     games = json.loads(git(BOOK, NOVEL + "story_games.json"))
@@ -238,11 +294,15 @@ def main():
         game.pop("note", None)
 
     pictures.pop(SCROLL)
+    for pair in FIGURES.values():
+        for path in pair:
+            picture(path)
     card, fair = book["card"], book["fair"]
     result = {
         "version": book["version"], "start": book["start"], "scenes": scenes, "games": games,
         "glossary": book["glossary"],
         "faces": {who: seen.most_common(1)[0][0] for who, seen in sorted(faces.items())},
+        "stage": staging(scenes),
         "ranks": {p["labels"][0]: p["kata"] for p in book["club"]["people"] if p["kind"] == "member"},
         "card": {"scene": card["scene"], "styles": card["styles"], "reasons": card["reasons"],
                  "birds": [[b["id"], b["name"]] for b in card["birds"]]},
@@ -260,6 +320,9 @@ def main():
                       [OUT / "art" / f"{kind}-{x['id']}.webp" for kind, x in things]))
     for stage in range(len(INK) + 1):
         pack_scroll(stage, OUT / "art" / f"scroll-{stage}.webp")
+    for path, name in pictures.items():
+        if cut_name(name) in {figure for pair in result["stage"]["figures"].values() for figure in pair}:
+            cut_out(path, OUT / "art" / f"{cut_name(name)}.webp")
     (OUT / "rival-lines.txt").write_bytes(git(BOOK, NOVEL + "rival-lines.txt"))
     (OUT / "book.json").write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())

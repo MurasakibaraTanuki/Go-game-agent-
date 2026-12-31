@@ -59,13 +59,17 @@ public final class NovelTest {
             for(Novel.Step step:steps) {
                 check(!step.text.contains("[[")&&!step.text.contains("{")&&!step.text.contains(Novel.HERE),"raw text in "+part[0]);
                 if(step.bg!=null)pictures.add(step.bg);
-                pictures.addAll(step.people);pictures.addAll(step.props);
+                pictures.addAll(step.props);
+                if(step.seen!=null)pictures.add(step.seen);
+                check(step.people.isEmpty()||step.seen!=null&&(step.seen.startsWith("cut-")||!step.seen.contains("-portraits-")),"a portrait instead of a person in "+part[0]);
+                check(!step.silent||step.people.isEmpty()&&step.seen!=null,"who is silent in "+part[0]);
             }
             if(novel.game()!=null)game(novel,novel.game());
             visited.add(part[0]);
         }
         check(visited.equals(novel.sceneIds()),"some scenes were not visited");
         for(String picture:pictures)check(new File(assets,"art/"+picture+".webp").isFile(),"no picture "+picture);
+        people(novel);
         ranks(novel);
         outcomes(novel);
         moves(novel);
@@ -79,6 +83,25 @@ public final class NovelTest {
             check(Novel.rankStep(game.strength.get(name))!=null&&!game.shown.get(name).isEmpty(),"rank of "+name);
         if(game.partner!=null)check(Novel.pairsFor(1+Arrays.asList("143","148","153").indexOf(game.scene),
             new HashSet<>(novel.history)).get(0).get(0).equals(Novel.ME),"the reader does not play in "+game.scene);
+    }
+
+    /** Who stands on the stage at every paragraph, a star for the one who only listens. */
+    private static String stage(Novel novel,String scene) {
+        check(novel.restore(Arrays.asList("001",scene),1,0),scene);
+        StringBuilder result=new StringBuilder();
+        for(Novel.Step step:novel.steps())
+            result.append(result.length()==0?"":" ").append(step.silent?"*":"")
+                .append(step.seen==null?"-":step.seen.replaceAll("^(characters-figures|cut-2-2\\d-portraits)-",""));
+        return result.toString();
+    }
+
+    private static void people(Novel novel) {
+        // The hero answers and she stays, he goes home and is gone, the morning is another place.
+        String night=stage(novel,"302");
+        check(night.equals("- mori - rin *rin rin - - - rin *rin rin *rin rin *rin rin *rin rin *rin rin"),"302: "+night);
+        String snow=stage(novel,"416");
+        check(snow.startsWith("- kei-winter *kei-winter kei-winter"),"winter clothes: "+snow);
+        check(stage(novel,"473").contains("suzuki *suzuki"),"people without a figure: "+stage(novel,"473"));
     }
 
     private static void ranks(Novel novel) {

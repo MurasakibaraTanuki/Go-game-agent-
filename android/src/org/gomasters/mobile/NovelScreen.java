@@ -13,7 +13,7 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
-/** Reads the novel: a picture, one paragraph at a time, choices, the form of the school, tables and the way to the board. */
+/** Reads the novel: a place, the one who speaks in front of it, one paragraph at a time, choices, the form of the school, tables and the way to the board. */
 final class NovelScreen {
     interface Host {
         /** Opens the board. Everything else on the screen is replaced. */
@@ -47,6 +47,10 @@ final class NovelScreen {
     private TextView title;
     private List<Novel.Step> steps;
     private long shownAt;
+    /** The paragraph that is being written, or null. */
+    private MobileScreens.Typing typing;
+    /** The next paragraph is new. One that was on the screen before appears at once. */
+    private boolean fresh;
     private boolean visible;
 
     NovelScreen(Activity activity,MobileScreens screens,SharedPreferences prefs,Supplier<String> source,ClubMember member,Host host) {
@@ -146,7 +150,13 @@ final class NovelScreen {
 
     private void reopen() {if(!club.resume())build();}
 
-    void hide() {visible=false;}
+    void hide() {visible=false;quiet();}
+
+    private void quiet() {
+        if(typing!=null)typing.stop();
+        typing=null;
+    }
+
     void close() {art.close();}
 
     private void leave() {
@@ -188,6 +198,7 @@ final class NovelScreen {
         // The place in the book is always saved, so the button of the phone may simply leave.
         screens.backTo(this::leave);
         steps=novel.steps();
+        fresh=novel.step==0&&novel.history.size()==1;
         render();
     }
 
@@ -203,14 +214,16 @@ final class NovelScreen {
     private boolean last() {return novel.step>=steps.size()-1;}
 
     private void next() {
+        if(typing!=null) {typing.finish();return;}
         if(last())return;
         novel.step++;
+        fresh=true;
         saved().apply();
         render();
     }
 
     private void go(String to) {
-        novel.go(to);skipped=Collections.emptyList();
+        novel.go(to);skipped=Collections.emptyList();fresh=true;
         steps=novel.steps();
         saved().apply();
         render();
@@ -225,20 +238,23 @@ final class NovelScreen {
     }
 
     private void skip() {
-        skipped=novel.skip();
+        skipped=novel.skip();fresh=true;
         steps=novel.steps();
         saved().apply();
         render();
     }
 
     private void whole() {
-        novel.showWhole();
+        novel.showWhole();fresh=true;
         steps=novel.steps();
         saved().apply();
         render();
     }
 
     private void render() {
+        quiet();
+        boolean write=fresh;
+        fresh=false;
         shownAt=SystemClock.uptimeMillis();
         novel.step=Math.max(0,Math.min(novel.step,steps.size()-1));
         Novel.Step step=steps.get(novel.step);
@@ -249,8 +265,9 @@ final class NovelScreen {
         });
         if(!last())art.prepare(pictures(steps.get(novel.step+1)));
         card.removeAllViews();
+        TextView line=null;
         switch(step.kind) {
-            case TEXT:text(step);break;
+            case TEXT:line=text(step);break;
             case CARD:form();break;
             case CUP:cup();break;
             case SEASON:season();break;
@@ -258,33 +275,42 @@ final class NovelScreen {
         boolean again=novel.step==0&&again();
         if(last())ending();
         else if(step.kind!=Novel.Kind.TEXT)button("Дальше",step.kind!=Novel.Kind.CARD,this::next);
-        boolean things=!step.props.isEmpty()||!step.people.isEmpty()&&pose(step.people.get(0));
+        boolean things=!step.props.isEmpty()||step.seen!=null;
         root.beside(things||again||step.kind!=Novel.Kind.TEXT||last()&&(novel.game()!=null||novel.choices().size()>1||novel.club.fair()||novel.club.evening()!=null));
         scroll.scrollTo(0,0);
+        if(line!=null&&write)write(line,step.text);
     }
 
-    private static List<String> pictures(Novel.Step step) {
+    /** Everything under the words waits until they are written. */
+    private void write(TextView line,String text) {
+        List<View> later=new ArrayList<>();
+        for(int i=1;i<card.getChildCount();i++)later.add(card.getChildAt(i));
+        for(View view:later)view.setVisibility(View.INVISIBLE);
+        typing=screens.type(line,text,0,said->follow(line,said),()->{
+            typing=null;
+            shownAt=SystemClock.uptimeMillis();
+            for(View view:later)view.setVisibility(View.VISIBLE);
+        });
+    }
+
+    /** A long paragraph moves up with the line that is being written. */
+    private void follow(TextView line,int said) {
+        android.text.Layout lines=line.getLayout();
+        if(lines==null||line.getParent()==null)return;
+        Rect place=new Rect(0,0,0,lines.getLineBottom(lines.getLineForOffset(Math.min(said,lines.getText().length()))));
+        card.offsetDescendantRectToMyCoords(line,place);
+        int below=place.bottom-scroll.getHeight();
+        if(below>scroll.getScrollY())scroll.scrollTo(0,below);
+    }
+
+    static List<String> pictures(Novel.Step step) {
         List<String> names=new ArrayList<>(step.props);
-        names.addAll(step.people);
+        if(step.seen!=null)names.add(step.seen);
         if(step.bg!=null)names.add(step.bg);
         return names;
     }
 
-    private static boolean pose(String name) {return name.contains("-poses-");}
-
-    private void text(Novel.Step step) {
-        LinearLayout row=new LinearLayout(activity);
-        String face=step.people.isEmpty()||pose(step.people.get(0))?null:step.people.get(0);
-        if(face!=null) {
-            FrameLayout frame=new FrameLayout(activity);
-            frame.setBackgroundColor(MobileScreens.GOLD);
-            int rim=screens.dp(2);
-            frame.setPadding(rim,rim,rim,rim);
-            frame.addView(art.view(face),new FrameLayout.LayoutParams(-1,-1));
-            LinearLayout.LayoutParams place=new LinearLayout.LayoutParams(screens.dp(84),screens.dp(84));
-            place.rightMargin=screens.dp(12);
-            row.addView(frame,place);
-        }
+    private TextView text(Novel.Step step) {
         LinearLayout words=screens.column();
         if(step.heading!=null)screens.add(words,screens.text(step.heading,15,MobileScreens.MUTED,false),-2,0);
         if(step.label!=null)
@@ -292,14 +318,14 @@ final class NovelScreen {
         TextView line=screens.text(step.text,18,MobileScreens.TEXT,false);
         line.setLineSpacing(0,1.12f);
         screens.add(words,line,-2,step.label==null?0:2);
-        row.addView(words,new LinearLayout.LayoutParams(0,-2,1));
-        screens.add(card,row,-2,0);
-        if(last())return;
+        screens.add(card,words,-2,0);
+        if(last())return line;
         TextView more=screens.text("▾",20,MobileScreens.GOLD,true);
         more.setGravity(Gravity.END);
         more.setContentDescription("Дальше");
         more.setOnClickListener(v->next());
         screens.add(card,more,-2,0);
+        return line;
     }
 
     private void button(String label,boolean primary,Runnable action) {
@@ -336,7 +362,7 @@ final class NovelScreen {
             Novel.Outcome played=novel.played.get(game.scene);
             if(played!=null) {
                 note("Эта партия уже сыграна: "+(played.won()?"победа.":"поражение."));
-                button("Дальше",true,()->{novel.finish(played);steps=novel.steps();saved().apply();render();});
+                button("Дальше",true,()->{novel.finish(played);fresh=true;steps=novel.steps();saved().apply();render();});
                 return;
             }
             StoryGame unfinished=StoryGame.decode(prefs.getString("match",""),game);
@@ -520,7 +546,7 @@ final class NovelScreen {
         screens.dialog("Начать историю заново?").message("Текущее прохождение будет сброшено вместе с тренировками и подарками. Анкета останется, а знакомые сцены можно будет промотать.")
             .button("Отмена",false,null).button("Начать",true,()->{
                 novel.restart(new Random().nextInt());
-                skipped=Collections.emptyList();
+                skipped=Collections.emptyList();fresh=true;
                 steps=novel.steps();
                 saved().remove("match").remove("after").apply();
                 render();
@@ -616,8 +642,12 @@ final class NovelScreen {
         }
     }
 
-    /** The background fills the view. Things and full figures stand in the part that the text leaves free. */
-    private static final class Stage extends View {
+    /** The background fills the view. Things and people stand in the part that the text leaves free. */
+    static final class Stage extends View {
+        /** The figures reach the hips: their lower part goes behind the text, so the faces are larger. */
+        private static final float CLOSER=1.3f;
+        private static final int SHADE=0x40101820;
+        private final ColorFilter listening=new LightingColorFilter(0xff9a9aa6,0);
         /** Size of the painted original that the clock was placed on, and its place there. */
         private static final float CLOCK_BASE=1664,CLOCK_X=1508,CLOCK_Y=24,CLOCK=110;
         private final Paint pen=new Paint(Paint.FILTER_BITMAP_FLAG);
@@ -655,6 +685,11 @@ final class NovelScreen {
                 canvas.drawBitmap(back,null,place,pen);
             }
             float gap=8*getResources().getDisplayMetrics().density;
+            Bitmap figure=step.seen==null?null:images.get(step.seen);
+            // The room steps back a little behind a person.
+            if(figure!=null)canvas.drawColor(SHADE);
+            // A thing and a person share the free part.
+            float middle=figure==null?free.right:free.left+free.width()*.42f;
             for(String name:step.props) {
                 Bitmap thing=images.get(name);
                 if(thing==null)continue;
@@ -662,18 +697,22 @@ final class NovelScreen {
                     float unit=back.getWidth()*scale/CLOCK_BASE,size=Math.max(CLOCK*unit,48*gap/8);
                     float left=Math.max(gap,Math.min(x+CLOCK_X*unit,free.right-size-gap)),top=Math.max(free.top+gap,y+CLOCK_Y*unit);
                     place.set(left,top,left+size,top+size);
-                } else fit(thing,free.left+gap,free.top+gap,free.right-gap,free.bottom-gap);
+                } else fit(thing,free.left+gap,free.top+gap,middle-gap,free.bottom-gap);
                 canvas.drawBitmap(thing,null,place,pen);
             }
-            for(String name:step.people) {
-                Bitmap figure=images.get(name);
-                if(!pose(name)||figure==null)continue;
-                fit(figure,free.left+gap,free.top+gap/2,free.right-gap,free.bottom);
-                pen.setColor(0xd9131b26);
-                canvas.drawRect(place.left-gap,place.top-gap/2,place.right+gap,free.bottom,pen);
-                pen.setColor(0xff000000);
-                canvas.drawBitmap(figure,null,place,pen);
-            }
+            if(figure==null)return;
+            boolean things=false;
+            for(String name:step.props)things|=!name.contains("-clock-");
+            float high=free.height()-gap/2,size=high*(step.seen.contains("-figures-")?CLOSER:1)/figure.getHeight();
+            // The whole width of the person is seen even in a narrow window.
+            size=Math.min(size,(free.width()-2*gap)/figure.getWidth());
+            float wide=figure.getWidth()*size,tall=figure.getHeight()*size;
+            float left=things?Math.min(middle,free.right-wide):free.left+(free.width()-wide)/2;
+            float head=Math.max(free.top+gap/2,free.bottom-tall);
+            place.set(left,head,left+wide,head+tall);
+            pen.setColorFilter(step.silent?listening:null);
+            canvas.drawBitmap(figure,null,place,pen);
+            pen.setColorFilter(null);
         }
     }
 }

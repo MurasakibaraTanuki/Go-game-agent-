@@ -26,6 +26,10 @@ final class Novel {
         final List<String> people,props;
         /** Says whose story this is when the scene is told by somebody else, otherwise null. */
         String heading;
+        /** The picture of the one who stands on the stage, or null. */
+        String seen;
+        /** Stands there and listens: the words belong to the hero or to the story. */
+        boolean silent;
         Step(Kind kind,String text,String who,String label,String bg,List<String> people,List<String> props) {
             this.kind=kind;this.text=text;this.who=who;this.label=label;this.bg=bg;this.people=people;this.props=props;
         }
@@ -442,12 +446,50 @@ final class Novel {
     boolean seasonEnds() {return !Json.list(scene().get("choices")).isEmpty()&&((String)scene().get("text")).contains("[КОНЕЦ");}
     boolean finished() {return Json.list(scene().get("choices")).isEmpty();}
 
+    /** The figure that stands for a portrait at a place. The full figures of the placement stay as they are. */
+    private String figure(String face,String bg) {
+        Map<String,Object> stage=Json.map(book.get("stage"));
+        List<String> pair=Json.list(Json.map(stage.get("figures")).get(face));
+        return pair.isEmpty()?face:pair.get(Json.list(stage.get("winter")).contains(bg)?1:0);
+    }
+
+    /** A person at the place where the current scene has ended, or null for people without a portrait. */
+    Step meeting(String who) {
+        String face=face(here(),who,who);
+        if(face==null)return null;
+        List<Step> steps=steps();
+        List<String> none=Collections.emptyList();
+        Step result=new Step(Kind.TEXT,"",who,who,steps.get(steps.size()-1).bg,none,none);
+        result.seen=figure(face,result.bg);
+        return result;
+    }
+
     private final class Script {
         final List<Step> steps=new ArrayList<>();
         final String id=here();
         final Map<String,Object> scene=scene();
         final Set<String> seen=new HashSet<>(history);
         final Cup cup=cup(seen);
+
+        /**
+         * The one who spoke stays while the hero answers, and through the story between two of their lines.
+         * A new place, a new thing to look at or somebody else's words end it.
+         */
+        private void stay() {
+            for(int i=1;i<steps.size();i++) {
+                Step step=steps.get(i),before=steps.get(i-1);
+                if(step.seen!=null||before.seen==null||step.who!=null&&!step.who.equals(ME)||!same(step,before))continue;
+                boolean here=step.who!=null;
+                for(int k=i+1;k<steps.size()&&!here&&same(steps.get(k),step);k++) {
+                    Step next=steps.get(k);
+                    if(next.seen!=null)here=next.seen.equals(before.seen);
+                    if(next.seen!=null||next.who!=null&&!next.who.equals(ME))break;
+                }
+                if(here) {step.seen=before.seen;step.silent=true;}
+            }
+        }
+
+        private boolean same(Step a,Step b) {return Objects.equals(a.bg,b.bg)&&a.props.equals(b.props)&&a.heading==null;}
 
         /** Paragraphs with voices and numbers of their own over a picture of the scene. */
         void aside(String text,Object voices,Map<String,Object> frame) {
@@ -464,6 +506,7 @@ final class Novel {
             if(words.isEmpty())return;
             steps.add(new Step(Kind.TEXT,words,voice.isEmpty()?null:voice.get(0),voice.isEmpty()?null:voice.get(1),
                 (String)frame.get("bg"),people,Json.<String>list(frame.get("props"))));
+            if(!people.isEmpty())steps.get(steps.size()-1).seen=figure(people.get(0),(String)frame.get("bg"));
         }
 
         void inserts(String position,Map<String,Object> frame) {
@@ -505,6 +548,7 @@ final class Novel {
                 String key=cup.invited.contains(reaction.get("person"))?"invited":"notInvited";
                 aside((String)reaction.get(key),reaction.get(key+"Voices"),last);
             }
+            stay();
             String bg=(String)last.get("bg");
             List<String> none=Collections.emptyList();
             if(id.equals(formScene()))steps.add(new Step(Kind.CARD,"",null,null,bg,none,none));

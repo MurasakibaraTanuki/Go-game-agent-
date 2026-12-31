@@ -538,13 +538,22 @@ def solve(problem):
 def check_novel():
     center(exact("История"))
     exact("Меню новеллы")
+    # The arrow appears when the paragraph is written to the end.
+    more = exact("Дальше")
     first = snapshot()[0]
     words = [n.get("text") for n in first if len(n.get("text", "")) > 30]
     assert words, "The first scene has no text"
+    # A tap in the middle of the writing shows the whole paragraph and stays on it.
+    center(more)
+    picture("typing")
+    center(more)
+    exact("Дальше")
+    picture("typed")
+    scene = json.loads(Path("android/assets/novel/book.json").read_text(encoding="utf-8"))["scenes"]["001"]["text"]
+    second = re.split(r"\n\s*\n", scene)[1]
+    assert any(n.get("text") == second for n in snapshot()[0]), "The tap skipped a paragraph that was being written"
     center(exact("Дальше"))
-    time.sleep(.5)
-    center(exact("Дальше"))
-    time.sleep(.5)
+    exact("Дальше")
     later = max((n.get("text", "") for n in snapshot()[0]), key=len)
     assert later not in words, "A tap does not turn the page"
     adb("shell", "am", "force-stop", PACKAGE)
@@ -562,7 +571,8 @@ def check_novel():
     places = {"speaker": ("001", 4), "form": ("001,188,236", 99), "teams": ("001,014,141", 99),
               "table": ("001,014,143,144,146,148,150,151,153,154,156,157,162", 99),
               "certificate": ("001,496,498,503,504,507,508,510", 2), "note": ("001,299", 1), "clock": ("001,306", 10),
-              "pose": ("001,468", 0), "choices": ("001", 99), "game": ("001,030", 99)}
+              "pose": ("001,468", 0), "listens": ("001,302", 4), "winter": ("001,416", 1), "guest": ("001,473", 2),
+              "chat": ("001,311", 3), "speaker-thing": ("001,496", 1), "choices": ("001", 99), "game": ("001,030", 99)}
     for name, (path, step) in places.items():
         open_novel(path, step)
         picture(name)

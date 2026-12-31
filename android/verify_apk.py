@@ -25,6 +25,7 @@ def verify(path, require_x86_64=False, update=False):
         if "assets/novel/book.json" in names:
             book = json.loads(apk.read("assets/novel/book.json"))
             pictures = set(book["faces"].values()) | {f"bird-{bird}" for bird, _ in book["card"]["birds"]}
+            pictures |= {figure for pair in book["stage"]["figures"].values() for figure in pair}
             for scene in book["scenes"].values():
                 for frame in scene["frames"] + [i["frame"] for i in scene.get("inserts", []) if "frame" in i]:
                     pictures |= {frame["bg"], *frame.get("people", []), *frame.get("props", [])}

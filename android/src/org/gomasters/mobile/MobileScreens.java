@@ -255,32 +255,62 @@ final class MobileScreens {
      */
     void speak(TextView line,View panel,String text,View answers) {
         answers.setVisibility(View.INVISIBLE);
+        // Without animations in the system the whole text is there at once.
+        Typing typing=type(line,text,android.animation.ValueAnimator.areAnimatorsEnabled()?0:text.length(),null,()->{
+            panel.setOnClickListener(null);panel.setClickable(false);
+            answers.setVisibility(View.VISIBLE);
+        });
+        if(!typing.done())panel.setOnClickListener(v->typing.finish());
+    }
+
+    /** A text that is being written. */
+    interface Typing {
+        boolean done();
+        /** Shows the rest at once. */
+        void finish();
+        /** Leaves the text as it is and tells nobody. */
+        void stop();
+    }
+
+    /**
+     * Writes a text letter by letter. All of it has its place from the beginning.
+     * @param from how many letters are there already
+     * @param progress hears the number of written letters, may be null
+     */
+    Typing type(TextView line,String text,int from,java.util.function.IntConsumer progress,Runnable done) {
         // A shadow would give away the words that are not said yet.
         line.setShadowLayer(0,0,0,0);
         android.text.SpannableString shown=new android.text.SpannableString(text);
         android.text.style.ForegroundColorSpan hidden=new android.text.style.ForegroundColorSpan(0);
         Runnable[] step=new Runnable[1];
-        int[] said={android.animation.ValueAnimator.areAnimatorsEnabled()?0:text.length()};
+        int[] said={from};
+        boolean[] over={false};
         // A new answer stops the previous one.
         if(line.getTag() instanceof Runnable)line.removeCallbacks((Runnable)line.getTag());
         step[0]=()->{
+            if(over[0])return;
             shown.removeSpan(hidden);
             if(said[0]<text.length())shown.setSpan(hidden,said[0],text.length(),0);
             line.setText(shown);
             line.setContentDescription(text);
             if(said[0]>=text.length()) {
-                panel.setOnClickListener(null);panel.setClickable(false);
+                over[0]=true;
                 line.setTag(null);
-                answers.setVisibility(View.VISIBLE);
+                done.run();
                 return;
             }
+            if(progress!=null)progress.accept(said[0]);
             int wait=said[0]==0?200:YukiTalk.pause(text.charAt(said[0]-1));
             said[0]++;
             line.postDelayed(step[0],wait);
         };
         line.setTag(step[0]);
-        panel.setOnClickListener(v->{line.removeCallbacks(step[0]);said[0]=text.length();step[0].run();});
         step[0].run();
+        return new Typing() {
+            @Override public boolean done() {return over[0];}
+            @Override public void finish() {line.removeCallbacks(step[0]);said[0]=text.length();step[0].run();}
+            @Override public void stop() {over[0]=true;line.removeCallbacks(step[0]);line.setTag(null);}
+        };
     }
 
     ImageView artwork() {return portrait(SchoolStory.Person.YUKI);}
