@@ -1,0 +1,22 @@
+{
+ "noteNine":{
+  "size":9,
+  "source":"Original illustrative legal sequence, selected for scene 299; the writer specified no coordinates. Last white approach to black corner is circled.",
+  "moves":[["B",2,2],["W",6,6],["B",6,2],["W",2,6],["B",3,2],["W",5,6],["B",4,4],["W",3,3]],
+  "lastWhite":[3,3]
+ },
+ "rinThree":{
+  "size":19,
+  "source":"Original illustrative alternating sequence for scene 026: exactly three black stones in atari at upper edge, white group constrained in opposite corner. Writer specified no coordinates.",
+  "moves":[["B",15,3],["W",3,15],["B",16,5],["W",5,16],["B",3,3],["W",15,15],["B",17,15],["W",13,3],["B",2,0],["W",15,18],["B",3,0],["W",16,18],["B",4,0],["W",14,18],["B",14,17],["W",2,1],["B",15,17],["W",3,1],["B",16,17],["W",4,1],["B",13,18],["W",1,0]],
+  "blackGroupStart":[2,0],
+  "blackGroupLiberty":[5,0],
+  "whiteGroupStart":[14,18],
+  "whiteGroupLiberty":[17,18]
+ },
+ "foldingBoardAlive":{
+  "size":9,
+  "source":"Author branch d55788c45616087929ad69dbcffec384f6ef45b3, docs/story/novel/art/to-draw-positions.png, panel 4. Exact 6x6 visible corner extended with empty intersections to a 9x9 practice board, as previous rice-board reference.",
+  "corner":[".B.BW.","..BBW.","BBBWW.","WWWW..","......","......"]
+ }
+}
