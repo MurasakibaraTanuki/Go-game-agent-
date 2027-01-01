@@ -371,6 +371,7 @@ if(seasonEnds(id))seasonBox();
 if(!s.choices.length)recap();
 if(!s.choices.length)remember();
 el('choices').replaceChildren();stopClock();
+if(skipped.length)make(el('choices'),'p','play','Промотано: '+skipped.join(', ')+'. «Назад» возвращает по одной сцене.');
 if(wait){
  const [b,n]=wait,box=el('choices');
  if(b.kind==='game')make(box,'p','play','Партия: '+b.opponent+', '+rankName(engineRank(codeOf(b.rank)))+', доска '+b.size+'×'+b.size+'. Здесь доски нет, выберите исход сами. В игре откроется настоящая партия.');
@@ -379,7 +380,6 @@ if(wait){
  if(b.seconds&&typeof setInterval==='function'){let left=b.seconds;const t=make(box,'p','play','Время на ответ: '+left);clock=setInterval(()=>{left--;t.textContent='Время на ответ: '+left;if(left<=0)pick(id,n,b.late,true)},1000)}
  el('back').disabled=history.length===1&&!play.picks.length;look();return;
 }
-if(skipped.length)make(el('choices'),'p','play','Промотано: '+skipped.join(', ')+'. «Назад» возвращает по одной сцене.');
 if(brief){const b=make(el('choices'),'button','small',brief.who?'Показать, как это было в первый раз':'Эту сцену вы уже читали, здесь короткая версия. Показать целиком');b.type='button';b.onclick=()=>{full=true;render()}}
 if(canSkipFar()){const b=make(el('choices'),'button','','Промотать знакомое до нового места');b.type='button';b.onclick=skipRead}
 if(fair.companions[id])side('На ярмарке есть стенд с задачами, доски 9×9 и прилавок с призами. Подарок можно вручить сразу.','Пройтись по ярмарке',()=>{view={step:'fair',fair:true};render()});if(PLAY.has(id)){const n=document.createElement('p');n.className='play';n.textContent='Сыграйте эту партию на доске и отметьте, чем она закончилась. Если играть не хочется, выберите исход сами. '+strengthNote(storyStrength(id));el('choices').append(n)}const options=currentChoices(s);for(const o of options){let b=document.createElement('button');b.type='button';b.className='choice';let label=document.createElement('span');label.textContent=o.label;let arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(label,arrow);b.onclick=()=>go(o.to);el('choices').append(b)}

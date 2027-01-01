@@ -469,7 +469,7 @@
   },
   "rice-board": {
    "kind": "bg",
-   "until": "apartment"
+   "until": "to-draw-question"
   },
   "folding-board": {
    "kind": "bg",
@@ -590,6 +590,30 @@
   "corner-five": {
    "kind": "bg",
    "until": "to-draw-corner"
+  },
+  "rice-question": {
+   "kind": "bg",
+   "until": "to-draw-question"
+  },
+  "pencil-numbers": {
+   "kind": "bg",
+   "until": "laundry"
+  },
+  "copy-shop": {
+   "kind": "bg",
+   "until": "office-v2"
+  },
+  "bird-folder": {
+   "kind": "bg",
+   "until": "office-v2"
+  },
+  "tanabe-window-winter": {
+   "kind": "bg",
+   "until": "tanabe-shop-winter-empty-v2"
+  },
+  "tanabe-inside-winter": {
+   "kind": "bg",
+   "until": "tanabe-shop-winter-empty-v2"
   }
  }
 }

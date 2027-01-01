@@ -4,6 +4,7 @@ Paragraphs are separated by a blank line. A line of its own:
     ^ Первый четверг октября · вечер · дождь            when it happens, shown before the scene
     ! school_rain | sota | rin ; note                   background | who stands on the left | on the right
     ! = | nana                                          the same background, Nana alone in the middle
+    ! train | *                                         a phone: whoever writes is shown in a small window
     ?? Нана смотрит на вас. | 8 | 3                     a decision: the question | seconds | option if the time is out
     + Кивнуть | Нана +2; Сота -1 | nod | Нана это запомнит | Вы кивнули Нане
                                                         label | score | mark | quiet note | line for the last page
@@ -19,7 +20,7 @@ PEOPLE=['Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзю
 ART=json.loads((ROOT/'art/drawings.json').read_text(encoding='utf-8'))
 BG=set(ART['bg']);FIG=set(ART['figures']);TODO=ART['todo']
 # The figure of a speaker starts with this name.
-FIGURE={'Рин':'rin','Нана':'nana','Мио':'mio','Ая':'aya','Юки':'yuki','Кэй':'kei','Сота':'sota','Дзюн':'jun','Мори':'mori','Хозяин':'cafe-owner','Исида':'ishida','Танабэ':'tanabe','Ито':'ito','Начальник':'boss','Хара':'hara','Окада':'okada','Диспетчер':'nana-headset','Кита':'kita','Аоки':'aoki','Сакаки':'sakaki','Кудо':'kudo','Мики':'miki','Судзуки':'suzuki','Фудзита':'fujita','Мидори':'midori','Врач':'doctor','Медсестра':'nurse','Мацуи':'matsui','Тору':'toru','Канэда':'kaneda','Смотритель':'museum-keeper'}
+FIGURE={'Рин':'rin','Нана':'nana','Мио':'mio','Ая':'aya','Юки':'yuki','Кэй':'kei','Сота':'sota','Дзюн':'jun','Мори':'mori','Хозяин':'cafe-owner','Исида':'ishida','Танабэ':'tanabe','Ито':'ito','Начальник':'boss','Хара':'hara','Окада':'okada','Диспетчер':'nana-headset','Кита':'kita','Аоки':'aoki','Сакаки':'sakaki','Кудо':'kudo','Мики':'miki','Судзуки':'suzuki','Фудзита':'fujita','Мидори':'midori','Врач':'doctor','Медсестра':'nurse','Мацуи':'matsui','Тору':'toru','Канэда':'kaneda','Смотритель':'museum-keeper','Парень':'sleeper'}
 SLUG=r'[a-z][a-z0-9-]*'
 def condition(text,where=''):
     """`nod; !late; 014/015; Нана>=3` becomes lists that the reader and the app check one by one."""
@@ -48,12 +49,12 @@ def score(text,where):
     return out
 def frame(line,before,where):
     line,_,note=line.partition(' ; ')
-    bg,*who=[x.strip() for x in line.split('|')];who=[x for x in who if x]
+    bg,*who=[x.strip() for x in line.split('|')];who=[x for x in who if x];window=who==['*'];who=[] if window else who
     bg=before['bg'] if bg=='=' and before else bg
     assert bg in BG or TODO.get(bg,{}).get('kind')=='bg',(where,'unknown background',bg)
     for w in who: assert w in FIG or TODO.get(w,{}).get('kind')=='figure',(where,'unknown figure',w)
     assert len(who)<3,(where,line)
-    return dict(bg=bg,stand=who,**({'note':note.strip()} if note else {}))
+    return dict(bg=bg,stand=who,**({'window':True} if window else {}),**({'note':note.strip()} if note else {}))
 def guard(line,where):
     """`[nod; !014] text`: the decision or the answer is there only under this condition."""
     m=re.match(r'\[(.+?)\] *(.*)',line)
@@ -84,7 +85,7 @@ def parse(sid,body):
                 beat=dict(at=len(main['parts']),kind='choice',ask=a[0],options=[])
                 if len(a)>1: beat['seconds']=int(a[1]);beat['late']=int(a[2])-1
             if only: beat['when']=only
-            if base: beat['screen']={k:base[k] for k in ('bg','stand')}
+            if base: beat['screen']={k:base[k] for k in ('bg','stand','window') if k in base}
             continue
         if line.startswith('+ ') and beat and beat['kind']!='if':
             flush();only,rest=guard(line[2:],sid);a=[x.strip() for x in rest.split('|')]+['']*4;cur=base
@@ -126,6 +127,7 @@ def check_screen(sid,s):
             cur=frames.get(i,cur);v=c.get('voices',{}).get(str(i))
             assert cur or not p,(sid,'no picture',p[:60])
             if v and v[0]!='Я':
+                if cur.get('window'): assert v[0] in FIGURE,(sid,v);continue
                 who=[w for w in cur['stand'] if w.startswith(FIGURE.get(v[0],'?'))]
                 assert who,(sid,v[0]+' говорит, а на экране никого',cur,p[:60])
 def missing(scenes):
@@ -157,7 +159,7 @@ def table(scenes):
             for f in c['show']:
                 p=ps[f['at']];v=c.get('voices',{}).get(str(f['at']));w=p.split()
                 t=names[id(c)]+(v[0]+': ' if v else '')+' '.join(w[:7])+('…' if len(w)>7 else '')
-                a=[nm(x) for x in f['stand']]+['','']
+                a=(['в окошке тот, кто пишет'] if f.get('window') else [nm(x) for x in f['stand']])+['','']
                 out.append(f"| {t.replace('|','/')} | {nm(f['bg'])} | {a[0]} | {a[1]} | {f.get('note','')} |")
     return '\n'.join(out)+'\n'
 def manuscript(s,marked):

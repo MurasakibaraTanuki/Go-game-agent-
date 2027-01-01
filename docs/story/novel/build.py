@@ -236,6 +236,10 @@ for sid,s in SCENES.items():
             assert any(sid in REACH[a] for a in MARKS[f]),(sid,'the mark is set too late',f)
 USED={sid:{f for c in s['choices'] for f in [c['ifVisited'],*c['requires'],*c['forbids']] if f} for sid,s in SCENES.items()}
 LIVE={sid:frozenset(f for d in REACH[sid] for f in USED[sid if d==sid else d]) for sid in SCENES}
+def every_answer_leads(sid):
+    """One question of the scene is always asked and each of its answers opens a way out of its own."""
+    ways=[c['when'] for c in SCENES[sid]['choices'] if 'when' in c and not c['requires'] and not c['forbids']]
+    return any('when' not in b and b.get('options') and all('mark' in o and BEATS.condition(o['mark'],sid) in ways for o in b['options']) for b in SCENES[sid].get('beats',[]))
 def explore(keep=(),targets=None):
     """All reachable (scene, relevant history) states. A visited scene is remembered only while a later choice
     can ask for it; the scenes in keep are remembered up to the targets (to the very end without targets)."""
@@ -245,7 +249,7 @@ def explore(keep=(),targets=None):
     while stack:
         state=stack.pop();sid,seen=state
         nxt=[(d,(seen|{d})&live[d]) for d in available(sid,seen)]
-        assert not SCENES[sid]['choices'] or any('when' not in c and all(x in seen for x in c['requires']) and not any(x in seen for x in c['forbids']) for c in SCENES[sid]['choices']),(sid,'only conditional ways out')
+        assert not SCENES[sid]['choices'] or every_answer_leads(sid) or any('when' not in c and all(x in seen for x in c['requires']) and not any(x in seen for x in c['forbids']) for c in SCENES[sid]['choices']),(sid,'only conditional ways out')
         assert len({d for d,_ in nxt})==len(nxt) or any(c['place'] for c in SCENES[sid]['choices']),(sid,'duplicate destination')
         if not nxt: assert not SCENES[sid]['choices'],f'deadend {sid}'
         edges[state]=nxt

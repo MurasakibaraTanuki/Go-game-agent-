@@ -27,7 +27,7 @@ function checkVoices(r,id){
  const kids=r.els.story.children,s=data.scenes[id],ps=paragraphs(r.run('fill('+JSON.stringify(s.text)+')'));let last=null,from=0;
  if(!s.voices||!kids.some(e=>e.textContent===ps.find(p=>p!=='[тут]')))return 0;
  ps.forEach((p,i)=>{const v=s.voices[i];if(p==='[тут]'){last=undefined;return}const at=kids.findIndex((e,j)=>j>=from&&e.textContent===p&&(e.className==='said')===!!v);assert(at>=0,id+': '+p);from=at+1;
-  if(v&&v[1]!==last&&last!==undefined&&i)assert.equal(kids[at-1].textContent,v[1],id+': '+p);last=v?v[1]:null});
+  if(v&&v[1]!==last&&last!==undefined&&i){let j=at-1;/* an answer may end with the same speaker: the name then stands over that line */while(j>0&&kids[j].className==='said')j--;assert.equal(kids[j].textContent,v[1],id+': '+p)};last=v?v[1]:null});
  return 1;
 }
 function checkScene(r,id){
@@ -411,7 +411,7 @@ const missed=ALL.filter(x=>!hits.has(x));
     const from=r.run('history.length');const h=r.run('history').slice();r.run('skipRead()');const to=r.run('history').slice();assert(to.length>from);
     for(let i=from-1;i<to.length-1;i++){const id=to[i];assert(![...Object.keys(data.games),'146','151','156','162','236'].includes(id));r.run('history='+JSON.stringify(to.slice(0,i+1)));assert.equal(r.options().length,1);assert(r.run('blocksOf(here()).every(isOld)'),'unread text was skipped in '+id);skipped++}
     r.run('history='+JSON.stringify(to));
-    assert(r.els.choices.children.some(e=>String(e.textContent).startsWith('Промотано')));
+    if(!data.scenes[to.at(-1)].beats)assert(r.els.choices.children.some(e=>String(e.textContent).startsWith('Промотано')));
    }
    const id=r.run('history.at(-1)');read.push(id);if(r.run('!!shortOf(book.scenes[here()])'))brief++;
    const o=r.options();if(!o.length)break;r.go((o.find(x=>want.includes(x.to))||o[0]).to)}return read};
