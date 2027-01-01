@@ -84,7 +84,7 @@ function art(screen){
  const src=n=>'art/'+n+'.webp',bg=book.until[screen.bg]||screen.bg;if(!$('bg').src.endsWith(src(bg)))$('bg').src=src(bg);
  $('todo').hidden=![screen.bg,...screen.stand].some(n=>n in book.until);
  const box=$('figs'),who=step.who&&(book.person[step.who[1]]||book.person[step.who[0]]);
- const want=screen.window?(who?[who]:[]):screen.stand.map(n=>book.until[n]||n);
+ const want=screen.window?(who?[book.until[who]||who]:[]):screen.stand.map(n=>book.until[n]||n);
  while(box.children.length>want.length)box.lastChild.remove();
  want.forEach((n,i)=>{const im=box.children[i]||box.appendChild(document.createElement('img'));im.className='fig'+(screen.window?' win':'')+(who&&!n.startsWith(who)?' quiet':'');im.alt='';if(!im.src.endsWith(src(n)))im.src=src(n);im.style.left=want.length===1?'50%':i?'73%':'27%'});
 }
