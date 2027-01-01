@@ -825,11 +825,91 @@
   },
   "cg-open-door": {
    "kind": "bg",
-   "until": "293-return"
+   "until": "291-entry-v4"
   },
   "hook-parcel": {
    "kind": "bg",
    "until": "291-entry-v4"
+  },
+  "cg-seventh-board": {
+   "kind": "bg",
+   "until": "school_rain"
+  },
+  "cg-sota-first-stone": {
+   "kind": "bg",
+   "until": "tanabe-inside-board"
+  },
+  "cg-aya-height": {
+   "kind": "bg",
+   "until": "aya-kitchen-autumn"
+  },
+  "cg-nana-ducks": {
+   "kind": "bg",
+   "until": "pond"
+  },
+  "cg-mio-folder": {
+   "kind": "bg",
+   "until": "copy-shop"
+  },
+  "cg-candles": {
+   "kind": "bg",
+   "until": "candle-circle"
+  },
+  "cg-stone-search": {
+   "kind": "bg",
+   "until": "floor-search"
+  },
+  "cg-nana-stage": {
+   "kind": "bg",
+   "until": "well"
+  },
+  "cg-interrogation": {
+   "kind": "bg",
+   "until": "cafe-forms"
+  },
+  "cg-river-train": {
+   "kind": "bg",
+   "until": "train-seats"
+  },
+  "cg-hot-water": {
+   "kind": "bg",
+   "until": "hot-trough"
+  },
+  "cg-kids": {
+   "kind": "bg",
+   "until": "kids-circle"
+  },
+  "cg-first-round": {
+   "kind": "bg",
+   "until": "hall_pair_autumn"
+  },
+  "cg-stakeout": {
+   "kind": "bg",
+   "until": "van"
+  },
+  "cg-heater": {
+   "kind": "bg",
+   "until": "rail-hall-v2"
+  },
+  "cg-rin-kuroki": {
+   "kind": "bg",
+   "until": "gym"
+  },
+  "cg-father": {
+   "kind": "bg",
+   "until": "school-day-autumn"
+  },
+  "cg-nine-at-seven": {
+   "kind": "bg",
+   "until": "cafe_window_9pm"
+  },
+  "cg-final-table": {
+   "kind": "bg",
+   "until": "hall_pair_winter"
+  },
+  "cg-snow-search": {
+   "kind": "bg",
+   "until": "freight-bench"
   }
  }
 }

@@ -6080,10 +6080,8 @@
         },
         {
           "at": 4,
-          "bg": "school_rain",
-          "stand": [
-            "sota"
-          ]
+          "bg": "cg-seventh-board",
+          "stand": []
         }
       ],
       "beats": [
@@ -39874,6 +39872,11 @@
         },
         {
           "at": 4,
+          "bg": "cg-first-round",
+          "stand": []
+        },
+        {
+          "at": 5,
           "bg": "hall_pair_autumn",
           "stand": [
             "mori"
@@ -44717,6 +44720,11 @@
       "show": [
         {
           "at": 0,
+          "bg": "cg-final-table",
+          "stand": []
+        },
+        {
+          "at": 1,
           "bg": "hall_pair_winter",
           "stand": [
             "mio",
@@ -44819,15 +44827,12 @@
           "show": [
             {
               "at": 0,
-              "bg": "hall_pair_winter",
-              "stand": [
-                "mio",
-                "jun"
-              ]
+              "bg": "cg-final-table",
+              "stand": []
             },
             {
               "at": 1,
-              "bg": "hall_pair_winter",
+              "bg": "cg-final-table",
               "stand": [
                 "sota"
               ]
@@ -44850,15 +44855,12 @@
           "show": [
             {
               "at": 0,
-              "bg": "hall_pair_winter",
-              "stand": [
-                "mio",
-                "jun"
-              ]
+              "bg": "cg-final-table",
+              "stand": []
             },
             {
               "at": 1,
-              "bg": "hall_pair_winter",
+              "bg": "cg-final-table",
               "stand": [
                 "kei"
               ]
@@ -44892,10 +44894,9 @@
           "show": [
             {
               "at": 0,
-              "bg": "hall_pair_winter",
+              "bg": "cg-final-table",
               "stand": [
-                "mio",
-                "jun"
+                "mio"
               ]
             }
           ],
@@ -44910,11 +44911,8 @@
           "show": [
             {
               "at": 0,
-              "bg": "hall_pair_winter",
-              "stand": [
-                "mio",
-                "jun"
-              ]
+              "bg": "cg-final-table",
+              "stand": []
             }
           ],
           "when": "если пройдены 115"
@@ -48866,11 +48864,8 @@
         },
         {
           "at": 24,
-          "bg": "cafe_window_9pm",
-          "stand": [
-            "aya",
-            "sota"
-          ]
+          "bg": "cg-nine-at-seven",
+          "stand": []
         }
       ],
       "beats": [
@@ -60931,10 +60926,8 @@
       "show": [
         {
           "at": 0,
-          "bg": "291-entry-v4",
-          "stand": [
-            "sota"
-          ]
+          "bg": "cg-open-door",
+          "stand": []
         },
         {
           "at": 1,
@@ -62351,7 +62344,7 @@
         },
         {
           "at": 3,
-          "bg": "cg-open-door",
+          "bg": "ninth-hook",
           "stand": []
         }
       ],
@@ -63861,6 +63854,11 @@
             "nana-spoon",
             "sota"
           ]
+        },
+        {
+          "at": 5,
+          "bg": "cg-interrogation",
+          "stand": []
         },
         {
           "at": 6,
@@ -68603,6 +68601,11 @@
         },
         {
           "at": 11,
+          "bg": "cg-river-train",
+          "stand": []
+        },
+        {
+          "at": 12,
           "bg": "train-seats",
           "stand": []
         }
@@ -70765,10 +70768,8 @@
         },
         {
           "at": 3,
-          "bg": "hot-trough",
-          "stand": [
-            "kei-water"
-          ]
+          "bg": "cg-hot-water",
+          "stand": []
         },
         {
           "at": 4,
@@ -77226,10 +77227,8 @@
         },
         {
           "at": 14,
-          "bg": "school-day-autumn",
-          "stand": [
-            "father"
-          ]
+          "bg": "cg-father",
+          "stand": []
         }
       ],
       "beats": [
@@ -80477,10 +80476,8 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "tanabe-inside-board",
-                  "stand": [
-                    "sota-1"
-                  ]
+                  "bg": "cg-sota-first-stone",
+                  "stand": []
                 },
                 {
                   "at": 1,
@@ -81258,7 +81255,7 @@
         },
         {
           "at": 7,
-          "bg": "floor-search",
+          "bg": "cg-stone-search",
           "stand": []
         },
         {
@@ -82961,10 +82958,8 @@
         },
         {
           "at": 7,
-          "bg": "well",
-          "stand": [
-            "nana-look"
-          ]
+          "bg": "cg-nana-stage",
+          "stand": []
         },
         {
           "at": 8,
@@ -86134,11 +86129,8 @@
         },
         {
           "at": 8,
-          "bg": "van",
-          "stand": [
-            "jun-2",
-            "nana"
-          ]
+          "bg": "cg-stakeout",
+          "stand": []
         },
         {
           "at": 9,
@@ -87265,11 +87257,8 @@
         },
         {
           "at": 5,
-          "bg": "gym",
-          "stand": [
-            "rin-1",
-            "kuroki"
-          ]
+          "bg": "cg-rin-kuroki",
+          "stand": []
         },
         {
           "at": 6,
@@ -90593,23 +90582,23 @@
           "at": 1,
           "bg": "roof-v2",
           "stand": [
-            "rin"
+            "rin-winter"
           ]
         },
         {
           "at": 2,
           "bg": "roof-v2",
           "stand": [
-            "rin",
-            "yuki"
+            "rin-winter",
+            "yuki-winter"
           ]
         },
         {
           "at": 9,
           "bg": "roof-v2",
           "stand": [
-            "rin",
-            "yuki"
+            "rin-winter",
+            "yuki-winter"
           ]
         },
         {
@@ -90624,7 +90613,7 @@
           "bg": "roof-v2",
           "stand": [
             "nana-winter",
-            "yuki"
+            "yuki-winter"
           ]
         },
         {
@@ -90656,8 +90645,8 @@
                   "at": 0,
                   "bg": "roof-v2",
                   "stand": [
-                    "rin",
-                    "yuki"
+                    "rin-winter",
+                    "yuki-winter"
                   ]
                 }
               ],
@@ -90691,8 +90680,8 @@
                   "at": 0,
                   "bg": "roof-v2",
                   "stand": [
-                    "rin",
-                    "yuki"
+                    "rin-winter",
+                    "yuki-winter"
                   ]
                 }
               ],
@@ -90707,8 +90696,8 @@
           "screen": {
             "bg": "roof-v2",
             "stand": [
-              "rin",
-              "yuki"
+              "rin-winter",
+              "yuki-winter"
             ]
           }
         },
@@ -90760,7 +90749,7 @@
                   "at": 0,
                   "bg": "roof-v2",
                   "stand": [
-                    "nana"
+                    "nana-winter"
                   ]
                 }
               ],
@@ -90881,7 +90870,7 @@
           "bg": "roof-v2",
           "stand": [
             "rin-winter",
-            "kei"
+            "kei-winter"
           ]
         },
         {
@@ -90889,15 +90878,15 @@
           "bg": "roof-v2",
           "stand": [
             "rin-winter",
-            "aya"
+            "aya-winter"
           ]
         },
         {
           "at": 8,
           "bg": "roof-v2",
           "stand": [
-            "aya",
-            "nana"
+            "aya-winter",
+            "nana-winter"
           ]
         },
         {
@@ -90919,7 +90908,7 @@
           "bg": "roof-v2",
           "stand": [
             "kei-winter",
-            "rin"
+            "rin-winter"
           ]
         },
         {
@@ -90942,14 +90931,14 @@
           "bg": "roof-v2",
           "stand": [
             "mio-winter",
-            "sota"
+            "sota-winter"
           ]
         },
         {
           "at": 19,
           "bg": "roof-v2",
           "stand": [
-            "aya"
+            "aya-winter"
           ]
         },
         {
@@ -90964,7 +90953,7 @@
           "bg": "roof-v2",
           "stand": [
             "mori-winter",
-            "nana"
+            "nana-winter"
           ]
         }
       ],
@@ -91013,8 +91002,8 @@
           "screen": {
             "bg": "roof-v2",
             "stand": [
-              "aya",
-              "nana"
+              "aya-winter",
+              "nana-winter"
             ]
           }
         },
@@ -91041,7 +91030,7 @@
                   "at": 0,
                   "bg": "roof-v2",
                   "stand": [
-                    "kei"
+                    "kei-winter"
                   ]
                 }
               ],
@@ -91063,7 +91052,7 @@
             "bg": "roof-v2",
             "stand": [
               "mio-winter",
-              "sota"
+              "sota-winter"
             ]
           }
         }
@@ -91741,6 +91730,18 @@
                   "stand": [
                     "aya-1"
                   ]
+                },
+                {
+                  "at": 1,
+                  "bg": "cg-aya-height",
+                  "stand": []
+                },
+                {
+                  "at": 2,
+                  "bg": "aya-kitchen-autumn",
+                  "stand": [
+                    "aya-1"
+                  ]
                 }
               ],
               "score": {
@@ -92133,8 +92134,8 @@
           "at": 0,
           "bg": "snow",
           "stand": [
-            "jun",
-            "kei"
+            "jun-winter",
+            "kei-winter"
           ]
         },
         {
@@ -99493,6 +99494,11 @@
           ]
         },
         {
+          "at": 7,
+          "bg": "cg-candles",
+          "stand": []
+        },
+        {
           "at": 8,
           "bg": "candle-circle",
           "stand": [
@@ -100732,7 +100738,7 @@
       "show": [
         {
           "at": 0,
-          "bg": "kids-circle",
+          "bg": "cg-kids",
           "stand": []
         },
         {
@@ -103519,7 +103525,7 @@
           "at": 19,
           "bg": "road",
           "stand": [
-            "kei"
+            "kei-winter"
           ]
         }
       ],
@@ -105867,7 +105873,7 @@
           "bg": "snow",
           "stand": [
             "rin-winter",
-            "jun"
+            "jun-winter"
           ]
         },
         {
@@ -105895,7 +105901,7 @@
           "at": 15,
           "bg": "snow",
           "stand": [
-            "nana-calm",
+            "nana-winter",
             "sota-red"
           ]
         }
@@ -105967,7 +105973,7 @@
                   "bg": "snow",
                   "stand": [
                     "sota-shirt",
-                    "kei"
+                    "kei-winter"
                   ]
                 }
               ],
@@ -106242,6 +106248,11 @@
         },
         {
           "at": 13,
+          "bg": "cg-snow-search",
+          "stand": []
+        },
+        {
+          "at": 14,
           "bg": "freight-bench",
           "stand": [
             "sota-red",
@@ -108610,8 +108621,8 @@
           "at": 0,
           "bg": "hall-steps-v2",
           "stand": [
-            "sota",
-            "rin-1"
+            "sota-winter",
+            "rin-winter-1"
           ]
         },
         {
@@ -108688,8 +108699,8 @@
               "at": 0,
               "bg": "hall-steps-v2",
               "stand": [
-                "sota",
-                "rin-1"
+                "sota-winter",
+                "rin-winter-1"
               ]
             }
           ],
@@ -108708,8 +108719,8 @@
               "at": 0,
               "bg": "hall-steps-v2",
               "stand": [
-                "sota",
-                "rin-1"
+                "sota-winter",
+                "rin-winter-1"
               ]
             }
           ],
@@ -109199,8 +109210,8 @@
           "at": 4,
           "bg": "hall-steps-v2",
           "stand": [
-            "kei",
-            "jun"
+            "kei-winter",
+            "jun-winter"
           ]
         },
         {
@@ -109365,7 +109376,7 @@
           "at": 14,
           "bg": "hall-steps-v2",
           "stand": [
-            "sota"
+            "sota-winter"
           ]
         }
       ],
@@ -109930,6 +109941,11 @@
         },
         {
           "at": 2,
+          "bg": "cg-heater",
+          "stand": []
+        },
+        {
+          "at": 3,
           "bg": "rail-hall-v2",
           "stand": [
             "mori",
@@ -114814,6 +114830,11 @@
         },
         {
           "at": 5,
+          "bg": "cg-mio-folder",
+          "stand": []
+        },
+        {
+          "at": 6,
           "bg": "bird-folder",
           "stand": [
             "mio"
@@ -115199,10 +115220,8 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "pond",
-                  "stand": [
-                    "nana"
-                  ]
+                  "bg": "cg-nana-ducks",
+                  "stand": []
                 }
               ],
               "score": {

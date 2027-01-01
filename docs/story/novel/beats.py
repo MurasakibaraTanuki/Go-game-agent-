@@ -14,7 +14,8 @@ Paragraphs are separated by a blank line. A line of its own:
     [тут]                                               a paragraph of its own: inserts with position "here" from history_inserts.json
     %% nod; Нана>=3; !014                               the text up to the next %% is shown only then
 """
-import json,re
+import json,re,sys
+sys.setrecursionlimit(5000)
 from pathlib import Path
 ROOT=Path(__file__).parent
 PEOPLE=['Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори']
@@ -186,17 +187,27 @@ def table(scenes):
                 a=(['в окошке тот, кто пишет'] if f.get('window') else [nm(x) for x in f['stand']])+['','']
                 out.append(f"| {t.replace('|','/')} | {nm(f['bg'])} | {a[0]} | {a[1]} | {f.get('note','')} |")
     return '\n'.join(out)+'\n'
+def story_order(scenes):
+    """By the time of the story: a scene stands after everything that can lead to it."""
+    ways={a:sorted({x for c in s['choices'] for x in (c['to'],c.get('otherwise') or c['to'])}) for a,s in scenes.items()};state={};order=[];before={}
+    def walk(a):
+        state[a]=1
+        for to in ways[a]:
+            if state.get(to)==1: continue # two scenes may lead to each other, in any order the reader likes
+            before.setdefault(to,[]).append(a)
+            if to not in state: walk(to)
+        state[a]=2;order.append(a)
+    for a in ['001',*sorted(scenes)]:
+        if a not in state: walk(a)
+    level={}
+    for a in order[::-1]: level[a]=1+max([level[x] for x in before.get(a,[])]+[0])
+    return sorted(scenes,key=lambda a:(level[a],a))
 def drawings(scenes):
     """For the artist: every scene in the order of the story, what it shows and which drawings it takes."""
     big=dict(re.findall(r'\| \d+ \| (`cg-[\w-]+\.webp`) \| (\d{3}) \|',(ROOT/'art/CONCEPT.ru.md').read_text(encoding='utf-8')));big={v:k for k,v in big.items()}
     listed=(ROOT/'art/TO_DRAW.ru.md').read_text(encoding='utf-8');what={}
     for n,d in re.findall(r'^\| `([\w-]+)(?:\.webp|\.png)?` \| (.+?) \|',listed,re.M): what.setdefault(n,d)
-    order=[];seen=set();stack=[('001',iter([c['to'] for c in scenes['001']['choices']][::-1]))];seen.add('001')
-    while stack:
-        sid,it=stack[-1];d=next((d for d in it if d not in seen),None)
-        if d is None: order.append(sid);stack.pop();continue
-        seen.add(d);stack.append((d,iter([c['to'] for c in scenes[d]['choices']][::-1])))
-    order=order[::-1]+sorted(set(scenes)-seen)
+    order=story_order(scenes)
     done=sum(1 for s in scenes.values() if s.get('show'))
     out=['# Рисунки для всех сцен\n','Собирается из рукописи при каждой сборке, руками не править. Сцены идут в порядке истории. Виды кадров и стиль описаны в [концепции](CONCEPT.ru.md).\n',f'Переделано сцен: {done} из {len(scenes)}. У них задники, фигуры и новые рисунки точные. У остальных описано, что происходит на экране, а список рисунков уточнится, когда автор переделает сцену. Рисовать сейчас: новое у переделанных сцен и большие иллюстрации.\n']
     for sid in order:
@@ -215,6 +226,31 @@ def drawings(scenes):
         if ready(figs): out.append('- Готовые фигуры: '+ready(figs))
         for n in bgs+figs:
             if n in TODO: out.append(f'- **Нарисовать** `{n}`: '+what.get(n,'описание в списке художнику'))
+    return '\n'.join(out)+'\n'
+def artist(scenes):
+    """One list for the artist: every drawing once, in the order in which the reader meets it."""
+    listed=(ROOT/'art/TO_DRAW.ru.md').read_text(encoding='utf-8');concept=(ROOT/'art/CONCEPT.ru.md').read_text(encoding='utf-8');what={}
+    for n,d in re.findall(r'^\| (?:\d+ \| )?`([\w-]+)\.(?:webp|png)` \| (.+?) \|',listed,re.M): what.setdefault(n,d)
+    for n,d in re.findall(r'^\| \d+ \| `(cg-[\w-]+)\.webp` \| \d{3} \| (.+?) \|',concept,re.M): what[n]=d
+    need=missing(scenes);first={}
+    for k,sid in enumerate(story_order(scenes)):
+        if not scenes[sid].get('show'): continue
+        for c,_ in chunks(scenes[sid]):
+            for f in c['show']:
+                for n in [f['bg'],*f['stand']]: first.setdefault(n,k)
+    names=sorted(need,key=lambda n:first[n]);assert not [n for n in names if n not in what],[n for n in names if n not in what]
+    groups=[('Места и крупные планы','Людей нет, если в описании не сказано другое. 764 × 508, `.webp`, папка `novel-art/2.24/bg/`. Внизу спокойная зона для фигур и текста.',[n for n in names if TODO[n]['kind']=='bg' and not n.startswith('cg-')]),
+            ('Фигуры','Один человек по пояс, прозрачный фон. 1024 × 1536, `.png`, папка `novel-art/characters/figures/`. Лицо, волосы и рост как у готовой фигуры из последней колонки.',[n for n in names if TODO[n]['kind']=='figure']),
+            ('Большие иллюстрации','Люди и место вместе, фигуры поверх не ставим. 1528 × 1016, `.webp`, папка `novel-art/3.0/scenes/`. Важное держать в средней трети по ширине.',[n for n in names if n.startswith('cg-')])]
+    out=['# Художнику: полный список рисунков\n','Собирается из рукописи при каждой сборке, руками не править. Каждый рисунок записан один раз, порядок как в истории. Стиль и правила: [концепция](CONCEPT.ru.md). Подробности, позиции на досках, исправления готовых фигур и главный экран: [TO_DRAW.ru.md](TO_DRAW.ru.md). Что видно в каждой сцене: [SCENES.ru.md](SCENES.ru.md).\n','| Что | Рисунков |\n|---|---:|']
+    out+=[f'| {t} | {len(l)} |' for t,_,l in groups]+[f'| Исправить готовые фигуры | 3 |',f'| Новый человек для сцены 163 | 1 |','| Главный экран | 5, каждый в двух форматах |']
+    for t,rule,l in groups:
+        out.append(f'\n## {t}\n\n{rule}\n\n| № | Файл | Что нарисовать | Сцены | {"Взять за образец" if t!="Большие иллюстрации" else "Место действия"} |\n|---:|---|---|---|---|')
+        out+=[f"| {i+1} | `{n}` | {re.sub(r'^764 × 508, (`[^`]+`|там же)[.] ','',what[n])} | {', '.join(need[n])} | {('`'+TODO[n]['until']+'`') if TODO[n]['until'] else 'нет'} |" for i,n in enumerate(l)]
+    out.append('\n## Исправления и новый человек\n\n| Файл | Что нарисовать |\n|---|---|')
+    out+=[f'| `{n}` | {what[n]} |' for n in ('rin-2-v2','rin-winter-2-v2','nana-spoon','wet-stranger')]
+    out.append('\n## Главный экран\n\nРазмеры и правила в [части 5](TO_DRAW.ru.md#5-главный-экран).\n\n| Рисунок | Что нарисовать |\n|---|---|')
+    out+=[f'| `{n}` | {d} |' for n,d in re.findall(r'^\| `(title-[\w-]+)` \| (.+?) \|',listed,re.M)]
     return '\n'.join(out)+'\n'
 def manuscript(s,marked):
     """The scene as markdown: the common text with the decisions in their places."""

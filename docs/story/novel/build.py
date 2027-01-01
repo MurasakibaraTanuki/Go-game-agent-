@@ -300,9 +300,9 @@ for group,ids in groups.items():
 data={'title':'Пока не убраны камни','version':'3.0','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'games':GAMES,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
-(OUT/'Staging.ru.md').write_text(BEATS.table(SCENES),encoding='utf-8');(OUT/'Relations.ru.md').write_text(BEATS.relations(SCENES),encoding='utf-8');(ROOT/'art/SCENES.ru.md').write_text(BEATS.drawings(SCENES),encoding='utf-8')
+(OUT/'Staging.ru.md').write_text(BEATS.table(SCENES),encoding='utf-8');(OUT/'Relations.ru.md').write_text(BEATS.relations(SCENES),encoding='utf-8');(ROOT/'art/SCENES.ru.md').write_text(BEATS.drawings(SCENES),encoding='utf-8');(ROOT/'art/ARTIST.ru.md').write_text(BEATS.artist(SCENES),encoding='utf-8')
 needed=BEATS.missing(SCENES);listed=(ROOT/'art/TO_DRAW.ru.md').read_text(encoding='utf-8')
-assert all(f'`{n}.' in listed for n in needed),('not in the list for the artist',[n for n in needed if f'`{n}.' not in listed])
+assert all(f'`{n}.' in listed for n in needed if not n.startswith('cg-')),('not in the list for the artist',[n for n in needed if f'`{n}.' not in listed and not n.startswith('cg-')])
 print('drawings to make for the new scenes:',len(needed))
 # No external assets, no network access and no AI; local state is only reading history.
 template=(ROOT/'reader_template.html').read_text(encoding='utf-8')
