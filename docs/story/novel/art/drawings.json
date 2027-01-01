@@ -589,7 +589,7 @@
   },
   "corner-five": {
    "kind": "bg",
-   "until": "school_rain"
+   "until": "to-draw-corner"
   }
  }
 }

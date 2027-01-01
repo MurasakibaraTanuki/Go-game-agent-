@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Пока не убраны камни</title>
+<meta name="claude:search" content="Играбельная новелла о школе го: картинка места, персонажи напротив, реплики по одной и решения, от которых зависит, что будет дальше. Визуальная новелла, интерактивная история, проба переделанных сцен.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#f6ead6;--panel:#1d1420;--edge:#d9a25b;--soft:#c9b6a2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0f0a12;color:var(--ink);font:17px/1.5 "PT Sans",system-ui,sans-serif;height:100dvh;overflow:hidden}
+main{position:relative;height:100dvh;max-width:1100px;margin:auto;display:flex;flex-direction:column}
+#stage{position:relative;flex:1;overflow:hidden;background:#000;cursor:pointer}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transition:opacity .25s}
+.fig{position:absolute;bottom:-7%;height:92%;max-width:76%;object-fit:contain;object-position:bottom;transform:translateX(-50%);transition:filter .18s,opacity .18s}
+.quiet{filter:brightness(.62)}
+#when{position:absolute;left:12px;top:12px;background:#0f0a12cc;padding:6px 12px;font-size:14px;border-left:3px solid var(--edge)}
+#todo{position:absolute;left:12px;top:50px;background:#0f0a12cc;padding:6px 10px;font-size:13px;color:var(--soft)}
+#memo{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:#0f0a12e6;padding:10px 20px;font-style:italic;border:1px solid var(--edge);white-space:nowrap}
+[hidden]{display:none!important}
+#panel{background:var(--panel);border-top:3px solid var(--edge);padding:14px 18px 12px;height:336px;max-height:60dvh;overflow-y:auto;display:flex;flex-direction:column}footer{margin-top:auto!important;padding-top:10px}
+#last{color:var(--soft);font-size:16px;margin:0 0 8px}
+@media(max-height:700px){#panel{height:290px}}
+#name{color:var(--edge);font-weight:700;min-height:26px}
+#text{margin:0;min-height:78px;font-size:18px}
+#ask{font-weight:700;margin:0 0 10px;font-size:18px}
+#list{display:grid;gap:8px}
+button{font:inherit;color:var(--ink);background:#33232f;border:1px solid #6b4b45;border-radius:4px;padding:10px 14px;text-align:left;cursor:pointer;min-height:44px}
+button:hover,button:focus-visible{border-color:var(--edge);outline:2px solid var(--edge)}
+#bar{height:5px;background:#33232f;margin-bottom:10px}#bar i{display:block;height:100%;background:var(--edge);width:100%}
+footer{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--soft)}footer button{padding:6px 12px;font-size:14px}
+label{display:grid;gap:4px;margin-bottom:8px}input,select{font:inherit;font-size:16px;color:var(--ink);background:#33232f;border:1px solid #6b4b45;padding:9px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<div id="stage"><img id="bg" alt=""><div id="figs"></div><div id="when"></div><div id="todo" hidden>рисунок ещё не готов</div><div id="memo" role="status" hidden></div></div>
+<section id="panel"><div id="bar" hidden><i></i></div><div id="name"></div><p id="text"></p><p id="last" hidden></p><div id="ask"></div><div id="list"></div>
+<footer><button id="back" type="button">Назад</button><span id="title"></span><button id="next" type="button">Дальше</button></footer></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),KEY='stones-preview-3';
+let book,log=[],step=null,timer=null,card={name:'',rank:'',style:'none'};
+/* log: every tap. A tap is null (go on) or the number of an answer. The story is played again from the log, so going back is exact. */
+const person={'Рин':'rin','Нана':'nana','Мио':'mio','Ая':'aya','Юки':'yuki','Кэй':'kei','Сота':'sota','Дзюн':'jun','Мори':'mori','Хозяин':'cafe-owner','Исида':'ishida','Танабэ':'tanabe','Ито':'ito'};
+function* story(){
+ const seen=new Set(),marks=new Set(),feel={},recap=[];let id=book.start,screen={bg:'',stand:[]};
+ const has=x=>seen.has(x)||marks.has(x);
+ const holds=c=>!c||(c.all||[]).every(has)&&!(c.none||[]).some(has)&&(c.any||[]).every(a=>a.some(has))&&(c.score||[]).every(([w,o,n])=>o==='>='?(feel[w]||0)>=n:(feel[w]||0)<n);
+ const band=()=>{if(!card.rank)return'none';const n=parseInt(card.rank),k=card.rank.endsWith('k');return k?(n>=10?'weak':n>=2?'middle':'strong'):'strong'};
+ const fits=x=>(x.requires||[]).every(has)&&!(x.forbids||[]).some(has)&&(!x.any||x.any.some(has))&&holds(x.marks)&&!x.cup&&!x.npc&&!x.club&&!x.gift&&(!x.card||(x.card.name===undefined||x.card.name===!!card.name.trim())&&(x.card.band===undefined||x.card.band===band())&&(x.card.style===undefined||x.card.style===card.style));
+ const fill=t=>t.replace(/\{name\}/g,card.name.trim()).replace(/\{rank\}/g,card.rank?parseInt(card.rank)+(card.rank.endsWith('k')?' кю':' дан'):'').replace(/\[\[(.*?)\|(.*?)\]\]/g,(_,a,b)=>card.name.trim()?b:a);
+ function* lines(c,from=0,to=Infinity){const ps=c.text.split(/\n\s*\n/).filter(Boolean);for(let i=from;i<Math.min(to,ps.length);i++){const f=(c.show||[]).find(f=>f.at===i);if(f)screen=f;yield{kind:'line',screen,who:(c.voices||{})[i],text:fill(ps[i])}}}
+ for(;;){
+  const s=book.scenes[id];if(!s||!s.show){yield{kind:'end',screen,recap};return}
+  seen.add(id);const head={title:s.title,when:s.when};yield{kind:'scene',...head};
+  for(const x of(s.historyInserts||[]).filter(x=>x.position==='before'&&fits(x))){screen=s.show[0];yield*lines(x)}
+  let cut=0;
+  for(const b of s.beats||[]){
+   yield*lines(s,cut,b.at);cut=b.at;
+   if(b.kind==='if'){if(holds(b.when))yield*lines(b);continue}
+   if(!holds(b.when))continue;
+   if(b.screen)screen=b.screen;
+   const on=b.options.filter(o=>holds(o.when)),k=yield{kind:'choice',screen,ask:b.kind==='game'?'Партия: '+b.opponent+'. Здесь откроется доска. Чем она закончилась?':b.ask,options:on.map(o=>o.label),seconds:b.seconds,late:b.seconds?on.indexOf(b.options[b.late]):0};
+   const o=on[k];if(o.mark)marks.add(o.mark);for(const[w,n]of Object.entries(o.score||{}))feel[w]=(feel[w]||0)+n;if(o.recap)recap.push(o.recap);
+   if(o.note)yield{kind:'memo',text:o.note};
+   yield*lines(o);
+  }
+  yield*lines(s,cut);
+  for(const x of(s.historyInserts||[]).filter(x=>x.position==='after'&&fits(x)))yield*lines(x);
+  if(id===book.card.scene)yield{kind:'form',screen};
+  const ways=s.choices.filter(c=>c.requires.every(has)&&!c.forbids.some(has)&&holds(c.when)),go=c=>c.ifVisited&&!has(c.ifVisited)?c.otherwise:c.to;
+  if(!ways.length){yield{kind:'end',screen,recap};return}
+  const k=ways.length===1?0:yield{kind:'choice',screen,ask:book.games[id]?'Здесь откроется настоящая партия. Чем она закончилась?':'',options:ways.map(w=>w.label)};
+  id=go(ways[k]);
+ }
+}
+/* Steps that do not wait for a tap are folded into the next one. */
+function play(){
+ const g=story();let last=null,head={},memo='',r=g.next(),i=0;
+ for(;;){
+  while(r.value.kind==='scene'||r.value.kind==='memo'){if(r.value.kind==='scene')head={title:r.value.title,when:r.value.when||head.when};else memo=r.value.text;r=g.next()}
+  if(i>=log.length)return{...r.value,head,memo,last};
+  if(r.value.kind==='line')last=r.value;else last=null;memo='';r=g.next(log[i++]);
+ }
+}
+function art(screen){
+ const src=n=>'art/'+n+'.webp',bg=book.until[screen.bg]||screen.bg;if(!$('bg').src.endsWith(src(bg)))$('bg').src=src(bg);
+ $('todo').hidden=![screen.bg,...screen.stand].some(n=>n in book.until);
+ const box=$('figs'),who=step.who&&person[step.who[0]];
+ const want=screen.stand.map(n=>book.until[n]||n);
+ while(box.children.length>want.length)box.lastChild.remove();
+ want.forEach((n,i)=>{const im=box.children[i]||box.appendChild(document.createElement('img'));im.className='fig'+(who&&!n.startsWith(who)?' quiet':'');im.alt='';if(!im.src.endsWith(src(n)))im.src=src(n);im.style.left=want.length===1?'50%':i?'73%':'27%'});
+}
+function tap(v=null){clearInterval(timer);log.push(v);save();draw()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({log,card}))}catch(e){}}
+function draw(){
+ clearInterval(timer);step=play();const s=step;if(s.screen&&s.screen.bg)art(s.screen);
+ $('when').textContent=s.head.when||'';$('title').textContent=s.head.title||'';$('memo').textContent=s.memo;$('memo').hidden=!s.memo;
+ $('name').textContent=s.who?s.who[1]:'';$('name').style.color=s.who&&s.who[0]==='Я'?'var(--soft)':'';
+ $('text').textContent=s.text||'';$('text').hidden=!s.text;$('ask').textContent=s.ask||'';const l=s.kind==='choice'&&s.last;$('last').hidden=!l;$('last').textContent=l?(l.who?l.who[1]+': ':'')+l.text:'';$('ask').hidden=!s.ask;$('list').replaceChildren();$('bar').hidden=true;$('next').hidden=s.kind!=='line';$('back').disabled=!log.length;
+ const add=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;$('list').append(b)};
+ if(s.kind==='choice'){
+  s.options.forEach((t,k)=>add(t,()=>tap(k)));
+  if(s.seconds){$('bar').hidden=false;const end=Date.now()+s.seconds*1000,i=$('bar').firstChild;timer=setInterval(()=>{const left=end-Date.now();i.style.width=Math.max(0,left/s.seconds/10)+'%';if(left<=0)tap(s.late)},80)}
+ }
+ if(s.kind==='form'){
+  $('ask').hidden=false;$('ask').textContent='Анкета школы го «Кая»';
+  const field=(t,n)=>{const l=document.createElement('label');l.textContent=t;l.append(n);$('list').append(l);return n};
+  const n=field('Имя',document.createElement('input'));n.maxLength=20;n.value=card.name;n.oninput=()=>{card.name=n.value;save()};
+  const pick=(t,all,key)=>{const e=field(t,document.createElement('select'));for(const[v,x]of all)e.append(new Option(x,v));e.value=card[key];e.onchange=()=>{card[key]=e.value;save()}};
+  pick('Сила в интернете',[['','Не знаю'],...[20,15,10,8,6,5,4,3,2,1].map(x=>[x+'k',x+' кю']),...[1,2,3,4,5,6].map(x=>[x+'d',x+' дан'])],'rank');pick('Стиль',book.card.styles,'style');
+  add('Отдать анкету',()=>tap());
+ }
+ if(s.kind==='end'){
+  $('text').hidden=false;$('text').textContent='Дальше идёт прежний текст, он ещё переделывается.';$('ask').hidden=!s.recap.length;$('ask').textContent='Что вы решили по дороге:';
+  for(const t of s.recap){const p=document.createElement('div');p.textContent=t;$('list').append(p)}
+  add('Сыграть заново по-другому',()=>{log=[];save();draw()});
+ }
+ $('panel').scrollTop=0;
+}
+$('next').onclick=()=>tap();$('stage').onclick=()=>{if(step&&step.kind==='line')tap()};$('back').onclick=()=>{log.pop();save();draw()};
+addEventListener('keydown',e=>{if(e.target.closest('button,input,select'))return;if((e.key==='Enter'||e.key===' '||e.key==='ArrowRight')&&step&&step.kind==='line'){e.preventDefault();tap()}if(e.key==='ArrowLeft'&&log.length)$('back').click()});
+fetch('book.json').then(r=>r.json()).then(b=>{book=b;try{const q=JSON.parse(localStorage.getItem(KEY));if(q){log=q.log||[];card={...card,...q.card}}}catch(e){}try{draw()}catch(e){log=[];draw()}for(const n of b.art){new Image().src='art/'+n+'.webp'}}).catch(()=>{$('text').textContent='Не удалось загрузить книгу. Обновите страницу.'});
+}</script></body></html>
