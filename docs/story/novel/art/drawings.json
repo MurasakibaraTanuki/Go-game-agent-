@@ -1,0 +1,595 @@
+{
+ "bg": {
+  "001-v2": "novel-art/characters/scenes/001-v2.png",
+  "006": "novel-art/characters/scenes/006.png",
+  "098-v3": "novel-art/characters/scenes/098-v3.png",
+  "135-v3": "novel-art/characters/scenes/135-v3.png",
+  "139": "novel-art/characters/scenes/139.png",
+  "157-v2": "novel-art/characters/scenes/157-v2.png",
+  "175-mori-v2": "novel-art/characters/scenes/175-mori-v2.png",
+  "207-v3": "novel-art/characters/scenes/207-v3.png",
+  "224": "novel-art/characters/scenes/224.png",
+  "230-v2": "novel-art/characters/scenes/230-v2.png",
+  "231-v2": "novel-art/characters/scenes/231-v2.png",
+  "232-v2": "novel-art/characters/scenes/232-v2.png",
+  "234": "novel-art/characters/scenes/234.png",
+  "260-v4": "novel-art/characters/scenes/260-v4.png",
+  "265-v3": "novel-art/characters/scenes/265-v3.png",
+  "268-letter": "novel-art/2.21/268-letter.webp",
+  "275-v2": "novel-art/characters/scenes/275-v2.png",
+  "291-cafe-v4": "novel-art/characters/scenes/291-cafe-v4.png",
+  "291-entry-v4": "novel-art/characters/scenes/291-entry-v4.png",
+  "293-return": "novel-art/2.21/293-return.webp",
+  "295": "novel-art/characters/scenes/295.png",
+  "apartment": "novel-art/2.23/bg/apartment.png",
+  "aya-kitchen-autumn": "novel-art/2.24/bg/aya-kitchen-autumn.webp",
+  "aya-kitchen-winter": "novel-art/2.24/bg/aya-kitchen-winter.webp",
+  "bakery-night": "novel-art/2.24/bg/bakery-night.webp",
+  "baseball": "novel-art/2.24/bg/baseball.webp",
+  "bath": "novel-art/2.24/bg/bath.png",
+  "buffet-v2": "novel-art/2.24/bg/buffet-v2.png",
+  "bureau": "novel-art/2.24/bg/bureau.webp",
+  "bureau-entrance": "novel-art/2.24/bg/bureau-entrance.webp",
+  "bus": "novel-art/2.24/bg/bus.png",
+  "bus-day": "novel-art/2.24/bg/bus-day.webp",
+  "bus-stop": "novel-art/2.24/bg/bus-stop.webp",
+  "cafe-night": "novel-art/2.20/plates/cafe-night.png",
+  "cafe_after_close": "novel-art/2.24/legacy/cafe_after_close.webp",
+  "cafe_autumn": "novel-art/2.24/legacy/cafe_autumn.webp",
+  "cafe_empty_autumn": "novel-art/2.24/legacy/cafe_empty_autumn.webp",
+  "cafe_empty_winter": "novel-art/2.24/legacy/cafe_empty_winter.webp",
+  "cafe_window_9pm": "novel-art/round11/plates/cafe_window_9pm.webp",
+  "cafe_window_autumn": "novel-art/round11/plates/cafe_window_autumn.webp",
+  "cafe_window_late": "novel-art/round11/plates/cafe_window_late.webp",
+  "cafe_window_winter": "novel-art/round11/plates/cafe_window_winter.webp",
+  "cafe_winter": "novel-art/2.24/legacy/cafe_winter.webp",
+  "cafe_winter_day": "novel-art/2.24/legacy/cafe_winter_day.webp",
+  "canopy": "novel-art/2.24/bg/canopy.webp",
+  "carriage": "novel-art/2.24/bg/carriage.webp",
+  "cinema": "novel-art/2.24/bg/cinema.webp",
+  "class-evening-v2": "novel-art/2.24/bg/class-evening-v2.png",
+  "class-morning-v2": "novel-art/2.24/bg/class-morning-v2.png",
+  "clinic": "novel-art/2.24/bg/clinic.webp",
+  "clothes": "novel-art/2.24/bg/clothes.webp",
+  "concourse": "novel-art/2.24/bg/concourse.webp",
+  "concourse-evening": "novel-art/2.24/bg/concourse-evening.webp",
+  "corridor": "novel-art/2.24/legacy/corridor.webp",
+  "corridor_autumn": "novel-art/2.24/legacy/corridor_autumn.webp",
+  "desk": "novel-art/2.24/bg/desk.webp",
+  "entry_winter": "novel-art/2.24/legacy/entry_winter.webp",
+  "fair_chestnut_booth": "novel-art/2.24/legacy/fair_chestnut_booth.webp",
+  "fair_market_booth": "novel-art/2.24/legacy/fair_market_booth.webp",
+  "fair_market_day": "novel-art/2.24/legacy/fair_market_day.webp",
+  "fair_puzzle_booth": "novel-art/2.24/legacy/fair_puzzle_booth.webp",
+  "field": "novel-art/2.24/bg/field.webp",
+  "forest": "novel-art/2.24/bg/forest.webp",
+  "foyer": "novel-art/2.24/bg/foyer.webp",
+  "freight": "novel-art/2.23/bg/freight.png",
+  "freight-bench": "novel-art/2.23/bg/freight-bench.png",
+  "gallery-go": "novel-art/2.24/bg/gallery-go.webp",
+  "gym": "novel-art/2.23/bg/gym.png",
+  "hall-steps-v2": "novel-art/2.23/bg/hall-steps-v2.png",
+  "hall_cleared_winter": "novel-art/round11/plates/hall_cleared_winter.webp",
+  "hall_empty_autumn": "novel-art/2.24/legacy/hall_empty_autumn.webp",
+  "hall_empty_winter": "novel-art/2.24/legacy/hall_empty_winter.webp",
+  "hall_pair_autumn": "novel-art/2.24/legacy/hall_pair_autumn.webp",
+  "hall_pair_empty_night": "novel-art/2.24/legacy/hall_pair_empty_night.webp",
+  "hall_pair_winter": "novel-art/2.24/legacy/hall_pair_winter.webp",
+  "hero-kitchen": "novel-art/2.24/bg/hero-kitchen.webp",
+  "home": "novel-art/2.24/bg/home.webp",
+  "hospital": "novel-art/2.23/bg/hospital.png",
+  "hospital-december-am": "novel-art/2.24/bg/hospital-december-am.webp",
+  "inn-dining-v2": "novel-art/2.23/bg/inn-dining-v2.png",
+  "inn-kitchen-night-v2": "novel-art/2.23/bg/inn-kitchen-night-v2.png",
+  "inn-yard-v2": "novel-art/2.23/bg/inn-yard-v2.png",
+  "ito-night": "novel-art/2.23/bg/ito-night.png",
+  "ito-shop-v2": "novel-art/2.23/bg/ito-shop-v2.png",
+  "kei-kitchen": "novel-art/2.23/bg/kei-kitchen.png",
+  "laundry": "novel-art/2.24/legacy/laundry.webp",
+  "leak": "novel-art/2.24/bg/leak.webp",
+  "lift": "novel-art/2.24/bg/lift.webp",
+  "mail-van": "novel-art/2.24/bg/mail-van.webp",
+  "market-autumn": "novel-art/2.24/bg/market-autumn.webp",
+  "market-dawn": "novel-art/2.24/bg/market-dawn.webp",
+  "matsui-school": "novel-art/2.23/bg/matsui-school.png",
+  "mori-kitchen-v3": "novel-art/2.24/bg/mori-kitchen-v3.png",
+  "museum": "novel-art/2.24/legacy/museum.webp",
+  "night-road": "novel-art/2.24/bg/night-road.webp",
+  "office": "novel-art/2.23/bg/office.png",
+  "office-v2": "novel-art/2.23/bg/office-v2.png",
+  "office_new": "novel-art/2.24/legacy/office_new.webp",
+  "office_old": "novel-art/2.24/legacy/office_old.webp",
+  "paper": "novel-art/2.24/bg/paper.webp",
+  "park": "novel-art/2.24/bg/park.webp",
+  "platform": "novel-art/2.23/bg/platform.png",
+  "playroom": "novel-art/2.24/bg/playroom.webp",
+  "pond": "novel-art/2.24/bg/pond.webp",
+  "rail-hall-v2": "novel-art/2.23/bg/rail-hall-v2.png",
+  "ramen": "novel-art/2.24/bg/ramen.webp",
+  "rink": "novel-art/2.24/bg/rink.webp",
+  "river": "novel-art/2.24/bg/river.webp",
+  "river-bench": "novel-art/2.24/bg/river-bench.webp",
+  "river-club": "novel-art/2.23/bg/river-club.png",
+  "river-club-v2": "novel-art/2.23/bg/river-club-v2.png",
+  "river-office-v2": "novel-art/2.23/bg/river-office-v2.png",
+  "road": "novel-art/2.24/bg/road.png",
+  "roof-v2": "novel-art/2.23/bg/roof-v2.png",
+  "salon": "novel-art/2.24/bg/salon.webp",
+  "school-dawn": "novel-art/2.20/plates/school-dawn.png",
+  "school-night": "novel-art/2.20/plates/school-night.png",
+  "school-pages": "novel-art/2.20/plates/school-pages.png",
+  "school-phone": "novel-art/2.20/plates/school-phone.png",
+  "school_autumn": "novel-art/2.24/legacy/school_autumn.webp",
+  "school_closed_door": "novel-art/2.24/legacy/school_closed_door.webp",
+  "school_closed_inside_corrected": "novel-art/round11/plates/school_closed_inside_corrected.webp",
+  "school_closing_autumn": "novel-art/2.24/legacy/school_closing_autumn.webp",
+  "school_closing_corrected": "novel-art/round11/plates/school_closing_corrected.webp",
+  "school_empty_winter_corrected": "novel-art/round11/plates/school_empty_winter_corrected.webp",
+  "school_half_lit_corrected": "novel-art/round11/plates/school_half_lit_corrected.webp",
+  "school_rain": "novel-art/2.24/legacy/school_rain.webp",
+  "school_review": "novel-art/2.24/legacy/school_review.webp",
+  "school_saved": "novel-art/2.24/legacy/school_saved.webp",
+  "school_seventh_close_corrected": "novel-art/round11/plates/school_seventh_close_corrected.webp",
+  "school_winter_corrected": "novel-art/round11/plates/school_winter_corrected.webp",
+  "shrine": "novel-art/2.24/bg/shrine.webp",
+  "snow": "novel-art/2.24/bg/snow.png",
+  "stairs": "novel-art/2.24/bg/stairs.webp",
+  "station": "novel-art/2.23/bg/station.png",
+  "station-day": "novel-art/2.24/bg/station-day.webp",
+  "station_winter_night": "novel-art/2.24/legacy/station_winter_night.webp",
+  "storage-dark": "novel-art/2.24/bg/storage-dark.webp",
+  "street_autumn": "novel-art/2.24/legacy/street_autumn.webp",
+  "street_winter": "novel-art/2.24/legacy/street_winter.webp",
+  "tanabe-shop-v2": "novel-art/2.23/bg/tanabe-shop-v2.png",
+  "tanabe-shop-winter-empty-v2": "novel-art/2.23/bg/tanabe-shop-winter-empty-v2.png",
+  "taxi": "novel-art/2.24/bg/taxi.png",
+  "terminus": "novel-art/2.24/bg/terminus.webp",
+  "train": "novel-art/2.23/bg/train.png",
+  "train_winter": "novel-art/2.24/legacy/train_winter.webp",
+  "van": "novel-art/2.24/bg/van.webp",
+  "veranda-v2": "novel-art/2.23/bg/veranda-v2.png",
+  "wall": "novel-art/2.24/bg/wall.png",
+  "wardrobe": "novel-art/2.23/bg/wardrobe.png",
+  "wardrobe-dark": "novel-art/2.23/bg/wardrobe-dark.png",
+  "well": "novel-art/2.23/bg/well.png",
+  "yuki-mother-kitchen": "novel-art/2.24/bg/yuki-mother-kitchen.webp"
+ },
+ "figures": {
+  "aoki": "novel-art/characters/figures/aoki.png",
+  "aya": "novel-art/characters/figures/aya.png",
+  "aya-1": "novel-art/characters/figures/aya-1.png",
+  "aya-2": "novel-art/characters/figures/aya-2.png",
+  "aya-mother": "novel-art/characters/figures/aya-mother.png",
+  "aya-winter": "novel-art/characters/figures/aya-winter.png",
+  "aya-winter-1": "novel-art/characters/figures/aya-winter-1.png",
+  "aya-winter-2": "novel-art/characters/figures/aya-winter-2.png",
+  "boss": "novel-art/characters/figures/boss.png",
+  "bow-girl": "novel-art/characters/figures/bow-girl.png",
+  "bucket-lady": "novel-art/characters/figures/bucket-lady.png",
+  "bureau-clerk": "novel-art/characters/figures/bureau-clerk.png",
+  "cafe-owner": "novel-art/characters/figures/cafe-owner.png",
+  "candy": "novel-art/characters/figures/candy.png",
+  "chestnut": "novel-art/characters/figures/chestnut.png",
+  "cloakroom": "novel-art/characters/figures/cloakroom.png",
+  "corner-player": "novel-art/characters/figures/corner-player.png",
+  "courier": "novel-art/characters/figures/courier.png",
+  "dinosaur-boy": "novel-art/characters/figures/dinosaur-boy.png",
+  "doctor": "novel-art/characters/figures/doctor.png",
+  "dog-lady": "novel-art/characters/figures/dog-lady.png",
+  "egg-lady": "novel-art/characters/figures/egg-lady.png",
+  "father": "novel-art/characters/figures/father.png",
+  "fish-seller": "novel-art/characters/figures/fish-seller.png",
+  "fudzio": "novel-art/characters/figures/fudzio.png",
+  "fujita": "novel-art/characters/figures/fujita.png",
+  "gallery-guard": "novel-art/characters/figures/gallery-guard.png",
+  "guy": "novel-art/characters/figures/guy.png",
+  "hara": "novel-art/characters/figures/hara.png",
+  "hero-station": "novel-art/2.23/poses/hero-station.png",
+  "host": "novel-art/characters/figures/host.png",
+  "ishida": "novel-art/characters/figures/ishida.png",
+  "ishida-husband": "novel-art/characters/figures/ishida-husband.png",
+  "isikawa": "novel-art/characters/figures/isikawa.png",
+  "ito": "novel-art/characters/figures/ito.png",
+  "jun": "novel-art/characters/figures/jun.png",
+  "jun-1": "novel-art/characters/figures/jun-1.png",
+  "jun-2": "novel-art/characters/figures/jun-2.png",
+  "jun-calm": "novel-art/characters/figures/jun-calm.png",
+  "jun-winter": "novel-art/characters/figures/jun-winter.png",
+  "jun-winter-1": "novel-art/characters/figures/jun-winter-1.png",
+  "jun-winter-2": "novel-art/characters/figures/jun-winter-2.png",
+  "jun-winter-calm": "novel-art/characters/figures/jun-winter-calm.png",
+  "kaneda": "novel-art/characters/figures/kaneda.png",
+  "kei": "novel-art/characters/figures/kei.png",
+  "kei-1": "novel-art/characters/figures/kei-1.png",
+  "kei-2": "novel-art/characters/figures/kei-2.png",
+  "kei-bow": "novel-art/2.23/poses/kei-bow.png",
+  "kei-father": "novel-art/characters/figures/kei-father.png",
+  "kei-mother": "novel-art/characters/figures/kei-mother.png",
+  "kei-robe": "novel-art/characters/figures/kei-robe.png",
+  "kei-scarf": "novel-art/2.23/poses/kei-scarf-v2.png",
+  "kei-winter": "novel-art/characters/figures/kei-winter.png",
+  "kei-winter-2": "novel-art/characters/figures/kei-winter-2.png",
+  "kenta": "novel-art/characters/figures/kenta.png",
+  "kita": "novel-art/characters/figures/kita.png",
+  "kudo": "novel-art/characters/figures/kudo.png",
+  "kuroki": "novel-art/characters/figures/kuroki.png",
+  "matsui": "novel-art/characters/figures/matsui.png",
+  "midori": "novel-art/characters/figures/midori.png",
+  "miki": "novel-art/characters/figures/miki.png",
+  "mio": "novel-art/characters/figures/mio.png",
+  "mio-1": "novel-art/characters/figures/mio-1.png",
+  "mio-2": "novel-art/characters/figures/mio-2.png",
+  "mio-winter": "novel-art/characters/figures/mio-winter.png",
+  "mio-winter-1": "novel-art/characters/figures/mio-winter-1.png",
+  "mio-winter-2": "novel-art/characters/figures/mio-winter-2.png",
+  "mori": "novel-art/characters/figures/mori.png",
+  "mori-1": "novel-art/characters/figures/mori-1.png",
+  "mori-2": "novel-art/characters/figures/mori-2.png",
+  "mori-pajamas": "novel-art/characters/figures/mori-pajamas.png",
+  "mori-winter": "novel-art/characters/figures/mori-winter.png",
+  "mori-winter-1": "novel-art/characters/figures/mori-winter-1.png",
+  "mori-winter-2": "novel-art/characters/figures/mori-winter-2.png",
+  "museum-keeper": "novel-art/characters/figures/museum-keeper.png",
+  "mushroom-lady": "novel-art/characters/figures/mushroom-lady.png",
+  "nagata": "novel-art/characters/figures/nagata.png",
+  "nagata-robe": "novel-art/characters/figures/nagata-robe.png",
+  "nana": "novel-art/characters/figures/nana-v2.png",
+  "nana-1": "novel-art/characters/figures/nana-1.png",
+  "nana-2": "novel-art/characters/figures/nana-2.png",
+  "nana-calm": "novel-art/characters/figures/nana-calm.png",
+  "nana-spoon": "novel-art/2.20/props/nana-interview.png",
+  "nana-winter": "novel-art/characters/figures/nana-winter-v2.png",
+  "nana-winter-1": "novel-art/characters/figures/nana-winter-1.png",
+  "nana-winter-calm": "novel-art/characters/figures/nana-winter-calm.png",
+  "neighbour": "novel-art/characters/figures/neighbour.png",
+  "north-captain": "novel-art/characters/figures/north-captain.png",
+  "nurse": "novel-art/characters/figures/nurse.png",
+  "okada": "novel-art/characters/figures/okada.png",
+  "ono": "novel-art/characters/figures/ono.png",
+  "ono-husband": "novel-art/characters/figures/ono-husband.png",
+  "postman": "novel-art/characters/figures/postman.png",
+  "radish-seller": "novel-art/characters/figures/radish-seller.png",
+  "riku": "novel-art/characters/figures/riku.png",
+  "rin": "novel-art/characters/figures/rin.png",
+  "rin-1": "novel-art/characters/figures/rin-1.png",
+  "rin-2": "novel-art/characters/figures/rin.png",
+  "rin-father": "novel-art/characters/figures/rin-father.png",
+  "rin-father-winter": "novel-art/characters/figures/rin-father-winter.png",
+  "rin-pupil": "novel-art/characters/figures/rin-pupil.png",
+  "rin-robe": "novel-art/characters/figures/rin-robe.png",
+  "rin-winter": "novel-art/characters/figures/rin-winter.png",
+  "rin-winter-1": "novel-art/characters/figures/rin-winter-1.png",
+  "rin-winter-2": "novel-art/characters/figures/rin-winter.png",
+  "rin-yellow": "novel-art/characters/figures/rin-yellow.png",
+  "sakaki": "novel-art/characters/figures/sakaki.png",
+  "sakaki-bare": "novel-art/characters/figures/sakaki-bare.png",
+  "saki": "novel-art/characters/figures/saki.png",
+  "salon-owner": "novel-art/characters/figures/salon-owner.png",
+  "sleeper": "novel-art/characters/figures/sleeper.png",
+  "sota": "novel-art/characters/figures/sota.png",
+  "sota-1": "novel-art/characters/figures/sota-1.png",
+  "sota-2": "novel-art/characters/figures/sota-2.png",
+  "sota-red": "novel-art/2.23/poses/sota-red-v2.png",
+  "sota-shirt": "novel-art/characters/figures/sota-shirt.png",
+  "sota-winter": "novel-art/characters/figures/sota-winter.png",
+  "sota-winter-1": "novel-art/characters/figures/sota-winter-1.png",
+  "sota-winter-2": "novel-art/characters/figures/sota-winter-2.png",
+  "student": "novel-art/characters/figures/student.png",
+  "suzuki": "novel-art/characters/figures/suzuki.png",
+  "tanabe": "novel-art/characters/figures/tanabe.png",
+  "thomas": "novel-art/characters/figures/thomas.png",
+  "toru": "novel-art/characters/figures/toru.png",
+  "twins": "novel-art/characters/figures/twins.png",
+  "yuki": "novel-art/characters/figures/yuki.png",
+  "yuki-1": "novel-art/characters/figures/yuki-1.png",
+  "yuki-2": "novel-art/characters/figures/yuki-2.png",
+  "yuki-flour": "novel-art/2.23/poses/yuki-flour-v2.png",
+  "yuki-mother": "novel-art/characters/figures/yuki-mother.png",
+  "yuki-winter": "novel-art/characters/figures/yuki-winter.png",
+  "yuki-winter-1": "novel-art/characters/figures/yuki-winter-1.png",
+  "yuki-winter-2": "novel-art/characters/figures/yuki-winter-2.png"
+ },
+ "props": {
+  "299-intro-v2": "novel-art/2.20/props/299-intro-v2.png",
+  "299-menu": "novel-art/2.20/props/299-menu.png",
+  "300-reply-v2": "novel-art/2.20/props/300-reply-v2.png",
+  "306-yuki": "novel-art/2.20/props/306-yuki.png",
+  "307-later-v2": "novel-art/2.20/props/307-later-v2.png",
+  "blanket": "novel-art/2.23/props/blanket.png",
+  "certificate": "novel-art/2.23/props/certificate.png",
+  "clock-0245": "novel-art/2.20/props/clock-0245.png",
+  "clock-0604": "novel-art/2.20/props/clock-0604.png",
+  "clock-2240": "novel-art/2.20/props/clock-2240.png",
+  "coffee": "novel-art/2.23/props/coffee.png",
+  "felt": "novel-art/2.20/props/felt.png",
+  "heater": "novel-art/2.23/props/heater.png",
+  "hook-v2": "novel-art/2.23/props/hook-v2.png",
+  "kettle": "novel-art/2.23/props/kettle.png",
+  "later": "novel-art/2.23/props/later.png",
+  "mandarins": "novel-art/2.23/props/mandarins.png",
+  "nana-interview": "novel-art/2.20/props/nana-interview.png",
+  "paper": "novel-art/2.20/props/paper.png",
+  "pink_pen_capped": "novel-art/round11/props/pink_pen_capped.webp",
+  "red_envelope": "novel-art/round11/props/red_envelope.webp",
+  "scroll": "novel-art/2.23/props/scroll.png",
+  "warmer": "novel-art/2.23/props/warmer.png"
+ },
+ "todo": {
+  "school-review-autumn": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "cafe-after-close-autumn": {
+   "kind": "bg",
+   "until": "cafe_autumn"
+  },
+  "laundry-autumn": {
+   "kind": "bg",
+   "until": "laundry"
+  },
+  "rink-autumn": {
+   "kind": "bg",
+   "until": "rink"
+  },
+  "135-v4": {
+   "kind": "bg",
+   "until": "cafe_window_autumn"
+  },
+  "cafe-forms": {
+   "kind": "bg",
+   "until": "cafe_autumn"
+  },
+  "forms-pencil": {
+   "kind": "bg",
+   "until": "cafe_autumn"
+  },
+  "cafe-rain-door": {
+   "kind": "bg",
+   "until": "cafe_empty_autumn"
+  },
+  "letter-second": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "four-notes": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "owl-notebook": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "owl-notebook-no-beak": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "river-letter": {
+   "kind": "bg",
+   "until": "corridor_autumn"
+  },
+  "chair-taken": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "candle-circle": {
+   "kind": "bg",
+   "until": "school_closing_autumn"
+  },
+  "well-door": {
+   "kind": "bg",
+   "until": "well"
+  },
+  "well-audience": {
+   "kind": "bg",
+   "until": "well"
+  },
+  "well-cloakroom": {
+   "kind": "bg",
+   "until": "well"
+  },
+  "train-seats": {
+   "kind": "bg",
+   "until": "carriage"
+  },
+  "train-night-seats": {
+   "kind": "bg",
+   "until": "train"
+  },
+  "train-window-river": {
+   "kind": "bg",
+   "until": "carriage"
+  },
+  "bathhouse-front": {
+   "kind": "bg",
+   "until": "river"
+  },
+  "hot-trough": {
+   "kind": "bg",
+   "until": "river"
+  },
+  "stone-count": {
+   "kind": "bg",
+   "until": "school_closing_autumn"
+  },
+  "floor-search": {
+   "kind": "bg",
+   "until": "school_closing_autumn"
+  },
+  "mori-window": {
+   "kind": "bg",
+   "until": "school_closing_autumn"
+  },
+  "cafe-interrogation": {
+   "kind": "bg",
+   "until": "cafe_autumn"
+  },
+  "seven-journals": {
+   "kind": "bg",
+   "until": "cafe_autumn"
+  },
+  "mio-bowl-drawing": {
+   "kind": "bg",
+   "until": "cafe_autumn"
+  },
+  "last-lamp": {
+   "kind": "bg",
+   "until": "school_closing_autumn"
+  },
+  "raincoat-leaving": {
+   "kind": "bg",
+   "until": "school_closing_autumn"
+  },
+  "bowl-with-drawing": {
+   "kind": "bg",
+   "until": "school_closing_autumn"
+  },
+  "kids-circle": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "seventh-chair": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "tanabe-window": {
+   "kind": "bg",
+   "until": "tanabe-shop-v2"
+  },
+  "tanabe-inside": {
+   "kind": "bg",
+   "until": "tanabe-shop-v2"
+  },
+  "tanabe-inside-board": {
+   "kind": "bg",
+   "until": "tanabe-shop-v2"
+  },
+  "street-autumn-day": {
+   "kind": "bg",
+   "until": "street_autumn"
+  },
+  "rice-board": {
+   "kind": "bg",
+   "until": "apartment"
+  },
+  "folding-board": {
+   "kind": "bg",
+   "until": "apartment"
+  },
+  "folding-board-alive": {
+   "kind": "bg",
+   "until": "apartment"
+  },
+  "contract-six": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "ninth-board": {
+   "kind": "bg",
+   "until": "river-club-v2"
+  },
+  "aya-cover": {
+   "kind": "figure",
+   "until": "aya"
+  },
+  "aya-excuse": {
+   "kind": "figure",
+   "until": "aya-1"
+  },
+  "aya-think": {
+   "kind": "figure",
+   "until": "aya"
+  },
+  "sota-refuse": {
+   "kind": "figure",
+   "until": "sota"
+  },
+  "yuki-form": {
+   "kind": "figure",
+   "until": "yuki"
+  },
+  "cafe-owner-cup": {
+   "kind": "figure",
+   "until": "cafe-owner"
+  },
+  "nana-spoon-give": {
+   "kind": "figure",
+   "until": "nana-spoon"
+  },
+  "kei-water": {
+   "kind": "figure",
+   "until": "kei"
+  },
+  "nana-water": {
+   "kind": "figure",
+   "until": "nana"
+  },
+  "hara-water": {
+   "kind": "figure",
+   "until": "hara"
+  },
+  "aya-water": {
+   "kind": "figure",
+   "until": "aya"
+  },
+  "sota-kids": {
+   "kind": "figure",
+   "until": "sota-2"
+  },
+  "yuki-nap": {
+   "kind": "figure",
+   "until": "yuki"
+  },
+  "nana-detective": {
+   "kind": "figure",
+   "until": "nana-calm"
+  },
+  "courier-dayoff": {
+   "kind": "figure",
+   "until": "courier"
+  },
+  "nana-rail": {
+   "kind": "figure",
+   "until": "nana-1"
+  },
+  "nana-snort": {
+   "kind": "figure",
+   "until": "nana"
+  },
+  "nana-seven": {
+   "kind": "figure",
+   "until": "nana-calm"
+  },
+  "nana-mic-frozen": {
+   "kind": "figure",
+   "until": "nana-1"
+  },
+  "nana-cards": {
+   "kind": "figure",
+   "until": "nana-1"
+  },
+  "nana-mic-story": {
+   "kind": "figure",
+   "until": "nana"
+  },
+  "nana-curb": {
+   "kind": "figure",
+   "until": "nana-calm"
+  },
+  "nana-after": {
+   "kind": "figure",
+   "until": "nana"
+  },
+  "nana-headset": {
+   "kind": "figure",
+   "until": "nana-calm"
+  },
+  "nana-look": {
+   "kind": "figure",
+   "until": "nana-1"
+  },
+  "corner-five": {
+   "kind": "bg",
+   "until": "school_rain"
+  }
+ }
+}

@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'dist','Seventh_Board_Novel.html'),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const data=JSON.parse(fs.readFileSync(path.join(__dirname,'dist','Seventh_Board_Novel.json')));
-const KEY='seventh-board-book-v2.6',SCHOOL=['163','164','165'];
+const KEY='seventh-board-book-v3.0',SCHOOL=['163','164','165'];
 class El{
  constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.disabled=false}
  append(...v){this.children.push(...v)}
@@ -15,7 +15,9 @@ function reader(){
  vm.createContext(context);vm.runInContext(src,context);
  const run=code=>vm.runInContext(code,context);
  assert.equal(run('view'),null);
- return {els,store,run,open(h){run('history='+JSON.stringify(h)+';render()')},setSeed(n){run('seed='+n)},go(x){run('go('+JSON.stringify(x)+')')},options:()=>run('currentChoices(book.scenes[history.at(-1)])'),cup:()=>run('cupState(new Set(history))')};
+ /* Answers every decision of the scenes in the history, another way with every turn of "way". */
+ run("globalThis.way=0;globalThis.answer=h=>{const keep=history;play.picks=play.picks.filter(p=>h.includes(p.s));for(let i=0;i<h.length;i++){history=h.slice(0,i+1);(book.scenes[h[i]].beats||[]).forEach((b,n)=>{if(b.kind==='if'||pickOf(h[i],n)||!holds(b.when))return;const on=b.options.map((o,k)=>k).filter(k=>holds(b.options[k].when));if(!on.length)throw Error('no answer in '+h[i]);play.picks.push({s:h[i],n,k:on[way%on.length],at:i+1})})}history=keep}");
+ return {els,store,run,open(h){run('play.picks=[];history='+JSON.stringify(h)+';answer(history);render()')},setSeed(n){run('seed='+n)},go(x){run('go('+JSON.stringify(x)+');answer(history);render()')},options:()=>run('currentChoices(book.scenes[history.at(-1)])'),cup:()=>run('cupState(new Set(history))')};
 }
 const paragraphs=t=>t.split(/\n\s*\n/);
 const shown=(r,t)=>paragraphs(r.run('fill('+JSON.stringify(t)+')')).every(p=>r.els.story.children.some(e=>e.textContent===p));
@@ -122,7 +124,7 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
  let z=20261227;const rnd=n=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return Math.floor(z/4294967296*n)};
  const r=reader();
  for(let k=0;k<RANDOM;k++){
-  r.setSeed(Math.imul(k+1,2654435761)>>>0);const h=['001'];r.run("history=['001']");
+  r.setSeed(Math.imul(k+1,2654435761)>>>0);const h=['001'];r.run("history=['001'];play.picks=[];way="+k+";answer(history)");
   for(;;){
    const id=h.at(-1),s=data.scenes[id],seen=new Set(h);
    const on=r.run('(()=>{const s=book.scenes['+JSON.stringify(id)+'],seen=new Set(history),cup=cupState(seen);return (s.historyInserts||[]).map(x=>applies(x,seen,cup))})()');
@@ -148,7 +150,7 @@ let left=0,placed={yes:0,no:0,wait:0,absent:0};
    }
    if(id==='205'){left++;const end=h.slice(h.findIndex(x=>SCHOOL.includes(x))+1,-1);assert(end.every(x=>x==='203'||x==='204'),'Rin has left, but: '+end.join(' '))}
    const o=r.options();if(!o.length)break;
-   const next=o[rnd(o.length)].to;h.push(next);r.run('history.push('+JSON.stringify(next)+')');
+   const next=o[rnd(o.length)].to;h.push(next);r.run('history.push('+JSON.stringify(next)+');way=(way*31+7)%997;answer(history)');
   }
  }
 }
@@ -417,8 +419,8 @@ const missed=ALL.filter(x=>!hits.has(x));
   r.run('memory={old:new Set(),now:new Set()}');r.setSeed(977);r.run("history=['001'];render()");
   const h=r.run('history');assert(!r.run('canSkip()'));walk(first);assert.equal(r.run('memory.old.size'),0);const run1=r.run('history').slice();
   r.els.reset.onclick();assert.equal(r.run('history').length,1);assert(r.run('memory.old.size')>50);assert.equal(r.run('memory.now.size'),0);
-  assert(r.run('!!shortOf(book.scenes["001"])'));r.run('full=true;render()');assert(r.els.story.children.some(e=>e.textContent.startsWith('Играть я в тот вечер не собирался')));r.run('full=false');
-  skipped=brief=0;r.setSeed(5);const read=fast(second);assert(skipped>=5&&brief>=8,skipped+' '+brief);assert.equal(r.run('book.scenes["001"].eyes.find(e=>isOld(book.scenes[e.after[0]].text)).who'),first===RIN?'Рин':'Юки');
+  assert(!r.run('!!shortOf(book.scenes["001"])'),'a scene with decisions is never shortened');
+  skipped=brief=0;r.setSeed(5);const read=fast(second);assert(skipped>=5,String(skipped));
   console.log('Second playthrough: '+r.run('history').length+' scenes, '+skipped+' skipped, '+brief+' in the short version.');
   r.els.back.onclick();assert.equal(r.run('skipped.length'),0);
  }
@@ -432,7 +434,25 @@ const missed=ALL.filter(x=>!hits.has(x));
  }
  /* A new edition of a text is unread again; the memory survives a reload but does not touch the route. */
  const saved=JSON.parse(r.store['seventh-board-read-v1']);assert(saved.old.length>50);
- r.run('memory.old.add(mark(book.scenes["005"].text))');r.open(['001','005']);assert(r.run('!!shortOf(book.scenes["005"])'));r.run('book.scenes["005"].text+=" "');assert(!r.run('!!shortOf(book.scenes["005"])'));assert(!r.run('canSkip()'));
+ const short=Object.keys(data.scenes).find(id=>data.scenes[id].again);
+ if(short){const s='book.scenes["'+short+'"]';r.run('memory.old.add(mark('+s+'.text))');r.open(['001',short]);assert(r.run('!!shortOf('+s+')'));r.run(s+'.text+=" "');assert(!r.run('!!shortOf('+s+')'));assert(!r.run('canSkip()'));}
+}
+/* Decisions: every answer of every scene can be chosen, its text and note are shown, and going back takes it away. */
+{
+ const r=reader();let answers=0,scenes=0;const all=()=>r.els.story.children.map(e=>e.textContent);
+ for(const [id,s] of Object.entries(data.scenes)){
+  const own=(s.beats||[]).some(b=>b.options);if(!own)continue;scenes++;
+  const met=new Set(),want=s.beats.reduce((n,b)=>n+(b.options||[]).length,0),before=[['001',id],['001','003',id],['001','004',id]];
+  s.beats.forEach((b,n)=>(b.options||[]).forEach((o,k)=>{
+   /* The conditions are checked by the random walks; here each answer is opened by force. */
+   r.run('play=emptyPlay();history='+JSON.stringify(id==='001'?['001']:['001',id]));
+   r.run('for(let m=0;m<'+n+';m++){const b=book.scenes['+JSON.stringify(id)+'].beats[m];if(b.options)play.picks.push({s:'+JSON.stringify(id)+',n:m,k:0,at:history.length})}');
+   r.run('pick('+[JSON.stringify(id),n,k].join()+')');const t=all();assert(t.some(x=>x&&x.endsWith(o.label)),id+' '+o.label);
+   if(o.note)assert(t.includes(o.note));if(o.text)assert(paragraphs(r.run('fill('+JSON.stringify(o.text)+')')).every(p=>t.includes(p)),id+' '+o.label);
+   const had=r.run('play.picks.length');r.els.back.onclick();assert.equal(r.run('play.picks.length'),had-1);answers++;
+  }));
+ }
+ console.log('Passed '+answers+' answers in '+scenes+' scenes with decisions.');
 }
 /* 7. Simulated games between characters: both winners occur, results survive a reload. */
 const r=reader();const wins={};

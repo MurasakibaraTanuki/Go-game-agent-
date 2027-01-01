@@ -1,0 +1,195 @@
+"""Decisions inside a scene, their echoes and what is on the screen. Used by build.py; the syntax is in TECH.ru.md.
+
+Paragraphs are separated by a blank line. A line of its own:
+    ^ Первый четверг октября · вечер · дождь            when it happens, shown before the scene
+    ! school_rain | sota | rin ; note                   background | who stands on the left | on the right
+    ! = | nana                                          the same background, Nana alone in the middle
+    ?? Нана смотрит на вас. | 8 | 3                     a decision: the question | seconds | option if the time is out
+    + Кивнуть | Нана +2; Сота -1 | nod | Нана это запомнит | Вы кивнули Нане
+                                                        label | score | mark | quiet note | line for the last page
+    ??                                                  the end of the decision
+    =? Сота | 3 кю | 9                                  a real game: opponent | rank | board; options: win, then loss
+    ?? [nod] Что сказать?                               a condition of a decision; the same before a label after +
+    %% nod; Нана>=3; !014                               the text up to the next %% is shown only then
+"""
+import json,re
+from pathlib import Path
+ROOT=Path(__file__).parent
+PEOPLE=['Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори']
+ART=json.loads((ROOT/'art/drawings.json').read_text(encoding='utf-8'))
+BG=set(ART['bg']);FIG=set(ART['figures']);TODO=ART['todo']
+# The figure of a speaker starts with this name.
+FIGURE={'Рин':'rin','Нана':'nana','Мио':'mio','Ая':'aya','Юки':'yuki','Кэй':'kei','Сота':'sota','Дзюн':'jun','Мори':'mori','Хозяин':'cafe-owner','Исида':'ishida','Танабэ':'tanabe','Ито':'ito','Начальник':'boss','Хара':'hara','Окада':'okada','Диспетчер':'nana-headset','Кита':'kita','Аоки':'aoki','Сакаки':'sakaki','Кудо':'kudo','Мики':'miki','Судзуки':'suzuki','Фудзита':'fujita','Мидори':'midori','Врач':'doctor','Медсестра':'nurse','Мацуи':'matsui','Тору':'toru','Канэда':'kaneda','Смотритель':'museum-keeper'}
+SLUG=r'[a-z][a-z0-9-]*'
+def condition(text,where=''):
+    """`nod; !late; 014/015; Нана>=3` becomes lists that the reader and the app check one by one."""
+    c=dict(all=[],none=[],any=[],score=[])
+    for t in filter(None,(x.strip() for x in text.split(';'))):
+        m=re.fullmatch(r'([А-ЯЁа-яё]+) *(>=|<) *(-?\d+)',t)
+        if m: assert m[1] in PEOPLE,(where,t);c['score'].append([m[1],m[2],int(m[3])]);continue
+        names=t.lstrip('!').split('/')
+        assert all(re.fullmatch(r'\d{3}|'+SLUG,n) for n in names),(where,t)
+        if t[0]=='!': c['none']+=names
+        elif len(names)>1: c['any'].append(names)
+        else: c['all']+=names
+    return {k:v for k,v in c.items() if v}
+def flags(c): return set(c.get('all',[]))|set(c.get('none',[]))|{x for a in c.get('any',[]) for x in a}
+def words_of(c):
+    out=[]
+    if c.get('all'): out.append('было '+', '.join(c['all']))
+    for a in c.get('any',[]): out.append('было одно из '+', '.join(a))
+    if c.get('none'): out.append('не было '+', '.join(c['none']))
+    out+=[f'отношение {p} {"не ниже" if o==">=" else "ниже"} {n}' for p,o,n in c.get('score',[])]
+    return '; '.join(out)
+def score(text,where):
+    out={}
+    for t in filter(None,(x.strip() for x in text.split(';'))):
+        m=re.fullmatch(r'([А-ЯЁа-яё]+) *([+-]\d)',t);assert m and m[1] in PEOPLE,(where,t);out[m[1]]=int(m[2])
+    return out
+def frame(line,before,where):
+    line,_,note=line.partition(' ; ')
+    bg,*who=[x.strip() for x in line.split('|')];who=[x for x in who if x]
+    bg=before['bg'] if bg=='=' and before else bg
+    assert bg in BG or TODO.get(bg,{}).get('kind')=='bg',(where,'unknown background',bg)
+    for w in who: assert w in FIG or TODO.get(w,{}).get('kind')=='figure',(where,'unknown figure',w)
+    assert len(who)<3,(where,line)
+    return dict(bg=bg,stand=who,**({'note':note.strip()} if note else {}))
+def guard(line,where):
+    """`[nod; !014] text`: the decision or the answer is there only under this condition."""
+    m=re.match(r'\[(.+?)\] *(.*)',line)
+    return (condition(m[1],where),m[2]) if m else (None,line)
+def parse(sid,body):
+    """Returns text, beats, show, when. Without marks of this file the text comes back as it is."""
+    if not re.search(r'^(\^|!|\?\?|=\?|%%) ?',body,flags=re.M): return body,None,None,None
+    main=dict(parts=[],show=[]);beats=[];when=None;cur=None;box=main;beat=option=None;base=None;buf=[]
+    def flush():
+        t='\n'.join(buf).strip();buf.clear()
+        for p in filter(None,(x.strip() for x in re.split(r'\n\s*\n',t))): 
+            if box.get('fresh'): box['show'].append(dict(at=len(box['parts']),**cur));box['fresh']=False
+            box['parts'].append(p)
+    def close():
+        nonlocal beat,option,box,cur
+        beats.append(beat);beat=option=None;box=main;cur=base;main['fresh']=cur is not None
+    for line in body.splitlines()+['']:
+        if line.startswith('^ '): when=line[2:].strip();continue
+        if line.startswith('! '):
+            flush();cur=frame(line[2:],cur,sid);box['fresh']=True
+            if box is main: base=cur
+            continue
+        if line.startswith('?? ') or line.startswith('=? '):
+            flush();assert beat is None,(sid,'a decision inside a decision',line)
+            only,rest=guard(line[3:],sid);a=[x.strip() for x in rest.split('|')]
+            if line[0]=='=': beat=dict(at=len(main['parts']),kind='game',opponent=a[0],rank=a[1],size=int(a[2]),options=[])
+            else:
+                beat=dict(at=len(main['parts']),kind='choice',ask=a[0],options=[])
+                if len(a)>1: beat['seconds']=int(a[1]);beat['late']=int(a[2])-1
+            if only: beat['when']=only
+            if base: beat['screen']={k:base[k] for k in ('bg','stand')}
+            continue
+        if line.startswith('+ ') and beat and beat['kind']!='if':
+            flush();only,rest=guard(line[2:],sid);a=[x.strip() for x in rest.split('|')]+['']*4;cur=base
+            option=dict(label=a[0],parts=[],show=[],fresh=base is not None)
+            if only: option['when']=only
+            if a[1]: option['score']=score(a[1],sid)
+            if a[2]: assert re.fullmatch(SLUG,a[2]),(sid,a[2]);option['mark']=a[2]
+            if a[3]: option['note']=a[3]
+            if a[4]: option['recap']=a[4]
+            beat['options'].append(option);box=option;continue
+        if line.strip()=='??':
+            flush();assert beat and len(beat['options'])>1,(sid,'empty decision');assert sum('when' not in o for o in beat['options'])>0,(sid,'every answer has a condition');assert beat['kind']!='game' or len(beat['options'])==2,sid
+            if 'late' in beat: assert 0<=beat['late']<len(beat['options']) and 'when' not in beat['options'][beat['late']],sid
+            close();continue
+        if line.startswith('%%'):
+            flush()
+            if line.strip()=='%%': assert beat and beat['kind']=='if',(sid,line);close()
+            else:
+                if beat and beat['kind']=='if': close()
+                assert beat is None,(sid,line);beat=dict(at=len(main['parts']),kind='if',when=condition(line[2:],sid),parts=[],show=[],fresh=base is not None);box=beat
+            continue
+        buf.append(line)
+    flush();assert beat is None,(sid,'the decision is not closed')
+    for b in beats:
+        for o in (b['options'] if 'options' in b else [b]): o['text']='\n\n'.join(o.pop('parts'));o.pop('fresh',0)
+    return '\n\n'.join(main['parts']),beats,main['show'],when
+def chunks(s):
+    """Every piece of text of a scene with its own frames, and the frame that is on the screen when it starts."""
+    def last(n):
+        f=[x for x in s['show'] if x['at']<n];return f[-1] if f else None
+    yield s,None
+    for b in s['beats'] or []:
+        for o in (b['options'] if 'options' in b else [b]): yield o,last(b['at'])
+def check_screen(sid,s):
+    """Nobody talks to a bare background: the speaker stands on the screen. Adds who is talking."""
+    for c,start in chunks(s):
+        cur=start;frames={f['at']:f for f in c['show']}
+        for i,p in enumerate(x for x in re.split(r'\n\n+',c['text'])):
+            cur=frames.get(i,cur);v=c.get('voices',{}).get(str(i))
+            assert cur or not p,(sid,'no picture',p[:60])
+            if v and v[0]!='Я':
+                who=[w for w in cur['stand'] if w.startswith(FIGURE.get(v[0],'?'))]
+                assert who,(sid,v[0]+' говорит, а на экране никого',cur,p[:60])
+def missing(scenes):
+    """Drawings that the scenes ask for and the artist has not made yet: name -> scenes."""
+    out={}
+    for sid,s in scenes.items():
+        if not s.get('show'): continue
+        for c,_ in chunks(s):
+            for f in c['show']:
+                for n in [f['bg'],*f['stand']]:
+                    if n in TODO: out.setdefault(n,set()).add(sid)
+    return {k:sorted(v) for k,v in sorted(out.items())}
+def table(scenes):
+    """The same staging for people: who is on the screen at every line."""
+    out=['# Кадры по репликам\n','Собрано из рукописи, руками не править. Кадр держится до следующей строки таблицы. «Нет рисунка» значит, что он в [списке художнику](../art/TO_DRAW.ru.md), а пока показывать то, что в скобках.\n']
+    def nm(n): return f'`{n}`' if n not in TODO else f"`{n}` **нет рисунка** (`{TODO[n]['until'] or 'никого'}`)"
+    for sid,s in scenes.items():
+        if not s.get('show'): continue
+        out.append(f"\n## {sid}. {s['title']}\n");
+        if s.get('when'): out.append(f"{s['when']}\n")
+        out.append('| С какой строки | Задник | Слева или один | Справа | Примечание |\n|---|---|---|---|---|')
+        names={id(s):''}
+        for b in s['beats'] or []:
+            if b['kind']=='if': names[id(b)]='если '+words_of(b['when'])+': '
+            else:
+                for o in b['options']: names[id(o)]='ответ «'+o['label'].strip('«»')+'»: '
+        for c,_ in chunks(s):
+            ps=re.split(r'\n\n+',c['text'])
+            for f in c['show']:
+                p=ps[f['at']];v=c.get('voices',{}).get(str(f['at']));w=p.split()
+                t=names[id(c)]+(v[0]+': ' if v else '')+' '.join(w[:7])+('…' if len(w)>7 else '')
+                a=[nm(x) for x in f['stand']]+['','']
+                out.append(f"| {t.replace('|','/')} | {nm(f['bg'])} | {a[0]} | {a[1]} | {f.get('note','')} |")
+    return '\n'.join(out)+'\n'
+def manuscript(s,marked):
+    """The scene as markdown: the common text with the decisions in their places."""
+    out=[];ps=re.split(r'\n\n+',s['text']);done=0
+    def part(a,b): return marked('\n\n'.join(ps[a:b]),{str(int(k)-a):v for k,v in s.get('voices',{}).items() if a<=int(k)<b})
+    if s.get('when'): out.append('*'+s['when']+'*')
+    for b in s.get('beats') or []:
+        only='если '+words_of(b['when'])+': ' if b['kind']!='if' and 'when' in b else ''
+        if b['at']>done: out.append(part(done,b['at']));done=b['at']
+        if b['kind']=='if': out.append('> Только если '+words_of(b['when'])+':\n\n'+marked(b['text'],b.get('voices')));continue
+        out.append(f"**ПАРТИЯ: {b['opponent']}, {b['rank']}, доска {b['size']}×{b['size']}**" if b['kind']=='game' else '**РЕШЕНИЕ. '+only+b['ask']+'**'+(f" ({b['seconds']} с, потом «{b['options'][b['late']]['label']}»)" if 'seconds' in b else ''))
+        for o in b['options']:
+            tail='; '.join((['только если '+words_of(o['when'])] if 'when' in o else [])+[f'{k} {v:+d}' for k,v in o.get('score',{}).items()]+([o['note']] if 'note' in o else []))
+            out.append(f"▸ **{o['label']}**"+(f' *({tail})*' if tail else '')+(('\n\n'+marked(o['text'],o.get('voices'))) if o['text'] else ''))
+    if done<len(ps): out.append(part(done,len(ps)))
+    return '\n\n'.join(out)
+def relations(scenes):
+    """Who changes his mind about the hero, where and why."""
+    rows={p:[] for p in PEOPLE}
+    for sid,s in scenes.items():
+        for b in s.get('beats') or []:
+            best={}
+            for o in b.get('options',[]):
+                for p,n in o.get('score',{}).items():
+                    if p in rows: rows[p].append((sid,s['title'],o['label'],n,o.get('note','')))
+    out=['# Отношения за кулисами\n','Собрано из рукописи, руками не править. Игрок чисел не видит, он видит тон, лицо и приглашения.\n','| Кто | Случаев | Сцен | Больше всего можно набрать |\n|---|---:|---:|---:|']
+    for p,l in rows.items():
+        top=sum(max([0]+[o.get('score',{}).get(p,0) for o in b.get('options',[])]) for s in scenes.values() for b in s.get('beats') or [])
+        out.append(f'| {p} | {len(l)} | {len({x[0] for x in l})} | {top} |')
+    for p,l in rows.items():
+        if not l: continue
+        out.append(f'\n## {p}\n\n| Сцена | Что делает игрок | Отношение | Тихая пометка |\n|---|---|---:|---|')
+        out+=[f'| {a}. {t} | {lab} | {n:+d} | {note} |' for a,t,lab,n,note in l]
+    return '\n'.join(out)+'\n'
