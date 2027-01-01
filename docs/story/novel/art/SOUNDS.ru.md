@@ -14,7 +14,7 @@
 
 | № | Что слышно | Задники | Запрос |
 |---|---|---|---|
-| a1 | Учебный зал: камни ложатся на доски, кто-то шуршит бумагой, изредка шёпот | `school_autumn`, `school-day-autumn`, `school-review-autumn`, `school_winter_corrected`, `hall_…`, `corridor…` потише | quiet go club room, wooden go stones placed on boards now and then, paper rustle, soft indistinct murmur, warm small room, seamless loop |
+| a1 | Учебный зал: камни ложатся на доски, кто-то шуршит бумагой, изредка шёпот | `school_autumn`, `school-day-autumn`, `school-sunday-autumn`, `school-review-autumn`, `school_winter_corrected`, `hall_…`, `corridor…` потише | quiet go club room, wooden go stones placed on boards now and then, paper rustle, soft indistinct murmur, warm small room, seamless loop |
 | a2 | Тот же зал в дождь | `school_rain`, `rice-question`, `corner-five` | the same go club room, steady autumn rain on windows, rare stone clicks, seamless loop |
 | a3 | Зал после занятия: почти тихо, гудит батарея, тикают часы | `school_closing_autumn`, `school_empty_…`, `school_half_lit_…`, `school_seventh_close_…`, `last-lamp`, `ninth-board` | empty classroom at night, faint radiator hum, slow wall clock, distant street, seamless loop |
 | a4 | Кафе: посуда, вода в раковине, негромкий разговор за стеной | `cafe_autumn`, `cafe-forms`, `cafe_window_…`, `cafe-day-autumn`, `291-cafe-v4` | small neighborhood cafe in the evening, cups and saucers, tap water, muffled voices, no music, seamless loop |

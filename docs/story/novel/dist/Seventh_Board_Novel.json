@@ -50775,15 +50775,13 @@
           "at": 11,
           "bg": "school_winter_corrected",
           "stand": [
-            "guy"
+            "guy-wet"
           ]
         },
         {
           "at": 13,
           "bg": "school_winter_corrected",
-          "stand": [
-            "guy"
-          ]
+          "stand": []
         }
       ],
       "beats": [
@@ -50881,7 +50879,7 @@
                   "at": 0,
                   "bg": "school_winter_corrected",
                   "stand": [
-                    "guy"
+                    "guy-wet"
                   ]
                 }
               ],
@@ -50905,7 +50903,7 @@
                   "at": 0,
                   "bg": "school_winter_corrected",
                   "stand": [
-                    "guy"
+                    "guy-wet"
                   ]
                 }
               ],
@@ -50930,7 +50928,7 @@
           "screen": {
             "bg": "school_winter_corrected",
             "stand": [
-              "guy"
+              "guy-wet"
             ]
           }
         }
@@ -50966,9 +50964,7 @@
             {
               "at": 0,
               "bg": "school_winter_corrected",
-              "stand": [
-                "guy"
-              ]
+              "stand": []
             },
             {
               "at": 1,
@@ -51004,9 +51000,7 @@
             {
               "at": 0,
               "bg": "school_winter_corrected",
-              "stand": [
-                "guy"
-              ]
+              "stand": []
             },
             {
               "at": 1,
@@ -77220,14 +77214,14 @@
       "show": [
         {
           "at": 0,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "mori"
           ]
         },
         {
           "at": 1,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "jun",
             "mori"
@@ -77235,7 +77229,7 @@
         },
         {
           "at": 3,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "jun"
           ]
@@ -77261,7 +77255,7 @@
           "show": [
             {
               "at": 0,
-              "bg": "school-day-autumn",
+              "bg": "school-sunday-autumn",
               "stand": [
                 "rin"
               ]
@@ -77283,7 +77277,7 @@
           "show": [
             {
               "at": 0,
-              "bg": "school-day-autumn",
+              "bg": "school-sunday-autumn",
               "stand": [
                 "nana"
               ]
@@ -77305,7 +77299,7 @@
           "show": [
             {
               "at": 0,
-              "bg": "school-day-autumn",
+              "bg": "school-sunday-autumn",
               "stand": [
                 "mio-1"
               ]
@@ -77327,7 +77321,7 @@
           "show": [
             {
               "at": 0,
-              "bg": "school-day-autumn",
+              "bg": "school-sunday-autumn",
               "stand": [
                 "aya"
               ]
@@ -77349,7 +77343,7 @@
           "show": [
             {
               "at": 0,
-              "bg": "school-day-autumn",
+              "bg": "school-sunday-autumn",
               "stand": [
                 "yuki"
               ]
@@ -77367,7 +77361,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "jun"
                   ]
@@ -77381,7 +77375,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "jun"
                   ]
@@ -77396,7 +77390,7 @@
             }
           ],
           "screen": {
-            "bg": "school-day-autumn",
+            "bg": "school-sunday-autumn",
             "stand": [
               "jun"
             ]
@@ -77454,14 +77448,14 @@
         },
         {
           "at": 6,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "father"
           ]
         },
         {
           "at": 7,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "father",
             "mori"
@@ -77469,7 +77463,7 @@
         },
         {
           "at": 10,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "father",
             "mori"
@@ -77492,7 +77486,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "father",
                     "mori"
@@ -77508,7 +77502,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "father",
                     "mori"
@@ -77531,7 +77525,7 @@
             }
           ],
           "screen": {
-            "bg": "school-day-autumn",
+            "bg": "school-sunday-autumn",
             "stand": [
               "father",
               "mori"
@@ -77598,7 +77592,7 @@
       "show": [
         {
           "at": 0,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "father"
           ]
@@ -77615,7 +77609,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "father"
                   ]
@@ -77636,7 +77630,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "father"
                   ]
@@ -77647,7 +77641,7 @@
             }
           ],
           "screen": {
-            "bg": "school-day-autumn",
+            "bg": "school-sunday-autumn",
             "stand": [
               "father"
             ]
@@ -77693,14 +77687,14 @@
       "show": [
         {
           "at": 0,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "father"
           ]
         },
         {
           "at": 1,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "mori",
             "father"
@@ -77708,7 +77702,7 @@
         },
         {
           "at": 8,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "mori",
             "father"
@@ -77733,7 +77727,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "mori",
                     "father"
@@ -77746,7 +77740,7 @@
             }
           ],
           "screen": {
-            "bg": "school-day-autumn",
+            "bg": "school-sunday-autumn",
             "stand": [
               "mori",
               "father"
@@ -78113,7 +78107,7 @@
         },
         {
           "at": 7,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "toru",
             "mori"
@@ -78121,7 +78115,7 @@
         },
         {
           "at": 9,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "toru",
             "jun"
@@ -78129,7 +78123,7 @@
         },
         {
           "at": 10,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "toru",
             "mori"
@@ -78137,7 +78131,7 @@
         },
         {
           "at": 13,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "toru"
           ]
@@ -78282,14 +78276,14 @@
       "show": [
         {
           "at": 0,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "toru"
           ]
         },
         {
           "at": 3,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "toru",
             "jun"
@@ -78332,7 +78326,7 @@
       "show": [
         {
           "at": 0,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "toru",
             "mori"
@@ -78340,7 +78334,7 @@
         },
         {
           "at": 2,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "mori",
             "jun"
@@ -78348,7 +78342,7 @@
         },
         {
           "at": 3,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "jun",
             "toru"
@@ -78356,7 +78350,7 @@
         },
         {
           "at": 4,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "toru"
           ]
@@ -78718,14 +78712,14 @@
         },
         {
           "at": 6,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "kaneda"
           ]
         },
         {
           "at": 11,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "mori",
             "kaneda"
@@ -78733,14 +78727,14 @@
         },
         {
           "at": 13,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "kaneda"
           ]
         },
         {
           "at": 14,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "kaneda"
           ]
@@ -78764,7 +78758,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kaneda"
                   ]
@@ -78782,7 +78776,7 @@
             }
           ],
           "screen": {
-            "bg": "school-day-autumn",
+            "bg": "school-sunday-autumn",
             "stand": [
               "kaneda"
             ]
@@ -96749,28 +96743,28 @@
       "show": [
         {
           "at": 0,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "mio"
           ]
         },
         {
           "at": 7,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "mio"
           ]
         },
         {
           "at": 14,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "mio-1"
           ]
         },
         {
           "at": 15,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "mio"
           ]
@@ -96826,7 +96820,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "mio"
                   ]
@@ -96850,7 +96844,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "mio"
                   ]
@@ -96872,7 +96866,7 @@
             }
           ],
           "screen": {
-            "bg": "school-day-autumn",
+            "bg": "school-sunday-autumn",
             "stand": [
               "mio"
             ]
@@ -100965,14 +100959,14 @@
       "show": [
         {
           "at": 0,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "rin-1"
           ]
         },
         {
           "at": 3,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "rin-1",
             "kei"
@@ -100980,7 +100974,7 @@
         },
         {
           "at": 5,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "bow-girl",
             "kei-1"
@@ -100988,28 +100982,28 @@
         },
         {
           "at": 10,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "sota-kids"
           ]
         },
         {
           "at": 11,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "kenta"
           ]
         },
         {
           "at": 14,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "kenta"
           ]
         },
         {
           "at": 15,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "kenta",
             "jun-1"
@@ -101017,7 +101011,7 @@
         },
         {
           "at": 18,
-          "bg": "school-day-autumn",
+          "bg": "school-sunday-autumn",
           "stand": [
             "kenta"
           ]
@@ -101035,7 +101029,7 @@
           "show": [
             {
               "at": 0,
-              "bg": "school-day-autumn",
+              "bg": "school-sunday-autumn",
               "stand": [
                 "kenta"
               ]
@@ -101054,7 +101048,7 @@
           "show": [
             {
               "at": 0,
-              "bg": "school-day-autumn",
+              "bg": "school-sunday-autumn",
               "stand": [
                 "kenta"
               ]
@@ -101072,7 +101066,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kenta"
                   ]
@@ -101092,7 +101086,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kenta"
                   ]
@@ -101116,7 +101110,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kenta",
                     "rin-1"
@@ -101133,7 +101127,7 @@
             }
           ],
           "screen": {
-            "bg": "school-day-autumn",
+            "bg": "school-sunday-autumn",
             "stand": [
               "kenta"
             ]
@@ -101151,7 +101145,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kenta"
                   ]
@@ -101165,7 +101159,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kenta"
                   ]
@@ -101185,7 +101179,7 @@
             }
           ],
           "screen": {
-            "bg": "school-day-autumn",
+            "bg": "school-sunday-autumn",
             "stand": [
               "kenta"
             ]
@@ -101201,7 +101195,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kenta",
                     "rin-1"
@@ -101236,7 +101230,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kenta"
                   ]
@@ -101260,7 +101254,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kenta",
                     "rin"
@@ -101285,7 +101279,7 @@
               "show": [
                 {
                   "at": 0,
-                  "bg": "school-day-autumn",
+                  "bg": "school-sunday-autumn",
                   "stand": [
                     "kenta",
                     "rin"
@@ -101317,7 +101311,7 @@
             ]
           },
           "screen": {
-            "bg": "school-day-autumn",
+            "bg": "school-sunday-autumn",
             "stand": [
               "kenta"
             ]
@@ -112718,10 +112712,17 @@
           ]
         },
         {
+          "at": 1,
+          "bg": "school_autumn",
+          "stand": [
+            "nana-spoon-plain"
+          ]
+        },
+        {
           "at": 2,
           "bg": "school_autumn",
           "stand": [
-            "nana-calm"
+            "nana-spoon-plain"
           ]
         }
       ],
@@ -112743,7 +112744,7 @@
                   "at": 0,
                   "bg": "school_autumn",
                   "stand": [
-                    "nana"
+                    "nana-spoon-plain"
                   ]
                 }
               ],
@@ -112793,7 +112794,7 @@
           "screen": {
             "bg": "school_autumn",
             "stand": [
-              "nana-calm"
+              "nana-spoon-plain"
             ]
           }
         }
@@ -112981,14 +112982,14 @@
           "at": 0,
           "bg": "school_autumn",
           "stand": [
-            "nana"
+            "nana-spoon-plain"
           ]
         },
         {
           "at": 3,
           "bg": "school_autumn",
           "stand": [
-            "nana"
+            "nana-spoon-plain"
           ]
         }
       ],
@@ -113031,7 +113032,7 @@
           "screen": {
             "bg": "school_autumn",
             "stand": [
-              "nana"
+              "nana-spoon-plain"
             ]
           }
         }

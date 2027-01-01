@@ -27,13 +27,18 @@
   "bakery-night": "novel-art/2.24/bg/bakery-night.webp",
   "baseball": "novel-art/2.24/bg/baseball.webp",
   "bath": "novel-art/2.24/bg/bath.png",
+  "bird-folder": "novel-art/2.24/bg/bird-folder.webp",
+  "bowl-with-drawing": "novel-art/2.24/bg/bowl-with-drawing.webp",
   "buffet-v2": "novel-art/2.24/bg/buffet-v2.png",
   "bureau": "novel-art/2.24/bg/bureau.webp",
   "bureau-entrance": "novel-art/2.24/bg/bureau-entrance.webp",
   "bus": "novel-art/2.24/bg/bus.png",
   "bus-day": "novel-art/2.24/bg/bus-day.webp",
   "bus-stop": "novel-art/2.24/bg/bus-stop.webp",
+  "cafe-day-autumn": "novel-art/2.24/bg/cafe-day-autumn.webp",
+  "cafe-interrogation": "novel-art/2.24/bg/cafe-interrogation.webp",
   "cafe-night": "novel-art/2.20/plates/cafe-night.png",
+  "cafe-rain-door": "novel-art/2.24/bg/cafe-rain-door.webp",
   "cafe_after_close": "novel-art/2.24/legacy/cafe_after_close.webp",
   "cafe_autumn": "novel-art/2.24/legacy/cafe_autumn.webp",
   "cafe_empty_autumn": "novel-art/2.24/legacy/cafe_empty_autumn.webp",
@@ -44,6 +49,7 @@
   "cafe_window_winter": "novel-art/round11/plates/cafe_window_winter.webp",
   "cafe_winter": "novel-art/2.24/legacy/cafe_winter.webp",
   "cafe_winter_day": "novel-art/2.24/legacy/cafe_winter_day.webp",
+  "candle-circle": "novel-art/2.24/bg/candle-circle.webp",
   "canopy": "novel-art/2.24/bg/canopy.webp",
   "carriage": "novel-art/2.24/bg/carriage.webp",
   "cinema": "novel-art/2.24/bg/cinema.webp",
@@ -53,6 +59,8 @@
   "clothes": "novel-art/2.24/bg/clothes.webp",
   "concourse": "novel-art/2.24/bg/concourse.webp",
   "concourse-evening": "novel-art/2.24/bg/concourse-evening.webp",
+  "copy-shop": "novel-art/2.24/bg/copy-shop.webp",
+  "corner-five": "novel-art/2.24/bg/corner-five.webp",
   "corridor": "novel-art/2.24/legacy/corridor.webp",
   "corridor_autumn": "novel-art/2.24/legacy/corridor_autumn.webp",
   "desk": "novel-art/2.24/bg/desk.webp",
@@ -62,7 +70,9 @@
   "fair_market_day": "novel-art/2.24/legacy/fair_market_day.webp",
   "fair_puzzle_booth": "novel-art/2.24/legacy/fair_puzzle_booth.webp",
   "field": "novel-art/2.24/bg/field.webp",
+  "floor-search": "novel-art/2.24/bg/floor-search.webp",
   "forest": "novel-art/2.24/bg/forest.webp",
+  "four-notes": "novel-art/2.24/bg/four-notes.webp",
   "foyer": "novel-art/2.24/bg/foyer.webp",
   "freight": "novel-art/2.23/bg/freight.png",
   "freight-bench": "novel-art/2.23/bg/freight-bench.png",
@@ -85,13 +95,17 @@
   "ito-night": "novel-art/2.23/bg/ito-night.png",
   "ito-shop-v2": "novel-art/2.23/bg/ito-shop-v2.png",
   "kei-kitchen": "novel-art/2.23/bg/kei-kitchen.png",
+  "last-lamp": "novel-art/2.24/bg/last-lamp.webp",
   "laundry": "novel-art/2.24/legacy/laundry.webp",
+  "laundry-autumn": "novel-art/2.24/bg/laundry-autumn.webp",
   "leak": "novel-art/2.24/bg/leak.webp",
+  "letter-second": "novel-art/2.24/bg/letter-second.webp",
   "lift": "novel-art/2.24/bg/lift.webp",
   "mail-van": "novel-art/2.24/bg/mail-van.webp",
   "market-autumn": "novel-art/2.24/bg/market-autumn.webp",
   "market-dawn": "novel-art/2.24/bg/market-dawn.webp",
   "matsui-school": "novel-art/2.23/bg/matsui-school.png",
+  "mio-bowl-drawing": "novel-art/2.24/bg/mio-bowl-drawing.webp",
   "mori-kitchen-v3": "novel-art/2.24/bg/mori-kitchen-v3.png",
   "museum": "novel-art/2.24/legacy/museum.webp",
   "night-road": "novel-art/2.24/bg/night-road.webp",
@@ -99,13 +113,18 @@
   "office-v2": "novel-art/2.23/bg/office-v2.png",
   "office_new": "novel-art/2.24/legacy/office_new.webp",
   "office_old": "novel-art/2.24/legacy/office_old.webp",
+  "owl-notebook": "novel-art/2.24/bg/owl-notebook.webp",
+  "owl-notebook-no-beak": "novel-art/2.24/bg/owl-notebook-no-beak.webp",
   "paper": "novel-art/2.24/bg/paper.webp",
   "park": "novel-art/2.24/bg/park.webp",
+  "pencil-numbers": "novel-art/2.24/bg/pencil-numbers.webp",
   "platform": "novel-art/2.23/bg/platform.png",
   "playroom": "novel-art/2.24/bg/playroom.webp",
   "pond": "novel-art/2.24/bg/pond.webp",
   "rail-hall-v2": "novel-art/2.23/bg/rail-hall-v2.png",
   "ramen": "novel-art/2.24/bg/ramen.webp",
+  "rice-board": "novel-art/2.24/bg/rice-board.webp",
+  "rice-question": "novel-art/2.24/bg/rice-question.webp",
   "rink": "novel-art/2.24/bg/rink.webp",
   "river": "novel-art/2.24/bg/river.webp",
   "river-bench": "novel-art/2.24/bg/river-bench.webp",
@@ -116,9 +135,12 @@
   "roof-v2": "novel-art/2.23/bg/roof-v2.png",
   "salon": "novel-art/2.24/bg/salon.webp",
   "school-dawn": "novel-art/2.20/plates/school-dawn.png",
+  "school-day-autumn": "novel-art/2.24/bg/school-day-autumn.webp",
   "school-night": "novel-art/2.20/plates/school-night.png",
   "school-pages": "novel-art/2.20/plates/school-pages.png",
   "school-phone": "novel-art/2.20/plates/school-phone.png",
+  "school-porch-autumn": "novel-art/2.24/bg/school-porch-autumn.webp",
+  "school-review-autumn": "novel-art/2.24/bg/school-review-autumn.webp",
   "school_autumn": "novel-art/2.24/legacy/school_autumn.webp",
   "school_closed_door": "novel-art/2.24/legacy/school_closed_door.webp",
   "school_closed_inside_corrected": "novel-art/round11/plates/school_closed_inside_corrected.webp",
@@ -131,17 +153,24 @@
   "school_saved": "novel-art/2.24/legacy/school_saved.webp",
   "school_seventh_close_corrected": "novel-art/round11/plates/school_seventh_close_corrected.webp",
   "school_winter_corrected": "novel-art/round11/plates/school_winter_corrected.webp",
+  "seven-journals": "novel-art/2.24/bg/seven-journals.webp",
   "shrine": "novel-art/2.24/bg/shrine.webp",
   "snow": "novel-art/2.24/bg/snow.png",
   "stairs": "novel-art/2.24/bg/stairs.webp",
   "station": "novel-art/2.23/bg/station.png",
   "station-day": "novel-art/2.24/bg/station-day.webp",
   "station_winter_night": "novel-art/2.24/legacy/station_winter_night.webp",
+  "stone-count": "novel-art/2.24/bg/stone-count.webp",
   "storage-dark": "novel-art/2.24/bg/storage-dark.webp",
+  "street-autumn-day": "novel-art/2.24/bg/street-autumn-day.webp",
   "street_autumn": "novel-art/2.24/legacy/street_autumn.webp",
   "street_winter": "novel-art/2.24/legacy/street_winter.webp",
+  "tanabe-inside": "novel-art/2.24/bg/tanabe-inside-v2.webp",
+  "tanabe-inside-board": "novel-art/2.24/bg/tanabe-inside-board-v2.webp",
   "tanabe-shop-v2": "novel-art/2.23/bg/tanabe-shop-v2.png",
   "tanabe-shop-winter-empty-v2": "novel-art/2.23/bg/tanabe-shop-winter-empty-v2.png",
+  "tanabe-window": "novel-art/2.24/bg/tanabe-window-v2.webp",
+  "tanabe-window-winter": "novel-art/2.24/bg/tanabe-window-winter.webp",
   "taxi": "novel-art/2.24/bg/taxi.png",
   "terminus": "novel-art/2.24/bg/terminus.webp",
   "train": "novel-art/2.23/bg/train.png",
@@ -152,6 +181,7 @@
   "wardrobe": "novel-art/2.23/bg/wardrobe.png",
   "wardrobe-dark": "novel-art/2.23/bg/wardrobe-dark.png",
   "well": "novel-art/2.23/bg/well.png",
+  "winners-board": "novel-art/2.24/bg/winners-board.webp",
   "yuki-mother-kitchen": "novel-art/2.24/bg/yuki-mother-kitchen.webp"
  },
  "figures": {
@@ -183,6 +213,7 @@
   "fujita": "novel-art/characters/figures/fujita.png",
   "gallery-guard": "novel-art/characters/figures/gallery-guard.png",
   "guy": "novel-art/characters/figures/guy.png",
+  "guy-wet": "novel-art/characters/figures/wet-stranger.png",
   "hara": "novel-art/characters/figures/hara.png",
   "hero-station": "novel-art/2.23/poses/hero-station.png",
   "host": "novel-art/characters/figures/host.png",
@@ -238,6 +269,7 @@
   "nana-2": "novel-art/characters/figures/nana-2.png",
   "nana-calm": "novel-art/characters/figures/nana-calm.png",
   "nana-spoon": "novel-art/2.20/props/nana-interview.png",
+  "nana-spoon-plain": "novel-art/characters/figures/nana-spoon.png",
   "nana-winter": "novel-art/characters/figures/nana-winter-v2.png",
   "nana-winter-1": "novel-art/characters/figures/nana-winter-1.png",
   "nana-winter-calm": "novel-art/characters/figures/nana-winter-calm.png",
@@ -252,14 +284,14 @@
   "riku": "novel-art/characters/figures/riku.png",
   "rin": "novel-art/characters/figures/rin.png",
   "rin-1": "novel-art/characters/figures/rin-1.png",
-  "rin-2": "novel-art/characters/figures/rin.png",
+  "rin-2": "novel-art/characters/figures/rin-2-v2.png",
   "rin-father": "novel-art/characters/figures/rin-father.png",
   "rin-father-winter": "novel-art/characters/figures/rin-father-winter.png",
   "rin-pupil": "novel-art/characters/figures/rin-pupil.png",
   "rin-robe": "novel-art/characters/figures/rin-robe.png",
   "rin-winter": "novel-art/characters/figures/rin-winter.png",
   "rin-winter-1": "novel-art/characters/figures/rin-winter-1.png",
-  "rin-winter-2": "novel-art/characters/figures/rin-winter.png",
+  "rin-winter-2": "novel-art/characters/figures/rin-winter-2-v2.png",
   "rin-yellow": "novel-art/characters/figures/rin-yellow.png",
   "sakaki": "novel-art/characters/figures/sakaki.png",
   "sakaki-bare": "novel-art/characters/figures/sakaki-bare.png",
@@ -315,17 +347,9 @@
   "warmer": "novel-art/2.23/props/warmer.png"
  },
  "todo": {
-  "school-review-autumn": {
-   "kind": "bg",
-   "until": "school_autumn"
-  },
   "cafe-after-close-autumn": {
    "kind": "bg",
    "until": "cafe_autumn"
-  },
-  "laundry-autumn": {
-   "kind": "bg",
-   "until": "laundry"
   },
   "cafe-forms": {
    "kind": "bg",
@@ -335,33 +359,9 @@
    "kind": "bg",
    "until": "cafe_autumn"
   },
-  "cafe-rain-door": {
-   "kind": "bg",
-   "until": "cafe_empty_autumn"
-  },
-  "letter-second": {
-   "kind": "bg",
-   "until": "school_autumn"
-  },
-  "four-notes": {
-   "kind": "bg",
-   "until": "school_autumn"
-  },
-  "owl-notebook": {
-   "kind": "bg",
-   "until": "school_autumn"
-  },
-  "owl-notebook-no-beak": {
-   "kind": "bg",
-   "until": "school_autumn"
-  },
   "chair-taken": {
    "kind": "bg",
    "until": "school_autumn"
-  },
-  "candle-circle": {
-   "kind": "bg",
-   "until": "school_closing_autumn"
   },
   "well-door": {
    "kind": "bg",
@@ -395,39 +395,11 @@
    "kind": "bg",
    "until": "river"
   },
-  "stone-count": {
-   "kind": "bg",
-   "until": "school_closing_autumn"
-  },
-  "floor-search": {
-   "kind": "bg",
-   "until": "school_closing_autumn"
-  },
   "mori-window": {
    "kind": "bg",
    "until": "school_closing_autumn"
   },
-  "cafe-interrogation": {
-   "kind": "bg",
-   "until": "cafe_autumn"
-  },
-  "seven-journals": {
-   "kind": "bg",
-   "until": "cafe_autumn"
-  },
-  "mio-bowl-drawing": {
-   "kind": "bg",
-   "until": "cafe_autumn"
-  },
-  "last-lamp": {
-   "kind": "bg",
-   "until": "school_closing_autumn"
-  },
   "raincoat-leaving": {
-   "kind": "bg",
-   "until": "school_closing_autumn"
-  },
-  "bowl-with-drawing": {
    "kind": "bg",
    "until": "school_closing_autumn"
   },
@@ -438,26 +410,6 @@
   "seventh-chair": {
    "kind": "bg",
    "until": "school_autumn"
-  },
-  "tanabe-window": {
-   "kind": "bg",
-   "until": "tanabe-shop-v2"
-  },
-  "tanabe-inside": {
-   "kind": "bg",
-   "until": "tanabe-shop-v2"
-  },
-  "tanabe-inside-board": {
-   "kind": "bg",
-   "until": "tanabe-shop-v2"
-  },
-  "street-autumn-day": {
-   "kind": "bg",
-   "until": "street_autumn"
-  },
-  "rice-board": {
-   "kind": "bg",
-   "until": "to-draw-question"
   },
   "folding-board-alive": {
    "kind": "bg",
@@ -554,46 +506,6 @@
   "nana-look": {
    "kind": "figure",
    "until": "nana-1"
-  },
-  "corner-five": {
-   "kind": "bg",
-   "until": "to-draw-corner"
-  },
-  "rice-question": {
-   "kind": "bg",
-   "until": "to-draw-question"
-  },
-  "pencil-numbers": {
-   "kind": "bg",
-   "until": "laundry"
-  },
-  "copy-shop": {
-   "kind": "bg",
-   "until": "office-v2"
-  },
-  "bird-folder": {
-   "kind": "bg",
-   "until": "office-v2"
-  },
-  "tanabe-window-winter": {
-   "kind": "bg",
-   "until": "tanabe-shop-winter-empty-v2"
-  },
-  "school-day-autumn": {
-   "kind": "bg",
-   "until": "school_autumn"
-  },
-  "cafe-day-autumn": {
-   "kind": "bg",
-   "until": "cafe_autumn"
-  },
-  "winners-board": {
-   "kind": "bg",
-   "until": "storage-dark"
-  },
-  "school-porch-autumn": {
-   "kind": "bg",
-   "until": "street_autumn"
   },
   "clerk-bird": {
    "kind": "bg",
@@ -801,7 +713,7 @@
   },
   "cg-sota-first-stone": {
    "kind": "bg",
-   "until": "tanabe-shop-v2"
+   "until": "tanabe-inside"
   },
   "cg-aya-height": {
    "kind": "bg",
@@ -813,15 +725,15 @@
   },
   "cg-mio-folder": {
    "kind": "bg",
-   "until": "office-v2"
+   "until": "bird-folder"
   },
   "cg-candles": {
    "kind": "bg",
-   "until": "school_closing_autumn"
+   "until": "candle-circle"
   },
   "cg-stone-search": {
    "kind": "bg",
-   "until": "school_closing_autumn"
+   "until": "floor-search"
   },
   "cg-nana-stage": {
    "kind": "bg",
@@ -829,7 +741,7 @@
   },
   "cg-interrogation": {
    "kind": "bg",
-   "until": "cafe_autumn"
+   "until": "cafe-interrogation"
   },
   "cg-river-train": {
    "kind": "bg",
@@ -874,6 +786,10 @@
   "cg-snow-search": {
    "kind": "bg",
    "until": "freight-bench"
+  },
+  "school-sunday-autumn": {
+   "kind": "bg",
+   "until": "school_autumn"
   }
  }
 }

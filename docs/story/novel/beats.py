@@ -245,16 +245,18 @@ def artist(scenes):
         for f in every_frame(scenes[sid]):
                 for n in [f['bg'],*f['stand']]: first.setdefault(n,k)
     names=sorted(need,key=lambda n:first[n]);assert not [n for n in names if n not in what],[n for n in names if n not in what]
+    fixes=re.findall(r'^\| `([\w-]+-v\d)` \| (.+?) \| ([\d, –]+) \|',listed,re.M)
     groups=[('Места и крупные планы','Людей нет, если в описании не сказано другое. 764 × 508, `.webp`, папка `novel-art/2.24/bg/`. Внизу спокойная зона для фигур и текста.',[n for n in names if TODO[n]['kind']=='bg' and not n.startswith('cg-')]),
             ('Фигуры','Один человек по пояс, прозрачный фон. 1024 × 1536, `.png`, папка `novel-art/characters/figures/`. Лицо, волосы и рост как у готовой фигуры из последней колонки.',[n for n in names if TODO[n]['kind']=='figure']),
             ('Большие иллюстрации','Люди и место вместе, фигуры поверх не ставим. 1528 × 1016, `.webp`, папка `novel-art/3.0/scenes/`. Важное держать в средней трети по ширине.',[n for n in names if n.startswith('cg-')])]
     out=['# Художнику: полный список рисунков\n','Собирается из рукописи при каждой сборке, руками не править. Каждый рисунок записан один раз, порядок как в истории. Стиль и правила: [концепция](CONCEPT.ru.md). Подробности, позиции на досках, исправления готовых фигур и главный экран: [TO_DRAW.ru.md](TO_DRAW.ru.md). Что видно в каждой сцене: [SCENES.ru.md](SCENES.ru.md).\n','| Что | Рисунков |\n|---|---:|']
-    out+=[f'| {t} | {len(l)} |' for t,_,l in groups]+[f'| Исправить готовые фигуры | 3 |',f'| Новый человек для сцены 163 | 1 |','| Главный экран | 5, каждый в двух форматах |']
+    out+=[f'| {t} | {len(l)} |' for t,_,l in groups]+[f'| Исправить в сданном | {len(fixes)} |','| Главный экран | 5, каждый в двух форматах |']
     for t,rule,l in groups:
         out.append(f'\n## {t}\n\n{rule}\n\n| № | Файл | Что нарисовать | Сцены | {"Взять за образец" if t!="Большие иллюстрации" else "Место действия"} |\n|---:|---|---|---|---|')
         out+=[f"| {i+1} | `{n}` | {re.sub(r'^764 × 508, (`[^`]+`|там же)[.] ','',what[n])} | {', '.join(need[n])} | {('`'+TODO[n]['until']+'`') if TODO[n]['until'] else 'нет'} |" for i,n in enumerate(l)]
-    out.append('\n## Исправления и новый человек\n\n| Файл | Что нарисовать |\n|---|---|')
-    out+=[f'| `{n}` | {what[n]} |' for n in ('rin-2-v2','rin-winter-2-v2','nana-spoon','wet-stranger')]
+    if fixes:
+        out.append('\n## Исправить в сданном\n\nСтарый файл не перезаписывать, новый положить рядом, в ту же папку.\n\n| Файл | Что исправить | Сцены |\n|---|---|---|')
+        out+=[f'| `{n}` | {w} | {k} |' for n,w,k in fixes]
     out.append('\n## Главный экран\n\nРазмеры и правила в [части 5](TO_DRAW.ru.md#5-главный-экран).\n\n| Рисунок | Что нарисовать |\n|---|---|')
     out+=[f'| `{n}` | {d} |' for n,d in re.findall(r'^\| `(title-[\w-]+)` \| (.+?) \|',listed,re.M)]
     return '\n'.join(out)+'\n'
