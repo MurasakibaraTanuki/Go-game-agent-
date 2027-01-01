@@ -1,7 +1,7 @@
 {
   "scenes": 545,
-  "words": 90092,
-  "contextWords": 15930,
+  "words": 90093,
+  "contextWords": 15932,
   "sportVariantWords": 104,
   "contextVariants": 563,
   "shortVersions": 0,
@@ -17,7 +17,7 @@
   "pathCount": 1461662234679579770880,
   "minScenes": 194,
   "maxScenes": 240,
-  "minWords": 38495,
-  "maxWords": 46725,
+  "minWords": 38497,
+  "maxWords": 46727,
   "states": 49100
 }
