@@ -161,7 +161,7 @@ function blocksOf(id){
 }
 /* Skipping never decides anything: it stops at new text, at a choice, at a game, at the form, at the fair and at the cup table. */
 const STOP=new Set(['146','151','156','162']);
-function canSkip(){const id=here();return !book.scenes[id].beats&&blocksOf(id).every(isOld)&&currentChoices(book.scenes[id]).length===1&&!PLAY.has(id)&&!STOP.has(id)&&id!==book.card.scene&&!fair.companions[id];}
+function canSkip(){const id=here();return !(book.scenes[id].beats||[]).some(b=>b.options)&&blocksOf(id).every(isOld)&&currentChoices(book.scenes[id]).length===1&&!PLAY.has(id)&&!STOP.has(id)&&id!==book.card.scene&&!fair.companions[id];}
 /* One known scene is just a click, so the button appears when there are at least two in a row. */
 function canSkipFar(){if(!canSkip())return false;history.push(currentChoices(book.scenes[here()])[0].to);const more=canSkip();history.pop();return more}
 function remember(){for(const t of blocksOf(here()))memory.now.add(mark(t));if(shortOf(book.scenes[here()]))memory.now.add(mark(book.scenes[here()].text));saveMemory()}
@@ -353,7 +353,7 @@ if(brief&&brief.who)make(el('story'),'p','eyes','Глазами '+brief.who);
 let wait=null;if(s.when)make(el('story'),'p','when',s.when);
 const voices=brief?brief.voices:s.voices;let cut=0;
 if(s.beats){
- const ps=s.text.split(/\n\s*\n/),upTo=n=>{while(cut<n){if(ps[cut]===HERE){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text,x.voices);cut++;continue}let to=cut;while(to<n&&ps[to]!==HERE)to++;cut=appendProse(ps.slice(cut,to).join('\n\n'),voices,cut)}};
+ const ps=s.text.split(/\n\s*\n/),upTo=n=>{while(cut<n){if(ps[cut]===HERE){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text,x.voices);cut++;continue}let to=cut;while(to<n&&ps[to]!==HERE)to++;appendProse(ps.slice(cut,to).join('\n\n'),voices,cut);cut=to}};
  for(const [n,b] of s.beats.entries()){
   upTo(b.at);
   if(b.kind==='if'){if(holds(b.when))appendProse(b.text,b.voices);continue}

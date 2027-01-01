@@ -826,6 +826,10 @@
   "cg-open-door": {
    "kind": "bg",
    "until": "293-return"
+  },
+  "hook-parcel": {
+   "kind": "bg",
+   "until": "291-entry-v4"
   }
  }
 }
