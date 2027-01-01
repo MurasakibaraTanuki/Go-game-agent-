@@ -1419,7 +1419,6 @@
 
 @Сота: «Доску».
 
-! tanabe-inside-winter | tanabe | sota-winter-1
 
 ! tanabe-shop-v2 | tanabe | sota
 

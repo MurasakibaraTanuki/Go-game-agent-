@@ -327,14 +327,6 @@
    "kind": "bg",
    "until": "laundry"
   },
-  "rink-autumn": {
-   "kind": "bg",
-   "until": "rink"
-  },
-  "135-v4": {
-   "kind": "bg",
-   "until": "cafe_window_autumn"
-  },
   "cafe-forms": {
    "kind": "bg",
    "until": "cafe_autumn"
@@ -362,10 +354,6 @@
   "owl-notebook-no-beak": {
    "kind": "bg",
    "until": "school_autumn"
-  },
-  "river-letter": {
-   "kind": "bg",
-   "until": "corridor_autumn"
   },
   "chair-taken": {
    "kind": "bg",
@@ -471,17 +459,9 @@
    "kind": "bg",
    "until": "to-draw-question"
   },
-  "folding-board": {
-   "kind": "bg",
-   "until": "apartment"
-  },
   "folding-board-alive": {
    "kind": "bg",
    "until": "apartment"
-  },
-  "contract-six": {
-   "kind": "bg",
-   "until": "school_autumn"
   },
   "ninth-board": {
    "kind": "bg",
@@ -539,14 +519,6 @@
    "kind": "figure",
    "until": "yuki"
   },
-  "nana-detective": {
-   "kind": "figure",
-   "until": "nana-calm"
-  },
-  "courier-dayoff": {
-   "kind": "figure",
-   "until": "courier"
-  },
   "nana-rail": {
    "kind": "figure",
    "until": "nana-1"
@@ -574,10 +546,6 @@
   "nana-curb": {
    "kind": "figure",
    "until": "nana-calm"
-  },
-  "nana-after": {
-   "kind": "figure",
-   "until": "nana"
   },
   "nana-headset": {
    "kind": "figure",
@@ -608,10 +576,6 @@
    "until": "office-v2"
   },
   "tanabe-window-winter": {
-   "kind": "bg",
-   "until": "tanabe-shop-winter-empty-v2"
-  },
-  "tanabe-inside-winter": {
    "kind": "bg",
    "until": "tanabe-shop-winter-empty-v2"
   },
