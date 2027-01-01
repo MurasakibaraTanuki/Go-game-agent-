@@ -614,6 +614,22 @@
   "tanabe-inside-winter": {
    "kind": "bg",
    "until": "tanabe-shop-winter-empty-v2"
+  },
+  "school-day-autumn": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "cafe-day-autumn": {
+   "kind": "bg",
+   "until": "cafe_autumn"
+  },
+  "winners-board": {
+   "kind": "bg",
+   "until": "storage-dark"
+  },
+  "school-porch-autumn": {
+   "kind": "bg",
+   "until": "street_autumn"
   }
  }
 }
