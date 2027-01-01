@@ -1645,7 +1645,7 @@
    {"at": 2, "stand": ["nana-calm"], "talks": "nana-calm"},
    {"at": 3, "stand": ["nana-calm"]},
    {"at": 4, "stand": ["nana-calm"], "talks": "nana-calm"},
-   {"at": 5, "stand": []}
+   {"at": 5, "stand": ["nana-calm"]}
   ],
   "244": [
    {"at": 1, "stand": []},
@@ -1654,7 +1654,7 @@
    {"at": 4, "stand": ["nana-calm"], "talks": "nana-calm"},
    {"at": 5, "stand": ["nana-calm"]},
    {"at": 7, "stand": ["nana-calm"], "talks": "nana-calm"},
-   {"at": 8, "stand": []}
+   {"at": 8, "stand": ["nana-calm"]}
   ],
   "060": [
    {"at": 1, "stand": []},
@@ -2869,7 +2869,6 @@
    {"at": 21, "stand": ["yuki"]},
    {"at": 22, "stand": ["yuki"], "talks": "yuki"},
    {"at": 23, "stand": ["yuki"]},
-   {"at": 26, "stand": []},
    {"at": 27, "stand": ["yuki"], "talks": "yuki"},
    {"at": 28, "stand": ["yuki"]},
    {"at": 29, "stand": ["yuki"], "talks": "yuki"},
