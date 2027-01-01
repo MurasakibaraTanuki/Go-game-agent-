@@ -11,6 +11,7 @@ Paragraphs are separated by a blank line. A line of its own:
     ??                                                  the end of the decision
     =? Сота | 3 кю | 9                                  a real game: opponent | rank | board; options: win, then loss
     ?? [nod] Что сказать?                               a condition of a decision; the same before a label after +
+    [тут]                                               a paragraph of its own: inserts with position "here" from history_inserts.json
     %% nod; Нана>=3; !014                               the text up to the next %% is shown only then
 """
 import json,re
@@ -136,9 +137,12 @@ def check_screen(sid,s):
                 assert who,(sid,v[0]+' говорит, а на экране никого',cur,p[:60])
 def stage_inserts(s):
     """Inserts keyed to the history have no marks of their own: the speaker is put on the screen here, next to the one who spoke before."""
-    default={'Нана':'nana','Дзюн':'jun'}
+    default={'Нана':'nana','Дзюн':'jun'};ps=re.split(r'\n\n+',s['text'])
+    if '[тут]' in ps: # the frame around the marker; it comes back after the inserts
+        at=ps.index('[тут]');here=[f for f in s['show'] if f['at']<=at][-1]
+        if at+1<len(ps) and not any(f['at']==at+1 for f in s['show']): s['show']=sorted(s['show']+[{**{k:here[k] for k in ('bg','stand','window') if k in here},'at':at+1}],key=lambda f:f['at'])
     for x in s.get('historyInserts',[]):
-        f=s['show'][0 if x['position']=='before' else -1];cur=dict(bg=f['bg'],stand=list(f['stand']));show=[dict(at=0,**cur)];last=None
+        f=here if x['position']=='here' else s['show'][0 if x['position']=='before' else -1];cur=dict(bg=x.pop('bg',f['bg']),stand=list(f['stand']));show=[dict(at=0,**cur)];last=None
         for i in range(len([p for p in re.split(r'\n\n+',x['text']) if p.strip()])):
             v=x.get('voices',{}).get(str(i))
             if not v or v[0]=='Я': continue

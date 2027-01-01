@@ -353,7 +353,7 @@ if(brief&&brief.who)make(el('story'),'p','eyes','Глазами '+brief.who);
 let wait=null;if(s.when)make(el('story'),'p','when',s.when);
 const voices=brief?brief.voices:s.voices;let cut=0;
 if(s.beats){
- const ps=s.text.split(/\n\s*\n/),upTo=n=>{if(n>cut)cut=appendProse(ps.slice(cut,n).join('\n\n'),voices,cut)};
+ const ps=s.text.split(/\n\s*\n/),upTo=n=>{while(cut<n){if(ps[cut]===HERE){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text,x.voices);cut++;continue}let to=cut;while(to<n&&ps[to]!==HERE)to++;cut=appendProse(ps.slice(cut,to).join('\n\n'),voices,cut)}};
  for(const [n,b] of s.beats.entries()){
   upTo(b.at);
   if(b.kind==='if'){if(holds(b.when))appendProse(b.text,b.voices);continue}
@@ -362,7 +362,7 @@ if(s.beats){
   if(o.note)make(el('story'),'p','note',o.note);lastLabel=null;if(o.text)appendProse(o.text,o.voices);
  }
  if(!wait)upTo(ps.length);
-}else cut=appendProse(head,voices);if(brief&&brief.who&&context.some(x=>x.position==='after'))make(el('story'),'p','eyes','И снова я');if(tail!==undefined){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text,x.voices);appendProse(tail,voices,cut+1)}
+}else cut=appendProse(head,voices);if(brief&&brief.who&&context.some(x=>x.position==='after'))make(el('story'),'p','eyes','И снова я');if(tail!==undefined&&!s.beats){for(const x of context.filter(x=>x.position==='here'))appendProse(x.text,x.voices);appendProse(tail,voices,cut+1)}
 if(!wait)for(const x of context.filter(x=>x.position==='after'))appendProse(x.text,x.voices);
 if(id===book.card.scene)cardForm(el('story'));
 scoreTable(id,seen,cup);

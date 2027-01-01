@@ -46,7 +46,7 @@ function* story(){
  const band=()=>{if(!card.rank)return'none';const n=parseInt(card.rank),k=card.rank.endsWith('k');return k?(n>=10?'weak':n>=2?'middle':'strong'):'strong'};
  const fits=x=>(x.requires||[]).every(has)&&!(x.forbids||[]).some(has)&&(!x.any||x.any.some(has))&&holds(x.marks)&&!x.cup&&!x.npc&&!x.club&&!x.gift&&(!x.card||(x.card.name===undefined||x.card.name===!!card.name.trim())&&(x.card.band===undefined||x.card.band===band())&&(x.card.style===undefined||x.card.style===card.style));
  const fill=t=>t.replace(/\{name\}/g,card.name.trim()).replace(/\{rank\}/g,card.rank?parseInt(card.rank)+(card.rank.endsWith('k')?' кю':' дан'):'').replace(/\[\[(.*?)\|(.*?)\]\]/g,(_,a,b)=>card.name.trim()?b:a);
- function* lines(c,from=0,to=Infinity){const ps=c.text.split(/\n\s*\n/).filter(Boolean);for(let i=from;i<Math.min(to,ps.length);i++){const f=(c.show||[]).find(f=>f.at===i);if(f)screen=f;yield{kind:'line',screen,who:(c.voices||{})[i],text:fill(ps[i])}}}
+ function* lines(c,from=0,to=Infinity){const ps=c.text.split(/\n\s*\n/).filter(Boolean);for(let i=from;i<Math.min(to,ps.length);i++){const f=(c.show||[]).find(f=>f.at===i);if(f)screen=f;if(ps[i]==='[тут]'){for(const x of(c.historyInserts||[]).filter(x=>x.position==='here'&&fits(x)))yield*lines(x);continue}yield{kind:'line',screen,who:(c.voices||{})[i],text:fill(ps[i])}}}
  for(;;){
   const s=book.scenes[id];if(!s||!s.show){yield{kind:'end',screen,recap};return}
   seen.add(id);const head={title:s.title,when:s.when};yield{kind:'scene',...head};

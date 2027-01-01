@@ -722,6 +722,110 @@
   "platform-winter": {
    "kind": "bg",
    "until": "platform"
+  },
+  "rin-family-table": {
+   "kind": "bg",
+   "until": "home"
+  },
+  "rin-album": {
+   "kind": "bg",
+   "until": "home"
+  },
+  "rin-sewing-room": {
+   "kind": "bg",
+   "until": "home"
+  },
+  "well-stairs": {
+   "kind": "bg",
+   "until": "stairs"
+  },
+  "mio-calm-eyes": {
+   "kind": "figure",
+   "until": "mio"
+  },
+  "sho": {
+   "kind": "figure",
+   "until": "student"
+  },
+  "snow-bird": {
+   "kind": "bg",
+   "until": "snow"
+  },
+  "aya-doorframe": {
+   "kind": "bg",
+   "until": "aya-kitchen-winter"
+  },
+  "street-dawn-snow": {
+   "kind": "bg",
+   "until": "street_winter"
+  },
+  "hero-door-winter": {
+   "kind": "bg",
+   "until": "home"
+  },
+  "bath-winter": {
+   "kind": "bg",
+   "until": "bath"
+  },
+  "office-party": {
+   "kind": "bg",
+   "until": "office"
+  },
+  "matsui-door": {
+   "kind": "bg",
+   "until": "street_winter"
+  },
+  "duck-map": {
+   "kind": "bg",
+   "until": "buffet-v2"
+  },
+  "kei-clippings": {
+   "kind": "bg",
+   "until": "kei-kitchen"
+  },
+  "fujita-stone": {
+   "kind": "bg",
+   "until": "school_seventh_close_corrected"
+  },
+  "office-form": {
+   "kind": "bg",
+   "until": "office"
+  },
+  "tickets-thursday": {
+   "kind": "bg",
+   "until": "station_winter_night"
+  },
+  "shrine-bell": {
+   "kind": "bg",
+   "until": "shrine"
+  },
+  "box-later": {
+   "kind": "bg",
+   "until": "apartment"
+  },
+  "box-postcards": {
+   "kind": "bg",
+   "until": "apartment"
+  },
+  "home-morning-box": {
+   "kind": "bg",
+   "until": "home"
+  },
+  "scroll-floor": {
+   "kind": "bg",
+   "until": "school_empty_winter_corrected"
+  },
+  "scroll-kitten": {
+   "kind": "bg",
+   "until": "school_empty_winter_corrected"
+  },
+  "294-room": {
+   "kind": "bg",
+   "until": "295"
+  },
+  "cg-open-door": {
+   "kind": "bg",
+   "until": "293-return"
   }
  }
 }
