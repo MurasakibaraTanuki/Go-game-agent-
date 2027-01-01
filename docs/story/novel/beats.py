@@ -75,12 +75,15 @@ def parse(sid,body):
     for line in body.splitlines()+['']:
         if line.startswith('^ '): when=line[2:].strip();continue
         if line.startswith('! '):
-            flush();cur=frame(line[2:],cur,sid);box['fresh']=True
+            flush();cur=frame(line[2:],cur,sid)
+            if beat and beat['kind']!='if' and not beat['options']: # a frame right after the question belongs to this decision only
+                own=cur;beat['screen']={k:own[k] for k in ('bg','stand','window') if k in own};continue
+            box['fresh']=True
             if box is main: base=cur
             continue
         if line.startswith('?? ') or line.startswith('=? '):
             flush();assert beat is None,(sid,'a decision inside a decision',line)
-            only,rest=guard(line[3:],sid);a=[x.strip() for x in rest.split('|')]
+            own=None;only,rest=guard(line[3:],sid);a=[x.strip() for x in rest.split('|')]
             if line[0]=='=': beat=dict(at=len(main['parts']),kind='game',opponent=a[0],rank=a[1],size=int(a[2]),options=[])
             else:
                 beat=dict(at=len(main['parts']),kind='choice',ask=a[0],options=[])
@@ -89,8 +92,8 @@ def parse(sid,body):
             if base: beat['screen']={k:base[k] for k in ('bg','stand','window') if k in base}
             continue
         if line.startswith('+ ') and beat and beat['kind']!='if':
-            flush();only,rest=guard(line[2:],sid);a=[x.strip() for x in rest.split('|')]+['']*4;cur=base
-            option=dict(label=a[0],parts=[],show=[],fresh=base is not None)
+            flush();only,rest=guard(line[2:],sid);a=[x.strip() for x in rest.split('|')]+['']*4;cur=own or base
+            option=dict(label=a[0],parts=[],show=[],fresh=cur is not None)
             if only: option['when']=only
             if a[1]: option['score']=score(a[1],sid)
             if a[2]: assert re.fullmatch(SLUG,a[2]),(sid,a[2]);option['mark']=a[2]
@@ -119,7 +122,7 @@ def chunks(s):
         f=[x for x in s['show'] if x['at']<n];return f[-1] if f else None
     yield s,None
     for b in s['beats'] or []:
-        for o in (b['options'] if 'options' in b else [b]): yield o,last(b['at'])
+        for o in (b['options'] if 'options' in b else [b]): yield o,b.get('screen') or last(b['at'])
 def check_screen(sid,s):
     """Nobody talks to a bare background: the speaker stands on the screen. Adds who is talking."""
     for c,start in chunks(s):

@@ -714,6 +714,14 @@
   "three-drawings": {
    "kind": "bg",
    "until": "cafe_autumn"
+  },
+  "gym-corridor": {
+   "kind": "bg",
+   "until": "corridor"
+  },
+  "platform-winter": {
+   "kind": "bg",
+   "until": "platform"
   }
  }
 }
