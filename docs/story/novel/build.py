@@ -180,9 +180,10 @@ for sid,s in SCENES.items():
     take_speakers(s,sid)
     for b in s.get('beats',[]):
         for o in b.get('options',[b]): take_speakers(o,(sid,b['kind']))
-    if 'show' in s: BEATS.check_screen(sid,s)
+    if s.get('show'): BEATS.check_screen(sid,s)
     if 'again' in s: take_speakers(s,sid+' again',key='again',who='againVoices')
     for x in s.get('eyes',[])+s.get('historyInserts',[]): take_speakers(x,sid)
+    if s.get('show'): BEATS.stage_inserts(s)
     for x in s.get('sportReactions',[]):
         for key in ('invited','notInvited'): take_speakers(x,sid+' sport',key=key,who=key+'Voices')
 def marked(text,who,form='{}: {}'):

@@ -20,7 +20,7 @@ PEOPLE=['Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзю
 ART=json.loads((ROOT/'art/drawings.json').read_text(encoding='utf-8'))
 BG=set(ART['bg']);FIG=set(ART['figures']);TODO=ART['todo']
 # The figure of a speaker starts with this name.
-FIGURE={'Рин':'rin','Нана':'nana','Мио':'mio','Ая':'aya','Юки':'yuki','Кэй':'kei','Сота':'sota','Дзюн':'jun','Мори':'mori','Хозяин':'cafe-owner','Исида':'ishida','Танабэ':'tanabe','Ито':'ito','Начальник':'boss','Хара':'hara','Окада':'okada','Диспетчер':'nana-headset','Кита':'kita','Аоки':'aoki','Сакаки':'sakaki','Кудо':'kudo','Мики':'miki','Судзуки':'suzuki','Фудзита':'fujita','Мидори':'midori','Врач':'doctor','Медсестра':'nurse','Мацуи':'matsui','Тору':'toru','Канэда':'kaneda','Смотритель':'museum-keeper','Парень':'sleeper','Служитель':'bureau-clerk','Мальчик':'kenta','Девочка':'bow-girl','Гардеробщица':'cloakroom','Ведущий':'host','Служитель бюро':'bureau-clerk','Отец':'father','Мама':'yuki-mother','Старик':'rin-father','Отец Рин':'rin-father','Мидзуно':'kei-father','Мать':'kei-mother','Мать Кэя':'kei-mother','Мама Аи':'aya-mother','Сё':'sho','Муж Исиды':'ishida-husband','Почтальон':'postman','Игрок в углу':'corner-player','Торговка':'radish-seller','Торговец':'fish-seller','Старушка с ведром':'bucket-lady','Женщина с собакой':'dog-lady','Смотрительница':'gallery-guard','Капитан Северных':'north-captain','Незнакомец':'guy','Соседка':'neighbour','Мужчина у печи':'baker'}
+FIGURE={'Рин':'rin','Нана':'nana','Мио':'mio','Ая':'aya','Юки':'yuki','Кэй':'kei','Сота':'sota','Дзюн':'jun','Мори':'mori','Хозяин':'cafe-owner','Исида':'ishida','Танабэ':'tanabe','Ито':'ito','Начальник':'boss','Хара':'hara','Окада':'okada','Диспетчер':'nana-headset','Кита':'kita','Аоки':'aoki','Сакаки':'sakaki','Кудо':'kudo','Мики':'miki','Судзуки':'suzuki','Фудзита':'fujita','Мидори':'midori','Врач':'doctor','Медсестра':'nurse','Мацуи':'matsui','Тору':'toru','Канэда':'kaneda','Смотритель':'museum-keeper','Парень':'sleeper','Служитель':'bureau-clerk','Мальчик':'kenta','Девочка':'bow-girl','Гардеробщица':'cloakroom','Ведущий':'host','Служитель бюро':'bureau-clerk','Отец':'father','Мама':'yuki-mother','Старик':'rin-father','Отец Рин':'rin-father','Мидзуно':'kei-father','Мать':'kei-mother','Мать Кэя':'kei-mother','Мама Аи':'aya-mother','Сё':'sho','Муж Исиды':'ishida-husband','Почтальон':'postman','Игрок в углу':'corner-player','Торговка':'fish-seller','Торговец':'radish-seller','Старушка с ведром':'bucket-lady','Женщина с собакой':'dog-lady','Смотрительница':'gallery-guard','Капитан Северных':'north-captain','Незнакомец':'guy','Соседка':'neighbour','Мужчина у печи':'baker','Нана в наушниках':'nana-headset','Старик в подтяжках':'nagata','Господин Нагата':'nagata','Хозяин салона':'salon-owner','Мальчик-динозавр':'dinosaur-boy','Старушка с грибами':'mushroom-lady'}
 def figure_of(v): return FIGURE.get(v[1]) or FIGURE.get(v[0],'?')
 SLUG=r'[a-z][a-z0-9-]*'
 def condition(text,where=''):
@@ -131,6 +131,22 @@ def check_screen(sid,s):
                 if cur.get('window'): assert v[0] in FIGURE or v[1] in FIGURE,(sid,v);continue
                 who=[w for w in cur['stand'] if w.startswith(figure_of(v))]
                 assert who,(sid,v[0]+' говорит, а на экране никого',cur,p[:60])
+def stage_inserts(s):
+    """Inserts keyed to the history have no marks of their own: the speaker is put on the screen here, next to the one who spoke before."""
+    default={'Нана':'nana','Дзюн':'jun'}
+    for x in s.get('historyInserts',[]):
+        f=s['show'][0 if x['position']=='before' else -1];cur=dict(bg=f['bg'],stand=list(f['stand']));show=[dict(at=0,**cur)];last=None
+        for i in range(len([p for p in re.split(r'\n\n+',x['text']) if p.strip()])):
+            v=x.get('voices',{}).get(str(i))
+            if not v or v[0]=='Я': continue
+            n=figure_of(v);n=default.get(v[0],n) if v[1] not in FIGURE else n
+            if n=='?': continue
+            if not any(w.startswith(n) for w in cur['stand']):
+                keep=[w for w in cur['stand'] if last and w.startswith(last)][-1:];cur=dict(bg=cur['bg'],stand=keep+[n])
+                if show[-1]['at']==i: show.pop()
+                show.append(dict(at=i,**cur))
+            last=n
+        x['show']=show
 def missing(scenes):
     """Drawings that the scenes ask for and the artist has not made yet: name -> scenes."""
     out={}

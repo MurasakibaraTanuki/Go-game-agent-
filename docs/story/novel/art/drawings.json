@@ -634,6 +634,86 @@
   "clerk-bird": {
    "kind": "bg",
    "until": "bureau"
+  },
+  "note-nine": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "kittens-box": {
+   "kind": "bg",
+   "until": "cafe_autumn"
+  },
+  "rin-three": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "sota-poster": {
+   "kind": "bg",
+   "until": "corridor_autumn"
+  },
+  "ninth-hook": {
+   "kind": "bg",
+   "until": "corridor_autumn"
+  },
+  "cg-birthday": {
+   "kind": "bg",
+   "until": "school_closing_autumn"
+  },
+  "misty-road-empty": {
+   "kind": "bg",
+   "until": "road"
+  },
+  "cg-misty-road": {
+   "kind": "bg",
+   "until": "road"
+  },
+  "corridor-inn": {
+   "kind": "bg",
+   "until": "inn-dining-v2"
+  },
+  "inn-photo": {
+   "kind": "bg",
+   "until": "inn-kitchen-night-v2"
+  },
+  "inn-steps-group": {
+   "kind": "bg",
+   "until": "inn-yard-v2"
+  },
+  "cg-steps-photo": {
+   "kind": "bg",
+   "until": "inn-yard-v2"
+  },
+  "cg-roof": {
+   "kind": "bg",
+   "until": "roof-v2"
+  },
+  "nana-cards-throat": {
+   "kind": "figure",
+   "until": "nana-winter-calm"
+  },
+  "journal-name": {
+   "kind": "bg",
+   "until": "desk"
+  },
+  "who-waits": {
+   "kind": "bg",
+   "until": "school_autumn"
+  },
+  "mio-raincoat": {
+   "kind": "figure",
+   "until": "mio-winter"
+  },
+  "bird-sick": {
+   "kind": "bg",
+   "until": "home"
+  },
+  "sink-cups": {
+   "kind": "bg",
+   "until": "cafe_after_close"
+  },
+  "three-drawings": {
+   "kind": "bg",
+   "until": "cafe_autumn"
   }
  }
 }
