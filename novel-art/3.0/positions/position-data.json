@@ -1,0 +1,92 @@
+{
+  "source": "claude/project-thread-vt3607 f6fa0d3c05d1be58edb4116b102c6098e4a5cfc1: docs/story/novel/sgf/scene_001_corner.sgf, art/to-draw-corner.png, art/to-draw-question.png, problems/problems.json",
+  "coordinateConvention": "top-down SGF; x/y zero-based; rows each contain nine intersections",
+  "cornerFive": [
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "WWWW.....",
+    "BBBWW....",
+    "BBBBW....",
+    "WW.BWW...",
+    "WWWBBW..."
+  ],
+  "riceQuestion": [
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "WWWW.....",
+    "BBBWW....",
+    "BBBBW....",
+    "..BBWW...",
+    "...BBW..."
+  ],
+  "riceBoard": [
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "WWWW.....",
+    "BBBWW....",
+    "BBBBW....",
+    "..BBWW...",
+    "...BBW..."
+  ],
+  "counts": {
+    "cornerFive": {
+      "B": 10,
+      "W": 15
+    },
+    "riceQuestion": {
+      "B": 11,
+      "W": 10
+    }
+  },
+  "pencilNumbers": {
+    "sourceProblem": "six",
+    "initial": [
+      "..WBW....",
+      "...BW....",
+      "BBBWW....",
+      "WWWWW....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ],
+    "variation": [
+      {
+        "x": 2,
+        "y": 1,
+        "n": 1,
+        "color": "B"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "n": 2,
+        "color": "W"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "n": 3,
+        "color": "B"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "n": 4,
+        "color": "W"
+      }
+    ],
+    "nextBlack": {
+      "x": 1,
+      "y": 1
+    },
+    "notes": "Four legal moves from correct black first move cb, then aa, ba, ab; bb is a verified next move. White-first cb leaves no winning black reply in author's bounded solver. This is a chosen illustration variation, not specified in scene 385."
+  }
+}
