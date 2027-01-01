@@ -162,6 +162,36 @@ def table(scenes):
                 a=(['в окошке тот, кто пишет'] if f.get('window') else [nm(x) for x in f['stand']])+['','']
                 out.append(f"| {t.replace('|','/')} | {nm(f['bg'])} | {a[0]} | {a[1]} | {f.get('note','')} |")
     return '\n'.join(out)+'\n'
+def drawings(scenes):
+    """For the artist: every scene in the order of the story, what it shows and which drawings it takes."""
+    big=dict(re.findall(r'\| \d+ \| (`cg-[\w-]+\.webp`) \| (\d{3}) \|',(ROOT/'art/CONCEPT.ru.md').read_text(encoding='utf-8')));big={v:k for k,v in big.items()}
+    listed=(ROOT/'art/TO_DRAW.ru.md').read_text(encoding='utf-8');what={}
+    for n,d in re.findall(r'^\| `([\w-]+)(?:\.webp|\.png)?` \| (.+?) \|',listed,re.M): what.setdefault(n,d)
+    order=[];seen=set();stack=[('001',iter([c['to'] for c in scenes['001']['choices']][::-1]))];seen.add('001')
+    while stack:
+        sid,it=stack[-1];d=next((d for d in it if d not in seen),None)
+        if d is None: order.append(sid);stack.pop();continue
+        seen.add(d);stack.append((d,iter([c['to'] for c in scenes[d]['choices']][::-1])))
+    order=order[::-1]+sorted(set(scenes)-seen)
+    done=sum(1 for s in scenes.values() if s.get('show'))
+    out=['# Рисунки для всех сцен\n','Собирается из рукописи при каждой сборке, руками не править. Сцены идут в порядке истории. Виды кадров и стиль описаны в [концепции](CONCEPT.ru.md).\n',f'Переделано сцен: {done} из {len(scenes)}. У них задники, фигуры и новые рисунки точные. У остальных описано, что происходит на экране, а список рисунков уточнится, когда автор переделает сцену. Рисовать сейчас: новое у переделанных сцен и большие иллюстрации.\n']
+    for sid in order:
+        s=scenes[sid];out.append(f"\n### {sid}. {s['title']}\n")
+        if s.get('when'): out.append(f"*{s['when']}*\n")
+        if s.get('stage'): out.append(s['stage']+'\n')
+        if sid in big: out.append(f"- **Большая иллюстрация:** {big[sid]}, описание в концепции")
+        if not s.get('show'): out.append('- Сцена ещё не переделана');continue
+        bgs,figs=[],[]
+        for c,_ in chunks(s):
+            for f in c['show']:
+                if f['bg'] not in bgs: bgs.append(f['bg'])
+                figs+=[w for w in f['stand'] if w not in figs]
+        ready=lambda names: ', '.join(f'`{n}`' for n in names if n not in TODO)
+        if ready(bgs): out.append('- Готовые места: '+ready(bgs))
+        if ready(figs): out.append('- Готовые фигуры: '+ready(figs))
+        for n in bgs+figs:
+            if n in TODO: out.append(f'- **Нарисовать** `{n}`: '+what.get(n,'описание в списке художнику'))
+    return '\n'.join(out)+'\n'
 def manuscript(s,marked):
     """The scene as markdown: the common text with the decisions in their places."""
     out=[];ps=re.split(r'\n\n+',s['text']);done=0
