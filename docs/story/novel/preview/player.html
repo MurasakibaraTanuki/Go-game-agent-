@@ -39,7 +39,6 @@ label{display:grid;gap:4px;margin-bottom:8px}input,select{font:inherit;font-size
 const $=i=>document.getElementById(i),KEY='stones-preview-3';
 let book,log=[],step=null,timer=null,card={name:'',rank:'',style:'none'};
 /* log: every tap. A tap is null (go on) or the number of an answer. The story is played again from the log, so going back is exact. */
-const person={'Рин':'rin','Нана':'nana','Мио':'mio','Ая':'aya','Юки':'yuki','Кэй':'kei','Сота':'sota','Дзюн':'jun','Мори':'mori','Хозяин':'cafe-owner','Исида':'ishida','Танабэ':'tanabe','Ито':'ito'};
 function* story(){
  const seen=new Set(),marks=new Set(),feel={},recap=[];let id=book.start,screen={bg:'',stand:[]};
  const has=x=>seen.has(x)||marks.has(x);
@@ -84,7 +83,7 @@ function play(){
 function art(screen){
  const src=n=>'art/'+n+'.webp',bg=book.until[screen.bg]||screen.bg;if(!$('bg').src.endsWith(src(bg)))$('bg').src=src(bg);
  $('todo').hidden=![screen.bg,...screen.stand].some(n=>n in book.until);
- const box=$('figs'),who=step.who&&person[step.who[0]];
+ const box=$('figs'),who=step.who&&(book.person[step.who[1]]||book.person[step.who[0]]);
  const want=screen.window?(who?[who]:[]):screen.stand.map(n=>book.until[n]||n);
  while(box.children.length>want.length)box.lastChild.remove();
  want.forEach((n,i)=>{const im=box.children[i]||box.appendChild(document.createElement('img'));im.className='fig'+(screen.window?' win':'')+(who&&!n.startsWith(who)?' quiet':'');im.alt='';if(!im.src.endsWith(src(n)))im.src=src(n);im.style.left=want.length===1?'50%':i?'73%':'27%'});

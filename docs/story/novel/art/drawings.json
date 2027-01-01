@@ -630,6 +630,10 @@
   "school-porch-autumn": {
    "kind": "bg",
    "until": "street_autumn"
+  },
+  "clerk-bird": {
+   "kind": "bg",
+   "until": "bureau"
   }
  }
 }

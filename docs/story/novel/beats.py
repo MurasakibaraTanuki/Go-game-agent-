@@ -20,7 +20,8 @@ PEOPLE=['Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзю
 ART=json.loads((ROOT/'art/drawings.json').read_text(encoding='utf-8'))
 BG=set(ART['bg']);FIG=set(ART['figures']);TODO=ART['todo']
 # The figure of a speaker starts with this name.
-FIGURE={'Рин':'rin','Нана':'nana','Мио':'mio','Ая':'aya','Юки':'yuki','Кэй':'kei','Сота':'sota','Дзюн':'jun','Мори':'mori','Хозяин':'cafe-owner','Исида':'ishida','Танабэ':'tanabe','Ито':'ito','Начальник':'boss','Хара':'hara','Окада':'okada','Диспетчер':'nana-headset','Кита':'kita','Аоки':'aoki','Сакаки':'sakaki','Кудо':'kudo','Мики':'miki','Судзуки':'suzuki','Фудзита':'fujita','Мидори':'midori','Врач':'doctor','Медсестра':'nurse','Мацуи':'matsui','Тору':'toru','Канэда':'kaneda','Смотритель':'museum-keeper','Парень':'sleeper'}
+FIGURE={'Рин':'rin','Нана':'nana','Мио':'mio','Ая':'aya','Юки':'yuki','Кэй':'kei','Сота':'sota','Дзюн':'jun','Мори':'mori','Хозяин':'cafe-owner','Исида':'ishida','Танабэ':'tanabe','Ито':'ito','Начальник':'boss','Хара':'hara','Окада':'okada','Диспетчер':'nana-headset','Кита':'kita','Аоки':'aoki','Сакаки':'sakaki','Кудо':'kudo','Мики':'miki','Судзуки':'suzuki','Фудзита':'fujita','Мидори':'midori','Врач':'doctor','Медсестра':'nurse','Мацуи':'matsui','Тору':'toru','Канэда':'kaneda','Смотритель':'museum-keeper','Парень':'sleeper','Служитель':'bureau-clerk','Мальчик':'kenta','Девочка':'bow-girl','Гардеробщица':'cloakroom','Ведущий':'host','Служитель бюро':'bureau-clerk','Отец':'father','Мама':'yuki-mother','Старик':'rin-father','Отец Рин':'rin-father','Мидзуно':'kei-father','Мать':'kei-mother','Мать Кэя':'kei-mother','Мама Аи':'aya-mother','Сё':'sho','Муж Исиды':'ishida-husband','Почтальон':'postman','Игрок в углу':'corner-player','Торговка':'radish-seller','Торговец':'fish-seller','Старушка с ведром':'bucket-lady','Женщина с собакой':'dog-lady','Смотрительница':'gallery-guard','Капитан Северных':'north-captain','Незнакомец':'guy','Соседка':'neighbour','Мужчина у печи':'baker'}
+def figure_of(v): return FIGURE.get(v[1]) or FIGURE.get(v[0],'?')
 SLUG=r'[a-z][a-z0-9-]*'
 def condition(text,where=''):
     """`nod; !late; 014/015; Нана>=3` becomes lists that the reader and the app check one by one."""
@@ -127,8 +128,8 @@ def check_screen(sid,s):
             cur=frames.get(i,cur);v=c.get('voices',{}).get(str(i))
             assert cur or not p,(sid,'no picture',p[:60])
             if v and v[0]!='Я':
-                if cur.get('window'): assert v[0] in FIGURE,(sid,v);continue
-                who=[w for w in cur['stand'] if w.startswith(FIGURE.get(v[0],'?'))]
+                if cur.get('window'): assert v[0] in FIGURE or v[1] in FIGURE,(sid,v);continue
+                who=[w for w in cur['stand'] if w.startswith(figure_of(v))]
                 assert who,(sid,v[0]+' говорит, а на экране никого',cur,p[:60])
 def missing(scenes):
     """Drawings that the scenes ask for and the artist has not made yet: name -> scenes."""
