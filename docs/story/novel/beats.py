@@ -125,6 +125,9 @@ def chunks(s):
     yield s,None
     for b in s['beats'] or []:
         for o in (b['options'] if 'options' in b else [b]): yield o,b.get('screen') or last(b['at'])
+def every_frame(s):
+    """All frames of a scene, those that are there only while the player decides too."""
+    return [f for c,_ in chunks(s) for f in c['show']]+[b['screen'] for b in s['beats'] or [] if b.get('screen')]
 def check_screen(sid,s):
     """Nobody talks to a bare background: the speaker stands on the screen. Adds who is talking."""
     for c,start in chunks(s):
@@ -160,8 +163,7 @@ def missing(scenes):
     out={}
     for sid,s in scenes.items():
         if not s.get('show'): continue
-        for c,_ in chunks(s):
-            for f in c['show']:
+        for f in every_frame(s):
                 for n in [f['bg'],*f['stand']]:
                     if n in TODO: out.setdefault(n,set()).add(sid)
     return {k:sorted(v) for k,v in sorted(out.items())}
@@ -186,6 +188,11 @@ def table(scenes):
                 t=names[id(c)]+(v[0]+': ' if v else '')+' '.join(w[:7])+('…' if len(w)>7 else '')
                 a=(['в окошке тот, кто пишет'] if f.get('window') else [nm(x) for x in f['stand']])+['','']
                 out.append(f"| {t.replace('|','/')} | {nm(f['bg'])} | {a[0]} | {a[1]} | {f.get('note','')} |")
+        for b in s['beats'] or []:
+            f=b.get('screen');before=[x for x in s['show'] if x['at']<=b['at']]
+            if f and b['kind']=='choice' and (not before or (f['bg'],f['stand'])!=(before[-1]['bg'],before[-1]['stand'])):
+                a=(['в окошке тот, кто пишет'] if f.get('window') else [nm(x) for x in f['stand']])+['','']
+                out.append(f"| решение «{b['ask'].replace('|','/')}» | {nm(f['bg'])} | {a[0]} | {a[1]} | только пока игрок выбирает |")
     return '\n'.join(out)+'\n'
 def story_order(scenes):
     """By the time of the story: a scene stands after everything that can lead to it."""
@@ -217,8 +224,7 @@ def drawings(scenes):
         if sid in big: out.append(f"- **Большая иллюстрация:** {big[sid]}, описание в концепции")
         if not s.get('show'): out.append('- Сцена ещё не переделана');continue
         bgs,figs=[],[]
-        for c,_ in chunks(s):
-            for f in c['show']:
+        for f in every_frame(s):
                 if f['bg'] not in bgs: bgs.append(f['bg'])
                 figs+=[w for w in f['stand'] if w not in figs]
         ready=lambda names: ', '.join(f'`{n}`' for n in names if n not in TODO)
@@ -235,8 +241,7 @@ def artist(scenes):
     need=missing(scenes);first={}
     for k,sid in enumerate(story_order(scenes)):
         if not scenes[sid].get('show'): continue
-        for c,_ in chunks(scenes[sid]):
-            for f in c['show']:
+        for f in every_frame(scenes[sid]):
                 for n in [f['bg'],*f['stand']]: first.setdefault(n,k)
     names=sorted(need,key=lambda n:first[n]);assert not [n for n in names if n not in what],[n for n in names if n not in what]
     groups=[('Места и крупные планы','Людей нет, если в описании не сказано другое. 764 × 508, `.webp`, папка `novel-art/2.24/bg/`. Внизу спокойная зона для фигур и текста.',[n for n in names if TODO[n]['kind']=='bg' and not n.startswith('cg-')]),
