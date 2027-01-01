@@ -293,6 +293,27 @@ def asides(scene, data, plan):
         yield f"e{index}", item["text"], item.get("voices", {}), 1
 
 
+def by_hand(book):
+    """Сцены, которые автор разметил сам: блоки json в STAGING.ru.md. Они главнее автоматической расстановки."""
+    blocks = re.findall(r"```json\n(.*?)```", (HERE / "STAGING.ru.md").read_text(encoding="utf-8"), re.S)
+    result = {}
+    for block in blocks:
+        for key, rows in json.loads("{" + block + "}").items():
+            voices, count = book[key].get("voices", {}), len(paragraphs(book[key]["text"]))
+            staged = []
+            for at in range(1, count + 1):
+                row = [r for r in rows if r["at"] <= at][-1]
+                talks = row.get("talks")
+                who = person(key, at, voices.get(str(at - 1)))
+                assert set(row["stand"]) <= set(FILES) and len(row["stand"]) < 3, f"{key}, абзац {at}: нет фигуры"
+                assert not talks or (talks in row["stand"] and talks.split("-")[0] == (who or "").split("-")[0]), \
+                    f"{key}, абзац {at}: говорит не {talks}"
+                staged.append((row["stand"], talks))
+            assert rows[-1]["at"] <= count, f"{key}: запись дальше конца сцены"
+            result[key] = staged
+    return result
+
+
 def records(staged):
     result, before = [], None
     for at, (shown, talks) in enumerate(staged, 1):
@@ -387,6 +408,7 @@ def main():
         count = len(paragraphs(book[key]["text"]))
         assert all(frame["at"] <= count for frame in frames), f"{key}: кадр дальше конца сцены"
     said, spans = moods()
+    manual = by_hand(book)
     scenes, inserts, seen, lines, stood, spoken, left = {}, {}, Counter(), Counter(), Counter(), Counter(), set(said)
     wrong = []
     for key, scene in book.items():
@@ -403,6 +425,7 @@ def main():
                 if key == "291" and host > 2:   # место зависит от исхода, но всегда в помещении
                     frames[0]["bg"] = "indoors/school"
             staged = stage(place, text, voices, frames, said.get(place, {}), spans.get(key, []), host)
+            staged = manual.get(place, staged)
             all_staged[place] = staged
             for index, (shown, talks) in enumerate(staged):
                 voice = voices.get(str(index))
