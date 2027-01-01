@@ -837,7 +837,7 @@
   },
   "cg-sota-first-stone": {
    "kind": "bg",
-   "until": "tanabe-inside-board"
+   "until": "tanabe-shop-v2"
   },
   "cg-aya-height": {
    "kind": "bg",
@@ -849,15 +849,15 @@
   },
   "cg-mio-folder": {
    "kind": "bg",
-   "until": "copy-shop"
+   "until": "office-v2"
   },
   "cg-candles": {
    "kind": "bg",
-   "until": "candle-circle"
+   "until": "school_closing_autumn"
   },
   "cg-stone-search": {
    "kind": "bg",
-   "until": "floor-search"
+   "until": "school_closing_autumn"
   },
   "cg-nana-stage": {
    "kind": "bg",
@@ -865,19 +865,19 @@
   },
   "cg-interrogation": {
    "kind": "bg",
-   "until": "cafe-forms"
+   "until": "cafe_autumn"
   },
   "cg-river-train": {
    "kind": "bg",
-   "until": "train-seats"
+   "until": "carriage"
   },
   "cg-hot-water": {
    "kind": "bg",
-   "until": "hot-trough"
+   "until": "river"
   },
   "cg-kids": {
    "kind": "bg",
-   "until": "kids-circle"
+   "until": "school_autumn"
   },
   "cg-first-round": {
    "kind": "bg",
@@ -897,7 +897,7 @@
   },
   "cg-father": {
    "kind": "bg",
-   "until": "school-day-autumn"
+   "until": "school_autumn"
   },
   "cg-nine-at-seven": {
    "kind": "bg",

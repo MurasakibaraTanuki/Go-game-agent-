@@ -67,7 +67,7 @@ function* story(){
   if(id===book.card.scene)yield{kind:'form',screen};
   const ways=s.choices.filter(c=>c.requires.every(has)&&!c.forbids.some(has)&&holds(c.when)),go=c=>c.ifVisited&&!has(c.ifVisited)?c.otherwise:c.to;
   if(!ways.length){yield{kind:'end',screen,recap};return}
-  const k=ways.length===1?0:yield{kind:'choice',screen,ask:book.games[id]?'Здесь откроется настоящая партия. Чем она закончилась?':'',options:ways.map(w=>w.label)};
+  const k=ways.length===1?0:yield{kind:'choice',screen,ask:book.games[id]?'Здесь откроется настоящая партия. Чем она закончилась?':'',options:ways.map(w=>w.label+(w.place==='in'?' (если вы попали в четвёрку)':w.place==='out'?' (если вы не попали в четвёрку)':''))};
   id=go(ways[k]);
  }
 }
@@ -109,7 +109,7 @@ function draw(){
   add('Отдать анкету',()=>tap());
  }
  if(s.kind==='end'){
-  $('text').hidden=false;$('text').textContent='Дальше идёт прежний текст, он ещё переделывается.';$('ask').hidden=!s.recap.length;$('ask').textContent='Что вы решили по дороге:';
+  $('text').hidden=false;$('text').textContent='Конец этой истории.';$('ask').hidden=!s.recap.length;$('ask').textContent='Что вы решили по дороге:';
   for(const t of s.recap){const p=document.createElement('div');p.textContent=t;$('list').append(p)}
   add('Сыграть заново по-другому',()=>{log=[];save();draw()});
  }

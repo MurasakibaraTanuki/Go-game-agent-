@@ -14,7 +14,7 @@ need=set()
 def frames(o):
     if isinstance(o,dict):
         if 'bg' in o and 'stand' in o: need.update([o['bg'],*o['stand']])
-        if o.get('window'): need.update(['rin','nana','mio','aya','yuki','kei','sota','jun','mori'])
+        if o.get('window'): need.update(['rin','nana','mio','aya','yuki','kei','sota','jun','mori','nana-headset','boss'])
         for v in o.values(): frames(v)
     elif isinstance(o,list):
         for v in o: frames(v)
