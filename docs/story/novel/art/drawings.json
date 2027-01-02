@@ -395,6 +395,18 @@
    "kind": "bg",
    "until": "river"
   },
+  "school-mess-autumn": {
+   "kind": "bg",
+   "until": "school_closing_autumn"
+  },
+  "stone-choice": {
+   "kind": "bg",
+   "until": "tanabe-inside"
+  },
+  "box-junk": {
+   "kind": "bg",
+   "until": "apartment"
+  },
   "mori-window": {
    "kind": "bg",
    "until": "school_closing_autumn"

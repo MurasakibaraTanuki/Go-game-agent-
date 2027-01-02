@@ -6,7 +6,7 @@
 
 ## Где мы сейчас
 
-Обновлено 01.01.2027. Текст: редакция **3.0, на проверке у редактора**. Ветка: `claude/project-thread-vt3607`, [PR №14](https://github.com/MurasakibaraTanuki/Go-game-agent-/pull/14).
+Обновлено 02.01.2027. Текст: редакция **3.0, на проверке у редактора**. Ветка: `claude/project-thread-vt3607`, [PR №14](https://github.com/MurasakibaraTanuki/Go-game-agent-/pull/14).
 
 ### Сделано
 
@@ -22,6 +22,7 @@
 
 - Художнику: [полный список рисунков](docs/story/novel/art/ARTIST.ru.md), [концепция](docs/story/novel/art/CONCEPT.ru.md).
 - Интегратору: [что нового в данных](docs/story/novel/INTEGRATION.ru.md#редакция-30-что-нового-для-приложения), [какой рисунок на какой реплике](docs/story/novel/dist/Staging.ru.md).
+- Владелец книги проходит её сам и присылает замечания. Учтены замечания 49–58 из [заметок автора](docs/story/novel/WRITER_NOTES.ru.md): уборка, коробка, Исида, лавка Танабэ, разговор с Дзюном после поражения. Художнику добавлены три места и двенадцать наборов фигур со свободными руками.
 - Звуки: [список с готовыми запросами](docs/story/novel/art/SOUNDS.ru.md).
 
 Прежние редакции, правки и решения редактора: [история кругов](docs/story/novel/reviews/README.md). Готовые рисунки: [состояние](docs/story/novel/art/ART_REVIEW.ru.md).

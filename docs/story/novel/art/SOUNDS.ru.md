@@ -49,7 +49,7 @@
 |---|---|---|---|
 | s1 | Чёрный камень на доску | 001, 024, 128, 142 и каждый ход в партии | single slate go stone placed firmly on a thick wooden board, close, dry |
 | s2 | Белый камень, чуть звонче | 023, 068 и партии | single shell go stone placed on a wooden board, close, slightly brighter |
-| s3 | Крышка на чашу | 010, 141, 299, 389 | wooden lid put on a go stone bowl, soft |
+| s3 | Крышка на чашу | 141, 389 | wooden lid put on a go stone bowl, soft |
 | s4 | Камень падает в чашу | 162, 172 | one go stone dropped into a wooden bowl with other stones |
 | s5 | Дверь школы скрипит | 001 | old wooden door opens with a short creak |
 | s6 | Дверь хлопнула вдалеке | 364, 442 | door shuts down the hallway |
