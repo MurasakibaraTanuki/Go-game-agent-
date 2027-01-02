@@ -3,6 +3,7 @@ from pathlib import Path
 from functools import lru_cache
 import json, re, html
 from collections import Counter
+import beats as BEATS
 ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
 OUT.mkdir(exist_ok=True)
@@ -17,19 +18,25 @@ for f in sorted(ROOT.glob('[0-9]*.txt')):
         for line in lines:
             if line.startswith('& '): stage.append(line[2:].strip());continue # for the artist, never shown to the reader
             if line.startswith('-> '):
-                rule,label=line[3:].split(' | ',1)
+                rule,label,*need=line[3:].split(' | ')
                 m=pattern.fullmatch(rule)
                 if not m: raise ValueError((sid,line))
                 dest,condition,alt,req,forbid,place=m.groups()
-                choices.append(dict(to=dest,label=label,ifVisited=condition,otherwise=alt,requires=req.split(',') if req else [],forbids=forbid.split(',') if forbid else [],place=place))
+                choices.append(dict(to=dest,label=label,ifVisited=condition,otherwise=alt,requires=req.split(',') if req else [],forbids=forbid.split(',') if forbid else [],place=place,**({'when':BEATS.condition(need[0],sid)} if need else {})))
             else: body.append(line)
-        SCENES[sid]={'title':title,'text':'\n'.join(body).strip(),'choices':choices,'source':f.name}
+        text,beats,show,when_=BEATS.parse(sid,'\n'.join(body).strip())
+        SCENES[sid]={'title':title,'text':text,'choices':choices,'source':f.name}
+        if show: SCENES[sid]['show']=show
+        if beats is not None: SCENES[sid]['beats']=beats
+        if when_: SCENES[sid]['when']=when_
         if stage: SCENES[sid]['stage']=' '.join(stage)
 assert set(SCENES)=={f'{i:03d}' for i in range(1,len(SCENES)+1)}
 HERE='[тут]' # a paragraph of its own: inserts with position "here" go in this place
 # Short versions of common scenes for a reader who has read the full text in an earlier playthrough.
 for chunk in re.split(r'^@@ ',(ROOT/'again.txt').read_text(encoding='utf-8'),flags=re.M)[1:]:
-    head,text=chunk.split('\n',1);sid,*rest=head.strip().split(' | ');text=re.split(r'^# ',text,flags=re.M)[0].strip()
+    head,text=chunk.split('\n',1);sid,*rest=head.strip().split(' | ')
+    if 'beats' in SCENES[sid]: continue # the decisions of a scene are never skipped
+    text=re.split(r'^# ',text,flags=re.M)[0].strip()
     if not rest: SCENES[sid]['again']=text;continue
     who,after=rest;after=after.split();assert set(after)<=SCENES.keys(),head
     SCENES[sid].setdefault('eyes',[]).append(dict(who=who,after=after,text=text))
@@ -41,6 +48,7 @@ for sid,items in history_inserts.items():
     for item in items:
         assert item['position'] in ('before','after','here'),item
         assert item['text'].strip(),item
+        if 'if' in item: item['marks']=BEATS.condition(item.pop('if'),sid)
     SCENES[sid]['historyInserts']=items
     assert SCENES[sid]['text'].count(HERE)==(1 if any(x['position']=='here' for x in items) else 0),(sid,'the marker and the inserts for it')
 for sid,items in sport_reactions.items():
@@ -111,6 +119,10 @@ for p in json.loads((ROOT/'problems/problems.json').read_text(encoding='utf-8'))
     PROBLEMS.append(dict(id=p['id'],place=p['place'],task=p['task'],solved=p['solved'],board=board,answer=good,replies={str(a):q for a,q in bad.items()},marks=list(solver.parse(p['rows'])[2]) if p.get('mark') else []))
 # The membership form of scene 236: the reader's name, rank, style and a bird instead of a photo.
 CARD=json.loads((ROOT/'card.json').read_text(encoding='utf-8'))
+GAMES=json.loads((ROOT/'story_games.json').read_text(encoding='utf-8'))
+# Every game of the story continues after a win and after a loss, and nothing else leaves its scene.
+for sid,g in GAMES.items():
+    assert g['win'] and g['loss'] and sorted(g['win']+g['loss'])==sorted(c['to'] for c in SCENES[sid]['choices']),('game outcomes',sid)
 assert CARD['scene'] in SCENES and set(CARD['reasons'])<=SCENES.keys()
 CARD['birds']=[dict(id=k,name=n,art=(ROOT/'art'/f'bird_{k}.svg').read_text(encoding='utf-8').strip()) for k,n in CARD['birds']]
 BANDS={'none':'сила не указана','weak':'20–10 кю','middle':'9–2 кю','strong':'1 кю и сильнее'}
@@ -146,11 +158,12 @@ def when(x):
     if 'name' in k: out.append('если в анкете '+('указано' if k['name'] else 'не указано')+' имя')
     if 'band' in k: out.append('если в анкете '+BANDS[k['band']])
     if 'style' in k: out.append('если стиль в анкете: '+dict(CARD['styles'])[k['style']].lower())
+    if x.get('marks'): out.append(BEATS.words_of(x['marks']))
     if x.get('gift'): out.append('если на ярмарке вы сделали подарок')
     return '; '.join(out)
 # Who speaks. A paragraph `@Рин: «...»` or `@Рин (Девушка): «...»` (a label until the name is known) is a line of that person;
 # the mark leaves the text and goes to `voices`: {number of the paragraph: [person, label]}. In the game this is the name plate.
-CAST={'Я','Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори','Начальник','Хозяин','Смотритель','Мидори','Фудзита','Парень','Отец','Ито'}
+CAST={'Я','Рин','Нана','Мио','Ая','Юки','Кэй','Сота','Дзюн','Мори','Начальник','Хозяин','Смотритель','Мидори','Фудзита','Парень','Отец','Ито','Хара','Окада','Мальчик','Старик','Мама','Соседка','Судзуки','Тору','Канэда','Исида','Танабэ','Все','Врач','Медсестра','Мидзуно','Мать','Девочка','Мацуи','Диспетчер','Старушка','Кита','Аоки','Сакаки','Кудо','Мики'}
 SPEECH=re.compile(r'@([А-ЯЁ][а-яё]*)(?: \((.+?)\))?: («.+»\.?)')
 def take_speakers(d,where,key='text',who='voices'):
     parts=re.split(r'\n\n+',d[key]);found={}
@@ -165,14 +178,20 @@ def take_speakers(d,where,key='text',who='voices'):
         assert len(p)<=270,(where,'too long for one box on the screen',len(p),p)
 for sid,s in SCENES.items():
     take_speakers(s,sid)
+    for b in s.get('beats',[]):
+        for o in b.get('options',[b]): take_speakers(o,(sid,b['kind']))
+    if s.get('show'): BEATS.check_screen(sid,s)
     if 'again' in s: take_speakers(s,sid+' again',key='again',who='againVoices')
     for x in s.get('eyes',[])+s.get('historyInserts',[]): take_speakers(x,sid)
+    if s.get('show'): BEATS.stage_inserts(s)
     for x in s.get('sportReactions',[]):
         for key in ('invited','notInvited'): take_speakers(x,sid+' sport',key=key,who=key+'Voices')
 def marked(text,who,form='{}: {}'):
     return '\n\n'.join(form.format((who or {})[str(i)][1],p) if str(i) in (who or {}) else p for i,p in enumerate(re.split(r'\n\n+',text)))
 def item_flags(x): return set(x.get('requires',[]))|set(x.get('forbids',[]))|set(x.get('any',[]))
-def words(s): return len(re.findall(r'\b[\w-]+\b',s['text'].replace(HERE,'')))
+def words(s):
+    # Of several answers the reader sees one, so a decision counts as its longest answer.
+    return len(re.findall(r'\b[\w-]+\b',s['text'].replace(HERE,'')))+sum(max(words(o) for o in b.get('options',[b])) for b in s.get('beats',[]))
 for sid,s in SCENES.items(): assert HERE not in s['text'] or f'\n\n{HERE}\n\n' in '\n\n'+s['text']+'\n\n' and 'again' not in s,sid
 assert all(words({'text':s['again']})<words(s)*.75 for s in SCENES.values() if 'again' in s)
 for sid,s in SCENES.items():
@@ -203,8 +222,25 @@ def reach(sid):
         for d in NEXT[stack.pop()]-out: out.add(d);stack.append(d)
     return out
 REACH={sid:reach(sid) for sid in SCENES}
+# A choice with a condition on a decision or a relationship is a bonus: somewhere to go must remain without it.
+MARKS={}
+for sid,s in SCENES.items():
+    for b in s.get('beats',[]):
+        for o in b.get('options',[]):
+            if 'mark' in o: MARKS.setdefault(o['mark'],set()).add(sid)
+ASKED={}
+for sid,s in SCENES.items():
+    for c in [b['when'] for b in s.get('beats',[]) if 'when' in b]+[o['when'] for b in s.get('beats',[]) for o in b.get('options',[]) if 'when' in o]+[c['when'] for c in s['choices'] if 'when' in c]+[x['marks'] for x in s.get('historyInserts',[]) if 'marks' in x]:
+        for f in BEATS.flags(c):
+            if f.isdigit(): assert f in SCENES,(sid,f);continue
+            assert f in MARKS,(sid,'nobody sets the mark',f);ASKED.setdefault(f,set()).add(sid)
+            assert any(sid in REACH[a] for a in MARKS[f]),(sid,'the mark is set too late',f)
 USED={sid:{f for c in s['choices'] for f in [c['ifVisited'],*c['requires'],*c['forbids']] if f} for sid,s in SCENES.items()}
 LIVE={sid:frozenset(f for d in REACH[sid] for f in USED[sid if d==sid else d]) for sid in SCENES}
+def every_answer_leads(sid):
+    """One question of the scene is always asked and each of its answers opens a way out of its own."""
+    ways=[c['when'] for c in SCENES[sid]['choices'] if 'when' in c and not c['requires'] and not c['forbids']]
+    return any('when' not in b and b.get('options') and all('mark' in o and BEATS.condition(o['mark'],sid) in ways for o in b['options']) for b in SCENES[sid].get('beats',[]))
 def explore(keep=(),targets=None):
     """All reachable (scene, relevant history) states. A visited scene is remembered only while a later choice
     can ask for it; the scenes in keep are remembered up to the targets (to the very end without targets)."""
@@ -214,6 +250,7 @@ def explore(keep=(),targets=None):
     while stack:
         state=stack.pop();sid,seen=state
         nxt=[(d,(seen|{d})&live[d]) for d in available(sid,seen)]
+        assert not SCENES[sid]['choices'] or every_answer_leads(sid) or any('when' not in c and all(x in seen for x in c['requires']) and not any(x in seen for x in c['forbids']) for c in SCENES[sid]['choices']),(sid,'only conditional ways out')
         assert len({d for d,_ in nxt})==len(nxt) or any(c['place'] for c in SCENES[sid]['choices']),(sid,'duplicate destination')
         if not nxt: assert not SCENES[sid]['choices'],f'deadend {sid}'
         edges[state]=nxt
@@ -260,9 +297,13 @@ for group,ids in groups.items():
         d=variants[group];keep=dict(text=d[outcome]);take_speakers(keep,(group,outcome));d[outcome]=keep['text']
         if 'voices' in keep: voices[outcome]=keep['voices']
     for sid in ids: SCENES[sid]['variants'],SCENES[sid]['variantVoices']=variants[group],voices
-data={'title':'Пока не убраны камни','version':'2.22-draft','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'problems':PROBLEMS,'stats':stats}
+data={'title':'Пока не убраны камни','version':'3.0','start':'001','scenes':SCENES,'glossary':json.loads((ROOT/'glossary.json').read_text(encoding='utf-8')),'card':CARD,'club':CLUB,'fair':FAIR,'games':GAMES,'problems':PROBLEMS,'stats':stats}
 (OUT/'Seventh_Board_Novel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (OUT/'validation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
+(OUT/'Staging.ru.md').write_text(BEATS.table(SCENES),encoding='utf-8');(OUT/'Relations.ru.md').write_text(BEATS.relations(SCENES),encoding='utf-8');(ROOT/'art/SCENES.ru.md').write_text(BEATS.drawings(SCENES),encoding='utf-8');(ROOT/'art/ARTIST.ru.md').write_text(BEATS.artist(SCENES),encoding='utf-8')
+needed=BEATS.missing(SCENES);listed=(ROOT/'art/TO_DRAW.ru.md').read_text(encoding='utf-8')
+assert all(f'`{n}.' in listed for n in needed if not n.startswith('cg-')),('not in the list for the artist',[n for n in needed if f'`{n}.' not in listed and not n.startswith('cg-')])
+print('drawings to make for the new scenes:',len(needed))
 # No external assets, no network access and no AI; local state is only reading history.
 template=(ROOT/'reader_template.html').read_text(encoding='utf-8')
 payload=json.dumps({**data,'scenes':{k:{a:b for a,b in s.items() if a!='stage'} for k,s in SCENES.items()}},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
@@ -272,7 +313,7 @@ out=['# Пока не убраны камни\n','Полная интеракт�
 for sid,s in SCENES.items():
     M='**{}:** {}'
     here='\n\n'.join(f"Вставка ({x['when']}): {marked(x['text'],x.get('voices'),M)}" for x in s.get('historyInserts',[]) if x['position']=='here')
-    out.extend([f'\n## {sid}. {s["title"]}\n',('*Для художника: '+s['stage']+'*\n\n' if 'stage' in s else '')+plain(marked(s['text'],s.get('voices'),M).replace(HERE,here))+'\n'])
+    out.extend([f'\n## {sid}. {s["title"]}\n',('*Для художника: '+s['stage']+'*\n\n' if 'stage' in s else '')+plain(BEATS.manuscript(s,lambda a,b:marked(a,b,M)).replace(HERE,here))+'\n'])
     if 'again' in s: out.append('\nКороткая версия для повторного чтения:\n\n'+marked(s['again'],s.get('againVoices'),M)+'\n')
     for x in s.get('eyes',[]): out.append(f"\nГлазами {x['who']} (если раньше прочитана одна из сцен {', '.join(x['after'])}):\n\n{marked(x['text'],x.get('voices'),M)}\n")
     for condition,variant in s.get('variants',{}).items():
@@ -287,9 +328,10 @@ for sid,s in SCENES.items():
         if c['ifVisited']: trail+=f' (если пройдена {c["ifVisited"]}; иначе {c["otherwise"]})'
         if c['requires']: trail+='; только после '+', '.join(c['requires'])
         if c['forbids']: trail+='; исключить после '+', '.join(c['forbids'])
+        if 'when' in c: trail+='; только если '+BEATS.words_of(c['when'])
         if c['place']: trail+='; если вы в списке четырёх' if c['place']=='in' else '; если вас нет в списке'
         out.append(f'- {c["label"]}{trail}')
-TAGS={'before':'Перед партией','win+':'Победа с запасом','win':'Победа','loss':'Поражение','loss+':'Поражение с большим отставанием','resign':'Сдача или просрочка','stop':'Партия прервана','talk':'Разговор после партии'}
+TAGS={'about':'Кто это (строка под именем)','before':'Перед партией','win+':'Победа с запасом','win':'Победа','loss':'Поражение','loss+':'Поражение с большим отставанием','resign':'Сдача или просрочка','stop':'Партия прервана','talk':'Разговор после партии'}
 def opponent(p):
     where='; '.join(f"визит {i+1}: четверги {a}–{b}" for i,(a,b) in enumerate(p['where'])) if p['kind']=='guest' else ', '.join(str(w['evening'])+(' (не после '+', '.join(w['forbids'])+')' if w['forbids'] else '') for w in p['where'])
     out.append(f"\n### {' → '.join(p['labels'])} · {p['rank']}\n")

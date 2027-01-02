@@ -11,6 +11,25 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT=Path(__file__).parent
 def marked(t,v):return '\n\n'.join(v[str(i)][1]+': '+p if v and str(i) in v else p for i,p in enumerate(re.split(r'\n\n+',t)))
+def told(s):
+    """The text with the decisions of the scene in their places."""
+    out=[];ps=marked(s['text'],s.get('voices')).split('\n\n') if s['text'] else []
+    def put(b):
+        when=f" (только если {conditions(b['when'])})" if b.get('when') else ''
+        if b['kind']=='if': out.append(f"[Только если {conditions(b['when'])}]");out.extend(marked(b['text'],b.get('voices')).split('\n\n'));out.append('[Дальше для всех]');return
+        out.append(f"ПАРТИЯ: {b['opponent']}, {b['rank']}, доска {b['size']} × {b['size']}"+when if b['kind']=='game' else 'РЕШЕНИЕ: '+b['ask']+when)
+        for o in b['options']:
+            out.append('• '+o['label']+(f" (только если {conditions(o['when'])})" if o.get('when') else ''))
+            if o['text']: out.append(marked(o['text'],o.get('voices')))
+        out.append('* * *')
+    for i in range(len(ps)+1):
+        for b in s.get('beats',[]):
+            if b['at']==i: put(b)
+        if i<len(ps): out.append(ps[i])
+    return '\n\n'.join(out)
+def conditions(c):
+    import beats
+    return beats.words_of(c)
 def plain(t):return re.sub(r'\[\[(.*?)\|(.*?)\]\]',r'\1',t).replace('{name}','(имя)').replace('{rank}','(сила)').replace('{four}','(итоговый состав)')
 OUT=ROOT/'dist'
 data=json.loads((OUT/'Seventh_Board_Novel.json').read_text())
@@ -45,14 +64,14 @@ for x,y,col in [(222,500,INK),(252,470,INK),(282,500,HexColor('#fffffc')),(252,5
 c.setFillColor(PAPER);c.rect(34,210,410,152,fill=1,stroke=0)
 c.setFont('LoraBold',33);c.setFillColor(GREEN);c.drawString(42,304,'Пока не убраны камни')
 c.setFont('Lora',15);c.setFillColor(INK);c.drawString(44,266,'Двенадцать четвергов в школе го')
-c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 2.22, ЧЕРНОВИК')
+c.setFont('Inter',10);c.setFillColor(MUTED);c.drawString(44,238,'GO MASTERS  /  РЕДАКЦИЯ 3.0, ЧЕРНОВИК')
 c.showPage()
 y=page_start('КАК ЧИТАТЬ');y=paragraph('История, в которой ваш выбор имеет значение.',title,42,y,W-84)-18
 for t in ['Начните со сцены 001. В конце каждой сцены выберите один переход. В PDF нажмите на ссылку или найдите номер сцены. Собственные записи о пройденных сценах нужны только при чтении PDF: автономный HTML делает это автоматически.','Три тура кубка: в книге выберите исход по результату собственной партии или условно представьте его. В приложении результат передаст движок. Отношения не требуют победы.','Когда указано «только после», переход доступен, если соответствующая сцена пройдена. «Не после» означает, что переход закрыт при её наличии. Для варианта «иначе» выберите соответствующий номер.','События происходят в учебном зале, турнирном зале и кафе школы Кая, а одна суббота проходит на ярмарке го. Два финала заканчиваются в городе. Все основные персонажи взрослые. Ни одной действительной покупки, облачного режима или генерации текста.','Вы читаете многоветвевую книгу. Один проход короче всей рукописи; чтобы увидеть другие судьбы, начните заново.']:
     y=paragraph(t,style,42,y,W-84)-12
 y=paragraph('Начать: сцена 001',choice,42,y-15,W-84);c.linkRect('', 's001',(42,y-5,W-42,y+20),relative=0,thickness=0);c.showPage()
-sources=['01_common','02_rin','03_nana','04_mio','05_aya','06_go','07_alternatives','08_yuki','09_cup','10_shared','11_fair','12_january','13_moves']
-sections=['Общая история','Рин','Нана','Мио','Ая','Свободная игра','Другие развязки','Юки','Три тура кубка','Общая развязка','Ярмарка го','Эпилог','Листки и снегопад']
+sources=['01_common','02_rin','03_nana','04_mio','05_aya','06_go','07_alternatives','08_yuki','09_cup','10_shared','11_fair','12_january','13_moves','14_between','15_outside','16_visits','17_people','18_people','19_people','20_routes','21_people','22_trip','23_league','24_first_evenings','25_choices']
+sections=['Общая история','Рин','Нана','Мио','Ая','Свободная игра','Другие развязки','Юки','Три тура кубка','Общая развязка','Ярмарка го','Эпилог','Листки и снегопад','Между четвергами','Вне школы','Гости и дорога','Вокруг доски','Вокруг доски','Вокруг доски','Главы пар','Вокруг доски','Горы и поиски','Городской турнир','Первые вечера','Решения']
 for sid,s in data['scenes'].items():
     sect=sections[sources.index(s['source'].split('.')[0])]
     y=page_start(sect.upper())
@@ -73,7 +92,7 @@ for sid,s in data['scenes'].items():
     sport_text=''
     for item in s.get('sportReactions',[]):
         sport_text+=f"\n\nКогда определены первые четыре приглашения: {item['person']} в списке: {marked(item['invited'],item.get('invitedVoices'))}\n\n{item['person']} вне списка: {marked(item['notInvited'],item.get('notInvitedVoices'))}"
-    manuscript=variant_text+context_prose('before')+marked(s['text'],s.get('voices')).replace('[тут]',context_prose('here').strip())+'\n\n'+context_prose('after')+sport_text
+    manuscript=variant_text+context_prose('before')+told(s).replace('[тут]',context_prose('here').strip())+'\n\n'+context_prose('after')+sport_text
     for text in plain(manuscript).split('\n\n'):
         if not text.strip(): continue
         p=Paragraph(escape(text).replace('\n','<br/>'),style)
@@ -98,6 +117,7 @@ for sid,s in data['scenes'].items():
                 cons=[condition] if condition else []
                 if ch['requires']:cons.append('только после '+', '.join(ch['requires']))
                 if ch['forbids']:cons.append('не после '+', '.join(ch['forbids']))
+                if ch.get('when'):cons.append('если '+conditions(ch['when']))
                 if ch['place']:cons.append('если вы в списке четырёх' if ch['place']=='in' else 'если вас нет в списке')
                 t=lab+' → '+dest+(' ('+'; '.join(cons)+')' if cons else '')
                 p=Paragraph(escape(t),choice);_,h=p.wrap(W-84,1000)
@@ -115,7 +135,7 @@ def flow(items,label):
             if y-need<56:c.showPage();y=page_start(label)
             p.drawOn(c,42,y-h);y-=h+gap
     return y
-NAMES={'before':'Перед партией','win+':'Победа с запасом','win':'Победа','loss':'Поражение','loss+':'Поражение с большим отставанием','resign':'Сдача или просрочка','stop':'Партия прервана','talk':'Разговор'}
+NAMES={'about':'Кто это','before':'Перед партией','win+':'Победа с запасом','win':'Победа','loss':'Поражение','loss+':'Поражение с большим отставанием','resign':'Сдача или просрочка','stop':'Партия прервана','talk':'Разговор'}
 def opponents(people):
     out=[]
     for q in people:
